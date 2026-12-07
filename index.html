@@ -1,0 +1,1244 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="data:," />
+    <title>Sideline — Piloto</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.5rem; }
+      * { box-sizing: border-box; }
+      :root{
+        color-scheme: dark;
+        --bg:#0a0c0f; --bg2:#0e1116; --panel:#12161d; --panel2:#171c25; --panel3:#1d232e;
+        --line:#242c38; --line2:#2f3947;
+        --txt:#f2f4f7; --muted:#9aa6b5; --faint:#6b7686;
+        --acc:#ff6b1a; --acc2:#ff8a3d; --acc-soft:rgba(255,107,26,.14);
+        --good:#34d399; --bad:#fb4d6d;
+        --r-lg:16px; --r-md:12px; --r-sm:8px;
+      }
+      html{ -webkit-text-size-adjust:100%; }
+      body{ margin:0; background:var(--bg); color:var(--txt); font-family:"Barlow",system-ui,sans-serif; font-size:16px; line-height:1.45; }
+      h1,h2,h3{ font-family:"Barlow Condensed","Barlow",sans-serif; text-transform:uppercase; letter-spacing:.04em; margin:0; }
+      button{ font-family:inherit; cursor:pointer; }
+      input,select,textarea{ font-family:inherit; font-size:1rem; color:var(--txt); background:var(--bg2); border:1px solid var(--line2); border-radius:var(--r-sm); padding:.5rem .65rem; }
+      input:focus,select:focus,textarea:focus{ outline:2px solid var(--acc); outline-offset:1px; border-color:var(--acc); }
+      label{ font-size:.8rem; font-weight:600; color:var(--muted); display:block; margin-bottom:.3rem; letter-spacing:.02em; }
+      svg.ic{ width:20px; height:20px; flex:none; }
+
+      /* ---------- Top bar ---------- */
+      .topbar{ position:sticky; top:0; z-index:50; background:rgba(10,12,15,.92); backdrop-filter:blur(10px); border-bottom:1px solid var(--line); }
+      .topbar-in{ max-width:1180px; margin:0 auto; padding:.6rem 1rem 0; }
+      .brandrow{ display:flex; align-items:center; gap:.65rem; }
+      .brandmark{ width:40px; height:40px; border-radius:11px; background:var(--acc); display:grid; place-items:center; color:#16100b; flex:none; }
+      .brandmark svg{ width:26px; height:26px; }
+      .brandname{ font-family:"Barlow Condensed",sans-serif; font-size:1.7rem; font-weight:700; letter-spacing:.06em; line-height:1; text-transform:uppercase; }
+      .brandname em{ font-style:normal; color:var(--acc); }
+      .brandtag{ margin-left:.35rem; font-size:.68rem; font-weight:700; letter-spacing:.14em; color:var(--acc2); border:1px solid var(--acc); border-radius:99px; padding:.18rem .55rem; text-transform:uppercase; vertical-align:middle; }
+      .brandsub{ color:var(--faint); font-size:.82rem; margin-left:auto; text-align:right; }
+      nav.tabs{ display:flex; gap:.35rem; margin-top:.6rem; overflow:hidden; }
+      .tab{ flex:1 1 0; display:flex; flex-direction:column; align-items:center; gap:.15rem; padding:.5rem .2rem .55rem; background:transparent; border:none; border-bottom:3px solid transparent; color:var(--muted); font-size:.78rem; font-weight:600; min-height:3rem; }
+      .tab svg{ width:21px; height:21px; }
+      .tab[aria-selected="true"]{ color:var(--txt); border-bottom-color:var(--acc); }
+      .tab[aria-selected="true"] svg{ color:var(--acc); }
+      @media (min-width:760px){ .tab{ flex-direction:row; justify-content:center; gap:.45rem; font-size:.92rem; } }
+
+      main{ max-width:1180px; margin:0 auto; padding:1.1rem 1rem 3rem; }
+      section.view{ display:none; }
+      section.view.on{ display:block; }
+      .viewhead{ display:flex; flex-wrap:wrap; align-items:flex-end; gap:.5rem 1rem; margin-bottom:1rem; }
+      .viewhead h2{ font-size:2rem; font-weight:700; line-height:1; }
+      .viewhead p{ margin:0; color:var(--muted); font-size:.95rem; }
+      .card{ background:var(--panel); border:1px solid var(--line); border-radius:var(--r-lg); padding:1rem; }
+      .btn{ display:inline-flex; align-items:center; justify-content:center; gap:.45rem; border:1px solid var(--line2); background:var(--panel2); color:var(--txt); border-radius:var(--r-sm); padding:.5rem .9rem; font-weight:600; font-size:.95rem; min-height:2.6rem; }
+      .btn:hover{ border-color:var(--acc); }
+      .btn.acc{ background:var(--acc); border-color:var(--acc); color:#181008; }
+      .btn.acc:hover{ background:var(--acc2); }
+      .btn.ghost{ background:transparent; }
+      .btn.danger:hover{ border-color:var(--bad); color:var(--bad); }
+      .ibtn{ width:2.6rem; height:2.6rem; padding:0; display:inline-flex; align-items:center; justify-content:center; border:1px solid var(--line2); background:var(--panel2); color:var(--txt); border-radius:var(--r-sm); flex:none; }
+      .ibtn:hover{ border-color:var(--acc); color:var(--acc2); }
+      .ibtn:disabled{ opacity:.35; cursor:default; }
+      .ibtn:disabled:hover{ border-color:var(--line2); color:var(--txt); }
+      .chip{ display:inline-flex; align-items:center; gap:.35rem; font-size:.74rem; font-weight:700; letter-spacing:.05em; text-transform:uppercase; border-radius:99px; padding:.22rem .6rem; border:1px solid var(--line2); color:var(--muted); white-space:nowrap; }
+      .chip .dot{ width:.5rem; height:.5rem; border-radius:50%; background:var(--c,#888); flex:none; }
+      .chip.lvl{ color:var(--txt); background:var(--panel3); }
+
+      /* ---------- Planificador ---------- */
+      .totalbar-card{ margin-bottom:1rem; }
+      .totalrow{ display:flex; align-items:baseline; gap:.8rem; flex-wrap:wrap; }
+      .totalnum{ font-family:"Barlow Condensed",sans-serif; font-size:2.6rem; font-weight:700; line-height:1; color:var(--acc); }
+      .totalrow .lbl{ color:var(--muted); font-weight:600; }
+      .totalrow .count{ margin-left:auto; color:var(--faint); font-size:.9rem; }
+      .timebar{ display:flex; height:20px; border-radius:7px; overflow:hidden; margin-top:.7rem; background:var(--bg2); border:1px solid var(--line); }
+      .timebar div{ height:100%; min-width:3px; transition:width .3s ease; }
+      .block{ display:flex; gap:.7rem; align-items:flex-start; background:var(--panel); border:1px solid var(--line); border-radius:var(--r-md); padding:.8rem; margin-bottom:.6rem; }
+      .block .bar{ width:6px; align-self:stretch; border-radius:4px; background:var(--c); flex:none; }
+      .block .main{ flex:1; min-width:0; }
+      .block .bname{ font-weight:700; font-size:1.02rem; background:transparent; border:none; padding:.1rem 0; width:100%; min-height:0; }
+      .block .bname:focus{ outline:none; border-bottom:1px solid var(--acc); border-radius:0; }
+      .block .meta{ display:flex; gap:.5rem; flex-wrap:wrap; margin-top:.45rem; }
+      .block .meta select{ min-height:2.4rem; padding:.35rem .5rem; font-size:.9rem; }
+      .stepper{ display:flex; align-items:center; gap:.3rem; margin-left:auto; }
+      .stepper .mins{ min-width:3.4rem; text-align:center; font-weight:700; font-size:1.05rem; }
+      .stepper .mins small{ color:var(--faint); font-weight:600; font-size:.72rem; display:block; line-height:1; }
+      .block .ops{ display:flex; flex-direction:column; gap:.3rem; }
+      @media (max-width:600px){
+        .block{ flex-wrap:wrap; }
+        .block .main{ flex:1 1 calc(100% - 24px); }
+        .block .ops{ flex-direction:row; width:100%; justify-content:flex-end; }
+      }
+      .block .ops .ibtn{ width:2.2rem; height:2.2rem; min-height:2.2rem; }
+      .addform{ display:grid; gap:.7rem; margin-top:1rem; }
+      @media (min-width:760px){ .addform{ grid-template-columns:2fr 1.2fr 1.2fr .8fr auto; align-items:end; } .addform .btn{ height:2.6rem; } }
+
+      /* ---------- Biblioteca ---------- */
+      .filters{ display:flex; gap:.5rem; flex-wrap:wrap; margin-bottom:1rem; align-items:center; }
+      .filters select{ min-height:2.6rem; }
+      .fchip{ border:1px solid var(--line2); background:var(--panel); color:var(--muted); border-radius:99px; padding:.45rem .85rem; font-weight:600; font-size:.88rem; min-height:2.6rem; }
+      .fchip[aria-pressed="true"]{ background:var(--acc); border-color:var(--acc); color:#181008; }
+      .grid{ display:grid; gap:1rem; }
+      @media (min-width:700px){ .grid{ grid-template-columns:1fr 1fr; } }
+      @media (min-width:1020px){ .grid.plays{ grid-template-columns:1fr 1fr 1fr; } }
+      .playcard{ background:var(--panel); border:1px solid var(--line); border-radius:var(--r-lg); overflow:hidden; display:flex; flex-direction:column; }
+      .playcard .phead{ padding:.85rem .95rem .6rem; }
+      .playcard h3{ font-size:1.35rem; font-weight:600; line-height:1.05; }
+      .playcard .prow{ display:flex; gap:.4rem; margin-top:.45rem; flex-wrap:wrap; }
+      .playcard .pdesc{ color:var(--muted); font-size:.9rem; margin:.5rem 0 0; }
+      .boardwrap{ position:relative; background:#0d3b2e; }
+      .boardwrap svg{ display:block; width:100%; height:auto; }
+      .pctrl{ display:flex; align-items:center; gap:.55rem; padding:.6rem .8rem; background:var(--panel2); border-top:1px solid var(--line); }
+      .playbtn{ width:2.9rem; height:2.9rem; border-radius:50%; background:var(--acc); border:none; color:#181008; display:grid; place-items:center; flex:none; }
+      .playbtn:hover{ background:var(--acc2); }
+      .playbtn svg{ width:22px; height:22px; }
+      .stepind{ font-weight:700; font-size:.92rem; }
+      .stepdots{ display:flex; gap:.3rem; margin-left:.2rem; }
+      .stepdots i{ width:.5rem; height:.5rem; border-radius:50%; background:var(--line2); display:block; }
+      .stepdots i.on{ background:var(--acc); }
+      .pctrl .sp{ flex:1; }
+      .pfoot{ padding:.7rem .8rem; display:flex; gap:.5rem; border-top:1px solid var(--line); }
+      .empty{ color:var(--muted); text-align:center; padding:2rem 1rem; border:1px dashed var(--line2); border-radius:var(--r-lg); }
+
+      /* ---------- Pizarra ---------- */
+      .toolbar{ display:flex; gap:.45rem; flex-wrap:wrap; margin-bottom:.7rem; }
+      .tool{ display:inline-flex; align-items:center; gap:.4rem; border:1px solid var(--line2); background:var(--panel); color:var(--muted); border-radius:var(--r-sm); padding:.45rem .7rem; font-weight:600; font-size:.9rem; min-height:2.6rem; }
+      .tool svg{ width:19px; height:19px; }
+      .tool[aria-pressed="true"]{ background:var(--acc-soft); border-color:var(--acc); color:var(--acc2); }
+      .formrow{ display:flex; gap:.45rem; flex-wrap:wrap; align-items:center; margin-bottom:.8rem; }
+      .formrow .flabel{ font-size:.8rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--faint); margin-right:.2rem; }
+      .bigboard-card{ padding:.6rem; }
+      #bigSvg{ touch-action:none; border-radius:10px; }
+      #bigSvg .token{ cursor:grab; }
+      #bigSvg.drawing .token{ cursor:crosshair; }
+      .stepsbar{ display:flex; gap:.45rem; flex-wrap:wrap; align-items:center; margin-top:.8rem; }
+      .stepchip{ border:1px solid var(--line2); background:var(--panel2); color:var(--muted); border-radius:99px; padding:.45rem .85rem; font-weight:700; font-size:.88rem; min-height:2.6rem; }
+      .stepchip[aria-pressed="true"]{ background:var(--acc); border-color:var(--acc); color:#181008; }
+      .bigplay{ width:100%; margin-top:.8rem; min-height:3.6rem; font-size:1.15rem; font-weight:700; border-radius:var(--r-md); background:var(--acc); border:none; color:#181008; display:flex; align-items:center; justify-content:center; gap:.6rem; }
+      .bigplay:hover{ background:var(--acc2); }
+      .bigplay svg{ width:26px; height:26px; }
+      .boardactions{ display:flex; gap:.5rem; flex-wrap:wrap; margin-top:.8rem; }
+      .saveform{ display:grid; gap:.7rem; margin-top:1rem; }
+      @media (min-width:760px){ .saveform{ grid-template-columns:2fr 1.2fr 1.2fr auto; align-items:end; } }
+      .hint{ color:var(--faint); font-size:.88rem; margin-top:.7rem; }
+
+      /* ---------- Calendario ---------- */
+      .calhead{ display:flex; align-items:center; gap:.6rem; margin-bottom:.8rem; }
+      .calhead h3{ font-size:1.6rem; font-weight:700; flex:1; text-align:center; }
+      .calgrid{ display:grid; grid-template-columns:repeat(7,1fr); gap:.35rem; }
+      .calgrid .dow{ text-align:center; font-size:.75rem; font-weight:700; letter-spacing:.08em; color:var(--faint); text-transform:uppercase; padding:.3rem 0; }
+      .day{ min-height:4.4rem; border:1px solid var(--line); border-radius:10px; background:var(--panel); padding:.35rem; text-align:left; color:var(--txt); display:flex; flex-direction:column; gap:.25rem; }
+      .day .dn{ font-weight:700; font-size:.92rem; }
+      .day.dim{ opacity:.32; }
+      .day.today{ border-color:var(--acc2); }
+      .day.sel{ border-color:var(--acc); background:var(--acc-soft); }
+      .ev{ font-size:.68rem; font-weight:700; border-radius:5px; padding:.14rem .35rem; line-height:1.25; overflow:hidden; }
+      .ev.practica{ background:rgba(56,189,248,.18); color:#7dd3fc; }
+      .ev.juego{ background:var(--acc-soft); color:var(--acc2); }
+      @media (max-width:560px){ .day{ min-height:3.6rem; } .ev{ font-size:.6rem; } }
+      .daypanel{ margin-top:1rem; }
+      .evrow{ display:flex; align-items:center; gap:.6rem; padding:.55rem 0; border-bottom:1px solid var(--line); }
+      .evrow:last-child{ border-bottom:none; }
+      .evrow .et{ font-weight:700; }
+      .evrow .em{ color:var(--muted); font-size:.88rem; }
+      .evform{ display:grid; gap:.7rem; margin-top:1rem; }
+      @media (min-width:760px){ .evform{ grid-template-columns:1fr 1fr 2fr 1fr auto; align-items:end; } }
+
+      /* ---------- Plan de juego ---------- */
+      .planform{ display:grid; gap:.8rem; margin-bottom:1rem; }
+      @media (min-width:760px){ .planform{ grid-template-columns:1.4fr 1fr; } .planform .wide{ grid-column:1/-1; } }
+      textarea{ width:100%; resize:vertical; min-height:3.2rem; }
+      .pickrow{ display:flex; align-items:center; gap:.6rem; width:100%; text-align:left; background:var(--panel); border:1px solid var(--line); border-radius:var(--r-md); padding:.65rem .8rem; color:var(--txt); margin-bottom:.5rem; min-height:3.2rem; }
+      .pickrow .pn{ font-weight:700; flex:1; }
+      .pickrow .st{ font-size:.78rem; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:var(--faint); }
+      .pickrow[aria-pressed="true"]{ border-color:var(--acc); background:var(--acc-soft); }
+      .pickrow[aria-pressed="true"] .st{ color:var(--acc2); }
+      .pickrow .ck{ width:24px; height:24px; border-radius:7px; border:2px solid var(--line2); display:grid; place-items:center; color:transparent; flex:none; }
+      .pickrow[aria-pressed="true"] .ck{ background:var(--acc); border-color:var(--acc); color:#181008; }
+
+      .toast{ position:fixed; left:50%; bottom:1.2rem; transform:translateX(-50%) translateY(20px); background:var(--panel3); color:var(--txt); border:1px solid var(--acc); border-radius:99px; padding:.6rem 1.1rem; font-weight:600; opacity:0; pointer-events:none; transition:all .25s ease; z-index:99; max-width:92vw; text-align:center; }
+      .toast.on{ opacity:1; transform:translateX(-50%) translateY(0); }
+      footer{ max-width:1180px; margin:0 auto; padding:0 1rem 2rem; color:var(--faint); font-size:.85rem; display:flex; gap:.5rem; align-items:center; }
+      footer .dotsep{ width:4px; height:4px; border-radius:50%; background:var(--faint); }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-in">
+        <div class="brandrow">
+          <div class="brandmark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14 0 18M12 3c-3 3.5-3 14 0 18"/></svg>
+          </div>
+          <div>
+            <span class="brandname">Side<em>line</em></span><span class="brandtag">Piloto</span>
+          </div>
+          <div class="brandsub">Plataforma para coaches<br />de baloncesto</div>
+        </div>
+        <nav class="tabs" role="tablist" aria-label="Secciones de Sideline">
+          <button class="tab" role="tab" data-view="plan" aria-selected="true">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 3.5V6h6V3.5M8.5 11h7M8.5 15h4"/></svg>
+            <span>Práctica</span>
+          </button>
+          <button class="tab" role="tab" data-view="biblio" aria-selected="false">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V6a2 2 0 0 1 2-2h13v13H6a2 2 0 0 0-2 2Zm0 0a2 2 0 0 0 2 2h13"/></svg>
+            <span>Jugadas</span>
+          </button>
+          <button class="tab" role="tab" data-view="pizarra" aria-selected="false">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M12 18v2M8 22l4-2 4 2M7 13.5c2-2 3-4.5 5-4.5M14.5 8.5l2 2"/></svg>
+            <span>Pizarra</span>
+          </button>
+          <button class="tab" role="tab" data-view="cal" aria-selected="false">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+            <span>Calendario</span>
+          </button>
+          <button class="tab" role="tab" data-view="juego" aria-selected="false">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+            <span>Plan de juego</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- ============ PLANIFICADOR ============ -->
+      <section class="view on" id="view-plan">
+        <div class="viewhead">
+          <h2>Planificador de práctica</h2>
+          <p>Arma la sesión por bloques. Ajusta los minutos y el total se actualiza al momento.</p>
+        </div>
+        <div class="card totalbar-card">
+          <div class="totalrow">
+            <span class="totalnum" id="totalNum">0</span>
+            <span class="lbl">minutos de práctica</span>
+            <span class="count" id="blockCount"></span>
+          </div>
+          <div class="timebar" id="timeBar" aria-hidden="true"></div>
+        </div>
+        <div id="blockList"></div>
+        <form class="card addform" id="addBlockForm">
+          <div>
+            <label for="nbName">Nombre del bloque</label>
+            <input id="nbName" required maxlength="60" placeholder="Ej. Defensa en zona 2-3" />
+          </div>
+          <div>
+            <label for="nbCat">Categoría</label>
+            <select id="nbCat"></select>
+          </div>
+          <div>
+            <label for="nbLvl">Nivel</label>
+            <select id="nbLvl"></select>
+          </div>
+          <div>
+            <label for="nbMin">Minutos</label>
+            <input id="nbMin" type="number" min="1" max="120" value="10" required />
+          </div>
+          <button class="btn acc" type="submit">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+            Añadir bloque
+          </button>
+        </form>
+      </section>
+
+      <!-- ============ BIBLIOTECA ============ -->
+      <section class="view" id="view-biblio">
+        <div class="viewhead">
+          <h2>Biblioteca de jugadas</h2>
+          <p>Filtra por categoría y nivel. Toca Play en cualquier tarjeta para ver la jugada animada paso a paso.</p>
+        </div>
+        <div class="filters">
+          <select id="fCat" aria-label="Filtrar por categoría"></select>
+          <div id="fLvl" role="group" aria-label="Filtrar por nivel"></div>
+        </div>
+        <div class="grid plays" id="playGrid"></div>
+        <div class="empty" id="playEmpty" hidden>Ninguna jugada coincide con esos filtros.</div>
+      </section>
+
+      <!-- ============ PIZARRA ============ -->
+      <section class="view" id="view-pizarra">
+        <div class="viewhead">
+          <h2>Pizarra</h2>
+          <p>Media cancha FIBA a escala. Arrastra las jugadoras, dibuja los símbolos y reproduce los pasos.</p>
+        </div>
+        <div class="toolbar" id="toolBar" role="group" aria-label="Herramientas de dibujo"></div>
+        <div class="formrow">
+          <span class="flabel">Formación</span>
+          <div id="formBtns" style="display:flex;gap:.45rem;flex-wrap:wrap;"></div>
+        </div>
+        <div class="card bigboard-card">
+          <div class="boardwrap">
+            <svg id="bigSvg" viewBox="0 0 150 140" preserveAspectRatio="xMidYMid meet" role="application" aria-label="Pizarra de media cancha"></svg>
+          </div>
+          <div class="stepsbar" id="stepsBar"></div>
+          <button class="bigplay" id="bigPlayBtn"></button>
+          <div class="boardactions">
+            <button class="btn" id="clearArrowsBtn" type="button">Borrar símbolos del paso</button>
+            <button class="btn danger" id="clearAllBtn" type="button">Reiniciar pizarra</button>
+          </div>
+          <p class="hint">Con la herramienta Balón, toca una jugadora para darle el balón en el paso actual. Cada paso guarda posiciones, balón y símbolos por separado.</p>
+        </div>
+        <form class="card saveform" id="savePlayForm">
+          <div>
+            <label for="spName">Guardar esta pizarra como jugada</label>
+            <input id="spName" maxlength="60" placeholder="Nombre de la jugada" />
+          </div>
+          <div>
+            <label for="spCat">Categoría</label>
+            <select id="spCat"></select>
+          </div>
+          <div>
+            <label for="spLvl">Nivel</label>
+            <select id="spLvl"></select>
+          </div>
+          <button class="btn acc" type="submit">Guardar en la biblioteca</button>
+        </form>
+      </section>
+
+      <!-- ============ CALENDARIO ============ -->
+      <section class="view" id="view-cal">
+        <div class="viewhead">
+          <h2>Calendario</h2>
+          <p>Prácticas y juegos del equipo. Toca un día para ver o añadir eventos.</p>
+        </div>
+        <div class="card">
+          <div class="calhead">
+            <button class="ibtn" id="calPrev" type="button" aria-label="Mes anterior"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <h3 id="calTitle"></h3>
+            <button class="ibtn" id="calNext" type="button" aria-label="Mes siguiente"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+          </div>
+          <div class="calgrid" id="calGrid"></div>
+          <div class="daypanel">
+            <h3 id="dayTitle" style="font-size:1.3rem;"></h3>
+            <div id="dayEvents"></div>
+            <form class="evform" id="addEventForm">
+              <div>
+                <label for="evDate">Fecha</label>
+                <input id="evDate" type="date" required />
+              </div>
+              <div>
+                <label for="evType">Tipo</label>
+                <select id="evType">
+                  <option value="practica">Práctica</option>
+                  <option value="juego">Juego</option>
+                </select>
+              </div>
+              <div>
+                <label for="evTitle">Título</label>
+                <input id="evTitle" required maxlength="60" placeholder="Ej. Práctica — tiro y transición" />
+              </div>
+              <div>
+                <label for="evTime">Hora</label>
+                <input id="evTime" maxlength="12" placeholder="6:30 PM" />
+              </div>
+              <button class="btn acc" type="submit">Añadir evento</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ PLAN DE JUEGO ============ -->
+      <section class="view" id="view-juego">
+        <div class="viewhead">
+          <h2>Plan de juego</h2>
+          <p>Define el rival y el enfoque, y elige las jugadas que vas a correr. Cada jugada se puede reproducir aquí mismo.</p>
+        </div>
+        <div class="card planform">
+          <div>
+            <label for="planRival">Rival</label>
+            <input id="planRival" maxlength="60" />
+          </div>
+          <div>
+            <label for="planFecha">Fecha del juego</label>
+            <input id="planFecha" type="date" />
+          </div>
+          <div class="wide">
+            <label for="planEnfoque">Enfoque del partido</label>
+            <textarea id="planEnfoque" maxlength="300"></textarea>
+          </div>
+        </div>
+        <h3 style="font-size:1.35rem;margin-bottom:.6rem;">Jugadas del plan</h3>
+        <div id="planPicker"></div>
+        <div class="grid plays" id="planPlays" style="margin-top:1rem;"></div>
+        <div class="empty" id="planEmpty" hidden>Todavía no elegiste jugadas para este plan. Marca las que quieras en la lista de arriba.</div>
+      </section>
+    </main>
+
+    <footer>
+      <span>Sideline</span><span class="dotsep"></span><span>Versión piloto</span><span class="dotsep"></span><span>Los datos se guardan en este navegador</span>
+    </footer>
+    <div class="toast" id="toast" role="status"></div>
+
+<script>
+"use strict";
+/* ================= Datos base ================= */
+var CATS = {
+  "calentamiento": { n:"Calentamiento", c:"#fbbf24" },
+  "ofensiva":      { n:"Ofensiva", c:"#ff6b1a" },
+  "defensiva":     { n:"Defensiva", c:"#38bdf8" },
+  "transicion":    { n:"Transición", c:"#34d399" },
+  "presion":       { n:"Presión", c:"#fb4d6d" },
+  "saque-lateral": { n:"Saque lateral", c:"#f472b6" },
+  "saque-canasto": { n:"Saque bajo el canasto", c:"#2dd4bf" },
+  "tiro":          { n:"Tiro", c:"#a3e635" },
+  "fisico":        { n:"Físico", c:"#94a3b8" },
+  "cierre":        { n:"Cierre", c:"#60a5fa" }
+};
+var LEVELS = ["Principiante","Intermedio","Avanzado","Élite"];
+
+function T(id,label,kind){ return { id:id, label:label, kind:kind }; }
+function S(pos,ball,arrows){ return { pos:pos, ball:ball, arrows:arrows||[] }; }
+function A(type,x1,y1,x2,y2){ return { type:type, x1:x1, y1:y1, x2:x2, y2:y2 }; }
+
+var DEFAULT_PLAYS = [
+  { id:"p-cuernos", name:"Cuernos — continuación al aro", cat:"ofensiva", lvl:"Intermedio",
+    desc:"El armador usa la pantalla del poste alto, el poste continúa al aro y recibe para terminar.",
+    tokens:[T("1","1","off"),T("2","2","off"),T("3","3","off"),T("4","4","off"),T("5","5","off")],
+    steps:[
+      S({"1":[75,105],"2":[20,25],"3":[130,25],"4":[57,58],"5":[93,58]},"1"),
+      S({"1":[100,62],"2":[20,25],"3":[130,25],"4":[57,58],"5":[88,30]},"1",
+        [A("screen",93,72,88,80), A("dribble",78,100,97,66), A("cut",93,54,88,34)]),
+      S({"1":[100,62],"2":[30,45],"3":[118,20],"4":[57,58],"5":[86,26]},"5",
+        [A("pass",97,60,89,32), A("cut",128,26,119,21), A("cut",22,27,29,43)])
+    ]},
+  { id:"p-ayuda", name:"Ayuda y rotación defensiva", cat:"defensiva", lvl:"Avanzado",
+    desc:"El balón entra al medio: el poste ayuda, el alero rota y la esquina cierra el pase extra.",
+    tokens:[T("X1","X1","def"),T("X2","X2","def"),T("X3","X3","def"),T("X4","X4","def"),T("X5","X5","def"),T("R1","R1","opp"),T("R2","R2","opp")],
+    steps:[
+      S({"R1":[28,80],"R2":[135,25],"X2":[35,72],"X1":[70,95],"X3":[122,64],"X4":[60,38],"X5":[92,38]},"R1"),
+      S({"R1":[48,72],"R2":[135,25],"X2":[52,63],"X1":[66,88],"X3":[120,60],"X4":[58,48],"X5":[84,33]},"R1",
+        [A("dribble",31,79,45,73), A("cut",37,70,50,64), A("cut",61,40,59,46), A("cut",91,37,85,34)]),
+      S({"R1":[48,72],"R2":[135,25],"X2":[56,66],"X1":[72,84],"X3":[124,33],"X4":[64,40],"X5":[100,45]},"R2",
+        [A("pass",51,70,131,28), A("cut",119,58,123,35), A("cut",85,34,98,43), A("cut",59,46,63,41)])
+    ]},
+  { id:"p-lateral", name:"Saque lateral — esquina abierta", cat:"saque-lateral", lvl:"Intermedio",
+    desc:"Pantalla del grande para liberar al tirador en la esquina; segunda opción al armador arriba.",
+    tokens:[T("S","S","off"),T("1","1","off"),T("2","2","off"),T("3","3","off"),T("4","4","off"),T("5","5","off")],
+    steps:[
+      S({"S":[146,75],"1":[110,60],"2":[95,45],"3":[60,30],"4":[45,55],"5":[80,25]},"S"),
+      S({"S":[146,75],"1":[110,60],"2":[126,19],"3":[82,38],"4":[45,55],"5":[80,25]},"S",
+        [A("screen",66,32,78,36), A("cut",93,43,123,21)]),
+      S({"S":[146,75],"1":[75,88],"2":[128,17],"3":[82,38],"4":[52,48],"5":[70,27]},"2",
+        [A("pass",143,73,131,21), A("cut",108,58,78,85), A("cut",79,26,71,27)])
+    ]},
+  { id:"p-canasto", name:"Saque bajo el canasto — caja", cat:"saque-canasto", lvl:"Principiante",
+    desc:"Formación en caja: el poste cruza la pantalla y la alera corta directo al aro.",
+    tokens:[T("S","S","off"),T("1","1","off"),T("2","2","off"),T("3","3","off"),T("4","4","off"),T("5","5","off")],
+    steps:[
+      S({"S":[98,7],"1":[75,95],"2":[55,32],"3":[95,32],"4":[58,50],"5":[92,50]},"S"),
+      S({"S":[98,7],"1":[75,95],"2":[20,18],"3":[80,22],"4":[60,55],"5":[80,42]},"S",
+        [A("screen",90,48,83,43), A("cut",93,33,81,24), A("cut",53,31,23,19)]),
+      S({"S":[98,7],"1":[95,90],"2":[20,18],"3":[79,20],"4":[60,55],"5":[80,42]},"3",
+        [A("pass",96,10,82,19), A("cut",77,93,92,89)])
+    ]},
+  { id:"p-presion", name:"Presión 2-2-1 — trampa en la banda", cat:"presion", lvl:"Avanzado",
+    desc:"Se deja subir el balón, se cierra la trampa contra la línea lateral y el medio lee el pase.",
+    tokens:[T("X1","X1","def"),T("X2","X2","def"),T("X3","X3","def"),T("X4","X4","def"),T("X5","X5","def"),T("R1","R1","opp")],
+    steps:[
+      S({"R1":[75,132],"X1":[58,105],"X2":[92,105],"X3":[45,70],"X4":[105,70],"X5":[75,35]},"R1"),
+      S({"R1":[40,110],"X1":[48,112],"X2":[70,85],"X3":[38,92],"X4":[100,60],"X5":[75,35]},"R1",
+        [A("dribble",72,130,44,112), A("cut",57,103,49,110), A("cut",46,73,39,89), A("cut",91,103,72,87)]),
+      S({"R1":[40,110],"X1":[48,112],"X2":[62,95],"X3":[38,92],"X4":[100,60],"X5":[75,35]},"X2",
+        [A("pass",43,108,59,97), A("cut",69,86,63,93)])
+    ]},
+  { id:"p-transicion", name:"Transición — tres carriles", cat:"transicion", lvl:"Intermedio",
+    desc:"Salida rápida tras el rebote: carriles abiertos, el armador ataca el medio y el pase va adelantado.",
+    tokens:[T("1","1","off"),T("2","2","off"),T("3","3","off"),T("4","4","off"),T("5","5","off")],
+    steps:[
+      S({"1":[75,125],"2":[30,120],"3":[120,120],"4":[60,110],"5":[95,108]},"1"),
+      S({"1":[75,85],"2":[18,60],"3":[132,60],"4":[70,100],"5":[85,45]},"1",
+        [A("dribble",75,121,75,89), A("cut",29,116,19,64), A("cut",119,116,131,64), A("cut",94,104,86,49)]),
+      S({"1":[75,85],"2":[20,22],"3":[120,28],"4":[70,100],"5":[80,30]},"3",
+        [A("pass",78,82,117,34), A("cut",131,57,121,31), A("cut",19,57,20,26)])
+    ]}
+];
+
+var DEFAULT_BLOCKS = [
+  { id:"b1", name:"Calentamiento dinámico y movilidad", cat:"calentamiento", lvl:"Principiante", min:10 },
+  { id:"b2", name:"Manejo de balón y tiro en movimiento", cat:"tiro", lvl:"Intermedio", min:10 },
+  { id:"b3", name:"5 contra 0 — ofensiva por conceptos", cat:"ofensiva", lvl:"Intermedio", min:15 },
+  { id:"b4", name:"Defensa de ayuda y rotaciones", cat:"defensiva", lvl:"Avanzado", min:15 },
+  { id:"b5", name:"Transición 3 contra 2 / 2 contra 1", cat:"transicion", lvl:"Intermedio", min:10 },
+  { id:"b6", name:"Presión toda la cancha 2-2-1", cat:"presion", lvl:"Avanzado", min:10 },
+  { id:"b7", name:"Saques: lateral y bajo el canasto", cat:"saque-lateral", lvl:"Intermedio", min:10 },
+  { id:"b8", name:"Cierre: tiros libres y enfriamiento", cat:"cierre", lvl:"Principiante", min:10 }
+];
+
+var DEFAULT_EVENTS = [
+  { id:"e1", date:"2026-12-08", type:"practica", title:"Práctica — enfoque defensivo", time:"6:30 PM" },
+  { id:"e2", date:"2026-12-11", type:"juego", title:"Juego de liga — jornada 4", time:"7:00 PM" },
+  { id:"e3", date:"2026-12-13", type:"practica", title:"Práctica — tiro y transición", time:"10:00 AM" }
+];
+
+var DEFAULT_PLAN = { rival:"Vaqueros de Bayamón", fecha:"2026-12-11",
+  enfoque:"Presión alta tras canasta convertida, correr en transición con los tres carriles y cerrar el rebote defensivo entre las cinco.",
+  plays:["p-cuernos","p-presion","p-transicion"] };
+
+var FORMATIONS = {
+  "Base":    { "1":[75,100], "2":[28,78], "3":[122,78], "4":[20,30], "5":[130,30] },
+  "Caja":    { "1":[75,100], "2":[52,52], "3":[98,52], "4":[55,30], "5":[95,30] },
+  "Cuernos": { "1":[75,105], "2":[20,25], "3":[130,25], "4":[57,58], "5":[93,58] },
+  "1-3-1":   { "1":[75,105], "2":[25,72], "3":[75,60], "4":[125,72], "5":[75,30] }
+};
+
+function defaultBoard(){
+  return {
+    tokens:[T("1","1","off"),T("2","2","off"),T("3","3","off"),T("4","4","off"),T("5","5","off"),
+            T("X1","X1","def"),T("X2","X2","def"),T("X3","X3","def"),T("X4","X4","def"),T("X5","X5","def")],
+    steps:[ S({"1":[75,100],"2":[28,78],"3":[122,78],"4":[20,30],"5":[130,30],
+               "X1":[75,92],"X2":[30,70],"X3":[120,70],"X4":[24,36],"X5":[126,36]},"1") ],
+    cur:0
+  };
+}
+
+/* ================= Estado + guardado local ================= */
+var LS_KEY = "sideline.piloto.v1";
+var state = null;
+function loadState(){
+  try{
+    var raw = localStorage.getItem(LS_KEY);
+    if(raw){ var p = JSON.parse(raw); if(p && p.blocks && p.plays) return p; }
+  }catch(e){}
+  return { blocks:JSON.parse(JSON.stringify(DEFAULT_BLOCKS)), plays:JSON.parse(JSON.stringify(DEFAULT_PLAYS)),
+           events:JSON.parse(JSON.stringify(DEFAULT_EVENTS)), plan:JSON.parse(JSON.stringify(DEFAULT_PLAN)),
+           board:defaultBoard() };
+}
+function save(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); }catch(e){} }
+state = loadState();
+if(!state.board) state.board = defaultBoard();
+
+function uid(p){ return p + Date.now().toString(36) + Math.random().toString(36).slice(2,6); }
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g, function(ch){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]; }); }
+var toastT = null;
+function toast(msg){
+  var t = document.getElementById("toast"); t.textContent = msg; t.classList.add("on");
+  clearTimeout(toastT); toastT = setTimeout(function(){ t.classList.remove("on"); }, 2400);
+}
+
+/* ================= Iconos ================= */
+var IC = {
+  play:'<svg class="ic" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M8 5.5v13l11-6.5z"/></svg>',
+  pause:'<svg class="ic" viewBox="0 0 24 24" fill="currentColor" stroke="none"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>',
+  replay:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>',
+  board:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M7 13.5c2-2 3-4.5 5-4.5M14.5 8.5l2 2"/></svg>',
+  trash:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg>',
+  up:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15l7-7 7 7"/></svg>',
+  down:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg>',
+  minus:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14"/></svg>',
+  plus:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+  check:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></svg>',
+  move:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M3 12h18M12 3l-2.5 2.5M12 3l2.5 2.5M12 21l-2.5-2.5M12 21l2.5-2.5M3 12l2.5-2.5M3 12l2.5 2.5M21 12l-2.5-2.5M21 12l-2.5 2.5"/></svg>',
+  cut:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20L18 6M12 5h6v6"/></svg>',
+  pass:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20L18 6" stroke-dasharray="3.5 3"/><path d="M12 5h6v6"/></svg>',
+  dribble:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19c3-1 3-4 6-5s3-4 6-5c1.7-.6 2.7-1.6 3.5-3"/><path d="M13 5h6v6"/></svg>',
+  screen:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20L16 8"/><path d="M13.2 5.2l5.6 5.6"/></svg>',
+  ball:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c3 3.4 3 13.6 0 17M12 3.5c-3 3.4-3 13.6 0 17"/></svg>',
+  eraser:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21l-3.5-3.5a2 2 0 0 1 0-2.8L13 5.2a2 2 0 0 1 2.8 0l3 3a2 2 0 0 1 0 2.8L12 18"/><path d="M7 21h13M11 9l6 6"/></svg>'
+};
+
+/* ================= Cancha FIBA (media cancha, 150 x 140) ================= */
+var SVGNS = "http://www.w3.org/2000/svg";
+function el(tag, attrs, parent){
+  var n = document.createElementNS(SVGNS, tag);
+  for(var k in attrs) n.setAttribute(k, attrs[k]);
+  if(parent) parent.appendChild(n);
+  return n;
+}
+function courtMarkup(uidp){
+  return ''
+  + '<rect x="0" y="0" width="150" height="140" fill="#0e4d3a"/>'
+  + '<rect x="0" y="0" width="150" height="140" fill="none" stroke="#e8f0e9" stroke-width="1.4"/>'
+  + '<rect x="50.5" y="0" width="49" height="58" fill="rgba(255,107,26,.20)" stroke="#e8f0e9" stroke-width="1.2"/>'
+  + '<circle cx="75" cy="58" r="18" fill="none" stroke="#e8f0e9" stroke-width="1.2"/>'
+  + '<path d="M9 0 L9 30.2 A67.5 67.5 0 0 0 141 30.2 L141 0" fill="none" stroke="#e8f0e9" stroke-width="1.2"/>'
+  + '<path d="M62.5 16 A12.5 12.5 0 0 0 87.5 16" fill="none" stroke="#e8f0e9" stroke-width="1.1"/>'
+  + '<rect x="60" y="3.5" width="30" height="4.5" fill="none" stroke="#e8f0e9" stroke-width="1.2"/>'
+  + '<circle cx="75" cy="16" r="2.6" fill="none" stroke="#ff6b1a" stroke-width="1.6"/>'
+  + '<path d="M57 140 A18 18 0 0 1 93 140" fill="none" stroke="#e8f0e9" stroke-width="1.2"/>'
+  + '<defs><marker id="ah-'+uidp+'" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.2" markerHeight="5.2" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ffd9c2"/></marker></defs>';
+}
+function arrowPath(a){
+  if(a.type === "dribble"){
+    var dx = a.x2-a.x1, dy = a.y2-a.y1, len = Math.hypot(dx,dy) || 1;
+    var ux = dx/len, uy = dy/len, px = -uy, py = ux;
+    var waves = Math.max(2, Math.round(len/9)), d = "M"+a.x1+" "+a.y1;
+    for(var i=1;i<=waves*2;i++){
+      var t = i/(waves*2), off = (i%2===1 ? 2.4 : -2.4) * (i===waves*2 ? 0 : 1);
+      d += " L"+(a.x1+dx*t+px*off)+" "+(a.y1+dy*t+py*off);
+    }
+    return d;
+  }
+  return "M"+a.x1+" "+a.y1+" L"+a.x2+" "+a.y2;
+}
+function drawArrow(g, a, uidp){
+  var grp = el("g", { "class":"arrow" }, g);
+  var col = a.type==="pass" ? "#ffd9c2" : "#ffffff";
+  if(a.type === "screen"){
+    el("line", { x1:a.x1, y1:a.y1, x2:a.x2, y2:a.y2, stroke:col, "stroke-width":1.7, "stroke-linecap":"round" }, grp);
+    var dx=a.x2-a.x1, dy=a.y2-a.y1, len=Math.hypot(dx,dy)||1, px=-dy/len, py=dx/len;
+    el("line", { x1:a.x2-px*4.4, y1:a.y2-py*4.4, x2:a.x2+px*4.4, y2:a.y2+py*4.4, stroke:col, "stroke-width":2.1, "stroke-linecap":"round" }, grp);
+  } else {
+    var p = el("path", { d:arrowPath(a), fill:"none", stroke:col, "stroke-width":1.7, "stroke-linecap":"round",
+      "marker-end":"url(#ah-"+uidp+")" }, grp);
+    if(a.type==="pass") p.setAttribute("stroke-dasharray","4 3");
+  }
+  return grp;
+}
+var KIND_STYLE = {
+  off:{ fill:"#f5f6f8", stroke:"#ff6b1a", txt:"#14181d" },
+  def:{ fill:"#232a33", stroke:"#7dd3fc", txt:"#dbe7f3" },
+  opp:{ fill:"#4a5058", stroke:"#aab4c0", txt:"#eef1f5" }
+};
+function buildTokens(svg, tokens, radius){
+  var layer = el("g", { "class":"token-layer" }, svg);
+  var map = {};
+  tokens.forEach(function(tk){
+    var st = KIND_STYLE[tk.kind] || KIND_STYLE.off;
+    var g = el("g", { "class":"token", "data-id":tk.id }, layer);
+    el("circle", { r:radius, fill:st.fill, stroke:st.stroke, "stroke-width":1.5 }, g);
+    var tx = el("text", { "text-anchor":"middle", "dominant-baseline":"central", "font-size":radius*0.92,
+      "font-weight":"700", fill:st.txt, "font-family":"Barlow, sans-serif" }, g);
+    tx.textContent = tk.label;
+    map[tk.id] = g;
+  });
+  var ball = el("circle", { r:radius*0.42, fill:"#ff6b1a", stroke:"#14181d", "stroke-width":0.9, "class":"balldot" }, layer);
+  return { layer:layer, map:map, ball:ball };
+}
+function placeTokens(built, pos, ballId, radius){
+  for(var id in built.map){
+    var p = pos[id]; if(!p) continue;
+    built.map[id].setAttribute("transform", "translate("+p[0]+" "+p[1]+")");
+  }
+  var bp = ballId ? pos[ballId] : null;
+  if(bp){ built.ball.setAttribute("cx", bp[0]+radius*0.78); built.ball.setAttribute("cy", bp[1]-radius*0.78); built.ball.style.display=""; }
+  else built.ball.style.display="none";
+}
+
+/* ================= Animador de jugadas (mini-pizarras) ================= */
+var animSeq = 0;
+function PlayAnimator(svg, play, ui){
+  this.svg = svg; this.data = play; this.ui = ui;
+  this.uidp = "m" + (++animSeq);
+  svg.innerHTML = courtMarkup(this.uidp);
+  this.arrowLayer = el("g", {}, svg);
+  this.built = buildTokens(svg, play.tokens, 6.4);
+  this.step = 0; this.playing = false; this.raf = null; this.timer = null;
+  this.cur = {};
+  var p0 = play.steps[0].pos;
+  for(var id in p0) this.cur[id] = [p0[id][0], p0[id][1]];
+  this.ballId = play.steps[0].ball;
+  this.renderArrows(0);
+  placeTokens(this.built, this.cur, this.ballId, 6.4);
+  this.syncUI();
+}
+PlayAnimator.prototype.renderArrows = function(stepIdx){
+  this.arrowLayer.innerHTML = "";
+  var st = this.data.steps[stepIdx];
+  var self = this;
+  (st.arrows||[]).forEach(function(a){ drawArrow(self.arrowLayer, a, self.uidp); });
+};
+PlayAnimator.prototype.syncUI = function(){
+  var n = this.data.steps.length;
+  this.ui.label.textContent = "Paso " + (this.step+1) + " de " + n;
+  this.ui.btn.innerHTML = this.playing ? IC.pause : IC.play;
+  this.ui.btn.setAttribute("aria-label", this.playing ? "Pausar" : "Reproducir");
+  var dots = "";
+  for(var i=0;i<n;i++) dots += '<i class="'+(i===this.step?"on":"")+'"></i>';
+  this.ui.dots.innerHTML = dots;
+  this.ui.replay.style.visibility = (!this.playing && this.step===n-1 && n>1) ? "visible" : "hidden";
+};
+PlayAnimator.prototype.tweenTo = function(targetPos, targetBall, dur, done){
+  var from = {}, self = this;
+  for(var id in this.cur) from[id] = [this.cur[id][0], this.cur[id][1]];
+  var start = null;
+  if(this.raf) cancelAnimationFrame(this.raf);
+  function frame(ts){
+    if(!self.playing){ self.raf = null; return; }
+    if(start===null) start = ts;
+    var t = Math.min(1, (ts-start)/dur), e = t<.5 ? 2*t*t : 1-Math.pow(-2*t+2,2)/2;
+    for(var id in targetPos){
+      var f = from[id] || targetPos[id];
+      self.cur[id] = [ f[0]+(targetPos[id][0]-f[0])*e, f[1]+(targetPos[id][1]-f[1])*e ];
+    }
+    placeTokens(self.built, self.cur, targetBall, 6.4);
+    if(t<1){ self.raf = requestAnimationFrame(frame); }
+    else { self.raf = null; if(done) done(); }
+  }
+  this.raf = requestAnimationFrame(frame);
+};
+PlayAnimator.prototype.advance = function(){
+  if(!this.playing) return;
+  if(this.step >= this.data.steps.length-1){ this.stop(); return; }
+  var next = this.step + 1, self = this;
+  this.renderArrows(next);
+  this.tweenTo(this.data.steps[next].pos, this.data.steps[next].ball, 950, function(){
+    if(!self.playing) return;
+    self.step = next; self.ballId = self.play.steps[next].ball; self.syncUI();
+    if(next >= self.play.steps.length-1){ self.stop(); return; }
+    self.timer = setTimeout(function(){ self.advance(); }, 320);
+  });
+};
+PlayAnimator.prototype.play = function(){
+  if(this.playing){ this.pause(); return; }
+  var n = this.data.steps.length;
+  if(n < 2) return;
+  if(this.step >= n-1){
+    this.step = 0; this.ballId = this.data.steps[0].ball;
+    var p0 = this.data.steps[0].pos;
+    for(var id in p0) this.cur[id] = [p0[id][0], p0[id][1]];
+    this.renderArrows(0);
+    placeTokens(this.built, this.cur, this.ballId, 6.4);
+  }
+  this.playing = true; this.syncUI();
+  var self = this;
+  this.timer = setTimeout(function(){ self.advance(); }, 200);
+};
+PlayAnimator.prototype.pause = function(){
+  this.playing = false;
+  clearTimeout(this.timer);
+  if(this.raf) cancelAnimationFrame(this.raf);
+  this.raf = null;
+  this.syncUI();
+};
+PlayAnimator.prototype.stop = function(){ this.playing = false; clearTimeout(this.timer); this.syncUI(); };
+PlayAnimator.prototype.replay = function(){
+  this.pause();
+  this.step = 0; this.ballId = this.data.steps[0].ball;
+  var p0 = this.data.steps[0].pos;
+  for(var id in p0) this.cur[id] = [p0[id][0], p0[id][1]];
+  this.renderArrows(0);
+  placeTokens(this.built, this.cur, this.ballId, 6.4);
+  this.syncUI();
+  this.play();
+};
+PlayAnimator.prototype.destroy = function(){ this.pause(); };
+
+var liveAnimators = [];
+function registerAnimator(a){ liveAnimators.push(a); return a; }
+function killAnimators(){ liveAnimators.forEach(function(a){ a.destroy(); }); liveAnimators = []; }
+
+function catChip(catKey){
+  var c = CATS[catKey] || { n:catKey, c:"#888" };
+  return '<span class="chip" style="--c:'+c.c+'"><span class="dot"></span>'+esc(c.n)+'</span>';
+}
+function playCardHTML(play, inPlan){
+  var multi = play.steps.length > 1;
+  return '<article class="playcard" data-play="'+play.id+'">'
+    + '<div class="phead"><h3>'+esc(play.name)+'</h3>'
+    + '<div class="prow">'+catChip(play.cat)+'<span class="chip lvl">'+esc(play.lvl)+'</span></div>'
+    + (play.desc ? '<p class="pdesc">'+esc(play.desc)+'</p>' : '')
+    + '</div>'
+    + '<div class="boardwrap"><svg viewBox="0 0 150 140" preserveAspectRatio="xMidYMid meet" aria-label="Mini pizarra de '+esc(play.name)+'"></svg></div>'
+    + (multi
+      ? '<div class="pctrl"><button class="playbtn" type="button" data-act="play" aria-label="Reproducir">'+IC.play+'</button>'
+        + '<span class="stepind"></span><span class="stepdots"></span><span class="sp"></span>'
+        + '<button class="ibtn" type="button" data-act="replay" aria-label="Repetir">'+IC.replay+'</button></div>'
+      : '<div class="pctrl"><span class="stepind">Jugada de un solo paso</span></div>')
+    + '<div class="pfoot"><button class="btn" type="button" data-act="open">'+IC.board+' Abrir en la pizarra</button></div>'
+    + '</article>';
+}
+function mountPlayCard(cardEl, play){
+  var svg = cardEl.querySelector("svg");
+  var btn = cardEl.querySelector('[data-act="play"]');
+  if(!btn){ cardEl.querySelector('[data-act="open"]').addEventListener("click", function(){ openInBoard(play.id); }); return; }
+  var anim = new PlayAnimator(svg, play, {
+    btn: btn,
+    label: cardEl.querySelector(".stepind"),
+    dots: cardEl.querySelector(".stepdots"),
+    replay: cardEl.querySelector('[data-act="replay"]')
+  });
+  registerAnimator(anim);
+  btn.addEventListener("click", function(){ anim.play(); });
+  cardEl.querySelector('[data-act="replay"]').addEventListener("click", function(){ anim.replay(); });
+  cardEl.querySelector('[data-act="open"]').addEventListener("click", function(){ openInBoard(play.id); });
+}
+
+/* ================= Navegación ================= */
+function showView(name){
+  document.querySelectorAll(".tab").forEach(function(t){ t.setAttribute("aria-selected", t.getAttribute("data-view")===name ? "true" : "false"); });
+  document.querySelectorAll("section.view").forEach(function(s){ s.classList.toggle("on", s.id==="view-"+name); });
+  if(name !== "biblio" && name !== "juego") killAnimators();
+  if(name === "biblio") renderLibrary();
+  if(name === "juego") renderPlan();
+  if(name === "pizarra") renderBoard();
+  window.scrollTo({ top:0 });
+}
+document.querySelectorAll(".tab").forEach(function(t){
+  t.addEventListener("click", function(){ showView(t.getAttribute("data-view")); });
+});
+
+/* ================= Planificador ================= */
+function catOptions(sel){ return Object.keys(CATS).map(function(k){ return '<option value="'+k+'"'+(k===sel?" selected":"")+'>'+CATS[k].n+'</option>'; }).join(""); }
+function lvlOptions(sel){ return LEVELS.map(function(l){ return '<option'+(l===sel?" selected":"")+'>'+l+'</option>'; }).join(""); }
+
+function renderPlanner(){
+  var list = document.getElementById("blockList");
+  var total = state.blocks.reduce(function(s,b){ return s + (+b.min||0); }, 0);
+  document.getElementById("totalNum").textContent = total;
+  document.getElementById("blockCount").textContent = state.blocks.length + (state.blocks.length===1 ? " bloque" : " bloques");
+  document.getElementById("timeBar").innerHTML = state.blocks.map(function(b){
+    var w = total ? (b.min/total*100) : 0;
+    return '<div style="width:'+w+'%;background:'+(CATS[b.cat]?CATS[b.cat].c:"#888")+'" title="'+esc(b.name)+' — '+b.min+' min"></div>';
+  }).join("");
+  list.innerHTML = state.blocks.map(function(b, i){
+    return '<div class="block" style="--c:'+(CATS[b.cat]?CATS[b.cat].c:"#888")+'">'
+      + '<div class="bar"></div>'
+      + '<div class="main">'
+      +   '<input class="bname" data-f="name" data-i="'+i+'" value="'+esc(b.name)+'" maxlength="60" aria-label="Nombre del bloque" />'
+      +   '<div class="meta">'
+      +     '<select data-f="cat" data-i="'+i+'" aria-label="Categoría">'+catOptions(b.cat)+'</select>'
+      +     '<select data-f="lvl" data-i="'+i+'" aria-label="Nivel">'+lvlOptions(b.lvl)+'</select>'
+      +     '<div class="stepper">'
+      +       '<button class="ibtn" type="button" data-act="dec" data-i="'+i+'" aria-label="Quitar 5 minutos">'+IC.minus+'</button>'
+      +       '<span class="mins">'+b.min+'<small>min</small></span>'
+      +       '<button class="ibtn" type="button" data-act="inc" data-i="'+i+'" aria-label="Añadir 5 minutos">'+IC.plus+'</button>'
+      +     '</div>'
+      +   '</div>'
+      + '</div>'
+      + '<div class="ops">'
+      +   '<button class="ibtn" type="button" data-act="up" data-i="'+i+'" aria-label="Subir bloque" '+(i===0?"disabled":"")+'>'+IC.up+'</button>'
+      +   '<button class="ibtn" type="button" data-act="down" data-i="'+i+'" aria-label="Bajar bloque" '+(i===state.blocks.length-1?"disabled":"")+'>'+IC.down+'</button>'
+      +   '<button class="ibtn" type="button" data-act="del" data-i="'+i+'" aria-label="Eliminar bloque">'+IC.trash+'</button>'
+      + '</div></div>';
+  }).join("");
+}
+document.getElementById("blockList").addEventListener("click", function(e){
+  var btn = e.target.closest("[data-act]"); if(!btn || btn.disabled) return;
+  var i = +btn.getAttribute("data-i"), act = btn.getAttribute("data-act"), arr = state.blocks;
+  if(act==="inc") arr[i].min = Math.min(120, (+arr[i].min||0) + 5);
+  if(act==="dec") arr[i].min = Math.max(5, (+arr[i].min||0) - 5);
+  if(act==="del"){ arr.splice(i,1); toast("Bloque eliminado"); }
+  if(act==="up" && i>0){ var t=arr[i-1]; arr[i-1]=arr[i]; arr[i]=t; }
+  if(act==="down" && i<arr.length-1){ var t2=arr[i+1]; arr[i+1]=arr[i]; arr[i]=t2; }
+  save(); renderPlanner();
+});
+document.getElementById("blockList").addEventListener("change", function(e){
+  var f = e.target.getAttribute("data-f"); if(!f) return;
+  var i = +e.target.getAttribute("data-i");
+  if(f==="name") state.blocks[i].name = e.target.value;
+  if(f==="cat") state.blocks[i].cat = e.target.value;
+  if(f==="lvl") state.blocks[i].lvl = e.target.value;
+  save(); renderPlanner();
+});
+document.getElementById("addBlockForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var name = document.getElementById("nbName").value.trim(); if(!name) return;
+  state.blocks.push({ id:uid("b"), name:name, cat:document.getElementById("nbCat").value,
+    lvl:document.getElementById("nbLvl").value, min:Math.max(1, +document.getElementById("nbMin").value || 10) });
+  document.getElementById("nbName").value = "";
+  save(); renderPlanner(); toast("Bloque añadido a la práctica");
+});
+
+/* ================= Biblioteca ================= */
+var filterLvl = "Todos";
+function renderLibrary(){
+  var fc = document.getElementById("fCat");
+  if(!fc.options.length){
+    fc.innerHTML = '<option value="todas">Todas las categorías</option>' + Object.keys(CATS).map(function(k){ return '<option value="'+k+'">'+CATS[k].n+'</option>'; }).join("");
+    document.getElementById("fLvl").innerHTML = ["Todos"].concat(LEVELS).map(function(l){
+      return '<button class="fchip" type="button" data-lvl="'+l+'" aria-pressed="'+(l==="Todos")+'">'+l+'</button>';
+    }).join("");
+    document.getElementById("fLvl").addEventListener("click", function(e){
+      var b = e.target.closest("[data-lvl]"); if(!b) return;
+      filterLvl = b.getAttribute("data-lvl");
+      document.querySelectorAll("#fLvl .fchip").forEach(function(x){ x.setAttribute("aria-pressed", x===b ? "true" : "false"); });
+      renderLibrary();
+    });
+    fc.addEventListener("change", renderLibrary);
+  }
+  killAnimators();
+  var cat = fc.value;
+  var plays = state.plays.filter(function(p){
+    return (cat==="todas" || p.cat===cat) && (filterLvl==="Todos" || p.lvl===filterLvl);
+  });
+  var grid = document.getElementById("playGrid");
+  grid.innerHTML = plays.map(function(p){ return playCardHTML(p, false); }).join("");
+  document.getElementById("playEmpty").hidden = plays.length > 0;
+  Array.prototype.forEach.call(grid.children, function(card, i){ mountPlayCard(card, plays[i]); });
+}
+
+/* ================= Pizarra grande ================= */
+var board = state.board;
+var tool = "move";
+var bigAnim = { playing:false, raf:null, timer:null };
+var boardBuilt = null, boardEls = { arrows:null, preview:null };
+var boardDisplay = null;
+var drag = null;
+
+var TOOLS = [
+  { id:"move", n:"Mover", ic:"move" },
+  { id:"cut", n:"Corte", ic:"cut" },
+  { id:"pass", n:"Pase", ic:"pass" },
+  { id:"dribble", n:"Drible", ic:"dribble" },
+  { id:"screen", n:"Pantalla", ic:"screen" },
+  { id:"ball", n:"Balón", ic:"ball" },
+  { id:"erase", n:"Borrar símbolo", ic:"eraser" }
+];
+function renderToolbar(){
+  document.getElementById("toolBar").innerHTML = TOOLS.map(function(t){
+    return '<button class="tool" type="button" data-tool="'+t.id+'" aria-pressed="'+(tool===t.id)+'">'+IC[t.ic]+t.n+'</button>';
+  }).join("");
+  document.getElementById("formBtns").innerHTML = Object.keys(FORMATIONS).map(function(f){
+    return '<button class="tool" type="button" data-form="'+f+'">'+f+'</button>';
+  }).join("");
+}
+document.getElementById("toolBar").addEventListener("click", function(e){
+  var b = e.target.closest("[data-tool]"); if(!b) return;
+  tool = b.getAttribute("data-tool");
+  document.querySelectorAll("#toolBar .tool").forEach(function(x){ x.setAttribute("aria-pressed", x===b ? "true" : "false"); });
+  document.getElementById("bigSvg").classList.toggle("drawing", tool!=="move");
+});
+document.getElementById("formBtns").addEventListener("click", function(e){
+  var b = e.target.closest("[data-form]"); if(!b) return;
+  applyFormation(b.getAttribute("data-form"));
+});
+function applyFormation(name){
+  var f = FORMATIONS[name]; if(!f) return;
+  var st = board.steps[board.cur];
+  for(var id in f){
+    if(st.pos[id]) st.pos[id] = [f[id][0], f[id][1]];
+    var dk = "X" + id;
+    if(st.pos[dk]) st.pos[dk] = [f[id][0], Math.max(6, f[id][1]-8)];
+  }
+  save(); renderBoardTokens(); toast("Formación " + name + " aplicada al paso " + (board.cur+1));
+}
+function curStep(){ return board.steps[board.cur]; }
+function renderBoard(){
+  stopBigPlay();
+  var svg = document.getElementById("bigSvg");
+  svg.innerHTML = courtMarkup("big");
+  boardEls.arrows = el("g", {}, svg);
+  boardBuilt = buildTokens(svg, board.tokens, 6.4);
+  boardEls.preview = el("g", {}, svg);
+  renderBoardArrows();
+  renderBoardTokens();
+  renderStepsBar();
+  syncBigPlayBtn();
+}
+function renderBoardTokens(){
+  if(!boardBuilt) return;
+  boardDisplay = {};
+  var p = curStep().pos;
+  for(var id in p) boardDisplay[id] = [p[id][0], p[id][1]];
+  placeTokens(boardBuilt, boardDisplay, curStep().ball, 6.4);
+}
+function renderBoardArrows(){
+  if(!boardEls.arrows) return;
+  boardEls.arrows.innerHTML = "";
+  curStep().arrows.forEach(function(a, idx){
+    var g = drawArrow(boardEls.arrows, a, "big");
+    var hit = el("line", { x1:a.x1, y1:a.y1, x2:a.x2, y2:a.y2, stroke:"rgba(0,0,0,0)", "stroke-width":7, "data-arrow":idx, style:"cursor:pointer" }, g);
+    hit.addEventListener("pointerdown", function(ev){
+      if(tool !== "erase") return;
+      ev.stopPropagation();
+      curStep().arrows.splice(idx, 1);
+      save(); renderBoardArrows(); toast("Símbolo borrado");
+    });
+  });
+}
+function renderStepsBar(){
+  var bar = document.getElementById("stepsBar");
+  var html = board.steps.map(function(s, i){
+    return '<button class="stepchip" type="button" data-step="'+i+'" aria-pressed="'+(i===board.cur)+'">Paso '+(i+1)+'</button>';
+  }).join("");
+  html += '<button class="btn" type="button" id="addStepBtn">'+IC.plus+' Añadir paso</button>';
+  if(board.steps.length > 1) html += '<button class="btn danger" type="button" id="delStepBtn">'+IC.trash+' Quitar paso</button>';
+  bar.innerHTML = html;
+  bar.querySelectorAll("[data-step]").forEach(function(b){
+    b.addEventListener("click", function(){ stopBigPlay(); board.cur = +b.getAttribute("data-step"); save(); renderBoardArrows(); renderBoardTokens(); renderStepsBar(); });
+  });
+  document.getElementById("addStepBtn").addEventListener("click", function(){
+    var prev = curStep(), pos = {};
+    for(var id in prev.pos) pos[id] = [prev.pos[id][0], prev.pos[id][1]];
+    board.steps.splice(board.cur+1, 0, { pos:pos, ball:prev.ball, arrows:[] });
+    board.cur++;
+    save(); renderBoardArrows(); renderBoardTokens(); renderStepsBar();
+    toast("Paso " + (board.cur+1) + " creado — mueve las jugadoras y dibuja los símbolos");
+  });
+  var del = document.getElementById("delStepBtn");
+  if(del) del.addEventListener("click", function(){
+    board.steps.splice(board.cur, 1);
+    board.cur = Math.max(0, board.cur-1);
+    save(); renderBoardArrows(); renderBoardTokens(); renderStepsBar();
+  });
+  syncBigPlayBtn();
+}
+function syncBigPlayBtn(){
+  var b = document.getElementById("bigPlayBtn");
+  if(board.steps.length < 2){ b.innerHTML = IC.play + " Añade un paso más para reproducir la jugada"; return; }
+  b.innerHTML = (bigAnim.playing ? IC.pause + " Pausar" : IC.play + " Reproducir pasos (" + board.steps.length + ")");
+}
+function stopBigPlay(){
+  bigAnim.playing = false;
+  clearTimeout(bigAnim.timer);
+  if(bigAnim.raf) cancelAnimationFrame(bigAnim.raf);
+  bigAnim.raf = null;
+  syncBigPlayBtn();
+}
+function bigTween(targetPos, targetBall, dur, done){
+  var from = {}, cur = {};
+  var src = boardDisplay || curStep().pos;
+  for(var id in src) { from[id] = [src[id][0], src[id][1]]; cur[id] = [src[id][0], src[id][1]]; }
+  var start = null;
+  function frame(ts){
+    if(!bigAnim.playing) { bigAnim.raf = null; return; }
+    if(start===null) start = ts;
+    var t = Math.min(1, (ts-start)/dur), e = t<.5 ? 2*t*t : 1-Math.pow(-2*t+2,2)/2;
+    for(var id in targetPos){
+      var f = from[id] || targetPos[id];
+      cur[id] = [ f[0]+(targetPos[id][0]-f[0])*e, f[1]+(targetPos[id][1]-f[1])*e ];
+    }
+    boardDisplay = cur;
+    placeTokens(boardBuilt, cur, targetBall, 6.4);
+    if(t<1) bigAnim.raf = requestAnimationFrame(frame);
+    else { bigAnim.raf = null; if(done) done(); }
+  }
+  bigAnim.raf = requestAnimationFrame(frame);
+}
+function bigAdvance(){
+  if(!bigAnim.playing) return;
+  if(board.cur >= board.steps.length-1){ stopBigPlay(); renderBoardTokens(); return; }
+  var next = board.cur + 1;
+  board.cur = next;
+  renderBoardArrows(); renderStepsBar();
+  bigTween(board.steps[next].pos, board.steps[next].ball, 950, function(){
+    if(!bigAnim.playing) return;
+    renderBoardTokens();
+    if(board.cur >= board.steps.length-1){ stopBigPlay(); return; }
+    bigAnim.timer = setTimeout(bigAdvance, 320);
+  });
+}
+document.getElementById("bigPlayBtn").addEventListener("click", function(){
+  if(board.steps.length < 2) return;
+  if(bigAnim.playing){ stopBigPlay(); renderBoardTokens(); return; }
+  if(board.cur >= board.steps.length-1){
+    board.cur = 0; renderBoardArrows(); renderBoardTokens(); renderStepsBar();
+  }
+  bigAnim.playing = true; syncBigPlayBtn();
+  bigAnim.timer = setTimeout(bigAdvance, 250);
+});
+document.getElementById("clearArrowsBtn").addEventListener("click", function(){
+  curStep().arrows = []; save(); renderBoardArrows(); toast("Símbolos del paso " + (board.cur+1) + " borrados");
+});
+document.getElementById("clearAllBtn").addEventListener("click", function(){
+  stopBigPlay();
+  state.board = defaultBoard(); board = state.board;
+  save(); renderBoard(); toast("Pizarra reiniciada");
+});
+document.getElementById("savePlayForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var name = document.getElementById("spName").value.trim();
+  if(!name){ toast("Escribe un nombre para la jugada"); return; }
+  var play = { id:uid("p"), name:name, cat:document.getElementById("spCat").value,
+    lvl:document.getElementById("spLvl").value, desc:"Jugada creada en la pizarra.",
+    tokens:JSON.parse(JSON.stringify(board.tokens)), steps:JSON.parse(JSON.stringify(board.steps)) };
+  state.plays.push(play);
+  if(state.plan.plays.indexOf(play.id) < 0){ /* no se añade sola al plan */ }
+  save();
+  document.getElementById("spName").value = "";
+  toast("«" + name + "» guardada en la biblioteca");
+});
+function openInBoard(playId){
+  var play = state.plays.find(function(p){ return p.id===playId; });
+  if(!play) return;
+  stopBigPlay();
+  state.board = { tokens:JSON.parse(JSON.stringify(play.tokens)), steps:JSON.parse(JSON.stringify(play.steps)), cur:0 };
+  board = state.board;
+  save();
+  showView("pizarra");
+  toast("«" + play.name + "» abierta en la pizarra");
+}
+
+/* Interacción con la pizarra: arrastrar y dibujar */
+function svgPoint(svg, ev){
+  var r = svg.getBoundingClientRect();
+  return { x:(ev.clientX - r.left) / r.width * 150, y:(ev.clientY - r.top) / r.height * 140 };
+}
+function clampPt(p){ return { x:Math.max(4, Math.min(146, p.x)), y:Math.max(4, Math.min(136, p.y)) }; }
+var bigSvg = document.getElementById("bigSvg");
+bigSvg.addEventListener("pointerdown", function(ev){
+  if(bigAnim.playing) return;
+  var pt = clampPt(svgPoint(bigSvg, ev));
+  var tokenEl = ev.target.closest ? ev.target.closest(".token") : null;
+  if(tool === "ball"){
+    if(tokenEl){ curStep().ball = tokenEl.getAttribute("data-id"); save(); renderBoardTokens(); toast("Balón asignado en el paso " + (board.cur+1)); }
+    return;
+  }
+  if(tool === "erase") return;
+  if(tool === "move"){
+    if(tokenEl){
+      drag = { type:"token", id:tokenEl.getAttribute("data-id") };
+      bigSvg.setPointerCapture(ev.pointerId);
+    }
+    return;
+  }
+  drag = { type:"draw", x1:pt.x, y1:pt.y, x2:pt.x, y2:pt.y };
+  bigSvg.setPointerCapture(ev.pointerId);
+});
+bigSvg.addEventListener("pointermove", function(ev){
+  if(!drag) return;
+  var pt = clampPt(svgPoint(bigSvg, ev));
+  if(drag.type === "token"){
+    curStep().pos[drag.id] = [Math.round(pt.x*10)/10, Math.round(pt.y*10)/10];
+    renderBoardTokens();
+  } else if(drag.type === "draw"){
+    drag.x2 = pt.x; drag.y2 = pt.y;
+    boardEls.preview.innerHTML = "";
+    drawArrow(boardEls.preview, { type:tool, x1:drag.x1, y1:drag.y1, x2:drag.x2, y2:drag.y2 }, "big");
+  }
+});
+bigSvg.addEventListener("pointerup", function(ev){
+  if(!drag) return;
+  if(drag.type === "token"){ save(); }
+  else if(drag.type === "draw"){
+    boardEls.preview.innerHTML = "";
+    var len = Math.hypot(drag.x2-drag.x1, drag.y2-drag.y1);
+    if(len > 3){
+      curStep().arrows.push({ type:tool, x1:Math.round(drag.x1*10)/10, y1:Math.round(drag.y1*10)/10, x2:Math.round(drag.x2*10)/10, y2:Math.round(drag.y2*10)/10 });
+      save(); renderBoardArrows();
+    }
+  }
+  drag = null;
+});
+bigSvg.addEventListener("pointercancel", function(){ drag = null; if(boardEls.preview) boardEls.preview.innerHTML = ""; });
+
+/* ================= Calendario ================= */
+var MONTHS = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+var DOWS = ["lunes","martes","miércoles","jueves","viernes","sábado","domingo"];
+var calCursor = { y:2026, m:11 };
+var calSel = "2026-12-08";
+function dstr(y, m, d){ return y + "-" + String(m+1).padStart(2,"0") + "-" + String(d).padStart(2,"0"); }
+function renderCalendar(){
+  var y = calCursor.y, m = calCursor.m;
+  document.getElementById("calTitle").textContent = MONTHS[m] + " " + y;
+  var first = new Date(y, m, 1);
+  var startOffset = (first.getDay() + 6) % 7;
+  var daysIn = new Date(y, m+1, 0).getDate();
+  var daysPrev = new Date(y, m, 0).getDate();
+  var todayStr = dstr(new Date().getFullYear(), new Date().getMonth(), new Date().getDate());
+  var cells = DOWS.map(function(d){ return '<div class="dow">'+d.slice(0,3)+'</div>'; }).join("");
+  for(var i=0;i<42;i++){
+    var dnum, ds, dim = false, yy = y, mm = m;
+    if(i < startOffset){ dnum = daysPrev - startOffset + 1 + i; mm = m-1; if(mm<0){ mm=11; yy=y-1; } dim = true; }
+    else if(i >= startOffset + daysIn){ dnum = i - startOffset - daysIn + 1; mm = m+1; if(mm>11){ mm=0; yy=y+1; } dim = true; }
+    else dnum = i - startOffset + 1;
+    ds = dstr(yy, mm, dnum);
+    var evs = state.events.filter(function(e){ return e.date===ds; });
+    cells += '<button type="button" class="day'+(dim?" dim":"")+(ds===todayStr?" today":"")+(ds===calSel?" sel":"")+'" data-date="'+ds+'">'
+      + '<span class="dn">'+dnum+'</span>'
+      + evs.slice(0,2).map(function(e){ return '<span class="ev '+e.type+'">'+esc(e.time ? e.time+" · " : "")+esc(e.title)+'</span>'; }).join("")
+      + (evs.length>2 ? '<span class="ev practica">+'+(evs.length-2)+' más</span>' : '')
+      + '</button>';
+  }
+  document.getElementById("calGrid").innerHTML = cells;
+  renderDayPanel();
+}
+function renderDayPanel(){
+  var parts = calSel.split("-");
+  var dt = new Date(+parts[0], +parts[1]-1, +parts[2]);
+  document.getElementById("dayTitle").textContent = DOWS[(dt.getDay()+6)%7] + " " + (+parts[2]) + " de " + MONTHS[+parts[1]-1];
+  document.getElementById("evDate").value = calSel;
+  var evs = state.events.filter(function(e){ return e.date===calSel; });
+  document.getElementById("dayEvents").innerHTML = evs.length ? evs.map(function(e){
+    return '<div class="evrow"><span class="chip" style="--c:'+(e.type==="juego"?"#ff6b1a":"#38bdf8")+'"><span class="dot"></span>'+(e.type==="juego"?"Juego":"Práctica")+'</span>'
+      + '<span class="et">'+esc(e.title)+'</span><span class="em">'+esc(e.time||"")+'</span>'
+      + '<span style="flex:1"></span><button class="ibtn" type="button" data-del="'+e.id+'" aria-label="Eliminar evento">'+IC.trash+'</button></div>';
+  }).join("") : '<p style="color:var(--muted);margin:.4rem 0 0;">Sin eventos este día.</p>';
+}
+document.getElementById("calGrid").addEventListener("click", function(e){
+  var d = e.target.closest("[data-date]"); if(!d) return;
+  calSel = d.getAttribute("data-date");
+  var p = calSel.split("-");
+  calCursor = { y:+p[0], m:+p[1]-1 };
+  renderCalendar();
+});
+document.getElementById("dayEvents").addEventListener("click", function(e){
+  var b = e.target.closest("[data-del]"); if(!b) return;
+  state.events = state.events.filter(function(x){ return x.id !== b.getAttribute("data-del"); });
+  save(); renderCalendar(); toast("Evento eliminado");
+});
+document.getElementById("calPrev").addEventListener("click", function(){
+  calCursor.m--; if(calCursor.m<0){ calCursor.m=11; calCursor.y--; } renderCalendar();
+});
+document.getElementById("calNext").addEventListener("click", function(){
+  calCursor.m++; if(calCursor.m>11){ calCursor.m=0; calCursor.y++; } renderCalendar();
+});
+document.getElementById("addEventForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var date = document.getElementById("evDate").value;
+  var title = document.getElementById("evTitle").value.trim();
+  if(!date || !title) return;
+  state.events.push({ id:uid("e"), date:date, type:document.getElementById("evType").value,
+    title:title, time:document.getElementById("evTime").value.trim() });
+  document.getElementById("evTitle").value = ""; document.getElementById("evTime").value = "";
+  calSel = date;
+  var p = date.split("-"); calCursor = { y:+p[0], m:+p[1]-1 };
+  save(); renderCalendar(); toast("Evento añadido al calendario");
+});
+
+/* ================= Plan de juego ================= */
+function renderPlan(){
+  killAnimators();
+  document.getElementById("planRival").value = state.plan.rival || "";
+  document.getElementById("planFecha").value = state.plan.fecha || "";
+  document.getElementById("planEnfoque").value = state.plan.enfoque || "";
+  document.getElementById("planPicker").innerHTML = state.plays.map(function(p){
+    var on = state.plan.plays.indexOf(p.id) >= 0;
+    return '<button class="pickrow" type="button" data-pick="'+p.id+'" aria-pressed="'+on+'">'
+      + '<span class="ck">'+IC.check+'</span><span class="pn">'+esc(p.name)+'</span>'
+      + catChip(p.cat) + '<span class="st">'+(on ? "En el plan" : "Añadir")+'</span></button>';
+  }).join("");
+  var chosen = state.plays.filter(function(p){ return state.plan.plays.indexOf(p.id) >= 0; });
+  var grid = document.getElementById("planPlays");
+  grid.innerHTML = chosen.map(function(p){ return playCardHTML(p, true); }).join("");
+  document.getElementById("planEmpty").hidden = chosen.length > 0;
+  Array.prototype.forEach.call(grid.children, function(card, i){ mountPlayCard(card, chosen[i]); });
+}
+document.getElementById("planPicker").addEventListener("click", function(e){
+  var b = e.target.closest("[data-pick]"); if(!b) return;
+  var id = b.getAttribute("data-pick"), ix = state.plan.plays.indexOf(id);
+  if(ix >= 0) state.plan.plays.splice(ix, 1); else state.plan.plays.push(id);
+  save(); renderPlan();
+});
+["planRival","planFecha","planEnfoque"].forEach(function(id){
+  document.getElementById(id).addEventListener("change", function(){
+    state.plan.rival = document.getElementById("planRival").value;
+    state.plan.fecha = document.getElementById("planFecha").value;
+    state.plan.enfoque = document.getElementById("planEnfoque").value;
+    save();
+  });
+});
+
+/* ================= Inicio ================= */
+document.getElementById("nbCat").innerHTML = catOptions("ofensiva");
+document.getElementById("nbLvl").innerHTML = lvlOptions("Intermedio");
+document.getElementById("spCat").innerHTML = catOptions("ofensiva");
+document.getElementById("spLvl").innerHTML = lvlOptions("Intermedio");
+renderToolbar();
+renderPlanner();
+renderCalendar();
+renderBoard();
+</script>
+</body>
+</html>
