@@ -192,7 +192,15 @@
       @media (min-width:760px){ .saveform{ grid-template-columns:2fr 1.2fr 1.2fr auto; align-items:end; } }
       .hint{ color:var(--faint); font-size:.88rem; margin-top:.7rem; }
       /* ---------- Pizarra: opciones (cancha, defensores, colores, velocidad) ---------- */
+      .boardopts-bar{ display:flex; align-items:center; gap:.6rem; margin-bottom:.8rem; flex-wrap:wrap; }
+      .boardopts-toggle{ display:inline-flex; align-items:center; gap:.5rem; }
+      .boardopts-toggle svg{ width:20px; height:20px; flex:none; }
+      .boardopts-toggle .chev{ transition:transform .25s ease; }
+      .boardopts-toggle[aria-expanded="true"] .chev{ transform:rotate(180deg); }
+      .boardopts-hint{ color:var(--faint); font-size:.88rem; }
+      @media (prefers-reduced-motion: reduce){ .boardopts-toggle .chev{ transition:none; } }
       .boardopts{ display:grid; gap:.75rem; margin-bottom:1rem; }
+      .boardopts[hidden]{ display:none; }
       @media (min-width:900px){ .boardopts{ grid-template-columns:1fr 1fr; } .boardopts .bo-wide{ grid-column:1/-1; } }
       .bo-row{ display:flex; align-items:center; gap:.6rem; flex-wrap:wrap; }
       .bo-row .flabel{ font-size:.8rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--faint); min-width:6.2rem; }
@@ -727,7 +735,15 @@
           <h2>Pizarra</h2>
           <p>Cancha FIBA a escala — media cancha o cancha completa. Arrastra las fichas ofensivas y las defensivas, dibuja los símbolos y reproduce los pasos.</p>
         </div>
-        <div class="card boardopts" id="boardOpts" aria-label="Opciones de la pizarra"></div>
+        <div class="boardopts-bar">
+          <button class="btn boardopts-toggle" type="button" id="boardOptsToggle" aria-expanded="false" aria-controls="boardOpts">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h9M17 8h3M4 16h3M11 16h9"/><circle cx="15" cy="8" r="2.2"/><circle cx="9" cy="16" r="2.2"/></svg>
+            <span>Personalizar</span>
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <span class="boardopts-hint">Cancha, colores de las piezas y velocidad de animación. Tus selecciones se guardan solas.</span>
+        </div>
+        <div class="card boardopts" id="boardOpts" aria-label="Opciones de personalización de la pizarra" hidden></div>
         <div class="toolbar" id="toolBar" role="group" aria-label="Herramientas de dibujo"></div>
         <div class="formrow">
           <span class="flabel">Formación</span>
@@ -1217,6 +1233,8 @@ if(DEF_COLORS.indexOf(state.boardPrefs.def) < 0) state.boardPrefs.def = DEF_COLO
 if(COURT_COLORS.indexOf(state.boardPrefs.court) < 0) state.boardPrefs.court = COURT_COLORS[0];
 if(["lenta","normal","rapida"].indexOf(state.boardPrefs.speed) < 0) state.boardPrefs.speed = "normal";
 if(typeof state.boardPrefs.showDef !== "boolean") state.boardPrefs.showDef = true;
+/* Panel "Personalizar" de la pizarra: cerrado por defecto; se recuerda si el coach lo dejó abierto. */
+if(typeof state.boardPrefs.panelOpen !== "boolean") state.boardPrefs.panelOpen = false;
 if(state.board.court !== "full") state.board.court = "half";
 function animSpeed(){
   var s = (state.boardPrefs && state.boardPrefs.speed) || "normal";
@@ -2107,6 +2125,18 @@ function applyFormation(name){
 }
 function curStep(){ return board.steps[board.cur]; }
 function boardHasDef(){ return board.tokens.some(function(t){ return t.kind === "def"; }); }
+function applyBoardOptsPanel(){
+  var open = !!(state.boardPrefs && state.boardPrefs.panelOpen);
+  var panel = document.getElementById("boardOpts");
+  var toggle = document.getElementById("boardOptsToggle");
+  if(panel) panel.hidden = !open;
+  if(toggle) toggle.setAttribute("aria-expanded", open ? "true" : "false");
+}
+document.getElementById("boardOptsToggle").addEventListener("click", function(){
+  state.boardPrefs.panelOpen = !state.boardPrefs.panelOpen;
+  save();
+  applyBoardOptsPanel();
+});
 function renderBoardOpts(){
   var root = document.getElementById("boardOpts"); if(!root) return;
   var bp = state.boardPrefs;
@@ -2132,6 +2162,7 @@ function renderBoardOpts(){
     +   sw(OFF_COLORS, bp.off, "offcolor", "Color de las piezas ofensivas")
     +   '<span>Defensivas</span>' + sw(DEF_COLORS, bp.def, "defcolor", "Color de las piezas defensivas")
     +   '<span>Cancha</span>' + sw(COURT_COLORS, bp.court, "courtcolor", "Tono de la superficie de la cancha") + '</div>';
+  applyBoardOptsPanel();
 }
 document.getElementById("boardOpts").addEventListener("click", function(e){
   var b = e.target.closest("button"); if(!b) return;
