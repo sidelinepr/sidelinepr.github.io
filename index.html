@@ -805,6 +805,57 @@
       .iq-result .iq-newbest{ color:var(--good); font-weight:700; margin-bottom:.6rem; }
       .iq-resultbtns{ display:flex; gap:.6rem; justify-content:center; flex-wrap:wrap; margin-top:1rem; }
 
+      /* ---------- Coaching Academy ---------- */
+      #view-academy .btn svg{ width:18px; height:18px; flex:none; }
+      #view-academy .ibtn svg{ width:20px; height:20px; }
+      .ac-bar{ height:10px; border-radius:6px; background:var(--bg2); border:1px solid var(--line); overflow:hidden; }
+      .ac-bar div{ height:100%; background:var(--acc-grad); transition:width .3s ease; }
+      .ac-overall{ display:flex; align-items:center; gap:1rem; background:var(--panel); border:1px solid var(--line); border-radius:var(--r-lg); padding:.95rem 1.1rem; margin-bottom:1.2rem; flex-wrap:wrap; }
+      .ac-overall .ac-pct{ font-family:"Barlow Condensed",sans-serif; font-size:2.4rem; font-weight:700; line-height:1; color:var(--acc); }
+      .ac-overall .ac-otxt{ flex:1 1 220px; min-width:0; }
+      .ac-overall .ac-otxt p{ margin:0 0 .45rem; color:var(--muted); font-size:.93rem; }
+      .ac-overall .ac-bar{ max-width:420px; }
+      .ac-grid{ display:grid; gap:.9rem; margin-bottom:1.6rem; }
+      @media (min-width:820px){ .ac-grid{ grid-template-columns:1fr 1fr 1fr; } }
+      .ac-course{ text-align:left; background:var(--panel); border:1px solid var(--line); border-radius:var(--r-lg); padding:1rem; color:var(--txt); display:flex; flex-direction:column; gap:.5rem; width:100%; min-height:0; }
+      .ac-course:hover{ border-color:var(--acc); }
+      .ac-course .ac-ctitle{ font-family:"Barlow Condensed",sans-serif; font-size:1.55rem; font-weight:700; letter-spacing:.03em; text-transform:uppercase; line-height:1.05; }
+      .ac-course .ac-cdesc{ color:var(--muted); font-size:.92rem; margin:0; }
+      .ac-course .ac-cmeta{ color:var(--faint); font-size:.85rem; font-weight:600; }
+      .ac-course .ac-cgo{ margin-top:auto; color:var(--acc2); font-weight:700; font-size:.88rem; display:inline-flex; align-items:center; gap:.35rem; }
+      .ac-course .ac-cgo svg{ width:16px; height:16px; }
+      .ac-sectitle{ font-size:1.5rem; font-weight:600; margin:0 0 .3rem; }
+      .ac-secsub{ color:var(--muted); margin:0 0 .9rem; font-size:.95rem; }
+      .ac-lessons{ display:grid; gap:.6rem; margin-bottom:1.2rem; }
+      .ac-lrow{ display:flex; align-items:center; gap:.8rem; text-align:left; background:var(--panel); border:1px solid var(--line); border-radius:var(--r-md); padding:.8rem .95rem; color:var(--txt); width:100%; }
+      .ac-lrow:hover{ border-color:var(--acc); }
+      .ac-lnum{ flex:none; width:2.1rem; height:2.1rem; border-radius:50%; border:1px solid var(--line2); display:grid; place-items:center; font-weight:700; color:var(--muted); font-size:.95rem; }
+      .ac-lrow.done .ac-lnum{ border-color:var(--good); color:var(--good); }
+      .ac-lrow .ac-lt{ flex:1; min-width:0; font-weight:700; font-size:1.02rem; }
+      .ac-lrow .ac-lst{ flex:none; font-size:.85rem; font-weight:700; color:var(--faint); }
+      .ac-lrow.done .ac-lst{ color:var(--good); }
+      .ac-lbody p{ margin:0 0 .85rem; line-height:1.55; }
+      .ac-lbody p:last-child{ margin-bottom:0; }
+      .ac-actions{ display:flex; gap:.6rem; flex-wrap:wrap; align-items:center; margin-top:1rem; }
+      .ac-actions a.btn{ text-decoration:none; display:inline-flex; align-items:center; gap:.45rem; }
+      .ac-actions a.btn svg{ width:18px; height:18px; }
+      .ac-related{ display:flex; gap:.5rem; flex-wrap:wrap; align-items:center; }
+      .ac-related .ac-rel-lbl{ color:var(--muted); font-size:.9rem; font-weight:600; }
+      button.chip.ac-rel{ cursor:pointer; font:inherit; }
+      .ac-examcard{ display:flex; align-items:center; gap:.9rem; flex-wrap:wrap; }
+      .ac-examcard .ac-examt{ flex:1 1 240px; min-width:0; }
+      .ac-examcard .ac-examt p{ margin:.25rem 0 0; color:var(--muted); font-size:.93rem; }
+      .ac-clinic-form{ display:grid; gap:.7rem; margin-bottom:1rem; }
+      @media (min-width:760px){ .ac-clinic-form{ grid-template-columns:1fr 1fr; } .ac-clinic-form .ac-wide{ grid-column:1/-1; } }
+      .ac-clinic-form input, .ac-clinic-form textarea{ width:100%; }
+      .ac-clinics{ display:grid; gap:.7rem; }
+      .ac-clinic{ display:flex; gap:.8rem; align-items:flex-start; background:var(--panel); border:1px solid var(--line); border-radius:var(--r-md); padding:.85rem .95rem; }
+      .ac-clinic .ac-cl-t{ flex:1; min-width:0; }
+      .ac-clinic .ac-cl-name{ font-weight:700; }
+      .ac-clinic .ac-cl-desc{ color:var(--muted); font-size:.92rem; margin:.2rem 0 0; }
+      .ac-clinic a{ color:var(--acc2); font-weight:700; font-size:.88rem; text-decoration:none; display:inline-flex; align-items:center; gap:.3rem; margin-top:.35rem; }
+      .ac-clinic a svg{ width:15px; height:15px; }
+
       /* Sidebar: ajustes finales (van tras .ibtn para ganar la cascada) */
       .sidebar .brandlogo{ height:44px; }
       .sidebar .side-brandname{ font-size:1.28rem; letter-spacing:.05em; }
@@ -905,6 +956,10 @@
           <span>Tryout &amp; Combine</span>
         </button>
         <div class="side-group">Coach Development</div>
+        <button class="side-item" type="button" data-nav="academy">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9 12 4l9.5 5L12 14z"/><path d="M6 11.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.5"/><path d="M21.5 9v5"/></svg>
+          <span>Coaching Academy</span>
+        </button>
         <button class="side-item" type="button" data-nav="iq">
           <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a5 5 0 0 1 5 5c0 2-1 3.2-1.9 4.3-.7.8-1.1 1.4-1.1 2.7h-4c0-1.3-.4-1.9-1.1-2.7C8 11.2 7 10 7 8a5 5 0 0 1 5-5Z"/><path d="M10 18.5h4M10.8 21h2.4"/></svg>
           <span>Basketball IQ</span>
@@ -1302,6 +1357,15 @@
         <div id="iqRoot"></div>
       </section>
 
+      <!-- ============ COACHING ACADEMY ============ -->
+      <section class="view" id="view-academy">
+        <div class="viewhead">
+          <h2>Coaching Academy</h2>
+          <p>Educación continua en formato de cursos y clínicas: lecciones en orden, en español con la terminología técnica en inglés. Cada lección trae su video educativo y enlaza con las fichas del Basketball IQ Center; al final de cada curso, una prueba de conocimiento guarda tu mejor resultado.</p>
+        </div>
+        <div id="acRoot"></div>
+      </section>
+
       <!-- ============ SCOUTING REPORT ============ -->
       <section class="view" id="view-scouting">
         <div class="viewhead">
@@ -1662,6 +1726,12 @@ var TRY_STATUS = {
 /* Basketball IQ Center: solo guarda el mejor resultado del examen;
    la enciclopedia es contenido fijo de la app y no toca datos previos. */
 if(state.iqBest === undefined) state.iqBest = null;
+/* Coaching Academy: lecciones completadas, mejor resultado por curso y
+   clínicas propias del coach. Migración aditiva: no toca datos previos. */
+if(!state.academy || typeof state.academy !== "object") state.academy = { done:{}, best:{}, clinics:[] };
+if(!state.academy.done || typeof state.academy.done !== "object") state.academy.done = {};
+if(!state.academy.best || typeof state.academy.best !== "object") state.academy.best = {};
+if(!Array.isArray(state.academy.clinics)) state.academy.clinics = [];
 if(!Array.isArray(state.tryouts)) state.tryouts = [];
 function normTryParticipant(p){
   if(typeof p.name !== "string") p.name = "";
@@ -2180,7 +2250,7 @@ function deleteMyPlay(id){
 
 /* ================= Navegación (menú lateral) ================= */
 var currentNav = "inicio";
-var VIEW_TO_NAV = { inicio:"inicio", plan:"plan", biblio:"biblio", pizarra:"pizarra", cal:"cal", juego:"juego", scouting:"scouting", stats:"stats", desarrollo:"desarrollo", tryout:"tryout", iq:"iq", equipos:"equipos-roster" };
+var VIEW_TO_NAV = { inicio:"inicio", plan:"plan", biblio:"biblio", pizarra:"pizarra", cal:"cal", juego:"juego", scouting:"scouting", stats:"stats", desarrollo:"desarrollo", tryout:"tryout", iq:"iq", academy:"academy", equipos:"equipos-roster" };
 function setActiveNav(navId){
   currentNav = navId;
   document.querySelectorAll(".side-item").forEach(function(b){
@@ -2214,6 +2284,7 @@ function showView(name, navId){
   if(name === "desarrollo") renderDev();
   if(name === "tryout") renderTryout();
   if(name === "iq") renderIQ();
+  if(name === "academy") renderAcademy();
   if(name === "pizarra") renderBoard();
   if(name === "equipos") renderTeams();
   closeSidebar();
@@ -2238,6 +2309,7 @@ function navigate(navId){
   if(navId === "desarrollo"){ showView("desarrollo","desarrollo"); return; }
   if(navId === "tryout"){ tryoutOpenId = null; showView("tryout","tryout"); return; }
   if(navId === "iq"){ iqOpenId = null; iqMode = "home"; showView("iq","iq"); return; }
+  if(navId === "academy"){ acCourseId = null; acLessonId = null; acMode = "home"; acQuiz = null; showView("academy","academy"); return; }
   if(navId === "lib"){ setActiveNav("lib"); closeSidebar(); openLibrary(); return; }
   showView(navId);
 }
@@ -2264,7 +2336,9 @@ var DICON = {
   scout:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>',
   stats:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5.5 21v-7M10.5 21V5M15.5 21v-10M20.5 21V8"/></svg>',
   board:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M12 18v2M8 22l4-2 4 2M7 13.5c2-2 3-4.5 5-4.5M14.5 8.5l2 2"/></svg>',
-  plays:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V6a2 2 0 0 1 2-2h13v13H6a2 2 0 0 0-2 2Zm0 0a2 2 0 0 0 2 2h13"/></svg>'
+  plays:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V6a2 2 0 0 1 2-2h13v13H6a2 2 0 0 0-2 2Zm0 0a2 2 0 0 0 2 2h13"/></svg>',
+  acad:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9 12 4l9.5 5L12 14z"/><path d="M6 11.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.5"/><path d="M21.5 9v5"/></svg>',
+  bulb:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a5 5 0 0 1 5 5c0 2-1 3.2-1.9 4.3-.7.8-1.1 1.4-1.1 2.7h-4c0-1.3-.4-1.9-1.1-2.7C8 11.2 7 10 7 8a5 5 0 0 1 5-5Z"/><path d="M10 18.5h4M10.8 21h2.4"/></svg>'
 };
 function dashCard(go, color, bg, icon, label, big, sub, btnLabel, btnCls){
   return '<article class="dash-card" data-go="'+go+'">'
@@ -2427,6 +2501,18 @@ function renderDashboard(){
         : "Todo lo que guardaste, listo para reusar en tu próxima práctica.")+'</p>'
     + '<button class="btn" type="button">Abrir mi biblioteca</button></article>';
 
+  /* --- Coaching Academy (avance guardado) --- */
+  var acCard = "";
+  if(typeof acOverall === "function"){
+    var ao = acOverall();
+    acCard = '<article class="dash-card static">'
+      + '<div class="dash-chead"><span class="dash-ic" style="color:#a78bfa;background:rgba(167,139,250,.13)">' + DICON.acad + '</span><span class="dash-clabel">Coaching Academy</span><span class="chip" style="margin-left:auto;">' + ao.pct + '%</span></div>'
+      + '<div class="dash-big">' + ao.done + ' <small>de ' + ao.total + ' lecciones completadas</small></div>'
+      + '<div class="ac-bar" style="margin:.2rem 0 .6rem;"><div style="width:' + ao.pct + '%"></div></div>'
+      + '<p class="dash-sub">' + (ao.done === 0 ? "Educación continua: cursos de defensa, ofensiva y reglamento, con prueba de conocimiento por curso." : (ao.pct >= 100 ? "Completaste todos los cursos de la Academy. Repasa las lecciones o repite las pruebas cuando quieras." : "Sigue tu educación continua donde la dejaste: lecciones, videos y pruebas por curso.")) + '</p>'
+      + '<div class="dash-btnrow"><button class="btn acc" type="button" data-navgo="academy">' + (ao.done === 0 ? "Empezar un curso" : "Continuar en la Academy") + '</button></div></article>';
+  }
+
   /* --- Accesos rápidos (solo secciones existentes) --- */
   var QUICK = [
     { nav:"plan", label:"Planificador de práctica", icon:DICON.plan },
@@ -2439,7 +2525,9 @@ function renderDashboard(){
     { nav:"scouting", label:"Scouting Report", icon:DICON.scout },
     { nav:"juego", label:"Game Plan", icon:DICON.game },
     { nav:"stats", label:"Stats Center", icon:DICON.stats },
-    { nav:"desarrollo", label:"Desarrollo individual", icon:DICON.scout }
+    { nav:"desarrollo", label:"Desarrollo individual", icon:DICON.scout },
+    { nav:"academy", label:"Coaching Academy", icon:DICON.acad },
+    { nav:"iq", label:"Basketball IQ", icon:DICON.bulb }
   ];
   var quick = QUICK.map(function(q){
     return '<button class="quickbtn" type="button" data-navgo="'+q.nav+'">'+q.icon+esc(q.label)+'</button>';
@@ -2450,7 +2538,7 @@ function renderDashboard(){
     + '<p class="dash-date">'+esc(dateLine)+'</p></div>'
     + band
     + remindersHTML()
-    + '<div class="dash-grid">' + practiceCard + matchCard + libCard + eventCard + '</div>'
+    + '<div class="dash-grid">' + practiceCard + matchCard + libCard + eventCard + acCard + '</div>'
     + '<div class="dash-quick"><h3>Accesos rápidos</h3><div class="quickrow">' + quick + '</div></div>'
     + '<div class="dash-foot">SIDELINE PR · COACHING PLATFORM</div>';
 }
@@ -7455,6 +7543,425 @@ document.getElementById("iqRoot").addEventListener("click", function(e){
     }
     renderIQ();
     window.scrollTo({ top:0 });
+    return;
+  }
+});
+
+/* ================= Coaching Academy =================
+   Educación continua: cursos con lecciones en orden, video educativo por
+   lección, conceptos enlazados al Basketball IQ Center, prueba de
+   conocimiento por curso y clínicas propias del coach. El progreso vive en
+   state.academy (migración aditiva); el catálogo es contenido fijo. */
+var ACADEMY_COURSES = [
+{ id:"def", title:"Fundamentos defensivos", color:"#38bdf8", lvl:"Todos los niveles",
+  desc:"La base de todo equipo serio: contener al hombre, ayudar sin regalar y resolver el pick and roll con un plan claro.",
+  lessons:[
+  { id:"def-1", title:"Defensa individual: postura, distancia y desplazamiento", mins:8,
+    video:"defensa individual baloncesto postura desplazamiento lateral",
+    body:[
+      "Todo sistema defensivo empieza con un jugador capaz de contener el balón. La postura base: pies separados un poco más que el ancho de los hombros, rodillas flexionadas, cadera baja, pecho arriba y el peso sobre la parte delantera de los pies. Una mano incomoda el balón y la otra tapa la línea de pase. El desplazamiento es con pasos laterales cortos (defensive slide), sin cruzar los pies; solo se corre cuando el atacante ya superó al defensor en velocidad.",
+      "La distancia con el atacante se ajusta a su amenaza: contra un tirador, un brazo de distancia para poder contestar el tiro; contra un penetrador sin tiro fiable, un paso más atrás para proteger la penetración. La regla práctica es estar siempre entre el atacante y el aro, forzándolo hacia su mano débil o hacia donde espera la ayuda preparada — nunca al azar.",
+      "Cuando el defensor es superado, no se detiene ni agarra: gira la cadera, corre para recuperar el ángulo por delante del balón (recovery) y vuelve a contener. Los cambios de rescate como el Peel Switch y el Scram Switch, que verás en las fichas enlazadas, existen justamente para resolver estas situaciones dentro del sistema de equipo."
+    ],
+    points:["Postura: cadera baja, pecho arriba, manos activas sin cometer falta.","Distancia según la amenaza: cerca del tirador, un paso atrás del penetrador.","Desplazamiento lateral sin cruzar los pies; correr solo para recuperar el ángulo.","Forzar hacia la mano débil o hacia donde espera la ayuda, no al azar."],
+    iq:["peel","scram"] },
+  { id:"def-2", title:"Ayudas y rotaciones: primera ayuda, segunda rotación y cierre", mins:10,
+    video:"ayudas y rotaciones defensivas baloncesto help and recover",
+    body:[
+      "Ningún defensor contiene solo para siempre: el sistema de ayudas reparte responsabilidades. La primera ayuda llega del defensor mejor posicionado para proteger el aro —normalmente el Low Man del lado débil— y su trabajo es detener la penetración o la continuación del grande, no quedarse necesariamente con ese jugador.",
+      "Cuando la primera ayuda se mueve, su marca queda libre un instante: ahí entra la segunda rotación. En el X-Out, los dos defensores restantes del lado débil se reparten las dos marcas según dónde vaya el pase: el más cercano cierra sobre el receptor y el otro cruza por detrás a la marca restante. Si el balón ataca el centro, la ayuda nace en el Nail, con un stunt que frena el primer drible sin comprometerse del todo.",
+      "Lo que separa a los buenos equipos defensivos: la ayuda llega temprano y la recuperación es tan urgente como la ayuda. Cada defensor ayuda, lee el pase y recupera a su nueva marca cerrando con pasos cortos (closeout) para no ser superado por el amago. Las rotaciones se entrenan en cadena —ayuda, rotación, cierre— hasta que salen sin pensar."
+    ],
+    points:["Primera ayuda: protege el aro (Low Man), no persigue al hombre.","Segunda rotación: X-Out — el más cercano cierra, el otro cruza detrás.","En el centro, la ayuda nace en el Nail con un stunt y recuperación.","El closeout se hace con pasos cortos y cadera baja, listo para contener."],
+    iq:["lowman","nail","xout"] },
+  { id:"def-3", title:"Defensa del pick and roll: elegir y ejecutar la cobertura", mins:12,
+    video:"defensa pick and roll coberturas drop hedge blitz ice",
+    body:[
+      "El pick and roll es la acción más jugada del baloncesto moderno, y defenderlo empieza con una decisión del staff: qué cobertura juega el equipo según el rival y el personal propio. No existe una cobertura correcta en abstracto: existe la correcta contra ese manejador, ese grande y esos tiradores.",
+      "El Drop protege la pintura con el grande atrás y castiga a manejadores sin pull-up fiable. El Hedge (show) frena el ritmo del manejador sin cambiar marcas, pero exige un grande móvil que recupere. El Blitz atrapa con dos defensores para sacar el balón de las manos del mejor jugador rival, a cambio de defender 3 contra 4 detrás. El ICE niega la cortina en la banda y defiende la acción entre dos, usando la línea lateral como un defensor extra.",
+      "La cobertura elegida se comunica antes de la cortina con una llamada clara («¡drop!», «¡ice!») y la ejecutan los cinco: los defensores alejados del balón ya saben si habrá ayuda larga o si se quedan en casa con sus marcas. En las fichas enlazadas tienes cada cobertura con su representación animada, ventajas, desventajas y ejercicios para enseñarla."
+    ],
+    points:["La cobertura se elige según el rival: manejador, grande y tiradores.","Drop = pintura protegida · Hedge = frenar sin cambiar · Blitz = quitar el balón · ICE = banda entre dos.","La llamada llega antes de la cortina, no después.","Los otros tres defensores ajustan su ayuda según la cobertura llamada."],
+    iq:["drop","hedge","blitz","ice"] }
+  ],
+  exam:[
+    { q:"¿Cuál es la postura base correcta en defensa individual?", opts:["Pies juntos y el tronco inclinado hacia adelante","Pies separados, cadera baja, pecho arriba y el peso al frente de los pies","De pie y recto, con los brazos a los lados","Apoyado sobre los talones, listo para saltar"], ok:1, why:"La postura base da equilibrio para desplazarse en cualquier dirección: cadera baja, pecho arriba y peso al frente de los pies, con pasos laterales sin cruzar." },
+    { q:"Contra un penetrador fuerte sin tiro exterior fiable, la distancia recomendada es…", opts:["Pegado a su pecho en todo momento","Un paso más atrás que contra un tirador, protegiendo la penetración","Dos metros, esperando junto al aro","La distancia no importa si las manos están activas"], ok:1, why:"La distancia se ajusta a la amenaza: al penetrador se le concede el tiro lejano y se le protege la ruta al aro." },
+    { q:"En el sistema de ayudas, ¿quién suele ser la primera ayuda ante una penetración?", opts:["El defensor del balón","El Low Man del lado débil, protegiendo el aro","El defensor más alejado del balón","Nadie: cada quien se queda con su marca"], ok:1, why:"El Low Man es el defensor del lado débil más cercano al aro: es la primera ayuda sobre penetraciones y continuaciones del grande." },
+    { q:"En el X-Out, ¿cómo se reparten las dos marcas que quedan en el lado débil?", opts:["Cada quien vuelve a su marca original","El más cercano cierra sobre el receptor del pase y el otro cruza por detrás","Los dos corren hacia el tirador","Se juega zona hasta que pase el peligro"], ok:1, why:"El X-Out se decide por cercanía al pase, no por la marca original: el más cercano cierra y el otro cruza detrás formando la X." },
+    { q:"¿Qué cobertura del pick and roll mantiene al grande atrás, entre el balón y el aro, protegiendo la pintura?", opts:["Blitz","Hedge","Drop","ICE"], ok:2, why:"El Drop es la cobertura conservadora: el grande contiene atrás y el defensor del balón pasa por encima de la cortina." }
+  ] },
+{ id:"ofe", title:"Construir tu ofensiva", color:"#ff6b1a", lvl:"Intermedio",
+  desc:"Tres sistemas con identidad propia —Motion, Horns y Princeton— explicados paso a paso, más el arte de liberar tiradores sin balón.",
+  lessons:[
+  { id:"ofe-1", title:"Principios del Motion: spacing, cortes y lectura", mins:10,
+    video:"motion offense principios spacing baloncesto",
+    body:[
+      "El Motion offense no es un conjunto de jugadas cerradas: es un sistema de principios que los cinco jugadores aplican en cada posesión. El primero es el spacing: ocupar las posiciones de referencia (esquinas, alas, codos y parte alta) con distancia suficiente entre compañeros, de modo que una sola ayuda no pueda guardar a dos atacantes y las penetraciones tengan carril.",
+      "El segundo principio: tras pasar, nadie se queda mirando. El jugador corta al aro, pone una cortina o se recoloca (pass and cut / screen away). Sin balón, las cortinas alejadas —pin down, flare— liberan tiradores, y cada corte amenaza el aro para abrir el siguiente pase.",
+      "El tercer principio es la lectura: cada acción tiene su contra según la defensa. Si el defensor niega el pase, backdoor; si pasa por debajo de la cortina, el tirador se detiene detrás para el tiro; si la ayuda sale de un compañero, ese compañero corta. Enseñar el Motion es enseñar decisiones en orden: primero el aro, luego el compañero abierto, luego el tiro propio."
+    ],
+    points:["Spacing primero: posiciones ocupadas y distancia entre compañeros.","Pasar implica actuar: cortar, bloquear o recolocarse.","Cada acción tiene su contra: negar → backdoor; por debajo → tiro; ayuda → corte del ayudado.","Se enseña por lecturas, no memorizando diagramas."],
+    iq:["motion","pindown","flare"] },
+  { id:"ofe-2", title:"Horns: el set de dos grandes y su árbol de lecturas", mins:10,
+    video:"horns set ofensiva baloncesto opciones pick and roll",
+    body:[
+      "Horns es una formación, no una jugada única: el manejador arriba con el balón, dos grandes en los codos (los «cuernos») y dos tiradores en las esquinas. Desde esa foto inicial nace un árbol de opciones que el equipo aprende como lecturas encadenadas, no como jugadas separadas.",
+      "La primera lectura es el pick and roll con uno de los grandes: el manejador elige el lado según la defensa y el otro grande queda como válvula (short roll, pop o sello). Si el P&R no produce ventaja, el balón se invierte al segundo grande en el codo, que decide entre el mano a mano (handoff) con el ala, su propio tiro o el pase al corte desde la esquina.",
+      "Las variantes más usadas salen de la misma foto: Horns Flare (el grande que no participa pone una flare al tirador de la esquina), Horns Twist (doble cortina consecutiva) y la entrada directa al grande que se sella tras fingir la cortina. La ventaja del Horns: con una sola llamada, el equipo tiene P&R, juego de poste alto y tiros de esquina sin cambiar de formación."
+    ],
+    points:["Foto inicial: 1 arriba, 4 y 5 en los codos, 2 y 3 en las esquinas.","Primera lectura: P&R con un grande; el otro es la válvula.","Segunda lectura: inversión al codo, handoff o pase al corte.","Una llamada, tres familias de opciones: P&R, poste alto y esquina."],
+    iq:["horns"] },
+  { id:"ofe-3", title:"Princeton: paciencia, backdoor y el centro como eje", mins:10,
+    video:"princeton offense backdoor explicada baloncesto",
+    body:[
+      "La Princeton offense, creada por Pete Carril, es un sistema de cinco jugadores intercambiables construido sobre dos ideas: spacing perfecto y castigar cada sobrepresión con el backdoor. El balón pasa por el centro en el poste alto, que actúa como eje: desde ahí se leen cortes, mano a mano y los tiros que genera la paciencia.",
+      "Su seña de identidad es el corte backdoor: cuando el defensor niega el pase mirando al balón, el atacante corta por su espalda hacia el aro. Como la defensa no puede negarlo todo sin abrir el centro, el sistema crea un dilema permanente: si te acercas a negar, backdoor; si te alejas, tiro o penetración con espacio.",
+      "Princeton exige fundamentos: pases precisos, cortes con cambio de ritmo y lectura constante sin balón. Ralentiza el partido, acorta las posesiones del rival y multiplica el valor de los equipos con menos talento atlético pero más disciplina. Sus series clásicas (Chin, Low, Point) parten de la misma estructura con el centro como pasador principal."
+    ],
+    points:["El centro en el poste alto es el eje: todo pasa por su lectura.","Sobrepresión = backdoor; espacio = tiro o penetración.","Sistema de decisiones sin balón, ideal para equipos disciplinados.","Exige pase y corte de élite más que atletismo."],
+    iq:["princeton"] },
+  { id:"ofe-4", title:"Cortinas sin balón: liberar al tirador", mins:9,
+    video:"cortinas sin balon pin down flare screen baloncesto",
+    body:[
+      "Gran parte de los tiros de calidad nacen lejos del balón. El Pin Down —cortina vertical hacia la línea de fondo— libera al tirador que sube hacia el balón: según cómo defienda su marca, el tirador enrosca hacia el aro (curl), sale recto para el tiro o se abre (fade) si el defensor pasa por debajo. El bloqueador, tras el contacto, se abre como segunda opción.",
+      "La Flare Screen trabaja en sentido contrario: la cortina se pone de espaldas al balón y el tirador se aleja hacia la esquina o el ala contraria, castigando al defensor que ayuda demasiado en el centro. Y el Spain P&R añade una cortina trasera sobre el defensor del grande que continúa, convirtiendo un pick and roll normal en dos ventajas a la vez.",
+      "Para que estas acciones rindan, el tirador vende primero el corte contrario, llega hombro a hombro con el bloqueador y lee en carrera. El pasador, a su vez, espera medio segundo: la mayoría de estos tiros se pierden por pasar antes de que el tirador salga de la cortina."
+    ],
+    points:["Pin Down: curl, salida recta o fade según la defensa del tirador.","Flare: castiga al defensor que se hunde ayudando en el centro.","Spain P&R: cortina trasera al defensor del roll, doble ventaja.","El tirador vende el corte, usa la cortina hombro a hombro y el pase espera su salida."],
+    iq:["pindown","flare","spain"] }
+  ],
+  exam:[
+    { q:"En el Motion, ¿qué debe hacer un jugador inmediatamente después de pasar el balón?", opts:["Quedarse en su sitio mirando la jugada","Cortar, poner una cortina o recolocarse","Pedir el balón de vuelta enseguida","Retroceder a media cancha"], ok:1, why:"Pasar y quedarse quieto mata el sistema: el pase activa el siguiente movimiento —corte, cortina o recolocación—." },
+    { q:"Si la defensa niega el pase a un jugador sin balón, la lectura correcta es…", opts:["Forzar el pase de todos modos","Corte backdoor por la espalda del defensor","Detener la posesión y reiniciar","Lanzar desde donde esté el balón"], ok:1, why:"La negación abre la espalda del defensor: el backdoor es la contra natural en el Motion y en Princeton." },
+    { q:"En la formación Horns, ¿dónde se colocan los dos grandes?", opts:["En las esquinas","Bajo el aro","En los codos de la línea de tiros libres","En la media cancha"], ok:2, why:"Los dos grandes en los codos son los «cuernos» que dan nombre al set; los tiradores ocupan las esquinas." },
+    { q:"En la Princeton offense, ¿quién actúa como eje por el que pasa el juego?", opts:["El base desde la media cancha","El centro en el poste alto","El tirador de la esquina","El jugador más atlético"], ok:1, why:"El centro en el poste alto es el pasador principal: desde su lectura nacen los cortes backdoor, los mano a mano y los tiros." },
+    { q:"En un Pin Down, si el defensor del tirador pasa por debajo de la cortina, la lectura habitual del tirador es…", opts:["Enroscar (curl) directo al aro","Abrirse (fade) alejándose para el tiro","Detenerse detrás del bloqueador","Cortar a la esquina contraria"], ok:1, why:"Si el defensor pasa por debajo, el tirador se abre (fade) hacia el lado contrario y recibe con espacio para tirar." }
+  ] },
+{ id:"reg", title:"Reglamento y situaciones especiales", color:"#a78bfa", lvl:"Todos los niveles",
+  desc:"Las reglas FIBA que un coach debe dominar para decidir bien: reloj de tiro 24/14, faltas y tiros libres, violaciones frecuentes y el final de partido.",
+  lessons:[
+  { id:"reg-1", title:"El reloj de tiro: cuándo son 24, cuándo 14 y cuándo no se reinicia", mins:9,
+    video:"reloj de tiro 24 14 segundos reglas FIBA baloncesto",
+    body:[
+      "El equipo atacante tiene 24 segundos para que el balón toque el aro. Cuando la posesión cambia de manos —tras una canasta, un robo o un saque para el equipo que no controlaba el balón—, el reloj se reinicia a 24. Lo mismo aplica cuando el saque es en el campo defensivo para el equipo que recupera el control.",
+      "El reinicio a 14 segundos aparece en situaciones que todo coach debe reconocer al instante: saque en el campo ofensivo como consecuencia de una falta o una violación del equipo rival; el equipo atacante conserva el balón tras un rebote ofensivo en el que el balón tocó el aro; y ciertos saques en campo ofensivo a favor del equipo que ya controlaba. Reconocer el 14 cambia la llamada: hay tiempo para una jugada corta, no para reiniciar todo el sistema.",
+      "Y atención al «sin reinicio»: si el equipo que controlaba vuelve a sacar en su campo ofensivo por causas como un balón fuera tocado por la defensa, una interrupción por lesión o un salto favorable, el reloj continúa donde estaba. Pedir una jugada larga con 6 segundos en el reloj es un error del staff, no de los jugadores."
+    ],
+    points:["24: posesión nueva o saque en el campo defensivo.","14: saque ofensivo tras falta o violación rival, o rebote ofensivo tras tocar el aro.","Sin reinicio: el mismo equipo saca en campo ofensivo por interrupciones neutras.","El reloj manda la llamada: a 14 va jugada corta; bajo 8, acción directa."],
+    iq:[] },
+  { id:"reg-2", title:"Faltas y tiros libres: personales, técnicas, antideportivas y la penalización", mins:10,
+    video:"faltas tiros libres penalizacion reglas FIBA baloncesto",
+    body:[
+      "La falta personal es contacto ilegal con un adversario. Si se comete sobre un jugador en acción de tiro, se conceden los tiros libres según la zona (2 o 3; solo 1 si la canasta valió). Sin acción de tiro, la falta se castiga con un saque —salvo que el equipo infractor ya esté en penalización.",
+      "La penalización (bonus) llega con la quinta falta de equipo dentro de un cuarto: desde ese momento, toda falta personal sin acción de tiro se castiga con 2 tiros libres. Gestionar las faltas de equipo es gestionar el partido: con 4 faltas hay que defender sin manos, y un jugador con 4 faltas personales —la quinta lo descalifica— cambia la rotación y los emparejamientos.",
+      "La falta técnica —conducta antideportiva sin contacto, de un jugador o del banquillo— se castiga con 1 tiro libre y saque desde la prolongación de la línea central para el equipo rival. La falta antideportiva (unsportsmanlike) vale 2 tiros libres y saque en el centro; dos faltas antideportivas, o una falta descalificante, expulsan al jugador. Las faltas del banquillo cuentan contra el equipo: en un final cerrado, una técnica puede costar el partido."
+    ],
+    points:["Quinta falta de equipo en el cuarto = penalización: 2 tiros libres en faltas sin tiro.","Falta sobre el tiro: 2 o 3 tiros libres según la zona (1 si encestó).","Técnica: 1 tiro libre + saque central para el rival.","Antideportiva: 2 tiros libres + saque; dos antideportivas = descalificación."],
+    iq:[] },
+  { id:"reg-3", title:"Violaciones frecuentes: pasos, tiempos internos y campo atrás", mins:9,
+    video:"violaciones pasos campo atras reglas FIBA baloncesto",
+    body:[
+      "Pasos (traveling): recogido el drible en movimiento, el «paso cero» de la recogida no cuenta como apoyo; el jugador dispone de dos apoyos para detenerse, pasar o tirar, y el pie de pivote no puede levantarse y volver al suelo antes de soltar el balón. La mayoría de los pasos se castigan en la recogida sucia, no en la salida: enseñar a recoger en movimiento sin arrastrar el pivote ahorra pérdidas.",
+      "Los tiempos internos ordenan el juego: 3 segundos para el atacante dentro del área restringida con el balón en campo ofensivo, 5 segundos para efectuar el saque y para el jugador estrechamente marcado que retiene el balón, y 8 segundos para llevar el balón al campo ofensivo. Cada violación regala un saque al rival: son pérdidas sin que la defensa haya hecho nada.",
+      "El campo atrás (backcourt): una vez el balón llega al campo ofensivo con control del equipo, no puede regresar al campo defensivo siendo tocado primero por ese mismo equipo. Y la interferencia: tocar el balón en trayectoria descendente hacia el aro o dentro del cilindro es goaltending; en cambio, en FIBA, una vez el balón toca el aro sí puede tocarse aunque esté sobre el cilindro —una diferencia clave con otras reglas que muchos jugadores traen del baloncesto callejero o de la NBA."
+    ],
+    points:["Paso cero: la recogida en movimiento no cuenta como paso; hay dos apoyos tras ella.","3 / 5 / 8 / 24: área restringida, saque y jugador marcado, cruzar la media cancha y reloj de tiro.","Campo atrás: con control en campo ofensivo, el balón no puede regresar.","En FIBA, tras tocar el aro, el balón puede tocarse sobre el cilindro."],
+    iq:[] },
+  { id:"reg-4", title:"Finales de partido: qué puede pedir el coach y cuándo", mins:11,
+    video:"tiempos muertos final de partido reglas FIBA entrenador",
+    body:[
+      "Tiempos muertos FIBA: cada equipo dispone de 2 en la primera mitad y 3 en la segunda —con un máximo de 2 en los últimos 2 minutos del cuarto periodo— más 1 por cada tiempo extra; cada uno dura 1 minuto. Se solicitan en la mesa de oficiales y solo se conceden con el balón muerto y el reloj detenido, o tras una canasta recibida en los momentos en que el reglamento lo permite. En los últimos 2 minutos del cuarto periodo y de los tiempos extra, el reloj se detiene tras cada canasta y el tiempo muerto solo puede concederse al equipo que la recibió.",
+      "Un detalle que gana partidos: tras un tiempo muerto en esos últimos 2 minutos, si el saque correspondía al campo defensivo, el coach puede elegir efectuarlo en el campo ofensivo desde la línea de saque. Sacar atrás para consumir reloj o sacar adelante para buscar el tiro es una decisión de marcador y reloj, no una costumbre.",
+      "Las sustituciones también exigen balón muerto y reloj detenido; en los últimos 2 minutos tras una canasta, solo puede sustituir el equipo que la recibió. Lo que el coach sí puede hacer en cualquier momento: pedir a la mesa que verifique el marcador o el reloj ante una duda razonable, y planificar la falta estratégica —la falta para detener el reloj se ordena antes de que se necesite, eligiendo quién la comete (un jugador con faltas disponibles) y sobre quién (el peor tirador de tiros libres del rival)."
+    ],
+    points:["Tiempos: 2 en la 1.ª mitad, 3 en la 2.ª (máx. 2 en los últimos 2:00 del 4.º), 1 por tiempo extra; 1 minuto cada uno.","Se conceden con balón muerto; en los últimos 2:00 tras canasta, solo al equipo que la recibió.","Tras el tiempo muerto final, el coach puede elegir sacar en el campo ofensivo.","La falta estratégica se planifica: quién la comete y sobre quién, antes de necesitarla."],
+    iq:[] }
+  ],
+  exam:[
+    { q:"Tu equipo conserva el balón tras un rebote ofensivo en el que el balón tocó el aro. El reloj de tiro se pone a…", opts:["24 segundos","14 segundos","No se reinicia","8 segundos"], ok:1, why:"Rebote ofensivo tras tocar el aro = reinicio a 14 segundos: tiempo para una jugada corta, no para todo el sistema." },
+    { q:"La penalización (bonus) de un equipo comienza con…", opts:["La cuarta falta de equipo en el cuarto","La quinta falta de equipo en el cuarto","La tercera falta personal de un jugador","La primera falta técnica del partido"], ok:1, why:"Desde la quinta falta de equipo en un cuarto, toda falta personal sin acción de tiro se castiga con 2 tiros libres." },
+    { q:"Una falta técnica se castiga con…", opts:["2 tiros libres y el balón para el mismo equipo","1 tiro libre y saque desde el centro para el equipo rival","Solo un saque de banda","Expulsión automática del jugador"], ok:1, why:"La técnica vale 1 tiro libre y saque desde la prolongación de la línea central para el equipo contrario." },
+    { q:"En los últimos 2 minutos del cuarto periodo, tras una canasta, ¿a qué equipo puede concederse un tiempo muerto?", opts:["Al equipo que anotó","A cualquiera de los dos","Solo al equipo que recibió la canasta","A ninguno, está prohibido"], ok:2, why:"En ese tramo el reloj se detiene tras la canasta y la oportunidad de tiempo muerto es solo para el equipo que la recibió." },
+    { q:"Según el reglamento FIBA, una vez el balón toca el aro…", opts:["Nadie puede tocarlo hasta que salga del cilindro","Puede tocarse aunque esté sobre el cilindro","Solo puede tocarlo la defensa","Tocarlo es siempre violación"], ok:1, why:"A diferencia de otras reglas, en FIBA el balón que ya tocó el aro puede tocarse aunque esté sobre el cilindro." }
+  ] }
+];
+
+var acCourseId = null;
+var acLessonId = null;
+var acMode = "home"; /* home | course | lesson | quiz | result */
+var acQuiz = null;
+var AC_ICONS = {
+  back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>',
+  go:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+  check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>',
+  x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+  play:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10.5 9.5v5l4.5-2.5z" fill="currentColor" stroke="none"/></svg>',
+  ext:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4 11 13M19 13.5V19a1.5 1.5 0 0 1-1.5 1.5h-12A1.5 1.5 0 0 1 4 19V7a1.5 1.5 0 0 1 1.5-1.5H11"/></svg>',
+  quiz:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9.5a3 3 0 1 1 4.6 2.7c-.9.4-1.6 1-1.6 2.1"/><circle cx="12" cy="18" r=".6" fill="currentColor"/><rect x="4" y="3" width="16" height="18" rx="2"/></svg>',
+  trash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V5a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 5v2M6.5 7l1 12a1.5 1.5 0 0 0 1.5 1.4h6A1.5 1.5 0 0 0 16.5 19l1-12"/></svg>'
+};
+function acCourse(id){ return ACADEMY_COURSES.find(function(c){ return c.id === id; }) || null; }
+function acLessonOf(c, lid){ return c ? (c.lessons.find(function(l){ return l.id === lid; }) || null) : null; }
+function acIsDone(lid){ return !!(state.academy && state.academy.done && state.academy.done[lid]); }
+function acCourseDone(c){ return c.lessons.filter(function(l){ return acIsDone(l.id); }).length; }
+function acCoursePct(c){ return c.lessons.length ? Math.round((acCourseDone(c) / c.lessons.length) * 100) : 0; }
+function acOverall(){
+  var total = 0, done = 0;
+  ACADEMY_COURSES.forEach(function(c){ total += c.lessons.length; done += acCourseDone(c); });
+  return { total:total, done:done, pct: total ? Math.round((done / total) * 100) : 0 };
+}
+function acVideoUrl(l){ return "https://www.youtube.com/results?search_query=" + encodeURIComponent(l.video); }
+
+function renderAcademy(){
+  var root = document.getElementById("acRoot");
+  if(!root) return;
+  if(acMode === "quiz" && acQuiz){ acRenderQuiz(root); return; }
+  if(acMode === "result" && acQuiz){ acRenderResult(root); return; }
+  var c = acCourseId ? acCourse(acCourseId) : null;
+  if(c && acMode === "lesson"){
+    var l = acLessonOf(c, acLessonId);
+    if(l){ acRenderLesson(root, c, l); return; }
+  }
+  if(c && acMode === "course"){ acRenderCourse(root, c); return; }
+  acRenderHome(root);
+}
+
+function acRenderHome(root){
+  var ao = acOverall();
+  var html = '<div class="ac-overall"><span class="ac-pct">' + ao.pct + '%</span>'
+    + '<div class="ac-otxt"><p>Tu progreso en la Academy: <strong>' + ao.done + ' de ' + ao.total + ' lecciones</strong> completadas en ' + ACADEMY_COURSES.length + ' cursos. El Basketball IQ Center es la enciclopedia; esto es el salón de clases: lecciones en orden, video y prueba al final de cada curso.</p>'
+    + '<div class="ac-bar"><div style="width:' + ao.pct + '%"></div></div></div></div>';
+  html += '<div class="ac-grid">';
+  ACADEMY_COURSES.forEach(function(c){
+    var pct = acCoursePct(c), done = acCourseDone(c);
+    var best = state.academy.best[c.id];
+    html += '<button class="ac-course" type="button" data-ac="course" data-id="' + c.id + '">'
+      + '<span class="chip" style="--c:' + c.color + '"><span class="dot"></span>' + esc(c.lvl) + '</span>'
+      + '<span class="ac-ctitle">' + esc(c.title) + '</span>'
+      + '<p class="ac-cdesc">' + esc(c.desc) + '</p>'
+      + '<span class="ac-cmeta">' + c.lessons.length + (c.lessons.length === 1 ? ' lección' : ' lecciones') + ' · Prueba de ' + c.exam.length + ' preguntas'
+      + (best ? ' · Mejor prueba: ' + best.pct + '%' : '') + '</span>'
+      + '<div class="ac-bar"><div style="width:' + pct + '%"></div></div>'
+      + '<span class="ac-cmeta">' + done + ' de ' + c.lessons.length + ' lecciones · ' + pct + '%</span>'
+      + '<span class="ac-cgo">' + (done === 0 ? 'Empezar el curso' : (pct >= 100 ? 'Repasar el curso' : 'Continuar el curso')) + ' ' + AC_ICONS.go + '</span></button>';
+  });
+  html += '</div>';
+
+  /* --- Mis clínicas --- */
+  html += '<h3 class="ac-sectitle">Mis clínicas</h3>'
+    + '<p class="ac-secsub">Tu lista personal de clínicas y cursos externos: añade los que tomes o quieras tomar, con su enlace, y consúltalos cuando los necesites.</p>'
+    + '<div class="card"><div class="ac-clinic-form">'
+    + '<div><label for="acClTitle">Título de la clínica o curso</label><input id="acClTitle" maxlength="120" placeholder="Ej. Clínica de arbitraje FIBA — nivel 1" /></div>'
+    + '<div><label for="acClUrl">Enlace (opcional)</label><input id="acClUrl" maxlength="300" inputmode="url" placeholder="https://…" /></div>'
+    + '<div class="ac-wide"><label for="acClDesc">Descripción (opcional)</label><textarea id="acClDesc" rows="2" maxlength="400" placeholder="Quién la ofrece, fechas, costo, notas…"></textarea></div>'
+    + '</div>'
+    + '<button class="btn acc" type="button" data-ac="clinic-add">Añadir a Mis clínicas</button></div>';
+  if(state.academy.clinics.length){
+    html += '<div class="ac-clinics" style="margin-top:.9rem;">';
+    state.academy.clinics.forEach(function(cl){
+      html += '<div class="ac-clinic"><div class="ac-cl-t"><div class="ac-cl-name">' + esc(cl.title) + '</div>'
+        + (cl.desc ? '<p class="ac-cl-desc">' + esc(cl.desc) + '</p>' : '')
+        + (cl.url ? '<a href="' + esc(cl.url) + '" target="_blank" rel="noopener noreferrer">' + AC_ICONS.ext + ' Abrir enlace</a>' : '')
+        + '</div><button class="ibtn" type="button" data-ac="clinic-del" data-id="' + cl.id + '" aria-label="Eliminar esta clínica de mi lista">' + AC_ICONS.trash + '</button></div>';
+    });
+    html += '</div>';
+  } else {
+    html += '<div class="empty" style="margin-top:.9rem;">Todavía no tienes clínicas propias. Añade la primera con el formulario de arriba.</div>';
+  }
+  root.innerHTML = html;
+}
+
+function acRenderCourse(root, c){
+  var pct = acCoursePct(c), done = acCourseDone(c);
+  var best = state.academy.best[c.id];
+  var html = '<button class="btn ghost iq-back" type="button" data-ac="home">' + AC_ICONS.back + ' Volver a la Academy</button>'
+    + '<div class="iq-ficha-head"><h3>' + esc(c.title) + '</h3>'
+    + '<span class="chip" style="--c:' + c.color + '"><span class="dot"></span>' + esc(c.lvl) + '</span></div>'
+    + '<p class="ac-secsub">' + esc(c.desc) + '</p>'
+    + '<div class="ac-overall"><span class="ac-pct">' + pct + '%</span><div class="ac-otxt"><p><strong>' + done + ' de ' + c.lessons.length + ' lecciones</strong> completadas en este curso.</p>'
+    + '<div class="ac-bar"><div style="width:' + pct + '%"></div></div></div></div>'
+    + '<div class="ac-lessons">';
+  c.lessons.forEach(function(l, i){
+    var d = acIsDone(l.id);
+    html += '<button class="ac-lrow' + (d ? ' done' : '') + '" type="button" data-ac="lesson" data-id="' + l.id + '">'
+      + '<span class="ac-lnum">' + (d ? AC_ICONS.check.replace('viewBox', 'width="17" height="17" viewBox') : (i + 1)) + '</span>'
+      + '<span class="ac-lt">' + esc(l.title) + '</span>'
+      + '<span class="ac-lst">' + (d ? 'Completada' : 'Sin completar') + ' · ~' + l.mins + ' min</span></button>';
+  });
+  html += '</div>'
+    + '<div class="card ac-examcard"><span class="dash-ic" style="color:#a78bfa;background:rgba(167,139,250,.13)">' + AC_ICONS.quiz + '</span>'
+    + '<div class="ac-examt"><strong>Prueba de conocimiento del curso</strong>'
+    + '<p>' + c.exam.length + ' preguntas de selección múltiple generadas desde el contenido de estas lecciones.'
+    + (best ? ' Tu mejor resultado: <strong>' + best.pct + '%</strong> (' + best.ok + ' de ' + best.total + (best.fecha ? ', ' + esc(best.fecha) : '') + ').' : ' Todavía no la has tomado.')
+    + (pct < 100 ? ' Puedes tomarla cuando quieras; rinde mejor después de completar las lecciones.' : '') + '</p></div>'
+    + '<button class="btn acc" type="button" data-ac="start-quiz">' + AC_ICONS.quiz + ' ' + (best ? 'Repetir la prueba' : 'Hacer la prueba') + '</button></div>';
+  root.innerHTML = html;
+}
+
+function acRenderLesson(root, c, l){
+  var idx = c.lessons.indexOf(l);
+  var done = acIsDone(l.id);
+  var prev = idx > 0 ? c.lessons[idx - 1] : null;
+  var next = idx < c.lessons.length - 1 ? c.lessons[idx + 1] : null;
+  var html = '<button class="btn ghost iq-back" type="button" data-ac="course" data-id="' + c.id + '">' + AC_ICONS.back + ' Volver al curso</button>'
+    + '<div class="iq-ficha-head"><h3>' + esc(l.title) + '</h3>'
+    + '<span class="chip" style="--c:' + c.color + '"><span class="dot"></span>' + esc(c.title) + ' · Lección ' + (idx + 1) + ' de ' + c.lessons.length + '</span></div>'
+    + '<div class="card"><div class="ac-lbody">'
+    + l.body.map(function(p){ return '<p>' + esc(p) + '</p>'; }).join("")
+    + '</div></div>'
+    + '<div class="card iq-sec" style="margin-top:1rem;"><h3>' + AC_ICONS.check + ' Puntos clave</h3><ul class="iq-list good">'
+    + l.points.map(function(p){ return '<li>' + AC_ICONS.check + '<span>' + esc(p) + '</span></li>'; }).join("") + '</ul></div>'
+    + '<div class="ac-actions">'
+    + '<a class="btn" href="' + acVideoUrl(l) + '" target="_blank" rel="noopener noreferrer">' + AC_ICONS.play + ' Video educativo del tema</a>'
+    + (done
+        ? '<span class="chip"><span class="dot" style="background:var(--good)"></span>Lección completada</span><button class="btn ghost" type="button" data-ac="toggle-done" data-id="' + l.id + '">Desmarcar</button>'
+        : '<button class="btn acc" type="button" data-ac="toggle-done" data-id="' + l.id + '">' + AC_ICONS.check + ' Marcar como completada</button>')
+    + '</div>';
+  if(l.iq && l.iq.length){
+    html += '<div class="card" style="margin-top:1rem;"><div class="ac-related"><span class="ac-rel-lbl">Conceptos relacionados en el Basketball IQ Center:</span>'
+      + l.iq.map(function(id){ var cc = (typeof iqFind === "function") ? iqFind(id) : null; return cc ? '<button class="chip ac-rel" type="button" data-ac="iq" data-id="' + cc.id + '"><span class="dot" style="background:' + iqCat(cc.cat).c + '"></span>' + esc(cc.name) + '</button>' : ''; }).join("")
+      + '</div></div>';
+  }
+  html += '<div class="ac-actions">'
+    + (prev ? '<button class="btn" type="button" data-ac="lesson" data-id="' + prev.id + '">' + AC_ICONS.back + ' Lección anterior</button>' : '')
+    + '<span class="sp"></span>'
+    + (next ? '<button class="btn" type="button" data-ac="lesson" data-id="' + next.id + '">Siguiente lección ' + AC_ICONS.go + '</button>'
+            : '<button class="btn" type="button" data-ac="course" data-id="' + c.id + '">Terminar: volver al curso y hacer la prueba</button>')
+    + '</div>';
+  root.innerHTML = html;
+}
+
+/* ---------- Prueba de conocimiento por curso ---------- */
+function acBuildQuiz(c){
+  var qs = iqShuffle(c.exam).map(function(q){
+    var opts = iqShuffle(q.opts.map(function(t, i){ return { txt:t, ok:i === q.ok }; }));
+    return { q:q.q, why:q.why, opts:opts, picked:-1 };
+  });
+  return { courseId:c.id, qs:qs, idx:0, ok:0 };
+}
+function acStartQuiz(){
+  var c = acCourse(acCourseId);
+  if(!c) return;
+  acQuiz = acBuildQuiz(c);
+  acMode = "quiz";
+  renderAcademy();
+  window.scrollTo({ top:0 });
+}
+function acRenderQuiz(root){
+  var z = acQuiz, q = z.qs[z.idx];
+  var c = acCourse(z.courseId);
+  var pct = Math.round((z.idx / z.qs.length) * 100);
+  var letters = ["A", "B", "C", "D"];
+  var html = '<button class="btn ghost iq-back" type="button" data-ac="course" data-id="' + c.id + '">' + AC_ICONS.back + ' Salir de la prueba</button>'
+    + '<div class="card"><div class="chip">Prueba · ' + esc(c.title) + ' · Pregunta ' + (z.idx + 1) + ' de ' + z.qs.length + '</div>'
+    + '<div class="iq-quizbar"><div style="width:' + pct + '%"></div></div>'
+    + '<p class="iq-q">' + esc(q.q) + '</p><div class="iq-opts">';
+  q.opts.forEach(function(o, i){
+    var cls = "";
+    if(q.picked >= 0){ if(o.ok) cls = " correct"; else if(i === q.picked) cls = " wrong"; }
+    html += '<button class="iq-opt' + cls + '" type="button" data-ac="answer" data-i="' + i + '"' + (q.picked >= 0 ? ' disabled' : '') + '>'
+      + '<span class="iq-letter">' + letters[i] + '</span><span>' + esc(o.txt) + '</span></button>';
+  });
+  html += '</div>';
+  if(q.picked >= 0){
+    var good = q.opts[q.picked].ok;
+    html += '<div class="iq-feedback ' + (good ? "ok" : "no") + '"><div class="iq-fb-title">'
+      + (good ? AC_ICONS.check + ' Correcto' : AC_ICONS.x + ' No exactamente') + '</div>'
+      + '<p>' + esc(q.why) + '</p>'
+      + '<button class="btn acc" type="button" data-ac="next">' + (z.idx >= z.qs.length - 1 ? "Ver mi resultado" : "Siguiente pregunta") + '</button></div>';
+  }
+  html += '</div>';
+  root.innerHTML = html;
+}
+function acRenderResult(root){
+  var z = acQuiz, c = acCourse(z.courseId);
+  var pct = Math.round((z.ok / z.qs.length) * 100);
+  var best = state.academy.best[c.id];
+  var isBest = best && best.pct === pct && best.ok === z.ok;
+  var msg = pct >= 90 ? "Dominio completo del curso: puedes pasar al siguiente con confianza."
+    : pct >= 70 ? "Muy buen nivel: repasa en las lecciones los puntos de las preguntas que fallaste."
+    : pct >= 50 ? "Buen comienzo: vuelve a las lecciones del curso y repite la prueba."
+    : "A repasar: completa las lecciones del curso con calma y vuelve a intentarlo.";
+  root.innerHTML = '<div class="card iq-result"><div class="chip">Prueba completada · ' + esc(c.title) + '</div>'
+    + '<div class="iq-score">' + pct + '%</div>'
+    + '<p class="iq-scorelbl">' + z.ok + ' de ' + z.qs.length + ' respuestas correctas</p>'
+    + (isBest ? '<p class="iq-newbest">Es tu mejor resultado guardado en este curso.</p>' : (best ? '<p class="iq-scorelbl">Tu mejor resultado en este curso: ' + best.pct + '%.</p>' : ''))
+    + '<p>' + esc(msg) + '</p>'
+    + '<div class="iq-resultbtns"><button class="btn acc" type="button" data-ac="start-quiz">Repetir la prueba</button>'
+    + '<button class="btn" type="button" data-ac="course" data-id="' + c.id + '">Volver al curso</button>'
+    + '<button class="btn" type="button" data-ac="home">Ir a la Academy</button></div></div>';
+}
+document.getElementById("acRoot").addEventListener("click", function(e){
+  var b = e.target.closest("[data-ac]");
+  if(!b) return;
+  var act = b.getAttribute("data-ac");
+  if(act === "home"){ acCourseId = null; acLessonId = null; acMode = "home"; acQuiz = null; renderAcademy(); window.scrollTo({ top:0 }); return; }
+  if(act === "course"){ acCourseId = b.getAttribute("data-id"); acLessonId = null; acMode = "course"; acQuiz = null; renderAcademy(); window.scrollTo({ top:0 }); return; }
+  if(act === "lesson"){ acLessonId = b.getAttribute("data-id"); acMode = "lesson"; renderAcademy(); window.scrollTo({ top:0 }); return; }
+  if(act === "toggle-done"){
+    var lid = b.getAttribute("data-id");
+    if(state.academy.done[lid]) delete state.academy.done[lid]; else state.academy.done[lid] = true;
+    save();
+    renderAcademy();
+    return;
+  }
+  if(act === "iq"){
+    var cc = (typeof iqFind === "function") ? iqFind(b.getAttribute("data-id")) : null;
+    if(!cc) return;
+    iqOpenId = cc.id; iqMode = "home"; iqQuiz = null;
+    showView("iq", "iq");
+    return;
+  }
+  if(act === "start-quiz"){ acStartQuiz(); return; }
+  if(act === "answer"){
+    if(!acQuiz) return;
+    var q = acQuiz.qs[acQuiz.idx];
+    if(q.picked >= 0) return;
+    q.picked = +b.getAttribute("data-i");
+    if(q.opts[q.picked].ok) acQuiz.ok++;
+    renderAcademy();
+    return;
+  }
+  if(act === "next"){
+    if(!acQuiz) return;
+    if(acQuiz.idx >= acQuiz.qs.length - 1){
+      var pct = Math.round((acQuiz.ok / acQuiz.qs.length) * 100);
+      var prevBest = state.academy.best[acQuiz.courseId];
+      if(!prevBest || pct > prevBest.pct){
+        var d = new Date();
+        state.academy.best[acQuiz.courseId] = { pct:pct, ok:acQuiz.ok, total:acQuiz.qs.length,
+          fecha:d.getDate() + "/" + (d.getMonth() + 1) + "/" + d.getFullYear() };
+        save();
+      }
+      acMode = "result";
+    } else {
+      acQuiz.idx++;
+    }
+    renderAcademy();
+    window.scrollTo({ top:0 });
+    return;
+  }
+  if(act === "clinic-add"){
+    var t = document.getElementById("acClTitle");
+    var u = document.getElementById("acClUrl");
+    var ds = document.getElementById("acClDesc");
+    var title = t ? t.value.trim() : "";
+    if(!title){ toast("Escribe el título de la clínica o curso"); if(t) t.focus(); return; }
+    var url = u ? u.value.trim() : "";
+    if(url && !/^https?:\/\//i.test(url)) url = "https://" + url;
+    state.academy.clinics.push({ id:uid("cl"), title:title, desc:ds ? ds.value.trim() : "", url:url });
+    save();
+    renderAcademy();
+    toast("Clínica añadida a tu lista");
+    return;
+  }
+  if(act === "clinic-del"){
+    var id = b.getAttribute("data-id");
+    state.academy.clinics = state.academy.clinics.filter(function(cl){ return cl.id !== id; });
+    save();
+    renderAcademy();
+    toast("Clínica eliminada de tu lista");
     return;
   }
 });
