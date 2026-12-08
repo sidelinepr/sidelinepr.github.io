@@ -1062,6 +1062,18 @@
       .film-assignrow{ display:flex; gap:.4rem; flex-wrap:wrap; align-items:center; }
       .film-group{ margin-bottom:1.4rem; }
       .film-group > h3{ font-size:1.3rem; font-weight:700; margin-bottom:.5rem; display:flex; align-items:center; gap:.6rem; flex-wrap:wrap; }
+      /* Film Room perfeccionado: secuencias, acciones y enlaces */
+      .film-seqbar{ display:flex; gap:.45rem; flex-wrap:wrap; margin-bottom:.9rem; align-items:center; }
+      .film-seqbar .fs-lbl{ font-size:.78rem; font-weight:700; letter-spacing:.07em; text-transform:uppercase; color:var(--faint); margin-right:.15rem; }
+      .film-grouphead{ display:flex; gap:.7rem; align-items:center; flex-wrap:wrap; background:var(--panel); border:1px solid var(--line); border-radius:var(--r-lg); padding:.8rem 1rem; margin-bottom:.6rem; }
+      .film-grouphead .fg-main{ flex:1; min-width:200px; }
+      .film-grouphead .fg-name{ font-family:"Barlow Condensed",sans-serif; font-size:1.45rem; font-weight:700; line-height:1.05; text-transform:uppercase; letter-spacing:.03em; }
+      .film-grouphead .fg-meta{ color:var(--muted); font-size:.9rem; margin-top:.15rem; }
+      button.chip.film-scoutchip{ cursor:pointer; font:inherit; }
+      button.chip.film-scoutchip:hover{ border-color:var(--acc); color:var(--acc2); }
+      .film-scoutlink{ display:flex; gap:.6rem; align-items:center; flex-wrap:wrap; margin-top:.8rem; border:1px solid var(--line); border-radius:var(--r-md); padding:.65rem .8rem; background:var(--panel2); }
+      .film-scoutlink .fsl-txt{ flex:1 1 220px; color:var(--muted); font-size:.92rem; }
+      .film-scoutlink .fsl-txt b{ color:var(--txt); }
       .asg-pick{ display:flex; gap:.45rem; flex-wrap:wrap; }
       button.chip.asg-toggle{ cursor:pointer; font:inherit; }
       button.chip.asg-toggle[aria-pressed="true"]{ background:var(--acc-grad); border-color:var(--acc-deep); color:var(--ink); }
@@ -1786,7 +1798,7 @@
       <section class="view" id="view-film">
         <div class="viewhead">
           <h2>Film Room</h2>
-          <p>Análisis de video de tus partidos: guarda los enlaces, anota cada posesión por minuto con su clasificación, marca los errores a corregir, arma tus clips ofensivos y defensivos y asigna videos y notas a tu roster para que cada quien los estudie.</p>
+          <p>Análisis de video de tus partidos: guarda los enlaces, anota cada posesión por minuto con su clasificación y su acción táctica, marca los errores a corregir y organiza las secuencias por jugadora, por partido o por rival. Cada video se enlaza con el Scouting Report de su rival y las secuencias asignadas aparecen en el expediente de Desarrollo individual de cada jugadora.</p>
         </div>
         <div id="filmRoot"></div>
       </section>
@@ -2327,11 +2339,29 @@ var FILM_TYPES = {
   tr:{ label:"Transición",         c:"#34d399" },
   es:{ label:"Situación especial", c:"#f472b6" }
 };
+/* Clasificación táctica fina (perfeccionamiento): además del tipo de
+   posesión, cada anotación puede llevar UNA acción táctica para filtrar
+   las secuencias por acción en todo el Film Room. Aditivo: las anotaciones
+   ya guardadas quedan sin acción ("") y no pierden nada. */
+var FILM_ACTIONS = {
+  pnr:    { label:"Pick and roll",          c:"#f59e0b" },
+  salida: { label:"Salida de pantalla",     c:"#a78bfa" },
+  posteo: { label:"Posteo",                 c:"#fb923c" },
+  trans:  { label:"Transición",             c:"#34d399" },
+  presion:{ label:"Rompimiento de presión", c:"#f472b6" },
+  saque:  { label:"Saque",                  c:"#7dd3fc" },
+  cierre: { label:"Cierre defensivo",       c:"#38bdf8" },
+  rebote: { label:"Rebote",                 c:"#2ee6a8" },
+  otra:   { label:"Otra acción",            c:"#9db4bd" }
+};
 if(!Array.isArray(state.films)) state.films = [];
 function normFilmNote(n){
   if(!(n.secs >= 0)) n.secs = 0;
   if(typeof n.text !== "string") n.text = "";
   if(!FILM_TYPES[n.type]) n.type = "of";
+  /* Acción táctica fina y enlace propio a un informe de scouting (aditivo). */
+  if(!FILM_ACTIONS[n.action]) n.action = "";
+  if(typeof n.scoutId !== "string") n.scoutId = "";
   if(typeof n.error !== "boolean") n.error = false;
   if(!Array.isArray(n.assigned)) n.assigned = [];
   if(typeof n.fixId !== "string") n.fixId = "";
@@ -2343,6 +2373,8 @@ function normFilm(v){
   if(typeof v.rival !== "string") v.rival = "";
   if(typeof v.fecha !== "string") v.fecha = "";
   if(typeof v.url !== "string") v.url = "";
+  /* Enlace del video a un informe de scouting (aditivo). */
+  if(typeof v.scoutId !== "string") v.scoutId = "";
   if(!Array.isArray(v.assigned)) v.assigned = [];
   if(!Array.isArray(v.notes)) v.notes = [];
   v.notes.forEach(normFilmNote);
@@ -2423,6 +2455,90 @@ function filmAllErrors(){
   return out.sort(function(a, b){
     return String(a.video.title).localeCompare(String(b.video.title)) || (a.note.secs - b.note.secs);
   });
+}
+/* ===== Perfeccionamiento del Film Room: acciones tácticas, secuencias
+   por jugadora / partido / rival, y enlaces con Scouting Report y con
+   Player Development. Todo se deriva de state.films y state.scouting:
+   no se duplica ningún dato. ===== */
+function filmActionChip(a){
+  var ac = FILM_ACTIONS[a];
+  if(!ac) return "";
+  return '<span class="chip"><span class="dot" style="background:' + ac.c + '"></span>' + ac.label + '</span>';
+}
+function filmActionOptions(sel){
+  return '<option value="">Sin acción específica</option>' + Object.keys(FILM_ACTIONS).map(function(k){
+    return '<option value="' + k + '"' + (k === sel ? " selected" : "") + '>' + FILM_ACTIONS[k].label + '</option>';
+  }).join("");
+}
+function filmScoutOptions(selId, emptyLabel){
+  var h = '<option value="">' + esc(emptyLabel || "Sin enlace") + '</option>';
+  return h + state.scouting.map(function(r){
+    return '<option value="' + r.id + '"' + (r.id === selId ? " selected" : "") + '>' + esc(r.rival || "Rival sin nombre") + (r.fecha ? " · " + esc(fmtDate(r.fecha)) : "") + '</option>';
+  }).join("");
+}
+/* Informe efectivo de un video: el enlace explícito manda; si no hay,
+   se detecta por el nombre del rival (misma regla que usa el Game Plan). */
+function filmVideoScout(v){
+  if(v && v.scoutId){ var r = findScout(v.scoutId); if(r) return r; }
+  return (v && v.rival) ? findScoutForRival(v.rival) : null;
+}
+/* Informe efectivo de una anotación: su enlace propio, luego el del video. */
+function filmNoteScout(v, n){
+  if(n && n.scoutId){ var r = findScout(n.scoutId); if(r) return r; }
+  return filmVideoScout(v);
+}
+function filmRivalLabel(v){
+  if(v.rival && v.rival.trim()) return v.rival.trim();
+  var rep = filmVideoScout(v);
+  return rep ? (rep.rival || "Sin rival definido") : "Sin rival definido";
+}
+function filmAllNotes(){
+  var out = [];
+  state.films.forEach(function(v){
+    v.notes.forEach(function(n){ out.push({ v:v, n:n }); });
+  });
+  return out.sort(function(a, b){
+    return String(b.v.fecha || "").localeCompare(String(a.v.fecha || ""))
+      || String(a.v.title).localeCompare(String(b.v.title)) || (a.n.secs - b.n.secs);
+  });
+}
+/* Secuencias donde aparece una jugadora: las anotaciones que le fueron
+   asignadas, entre TODOS los videos. Es la misma fuente que alimenta su
+   expediente de Player Development. */
+function filmNotesForPlayer(pid){
+  return filmAllNotes().filter(function(x){ return x.n.assigned.indexOf(pid) >= 0; });
+}
+function filmVideosForPlayer(pid){
+  return state.films.filter(function(v){ return v.assigned.indexOf(pid) >= 0; });
+}
+/* Clips de un informe de scouting: anotaciones cuyo enlace efectivo
+   (propio, del video o por rival) apunta a ese informe. */
+function filmNotesForScout(repId){
+  if(!repId) return [];
+  return filmAllNotes().filter(function(x){
+    var rep = filmNoteScout(x.v, x.n);
+    return !!rep && rep.id === repId;
+  });
+}
+function filmVideosForScout(repId){
+  if(!repId) return [];
+  return state.films.filter(function(v){
+    var rep = filmVideoScout(v);
+    return !!rep && rep.id === repId;
+  });
+}
+/* Abre el Film Room en un video y, si se pide, en el segundo exacto. */
+function filmOpenAt(vid, secs){
+  var v = findFilm(vid); if(!v) return;
+  filmOpenId = v.id; filmMode = "detail"; filmTab = "notes"; filmFilter = "all"; filmActionFilter = "all";
+  filmSeekSecs = (secs != null && +secs > 0) ? +secs : null;
+  showView("film", "film");
+  if(filmSeekSecs != null){
+    setTimeout(function(){
+      var pl = document.getElementById("filmPlayer");
+      if(pl) pl.scrollIntoView({ block:"center" });
+    }, 80);
+  }
 }
 /* Tryout & Combine: eventos de evaluación de talento con participantes,
    diez métricas, pesos configurables por evento y clasificación final.
@@ -7965,7 +8081,8 @@ function openDevPlayer(pid){ devPlayerId = pid; showView("desarrollo", "desarrol
 function devSummaryHTML(team, p){
   var rec = devRec(team.id, p.id, false);
   var TL = teamLang(team);
-  if(!rec.tech.length && !rec.phys.length && !rec.goals.length && !rec.plan.length){
+  var sumFilmN = filmNotesForPlayer(p.id).length, sumFilmV = filmVideosForPlayer(p.id).length;
+  if(!rec.tech.length && !rec.phys.length && !rec.goals.length && !rec.plan.length && !sumFilmN && !sumFilmV){
     return '<p class="pm-none">Todavía no hay evaluaciones, metas ni plan de desarrollo registrados para ' + TL.art + " " + TL.singular + '.</p>'
       + '<div class="dlg-btns" style="justify-content:flex-start;margin-top:.5rem;"><button class="btn" type="button" id="pmDev">Abrir en Desarrollo individual</button></div>';
   }
@@ -7977,6 +8094,7 @@ function devSummaryHTML(team, p){
   if(lastPhys) bits.push(rec.phys.length + (rec.phys.length === 1 ? " medición física" : " mediciones físicas") + " · última: " + (DEV_ORIGEN[lastPhys.origen] || "Evaluación") + (lastPhys.date ? " (" + esc(fmtDate(lastPhys.date)) + ")" : ""));
   if(rec.goals.length) bits.push("Metas: " + done + " de " + rec.goals.length + " logradas");
   if(rec.plan.length) bits.push("Plan personalizado: " + rec.plan.length + (rec.plan.length === 1 ? " ejercicio" : " ejercicios"));
+  if(sumFilmN || sumFilmV) bits.push("Film Room: " + sumFilmN + (sumFilmN === 1 ? " secuencia asignada" : " secuencias asignadas") + (sumFilmV ? " · " + sumFilmV + (sumFilmV === 1 ? " video completo" : " videos completos") : ""));
   return '<p class="pm-none" style="color:var(--muted);">' + bits.join(" · ") + '</p>'
     + '<div class="dlg-btns" style="justify-content:flex-start;margin-top:.5rem;"><button class="btn" type="button" id="pmDev">Abrir en Desarrollo individual</button></div>';
 }
@@ -7999,11 +8117,13 @@ function renderDev(){
   }
   var rec = devRec(team.id, p.id, false);
   var doneGoals = rec.goals.filter(function(g){ return g.status === "lograda"; }).length;
+  var filmCnt = filmNotesForPlayer(p.id).length + filmVideosForPlayer(p.id).length;
   var tabs = [
     { k:"tech", n:"Evaluaciones técnicas" + (rec.tech.length ? " (" + rec.tech.length + ")" : "") },
     { k:"phys", n:"Evaluaciones físicas" + (rec.phys.length ? " (" + rec.phys.length + ")" : "") },
     { k:"goals", n:"Metas" + (rec.goals.length ? " (" + doneGoals + "/" + rec.goals.length + ")" : "") },
     { k:"plan", n:"Plan personalizado" + (rec.plan.length ? " (" + rec.plan.length + ")" : "") },
+    { k:"video", n:"Video — Film Room" + (filmCnt ? " (" + filmCnt + ")" : "") },
     { k:"progress", n:"Progreso" }
   ];
   var head = '<div class="card" style="margin-bottom:1rem;"><div class="dev-head">'
@@ -8026,6 +8146,7 @@ function renderDev(){
   else if(devTab === "phys") body = devPhysHTML(team, p, rec);
   else if(devTab === "goals") body = devGoalsHTML(team, p, rec);
   else if(devTab === "plan") body = devPlanHTML(team, p, rec);
+  else if(devTab === "video") body = devVideoHTML(team, p, rec);
   else body = devProgressHTML(team, p, rec);
   root.innerHTML = head + body;
 }
@@ -8386,8 +8507,66 @@ function devPlanHTML(team, p, rec){
   } else {
     h += '<div class="empty">No hay ejercicios disponibles todavía: guarda ejercicios en Mi biblioteca o arma bloques en el Planificador, y aparecerán aquí para el plan.</div>';
   }
+  /* Su video del Film Room, junto al plan: las secuencias asignadas. */
+  var planNotes = filmNotesForPlayer(p.id);
+  var planVids = filmVideosForPlayer(p.id);
+  if(planNotes.length || planVids.length){
+    h += '<div style="margin-top:1.1rem;"><h3 style="font-size:1.35rem;">Su video en el Film Room</h3>'
+      + '<p style="color:var(--muted);">Las secuencias que le asignaste en el Film Room, junto a este plan: ' + planNotes.length + (planNotes.length === 1 ? " secuencia" : " secuencias") + (planVids.length ? " y " + planVids.length + (planVids.length === 1 ? " video completo" : " videos completos") : "") + '. El detalle completo está en su pestaña «Video — Film Room».</p>'
+      + planNotes.slice(0, 4).map(devVidNoteHTML).join("")
+      + (planNotes.length > 4 ? '<p style="color:var(--muted);">Y ' + (planNotes.length - 4) + ' secuencias más en su pestaña de video.</p>' : '')
+      + '<button class="btn" type="button" data-devtab="video">Ver todo su video</button></div>';
+  }
   h += '</div>';
   return h;
+}
+
+/* ---------- Video en el expediente (integración con el Film Room) ----------
+   Las anotaciones asignadas a esta persona en el Film Room aparecen aquí,
+   junto a su plan personalizado. No se copia nada: se lee en vivo de
+   state.films, así cualquier cambio en el Film Room se refleja al momento. */
+function devVidNoteHTML(x){
+  var v = x.v, n = x.n;
+  var fix = filmFixDrill(n);
+  var rep = filmNoteScout(v, n);
+  return '<div class="film-note' + (n.error ? " is-error" : "") + '"><div class="fn-top">'
+    + '<button class="fn-time" type="button" data-devact="filmseek" data-vid="' + v.id + '" data-nid="' + n.id + '" aria-label="Ver el clip en el minuto ' + fmtTC(n.secs) + '">' + fmtTC(n.secs) + '</button>'
+    + filmTypeChip(n.type) + filmActionChip(n.action)
+    + (n.error ? '<span class="chip ferr">Error a corregir</span>' : '')
+    + '<span class="chip">' + esc(v.title || "Video sin título") + (v.rival ? " · vs " + esc(v.rival) : "") + '</span></div>'
+    + (n.text ? '<p class="fn-text">' + esc(n.text) + '</p>' : '')
+    + (fix ? '<div class="fn-sub">Corrección enlazada: ' + esc(fix.name) + '</div>' : '')
+    + (rep ? '<div class="fn-sub">También está en el informe de scouting de ' + esc(rep.rival || "este rival") + '.</div>' : '')
+    + '<div class="fn-actions"><button class="btn sm acc" type="button" data-devact="filmseek" data-vid="' + v.id + '" data-nid="' + n.id + '">Ver en el Film Room</button>'
+    + '<a class="btn sm" href="' + esc(filmWatchUrl(v, n.secs)) + '" target="_blank" rel="noopener noreferrer">Abrir en el video</a></div></div>';
+}
+function devVideoHTML(team, p, rec){
+  var notes = filmNotesForPlayer(p.id);
+  var vids = filmVideosForPlayer(p.id);
+  var doneG = rec.goals.filter(function(g){ return g.status === "lograda"; }).length;
+  var h = '<div class="gp-sec" style="margin-top:.4rem;"><h3>Video — Film Room</h3>'
+    + '<p>Las secuencias del Film Room asignadas a ' + esc(p.name) + ', en su expediente y junto a su plan personalizado: lo que tiene que ver y estudiar, con el minuto exacto de cada momento. Toca una marca de tiempo para abrir el video en ese instante.</p>'
+    + '<div class="film-scoutlink" style="margin:0 0 1rem;"><span class="fsl-txt">Su plan personalizado: <b>' + rec.plan.length + (rec.plan.length === 1 ? " ejercicio" : " ejercicios") + '</b> · Metas: <b>' + doneG + ' de ' + rec.goals.length + ' logradas</b>. El video y el plan se trabajan juntos: cada error marcado aquí puede llevar su ejercicio de corrección.</span>'
+    + '<button class="btn sm" type="button" data-devtab="plan">Ver su plan personalizado</button></div>';
+  if(vids.length){
+    h += '<h3 style="font-size:1.25rem;margin-bottom:.5rem;">Videos completos asignados (' + vids.length + ')</h3>'
+      + vids.map(function(v){
+          return '<div class="film-note"><div class="fn-top"><span class="chip">Video completo</span><b>' + esc(v.title || "Video sin título") + '</b>'
+            + (v.rival ? '<span class="chip">vs ' + esc(v.rival) + '</span>' : '')
+            + (v.fecha ? '<span class="chip">' + esc(fmtDate(v.fecha)) + '</span>' : '')
+            + '<span style="flex:1"></span><button class="btn sm acc" type="button" data-devact="filmopen" data-vid="' + v.id + '">Abrir en el Film Room</button></div>'
+            + '<div class="fn-sub">' + v.notes.length + (v.notes.length === 1 ? " anotación" : " anotaciones") + ' en este video</div></div>';
+        }).join("");
+  }
+  if(notes.length){
+    h += '<h3 style="font-size:1.25rem;margin:.9rem 0 .5rem;">Secuencias asignadas (' + notes.length + ')</h3>'
+      + notes.map(devVidNoteHTML).join("");
+  }
+  if(!vids.length && !notes.length){
+    h += '<div class="empty">Todavía no hay video asignado a ' + esc(p.name) + ' en el Film Room. Abre un video, asigna el video completo o asigna anotaciones puntuales, y aparecerán aquí automáticamente.'
+      + '<div style="margin-top:.7rem;"><button class="btn acc" type="button" data-devact="gofilm">Ir al Film Room</button></div></div>';
+  }
+  return h + '</div>';
 }
 
 /* ---------- Comparación del progreso ---------- */
@@ -8544,6 +8723,17 @@ function buildDevSheet(team, p, rec){
       + '<tr><td><b>Promedio general</b></td><td><b>' + fmtScore(techAvg(f)) + '/' + fs2 + '</b></td><td><b>' + fmtScore(techAvg(l)) + '/' + ls2 + '</b></td><td><b>' + (function(){ var d = Math.round((techAvgPct(l) - techAvgPct(f)) * 100); return d > 0 ? "+" + d + "%" : (d < 0 ? "−" + Math.abs(d) + "%" : "0%"); })() + '</b></td></tr>'
       + '</tbody></table>';
   }
+  var vidNotesD = filmNotesForPlayer(p.id);
+  var vidFullD = filmVideosForPlayer(p.id);
+  var videoHTML = (vidFullD.length ? '<p><b>Videos completos asignados:</b> ' + vidFullD.map(function(v){ return esc(v.title || "Video sin título") + (v.rival ? " (vs " + esc(v.rival) + ")" : ""); }).join(" · ") + '</p>' : '')
+    + (vidNotesD.length
+      ? '<table><thead><tr><th>Minuto</th><th>Video</th><th>Posesión</th><th>Acción táctica</th><th>Anotación</th></tr></thead><tbody>'
+        + vidNotesD.map(function(x){
+            return '<tr><td style="white-space:nowrap;"><b>' + fmtTC(x.n.secs) + '</b></td><td>' + esc(x.v.title || "Video sin título") + '</td>'
+              + '<td>' + esc((FILM_TYPES[x.n.type] || {}).label || "") + '</td><td>' + esc((FILM_ACTIONS[x.n.action] || {}).label || "—") + '</td>'
+              + '<td>' + esc(x.n.text || "—") + (x.n.error ? ' <b>(Error a corregir)</b>' : '') + '</td></tr>';
+          }).join("") + '</tbody></table>'
+      : '<p class="none">Sin secuencias de video asignadas en el Film Room.</p>');
   return '<div class="psheet"><div class="ps-head"><span class="ps-brand">Side<em>line</em></span><span class="ps-sub">Player Development · Desarrollo individual</span></div>'
     + '<h2>Informe individual — ' + esc(p.name) + '</h2>'
     + '<div class="ps-meta">' + (p.num !== "" && p.num != null ? "#" + esc(p.num) + " · " : "") + esc(team.name) + (team.cat ? " · " + esc(team.cat) : "") + " · Rama " + TL.label
@@ -8556,6 +8746,7 @@ function buildDevSheet(team, p, rec){
     + '<div class="ps-sec"><h3>Evaluaciones físicas · Combine · Tryouts</h3>' + physHTML + '</div>'
     + '<div class="ps-sec"><h3>Metas individuales</h3>' + goalsHTML + '</div>'
     + '<div class="ps-sec"><h3>Plan personalizado de entrenamiento</h3>' + planHTML + '</div>'
+    + '<div class="ps-sec"><h3>Video — Film Room</h3>' + videoHTML + '</div>'
     + '<div class="ps-sec"><h3>Comparación del progreso (técnico)</h3>' + progHTML + '</div>'
     + '<div class="ps-foot">Sideline — Player Development. Informe individual interno del cuerpo técnico.</div></div>';
 }
@@ -8566,7 +8757,7 @@ function exportDevPDF(){
   var psHTML = buildDevSheet(team, p, rec);
   document.getElementById("printSheet").innerHTML = psHTML;
   showDialog({ title:"Informe individual (PDF)",
-    bodyHTML:'<p class="dlgtext">Esta es la hoja de <b>' + esc(p.name) + '</b>, lista para guardar como PDF: sus datos, evaluaciones técnicas y físicas, el radar y el historial de su progreso, metas, plan personalizado y la comparación primera vs última, con el encabezado de Sideline.</p>'
+    bodyHTML:'<p class="dlgtext">Esta es la hoja de <b>' + esc(p.name) + '</b>, lista para guardar como PDF: sus datos, evaluaciones técnicas y físicas, el radar y el historial de su progreso, metas, plan personalizado, sus secuencias de video del Film Room y la comparación primera vs última, con el encabezado de Sideline.</p>'
       + '<p class="dlgtext">Para guardarla: abre esta página en tu navegador y usa <b>Imprimir → Guardar como PDF</b>; la página imprime únicamente esta hoja.</p>'
       + '<div class="psheet ps-preview" id="psDevPreview"></div>',
     buttons:[ { label:"Listo", cls:"acc" } ],
@@ -8589,6 +8780,14 @@ document.getElementById("devRoot").addEventListener("click", function(e){
   var rec = devRec(team.id, p.id, true);
   var act = b.getAttribute("data-devact"), id = b.getAttribute("data-id");
   if(act === "report"){ exportDevPDF(); return; }
+  if(act === "gofilm"){ filmMode = "list"; filmOpenId = null; showView("film", "film"); return; }
+  if(act === "filmopen"){ filmOpenAt(b.getAttribute("data-vid"), 0); return; }
+  if(act === "filmseek"){
+    var fv = findFilm(b.getAttribute("data-vid")); if(!fv) return;
+    var fn3 = findFilmNote(fv, b.getAttribute("data-nid"));
+    filmOpenAt(fv.id, fn3 ? fn3.secs : 0);
+    return;
+  }
   if(act === "criteria"){ devCriteriaDialog(); return; }
   if(act === "radar"){
     if(devRadarOpen[id]) delete devRadarOpen[id]; else devRadarOpen[id] = true;
@@ -8996,6 +9195,35 @@ function renderScoutDetail(root, rep){
   var gpCov = scoutGPCoveredNames();
   var gpSynced = rep.players.filter(function(p){ return gpCov[scoutNormName(p.name)]; }).length;
 
+  /* --- Clips del Film Room enlazados a este informe (integración) --- */
+  var fVids = filmVideosForScout(rep.id);
+  var fClips = filmNotesForScout(rep.id);
+  var clipsHTML = "";
+  if(fVids.length){
+    clipsHTML += fVids.map(function(v){
+      return '<div class="film-note"><div class="fn-top"><span class="chip">Video enlazado</span><b>' + esc(v.title || "Video sin título") + '</b>'
+        + (v.fecha ? '<span class="chip">' + esc(fmtDate(v.fecha)) + '</span>' : '')
+        + '<span style="flex:1"></span><button class="btn sm acc" type="button" data-sact="filmopen" data-vid="' + v.id + '">Abrir en el Film Room</button></div>'
+        + '<div class="fn-sub">' + v.notes.length + (v.notes.length === 1 ? " anotación" : " anotaciones") + ' en este video</div></div>';
+    }).join("");
+  }
+  if(fClips.length){
+    clipsHTML += fClips.map(function(x){
+      var n = x.n, v = x.v;
+      var cnames = filmAssignNames(n.assigned);
+      return '<div class="film-note' + (n.error ? " is-error" : "") + '"><div class="fn-top">'
+        + '<button class="fn-time" type="button" data-sact="filmseek" data-vid="' + v.id + '" data-nid="' + n.id + '" aria-label="Ver el clip en el minuto ' + fmtTC(n.secs) + '">' + fmtTC(n.secs) + '</button>'
+        + filmTypeChip(n.type) + filmActionChip(n.action)
+        + (n.error ? '<span class="chip ferr">Error a corregir</span>' : '')
+        + '<span class="chip">' + esc(v.title || "Video sin título") + '</span></div>'
+        + (n.text ? '<p class="fn-text">' + esc(n.text) + '</p>' : '')
+        + (cnames.length ? '<div class="fn-sub">Asignada a: ' + esc(cnames.join(", ")) + '</div>' : '')
+        + '<div class="fn-actions"><button class="btn sm acc" type="button" data-sact="filmseek" data-vid="' + v.id + '" data-nid="' + n.id + '">Ver en el Film Room</button>'
+        + '<a class="btn sm" href="' + esc(filmWatchUrl(v, n.secs)) + '" target="_blank" rel="noopener noreferrer">Abrir en el video</a></div></div>';
+    }).join("");
+  }
+  if(!clipsHTML) clipsHTML = '<div class="empty">Este rival todavía no tiene clips enlazados. En el Film Room, enlaza un video a este informe (o ponle este rival al video) y anota sus secuencias: aparecerán aquí con su minuto exacto.</div>';
+
   root.innerHTML =
       '<button class="btn" type="button" data-sact="back"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg> Volver a los informes</button>'
     + '<div class="card" style="margin-top:.8rem;"><div class="scout-head">'
@@ -9038,6 +9266,10 @@ function renderScoutDetail(root, rep){
     + '<button class="btn acc" type="submit">' + IC.plus + ' Añadir jugada</button>'
     + '<div style="grid-column:1/-1;"><label for="scPlayDesc">Descripción (opcional)</label><input id="scPlayDesc" maxlength="200" placeholder="Ej. La corren tras tiempo muerto; el 4 abre a la esquina" /></div>'
     + '</form></div>'
+
+    + '<div class="scout-sec"><h3>Clips de video — Film Room</h3><p>Las secuencias del Film Room enlazadas a este rival: los videos completos y cada anotación con su tipo de posesión y su acción táctica. Toca una marca de tiempo para abrir el video en el instante exacto, aquí dentro o en su página.</p>'
+    + clipsHTML
+    + '<div style="margin-top:.6rem;"><button class="btn" type="button" data-sact="gofilm">Ir al Film Room</button></div></div>'
 
     + '<div class="scout-sec"><h3>Estrategias para neutralizar al rival</h3><p>Nuestro plan de equipo: ajustes defensivos y ofensivos y las claves del partido. Los planes individuales viven en cada perfil y los duelos en Matchups completos; al enviar al Game Plan, este plan encabeza las consignas en los ajustes defensivos.</p>'
     + '<div class="card">' + scoutFieldHTML("Plan contra este rival", "plan", rep.plan, "Ej. Negar el lado fuerte de su armador, cambiar en las pantallas del 4, atacar su drop en el pick and roll…")
@@ -9187,6 +9419,15 @@ function buildScoutSheet(rep){
           + '<svg preserveAspectRatio="xMidYMid meet" data-sdiag="' + p.id + '"></svg></div>';
       }).join("") + '</div>'
     : "";
+  var filmClipsS = filmNotesForScout(rep.id);
+  var clipsSheetHTML = '<div class="ps-sec"><h3>Clips de video — Film Room</h3>'
+    + (filmClipsS.length ? '<table><thead><tr><th>Minuto</th><th>Video</th><th>Posesión</th><th>Acción táctica</th><th>Anotación</th></tr></thead><tbody>'
+      + filmClipsS.map(function(x){
+          return '<tr><td style="white-space:nowrap;"><b>' + fmtTC(x.n.secs) + '</b></td><td>' + esc(x.v.title || "Video sin título") + '</td>'
+            + '<td>' + esc((FILM_TYPES[x.n.type] || {}).label || "") + '</td><td>' + esc((FILM_ACTIONS[x.n.action] || {}).label || "—") + '</td>'
+            + '<td>' + esc(x.n.text || "—") + (x.n.error ? ' <b>(Error a corregir)</b>' : '') + '</td></tr>';
+        }).join("") + '</tbody></table>'
+      : '<p class="none">Sin clips enlazados en el Film Room.</p>') + '</div>';
   var psHTML =
       '<div class="psheet"><div class="ps-head"><span class="ps-brand">Side<em>line</em></span><span class="ps-sub">Scouting Report · Análisis de rivales</span></div>'
     + '<h2>Informe de scouting — ' + esc(rep.rival || "Rival sin nombre") + '</h2>'
@@ -9204,6 +9445,7 @@ function buildScoutSheet(rep){
     + '</div>'
     + '<div class="ps-sec"><h3>Jugadas frecuentes del contrario</h3>' + playsList + '</div>'
     + diagHTML
+    + clipsSheetHTML
     + '<div class="ps-sec"><h3>Estrategias para neutralizar al rival</h3>' + psTxt(rep.plan) + '</div>'
     + '<div class="ps-foot">Sideline — Scouting Report. Informe interno del cuerpo técnico.</div></div>';
   return psHTML;
@@ -9217,7 +9459,7 @@ function exportScoutPDF(id){
     mountStaticBoard(svg, findPlay(svg.getAttribute("data-sdiag")));
   });
   showDialog({ title:"Exportar informe (PDF)",
-    bodyHTML:'<p class="dlgtext">Esta es la hoja del informe de <b>' + esc(rep.rival) + '</b>, lista para guardar como PDF: resumen de perfiles, el perfil completo de cada jugadora con sus tendencias y su plan defensivo individual, los matchups completos, las tendencias del equipo, las jugadas frecuentes con sus diagramas y las estrategias para neutralizar al rival.</p>'
+    bodyHTML:'<p class="dlgtext">Esta es la hoja del informe de <b>' + esc(rep.rival) + '</b>, lista para guardar como PDF: resumen de perfiles, el perfil completo de cada jugadora con sus tendencias y su plan defensivo individual, los matchups completos, las tendencias del equipo, las jugadas frecuentes con sus diagramas, los clips del Film Room enlazados a este rival y las estrategias para neutralizar al rival.</p>'
       + '<p class="dlgtext">Para guardarla: abre esta página en tu navegador y usa <b>Imprimir → Guardar como PDF</b>; la página imprime únicamente esta hoja, con la identidad de Sideline.</p>'
       + '<div class="psheet ps-preview" id="psScoutPreview"></div>',
     buttons:[ { label:"Listo", cls:"acc" } ],
@@ -9250,6 +9492,14 @@ document.getElementById("scoutRoot").addEventListener("click", function(e){
   }
   if(!rep) return;
   if(act === "export"){ exportScoutPDF(rep.id); return; }
+  if(act === "gofilm"){ filmMode = "list"; filmOpenId = null; showView("film", "film"); return; }
+  if(act === "filmopen"){ filmOpenAt(b.getAttribute("data-vid"), 0); return; }
+  if(act === "filmseek"){
+    var fv = findFilm(b.getAttribute("data-vid")); if(!fv) return;
+    var fn2 = findFilmNote(fv, b.getAttribute("data-nid"));
+    filmOpenAt(fv.id, fn2 ? fn2.secs : 0);
+    return;
+  }
   if(act === "syncgp"){
     var n = scoutSyncToGamePlan(rep);
     renderScouting();
@@ -11233,6 +11483,7 @@ document.getElementById("acRoot").addEventListener("input", function(e){
 
 /* ================= Film Room — Análisis de video ================= */
 var filmOpenId = null, filmMode = "list", filmTab = "notes", filmFilter = "all", filmNewError = false, filmSeekSecs = null;
+var filmActionFilter = "all", filmSeqPlayer = "";
 var FILM_BACK = '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>';
 function filmTabsHTML(){
   var errs = filmAllErrors().length;
@@ -11241,6 +11492,9 @@ function filmTabsHTML(){
   }
   return '<div class="film-tabs" role="group" aria-label="Vistas del Film Room">'
     + tab("list", "Videoteca")
+    + tab("player", "Secuencias por " + activeLang().singular)
+    + tab("match", "Por partido")
+    + tab("rival", "Por rival")
     + tab("errors", "Errores a corregir" + (errs ? " (" + errs + ")" : ""))
     + tab("assigned", "Asignados")
     + '</div>';
@@ -11255,10 +11509,13 @@ function filmAssignNames(ids){
 function filmNoteCardHTML(v, n, showVideo){
   var fix = filmFixDrill(n);
   var names = filmAssignNames(n.assigned);
+  var rep = filmNoteScout(v, n);
   var h = '<div class="film-note' + (n.error ? " is-error" : "") + '">'
     + '<div class="fn-top">'
     + '<button class="fn-time" type="button" data-fact="seek" data-vid="' + v.id + '" data-nid="' + n.id + '" aria-label="Ver el video en el minuto ' + fmtTC(n.secs) + '">' + fmtTC(n.secs) + '</button>'
     + filmTypeChip(n.type)
+    + filmActionChip(n.action)
+    + (rep ? '<button class="chip film-scoutchip" type="button" data-fact="openscout" data-sid="' + rep.id + '" title="Abrir el informe de scouting de ' + esc(rep.rival || "este rival") + '">Scouting: ' + esc(rep.rival || "rival") + '</button>' : '')
     + (n.error ? '<span class="chip ferr">Error a corregir</span>' : '')
     + (showVideo ? '<span class="chip">' + esc(v.title || "Video sin título") + (v.rival ? " · vs " + esc(v.rival) : "") + '</span>' : '')
     + '<span style="flex:1"></span>'
@@ -11291,13 +11548,31 @@ function renderFilm(){
   }
   if(filmMode === "errors"){ renderFilmErrors(root); return; }
   if(filmMode === "assigned"){ renderFilmAssigned(root); return; }
+  if(filmMode === "player"){ renderFilmByPlayer(root); return; }
+  if(filmMode === "match"){ renderFilmByMatch(root); return; }
+  if(filmMode === "rival"){ renderFilmByRival(root); return; }
   renderFilmList(root);
+}
+/* Barra de filtro por acción táctica, compartida por el detalle del video
+   y por las vistas de secuencias. */
+function filmActionBarHTML(){
+  var opts = [["all", "Todas las acciones"]].concat(Object.keys(FILM_ACTIONS).map(function(k){
+    return [k, FILM_ACTIONS[k].label];
+  }));
+  return '<div class="film-seqbar" role="group" aria-label="Filtrar por acción táctica"><span class="fs-lbl">Acción táctica</span>'
+    + opts.map(function(o){
+        return '<button class="fchip" type="button" data-fact="afilter" data-f="' + o[0] + '" aria-pressed="' + (filmActionFilter === o[0]) + '">' + o[1] + '</button>';
+      }).join("") + '</div>';
+}
+function filmActionMatch(n){
+  return filmActionFilter === "all" || n.action === filmActionFilter;
 }
 function renderFilmList(root){
   var cards = state.films.map(function(v){
     var prov = filmProvider(v.url);
     var errs = filmErrorCount(v);
     var names = filmAssignNames(v.assigned);
+    var repL = filmVideoScout(v);
     return '<div class="film-card"><div class="fc-main"><div class="fc-name">' + esc(v.title || "Video sin título") + '</div>'
       + '<div class="fc-meta">'
       + (v.rival ? "vs " + esc(v.rival) + " · " : "")
@@ -11305,6 +11580,7 @@ function renderFilmList(root){
       + v.notes.length + (v.notes.length === 1 ? " anotación" : " anotaciones")
       + (errs ? " · " + errs + (errs === 1 ? " error a corregir" : " errores a corregir") : "")
       + " · " + (prov.kind === "youtube" ? "YouTube" : prov.kind === "vimeo" ? "Vimeo" : "Enlace externo")
+      + (repL ? "<br>Enlazado al Scouting Report de " + esc(repL.rival || "este rival") + " — sus clips aparecen dentro del informe." : "")
       + (names.length ? "<br>Asignado a: " + esc(names.join(", ")) : "")
       + '</div></div>'
       + '<button class="btn acc" type="button" data-fact="open" data-id="' + v.id + '">Abrir video</button>'
@@ -11337,6 +11613,13 @@ function renderFilmDetail(root, v){
     + '<div><label for="filmFecha">Fecha</label><input id="filmFecha" data-ffield="fecha" type="date" value="' + esc(v.fecha) + '" /></div>'
     + '</div>'
     + '<div><label for="filmUrl">Enlace del video</label><input id="filmUrl" data-ffield="url" type="url" maxlength="500" value="' + esc(v.url) + '" /></div>'
+    + '<div style="margin-top:.7rem;"><label for="filmScoutSel">Informe de scouting enlazado (el rival de este video)</label><select id="filmScoutSel">' + filmScoutOptions(v.scoutId, "Sin enlace — se detecta por el nombre del rival") + '</select></div>'
+    + (function(){
+        var repV = filmVideoScout(v);
+        if(!repV) return '<div class="film-scoutlink"><span class="fsl-txt">Este video no está enlazado a ningún informe. Si el rival coincide con un informe de scouting, el enlace se detecta solo; también puedes elegirlo arriba y los clips de este video aparecerán dentro de ese informe.</span></div>';
+        return '<div class="film-scoutlink"><span class="fsl-txt">Enlazado al informe de <b>' + esc(repV.rival || "este rival") + '</b>' + (v.scoutId ? " (elegido por ti)" : " (detectado por el nombre del rival)") + ': las anotaciones de este video aparecen como clips dentro del informe, con su minuto exacto.</span>'
+          + '<button class="btn sm acc" type="button" data-fact="openscout" data-sid="' + repV.id + '">Abrir informe</button></div>';
+      })()
     + '<div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.8rem;align-items:center;">'
     + '<button class="btn" type="button" data-fact="assignvideo">Asignar video</button>'
     + '<span style="color:var(--muted);font-size:.9rem;">' + (names.length ? "Asignado a: " + esc(names.join(", ")) : "Sin asignar: asígnalo a tu roster para que lo estudien.") + '</span>'
@@ -11381,6 +11664,10 @@ function renderFilmDetail(root, v){
     + '<div><label for="fnType">Clasificación de la posesión</label><select id="fnType">' + typeOpts + '</select></div>'
     + '<div><label for="fnText">Anotación</label><input id="fnText" required maxlength="400" placeholder="Ej. La ayuda llega tarde y cede la penetración" /></div>'
     + '<button class="btn acc" type="submit">' + IC.plus + ' Añadir anotación</button>'
+    + '<div class="fn-wide" style="display:flex;gap:.7rem;flex-wrap:wrap;">'
+    + '<div style="flex:1 1 210px;"><label for="fnAction">Acción táctica (opcional)</label><select id="fnAction">' + filmActionOptions("") + '</select></div>'
+    + '<div style="flex:1 1 210px;"><label for="fnScout">Enlazar a un scouting (opcional)</label><select id="fnScout">' + filmScoutOptions("", "El del video / por rival") + '</select></div>'
+    + '</div>'
     + '<div class="fn-wide film-assignrow"><span style="color:var(--muted);font-size:.9rem;">¿Es un error a corregir en práctica?</span>'
     + '<button class="fchip" type="button" data-fact="errtoggle" aria-pressed="' + filmNewError + '">Error a corregir</button></div>'
     + '</form>';
@@ -11389,9 +11676,11 @@ function renderFilmDetail(root, v){
   h += '<div class="libtabs" role="group" aria-label="Filtrar anotaciones por clasificación">'
     + filters.map(function(f){
         return '<button class="fchip" type="button" data-fact="filter" data-f="' + f[0] + '" aria-pressed="' + (filmFilter === f[0]) + '">' + f[1] + '</button>';
-      }).join("") + '</div>';
+      }).join("") + '</div>'
+    + filmActionBarHTML();
 
   var shown = sorted.filter(function(n){
+    if(!filmActionMatch(n)) return false;
     if(filmFilter === "all") return true;
     if(filmFilter === "err") return n.error;
     return n.type === filmFilter;
@@ -11442,6 +11731,119 @@ function renderFilmAssigned(root){
     });
     return '<div class="film-group"><h3>' + avatarHTML(p, "") + '<span>' + esc(numPrefix(p)) + esc(p.name) + '</span></h3>' + items + '</div>';
   }).join("");
+  root.innerHTML = h;
+}
+/* ---------- Secuencias por jugadora: todas sus anotaciones, entre todos
+   los videos. La misma lista alimenta su expediente de Player Development. */
+function renderFilmByPlayer(root){
+  var lang = activeLang();
+  var all = filmAllNotes();
+  var seen = {}, pids = [];
+  all.forEach(function(x){
+    x.n.assigned.forEach(function(pid){
+      if(!seen[pid] && filmPlayerName(pid)){ seen[pid] = true; pids.push(pid); }
+    });
+  });
+  pids.sort(function(a, b){ return filmPlayerName(a).localeCompare(filmPlayerName(b)); });
+  if(filmSeqPlayer && pids.indexOf(filmSeqPlayer) < 0) filmSeqPlayer = "";
+  var h = filmTabsHTML()
+    + '<div class="scout-sec" style="margin-top:0;"><h3>Secuencias por ' + lang.singular + '</h3><p>Cada secuencia en la que aparece, reunida entre todos los videos de la videoteca. Toca un nombre para ver solo las suyas, y filtra además por acción táctica. Estas mismas secuencias aparecen en su expediente de Desarrollo individual.</p></div>';
+  if(!pids.length){
+    root.innerHTML = h + '<div class="empty">Todavía no hay secuencias asignadas. Abre un video y usa el botón «Asignar» de una anotación para marcar en qué secuencias aparece cada ' + lang.singular + '.</div>';
+    return;
+  }
+  h += '<div class="film-seqbar" role="group" aria-label="Elegir ' + lang.singular + '"><span class="fs-lbl">' + lang.cap + '</span>'
+    + '<button class="fchip" type="button" data-fact="seqplayer" data-pid="" aria-pressed="' + (filmSeqPlayer === "") + '">Todas</button>'
+    + pids.map(function(pid){
+        var p = filmPlayerById(pid);
+        return '<button class="fchip" type="button" data-fact="seqplayer" data-pid="' + pid + '" aria-pressed="' + (filmSeqPlayer === pid) + '">' + esc(numPrefix(p)) + esc(p.name) + '</button>';
+      }).join("") + '</div>'
+    + filmActionBarHTML();
+  var items = all.filter(function(x){ return filmActionMatch(x.n); });
+  if(filmSeqPlayer){
+    var mine = items.filter(function(x){ return x.n.assigned.indexOf(filmSeqPlayer) >= 0; });
+    var pp = filmPlayerById(filmSeqPlayer);
+    h += '<div class="film-group"><h3>' + (pp ? avatarHTML(pp, "") : "") + '<span>' + esc(pp ? numPrefix(pp) + pp.name : filmPlayerName(filmSeqPlayer)) + '</span><span class="chip">' + mine.length + (mine.length === 1 ? " secuencia" : " secuencias") + '</span></h3>'
+      + (mine.length ? mine.map(function(x){ return filmNoteCardHTML(x.v, x.n, true); }).join("")
+        : '<div class="empty">No hay secuencias suyas con ese filtro de acción táctica.</div>')
+      + '</div>';
+  } else {
+    h += pids.map(function(pid){
+      var mine = items.filter(function(x){ return x.n.assigned.indexOf(pid) >= 0; });
+      if(!mine.length) return "";
+      var pp = filmPlayerById(pid);
+      return '<div class="film-group"><h3>' + (pp ? avatarHTML(pp, "") : "") + '<span>' + esc(pp ? numPrefix(pp) + pp.name : filmPlayerName(pid)) + '</span><span class="chip">' + mine.length + (mine.length === 1 ? " secuencia" : " secuencias") + '</span></h3>'
+        + mine.map(function(x){ return filmNoteCardHTML(x.v, x.n, true); }).join("") + '</div>';
+    }).join("");
+    if(!items.length) h += '<div class="empty">No hay secuencias con ese filtro de acción táctica.</div>';
+  }
+  root.innerHTML = h;
+}
+/* ---------- Secuencias por partido: cada video es un partido, con sus
+   anotaciones en orden de aparición. */
+function renderFilmByMatch(root){
+  var h = filmTabsHTML()
+    + '<div class="scout-sec" style="margin-top:0;"><h3>Secuencias por partido</h3><p>Tus videos agrupados como partidos — título, rival y fecha — con todas sus secuencias en orden. Filtra por acción táctica para preparar el próximo entrenamiento o el próximo informe.</p></div>'
+    + filmActionBarHTML();
+  if(!state.films.length){
+    root.innerHTML = h + '<div class="empty">Todavía no hay partidos en video. Añade el primero desde la pestaña Videoteca.</div>';
+    return;
+  }
+  var vids = state.films.slice().sort(function(a, b){
+    return String(b.fecha || "").localeCompare(String(a.fecha || "")) || String(a.title).localeCompare(String(b.title));
+  });
+  var any = false;
+  h += vids.map(function(v){
+    var notes = v.notes.slice().sort(function(a, b){ return a.secs - b.secs; }).filter(filmActionMatch);
+    if(!notes.length) return "";
+    any = true;
+    var rep = filmVideoScout(v);
+    return '<div class="film-group"><div class="film-grouphead"><div class="fg-main"><div class="fg-name">' + esc(v.title || "Video sin título") + '</div>'
+      + '<div class="fg-meta">' + (v.rival ? "vs " + esc(v.rival) + " · " : "") + (v.fecha ? esc(fmtDate(v.fecha)) + " · " : "") + notes.length + (notes.length === 1 ? " secuencia" : " secuencias") + '</div></div>'
+      + (rep ? '<button class="btn sm" type="button" data-fact="openscout" data-sid="' + rep.id + '">Informe de scouting</button>' : '')
+      + '<button class="btn sm acc" type="button" data-fact="open" data-id="' + v.id + '">Abrir video</button></div>'
+      + notes.map(function(n){ return filmNoteCardHTML(v, n, false); }).join("") + '</div>';
+  }).join("");
+  if(!any) h += '<div class="empty">Ningún partido tiene secuencias con ese filtro de acción táctica.</div>';
+  root.innerHTML = h;
+}
+/* ---------- Secuencias por rival: videos y clips agrupados contra cada
+   rival, con acceso directo a su informe de scouting. */
+function renderFilmByRival(root){
+  var h = filmTabsHTML()
+    + '<div class="scout-sec" style="margin-top:0;"><h3>Secuencias por rival</h3><p>Todo tu video contra cada rival en un solo grupo: sus partidos y las secuencias marcadas, listas para alimentar el Scouting Report de ese rival. Filtra por acción táctica para aislar, por ejemplo, todos sus pick and roll.</p></div>'
+    + filmActionBarHTML();
+  if(!state.films.length){
+    root.innerHTML = h + '<div class="empty">Todavía no hay videos. Añade el primero desde la pestaña Videoteca e indica su rival para verlo agrupado aquí.</div>';
+    return;
+  }
+  var groups = {}, order = [];
+  state.films.forEach(function(v){
+    var key = scoutNormName(filmRivalLabel(v)) || "sin-rival";
+    if(!groups[key]){ groups[key] = { label: filmRivalLabel(v), videos: [], items: [] }; order.push(key); }
+    groups[key].videos.push(v);
+    v.notes.forEach(function(n){ if(filmActionMatch(n)) groups[key].items.push({ v:v, n:n }); });
+  });
+  order.sort(function(a, b){ return groups[a].label.localeCompare(groups[b].label); });
+  var any = false;
+  h += order.map(function(key){
+    var g = groups[key];
+    if(!g.items.length && filmActionFilter !== "all") return "";
+    any = true;
+    var rep = (g.label !== "Sin rival definido") ? findScoutForRival(g.label) : null;
+    var vidsHTML = g.videos.map(function(v){
+      return '<div class="film-note"><div class="fn-top"><span class="chip">Video</span><b>' + esc(v.title || "Video sin título") + '</b>'
+        + (v.fecha ? '<span class="chip">' + esc(fmtDate(v.fecha)) + '</span>' : '')
+        + '<span style="flex:1"></span><button class="btn sm" type="button" data-fact="open" data-id="' + v.id + '">Abrir</button></div>'
+        + '<div class="fn-sub">' + v.notes.length + (v.notes.length === 1 ? " anotación" : " anotaciones") + ' en este video</div></div>';
+    }).join("");
+    var notesHTML = g.items.slice().sort(function(a, b){ return a.n.secs - b.n.secs; }).map(function(x){ return filmNoteCardHTML(x.v, x.n, true); }).join("");
+    return '<div class="film-group"><div class="film-grouphead"><div class="fg-main"><div class="fg-name">vs ' + esc(g.label) + '</div>'
+      + '<div class="fg-meta">' + g.videos.length + (g.videos.length === 1 ? " video" : " videos") + " · " + g.items.length + (g.items.length === 1 ? " secuencia" : " secuencias") + (filmActionFilter !== "all" ? " con la acción filtrada" : "") + '</div></div>'
+      + (rep ? '<button class="btn sm acc" type="button" data-fact="openscout" data-sid="' + rep.id + '">Informe de scouting</button>' : '')
+      + '</div>' + vidsHTML + notesHTML + '</div>';
+  }).join("");
+  if(!any) h += '<div class="empty">Ningún rival tiene secuencias con ese filtro de acción táctica.</div>';
   root.innerHTML = h;
 }
 function filmAssignDialog(owner){
@@ -11514,6 +11916,8 @@ function filmNoteDialog(v, n){
       + '<div class="frow"><div><label for="neTime">Minuto del video</label><input id="neTime" value="' + fmtTC(n.secs) + '" inputmode="numeric" /></div>'
       + '<div><label for="neType">Clasificación de la posesión</label><select id="neType">' + typeOpts + '</select></div></div>'
       + '<div><label for="neText">Anotación</label><textarea id="neText" maxlength="400">' + esc(n.text) + '</textarea></div>'
+      + '<div class="frow"><div><label for="neAction">Acción táctica</label><select id="neAction">' + filmActionOptions(n.action || "") + '</select></div>'
+      + '<div><label for="neScout">Enlazar a un scouting</label><select id="neScout">' + filmScoutOptions(n.scoutId || "", "El del video / por rival") + '</select></div></div>'
       + '<div class="film-assignrow"><span style="color:var(--muted);font-size:.9rem;">¿Es un error a corregir en práctica?</span><button class="fchip" type="button" id="neErrToggle" aria-pressed="' + errOn + '">Error a corregir</button></div>'
       + '</div>',
     buttons:[
@@ -11524,6 +11928,10 @@ function filmNoteDialog(v, n){
           n.secs = secs;
           n.type = document.getElementById("neType").value;
           n.text = document.getElementById("neText").value.trim();
+          var neA = document.getElementById("neAction");
+          if(neA) n.action = FILM_ACTIONS[neA.value] ? neA.value : "";
+          var neS = document.getElementById("neScout");
+          if(neS) n.scoutId = neS.value || "";
           n.error = errOn;
           save(); renderFilm(); toast("Anotación guardada");
         } }
@@ -11541,7 +11949,7 @@ document.getElementById("filmRoot").addEventListener("click", function(e){
   var b = e.target.closest("[data-fact]"); if(!b) return;
   var act = b.getAttribute("data-fact");
   if(act === "tab"){ filmMode = b.getAttribute("data-mode"); filmOpenId = null; filmSeekSecs = null; renderFilm(); window.scrollTo({ top:0 }); return; }
-  if(act === "open"){ filmOpenId = b.getAttribute("data-id"); filmMode = "detail"; filmTab = "notes"; filmFilter = "all"; filmSeekSecs = null; renderFilm(); window.scrollTo({ top:0 }); return; }
+  if(act === "open"){ filmOpenId = b.getAttribute("data-id"); filmMode = "detail"; filmTab = "notes"; filmFilter = "all"; filmActionFilter = "all"; filmSeekSecs = null; renderFilm(); window.scrollTo({ top:0 }); return; }
   if(act === "back"){ filmOpenId = null; filmMode = "list"; filmSeekSecs = null; renderFilm(); window.scrollTo({ top:0 }); return; }
   if(act === "del"){
     var target = findFilm(b.getAttribute("data-id")); if(!target) return;
@@ -11554,6 +11962,9 @@ document.getElementById("filmRoot").addEventListener("click", function(e){
   }
   if(act === "tab2"){ filmTab = b.getAttribute("data-tab"); renderFilm(); return; }
   if(act === "filter"){ filmFilter = b.getAttribute("data-f"); renderFilm(); return; }
+  if(act === "afilter"){ filmActionFilter = b.getAttribute("data-f"); renderFilm(); return; }
+  if(act === "seqplayer"){ filmSeqPlayer = b.getAttribute("data-pid") || ""; renderFilm(); return; }
+  if(act === "openscout"){ openScouting(b.getAttribute("data-sid")); return; }
   if(act === "errtoggle"){ filmNewError = !filmNewError; b.setAttribute("aria-pressed", filmNewError ? "true" : "false"); return; }
   var v = b.getAttribute("data-vid") ? findFilm(b.getAttribute("data-vid")) : (filmOpenId ? findFilm(filmOpenId) : null);
   var n = (v && b.getAttribute("data-nid")) ? findFilmNote(v, b.getAttribute("data-nid")) : null;
@@ -11617,7 +12028,10 @@ document.getElementById("filmRoot").addEventListener("submit", function(e){
     if(secs === null){ toast("Escribe el minuto como 12:34"); return; }
     var text = document.getElementById("fnText").value.trim();
     if(!text){ toast("Escribe la anotación"); return; }
+    var fnA = document.getElementById("fnAction");
+    var fnS = document.getElementById("fnScout");
     v2.notes.push({ id:uid("fn"), secs:secs, text:text, type:document.getElementById("fnType").value,
+      action:(fnA && FILM_ACTIONS[fnA.value]) ? fnA.value : "", scoutId:fnS ? (fnS.value || "") : "",
       error:filmNewError, assigned:[], fixId:"", fixSrc:"lib" });
     filmNewError = false;
     save(); renderFilm();
@@ -11626,6 +12040,13 @@ document.getElementById("filmRoot").addEventListener("submit", function(e){
   }
 });
 document.getElementById("filmRoot").addEventListener("change", function(e){
+  if(e.target.id === "filmScoutSel"){
+    var vs = filmOpenId ? findFilm(filmOpenId) : null; if(!vs) return;
+    vs.scoutId = e.target.value || "";
+    save(); renderFilm();
+    toast(vs.scoutId ? "Video enlazado al informe de scouting" : "Enlace de scouting retirado del video");
+    return;
+  }
   var f = e.target.closest("[data-ffield]"); if(!f) return;
   var v = filmOpenId ? findFilm(filmOpenId) : null; if(!v) return;
   var k = f.getAttribute("data-ffield");
