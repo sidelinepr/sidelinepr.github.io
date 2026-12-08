@@ -535,6 +535,28 @@
       .cmpbar.first .ct i{ background:#69808a; }
       .cmpbar.last .ct i{ background:var(--acc-grad); }
       .cmpbar .cval{ font-weight:700; min-width:2.1rem; text-align:right; }
+      .scorepips.s10 i{ width:.42rem; height:.42rem; }
+      .scorepips.s10{ gap:.18rem; }
+      .devcharts{ display:grid; gap:1rem; margin-bottom:1rem; }
+      @media (min-width:820px){ .devcharts{ grid-template-columns:1fr 1fr; } }
+      .devchart-card h3{ font-size:1.3rem; margin-bottom:.2rem; }
+      .devchart-card .dc-sub{ color:var(--muted); margin:0 0 .5rem; }
+      .devchart-svg{ width:100%; height:auto; display:block; }
+      .dev-legend{ display:flex; gap:1rem; flex-wrap:wrap; margin-top:.45rem; font-size:.85rem; color:var(--muted); }
+      .dev-legend span{ display:inline-flex; align-items:center; gap:.4rem; }
+      .dev-legend i{ width:.7rem; height:.7rem; border-radius:50%; display:block; }
+      .dev-radarbox{ margin-top:.6rem; border-top:1px solid var(--line); padding-top:.6rem; }
+      .dev-radarbox .devchart-svg{ max-width:400px; margin:0 auto; }
+      .dev-rec{ border:1px solid var(--line); border-radius:var(--r-md); padding:.7rem .8rem; margin-bottom:.6rem; background:var(--panel2); }
+      .dev-rec .dr-crit{ font-weight:700; margin-bottom:.45rem; }
+      .dev-rec .dr-crit b{ color:var(--acc); }
+      .dev-rec .dr-row{ display:flex; gap:.7rem; align-items:flex-start; justify-content:space-between; padding:.45rem 0; border-top:1px solid var(--line); flex-wrap:wrap; }
+      .dev-rec .dr-row:first-of-type{ border-top:none; }
+      .dev-rec .dr-btns{ display:flex; gap:.45rem; flex-wrap:wrap; flex:none; }
+      .dvc-row{ display:flex; gap:.55rem; align-items:center; }
+      .dvc-row input[type="text"]{ flex:1 1 auto; min-width:0; }
+      .dvc-toggle{ flex:none; min-width:6.2rem; }
+      .dvc-toggle[aria-pressed="false"]{ opacity:.55; }
       .planitem{ display:grid; gap:.55rem; background:var(--panel); border:1px solid var(--line); border-radius:var(--r-md); padding:.75rem; margin-bottom:.6rem; align-items:end; }
       @media (min-width:820px){ .planitem{ grid-template-columns:1.3fr 1fr 1.4fr auto; } }
       .planitem .piname{ font-weight:700; font-size:1.02rem; }
@@ -7480,12 +7502,17 @@ document.getElementById("pgrRoot").addEventListener("change", function(e){
 
 /* ================= Player Development (Desarrollo individual) =================
    Todo se organiza POR PERSONA del roster del equipo activo: evaluaciones
-   técnicas (1–5 por criterio, con promedio), evaluaciones físicas (incluye
+   técnicas por criterio con promedio, evaluaciones físicas (incluye
    resultados de combine y tryouts), metas individuales, plan personalizado
    de entrenamiento armado desde la Drill Library / Mi biblioteca,
    comparación del progreso (primera vs última evaluación) e informe
-   individual en PDF. Migración aditiva: state.dev nace vacío por equipo y
-   persona, sin tocar ningún dato previo. */
+   individual en PDF. Perfeccionado: criterios personalizables con escala
+   1–5 o 1–10 (state.devCfg; cada evaluación guarda su foto de criterios y
+   escala), gráfica de radar por evaluación y primera vs última superpuestas,
+   historial de progreso en línea, recomendaciones automáticas de ejercicios
+   según los criterios más bajos, y el PDF incluye el radar y el historial.
+   Migración aditiva: state.dev nace vacío por equipo y persona, sin tocar
+   ningún dato previo. */
 if(!state.dev || typeof state.dev !== "object") state.dev = {};
 var DEV_CRITERIA = [
   { k:"manejo",    n:"Manejo de balón" },
@@ -7497,6 +7524,32 @@ var DEV_CRITERIA = [
   { k:"actitud",   n:"Actitud y compromiso" },
   { k:"condicion", n:"Condición física" }
 ];
+/* Criterios personalizables y escala de puntuación: state.devCfg guarda la
+   lista del coach (los ocho criterios base nacen activos; se pueden añadir,
+   renombrar y desactivar) y la escala vigente (1–5 o 1–10). Cada evaluación
+   guarda su propia foto de criterios y escala (ev.criteria / ev.scale), así
+   las evaluaciones ya registradas conservan los criterios con los que se
+   hicieron aunque la lista cambie después. Migración aditiva. */
+if(!state.devCfg || typeof state.devCfg !== "object") state.devCfg = {};
+function devCfg(){
+  var cfg = state.devCfg;
+  if(!Array.isArray(cfg.criteria) || !cfg.criteria.length){
+    cfg.criteria = DEV_CRITERIA.map(function(c){ return { k:c.k, n:c.n, active:true }; });
+  }
+  cfg.criteria.forEach(function(c){
+    if(!c || typeof c.k !== "string" || !c.k) c.k = uid("c");
+    if(typeof c.n !== "string" || !c.n.trim()) c.n = c.k;
+    c.active = c.active !== false;
+  });
+  if(!cfg.criteria.some(function(c){ return c.active; })) cfg.criteria[0].active = true;
+  cfg.scale = (cfg.scale === 10) ? 10 : 5;
+  return cfg;
+}
+function devActiveCriteria(){ return devCfg().criteria.filter(function(c){ return c.active; }); }
+function evalCriteria(ev){
+  return (ev && Array.isArray(ev.criteria) && ev.criteria.length) ? ev.criteria : DEV_CRITERIA;
+}
+function evalScale(ev){ return (ev && ev.scale === 10) ? 10 : 5; }
 var DEV_ORIGEN = { evaluacion:"Evaluación física", combine:"Combine", tryout:"Tryout" };
 function normDevRec(r){
   if(!r || typeof r !== "object") r = {};
@@ -7508,9 +7561,20 @@ function normDevRec(r){
     if(typeof ev.date !== "string") ev.date = "";
     if(typeof ev.note !== "string") ev.note = "";
     if(!ev.scores || typeof ev.scores !== "object") ev.scores = {};
-    DEV_CRITERIA.forEach(function(c){
+    /* Foto de criterios y escala con la que se hizo la evaluación. Las
+       guardadas antes de esta función reciben la foto base (8 criterios,
+       escala 1–5), que es exactamente con lo que se registraron. */
+    if(!Array.isArray(ev.criteria) || !ev.criteria.length){
+      ev.criteria = DEV_CRITERIA.map(function(c){ return { k:c.k, n:c.n }; });
+    }
+    ev.criteria = ev.criteria.filter(function(c){ return c && typeof c.k === "string" && !!c.k; })
+      .map(function(c){ return { k:c.k, n:(typeof c.n === "string" && c.n.trim()) ? c.n : c.k }; });
+    if(!ev.criteria.length) ev.criteria = DEV_CRITERIA.map(function(c){ return { k:c.k, n:c.n }; });
+    ev.scale = (ev.scale === 10) ? 10 : 5;
+    var mid = Math.ceil(ev.scale / 2);
+    ev.criteria.forEach(function(c){
       var v = Math.round(+ev.scores[c.k]);
-      ev.scores[c.k] = (v >= 1 && v <= 5) ? v : 3;
+      ev.scores[c.k] = (v >= 1 && v <= ev.scale) ? v : mid;
     });
   });
   r.phys.forEach(function(ev){
@@ -7551,10 +7615,11 @@ function devRec(teamId, pid, create){
   return state.dev[teamId][pid];
 }
 function techAvg(ev){
-  var s = 0;
-  DEV_CRITERIA.forEach(function(c){ s += +ev.scores[c.k] || 0; });
-  return Math.round(s / DEV_CRITERIA.length * 10) / 10;
+  var crits = evalCriteria(ev), s = 0, n = 0;
+  crits.forEach(function(c){ if(ev.scores[c.k] != null){ s += +ev.scores[c.k] || 0; n++; } });
+  return n ? Math.round(s / n * 10) / 10 : 0;
 }
+function techAvgPct(ev){ return techAvg(ev) / evalScale(ev); }
 function fmtScore(v){ return (Math.round(v * 10) / 10).toFixed(1); }
 function sortedByDate(list){
   return list.map(function(x, i){ return { x:x, i:i }; })
@@ -7563,11 +7628,97 @@ function sortedByDate(list){
       return d !== 0 ? d : a.i - b.i;
     }).map(function(w){ return w.x; });
 }
-function scorePips(v){
-  var h = '<span class="scorepips" aria-hidden="true">';
-  for(var i = 1; i <= 5; i++) h += '<i class="' + (i <= v ? "on" : "") + '"></i>';
+function scorePips(v, scale){
+  scale = (scale === 10) ? 10 : 5;
+  var h = '<span class="scorepips' + (scale === 10 ? " s10" : "") + '" aria-hidden="true">';
+  for(var i = 1; i <= scale; i++) h += '<i class="' + (i <= v ? "on" : "") + '"></i>';
   return h + '</span>';
 }
+/* ---------- Gráficas: radar e historial de progreso ----------
+   Radar: los criterios de la(s) evaluación(es) son los ejes y cada serie se
+   normaliza por su propia escala, así una evaluación 1–5 y una 1–10 se
+   pueden superponer. Historial: línea del promedio (en % de su escala) de
+   todas las evaluaciones técnicas en orden de fecha. SVG hecho a mano, sin
+   librerías; `light` cambia el color del texto para la hoja de impresión. */
+function radarAxes(evs){
+  var axes = [], seen = {};
+  evs.forEach(function(ev){
+    evalCriteria(ev).forEach(function(c){
+      if(!seen[c.k]){ seen[c.k] = true; axes.push(c); }
+    });
+  });
+  return axes;
+}
+function radarSVG(evs, opts){
+  opts = opts || {};
+  var W = 400, H = 300, cx = W / 2, cy = H / 2, R = 92;
+  var axes = radarAxes(evs);
+  if(axes.length < 3) return "";
+  var labelFill = opts.light ? "#444" : "#9fb3ba";
+  var gridStroke = opts.light ? "#ccc" : "#33505a";
+  var colors = ["#00b2bc", "#69808a", "#f59e0b"];
+  var pt = function(i, frac){
+    var a = (-90 + i * 360 / axes.length) * Math.PI / 180;
+    return [cx + R * frac * Math.cos(a), cy + R * frac * Math.sin(a)];
+  };
+  var h = '<svg class="devchart-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Gráfica de radar de la evaluación">';
+  [0.25, 0.5, 0.75, 1].forEach(function(f){
+    var pts = axes.map(function(c, i){ var p = pt(i, f); return p[0].toFixed(1) + "," + p[1].toFixed(1); }).join(" ");
+    h += '<polygon points="' + pts + '" fill="none" stroke="' + gridStroke + '" stroke-width="1"/>';
+  });
+  axes.forEach(function(c, i){
+    var p = pt(i, 1);
+    h += '<line x1="' + cx + '" y1="' + cy + '" x2="' + p[0].toFixed(1) + '" y2="' + p[1].toFixed(1) + '" stroke="' + gridStroke + '" stroke-width="1"/>';
+    var lp = pt(i, 1.22);
+    var anchor = Math.abs(lp[0] - cx) < 14 ? "middle" : (lp[0] > cx ? "start" : "end");
+    var name = c.n.length > 17 ? c.n.slice(0, 16) + "…" : c.n;
+    h += '<text x="' + lp[0].toFixed(1) + '" y="' + lp[1].toFixed(1) + '" text-anchor="' + anchor + '" dominant-baseline="middle" font-size="10.5" font-weight="600" fill="' + labelFill + '">' + esc(name) + '</text>';
+  });
+  evs.forEach(function(ev, si){
+    var col = colors[si % colors.length], sc = evalScale(ev);
+    var pts = axes.map(function(c, i){
+      var v = ev.scores[c.k];
+      var p = pt(i, v == null ? 0 : (v / sc));
+      return p[0].toFixed(1) + "," + p[1].toFixed(1);
+    }).join(" ");
+    h += '<polygon points="' + pts + '" fill="' + col + '" fill-opacity="' + (si === 0 ? "0.28" : "0.13") + '" stroke="' + col + '" stroke-width="2" stroke-linejoin="round"/>';
+    axes.forEach(function(c, i){
+      var v = ev.scores[c.k]; if(v == null) return;
+      var p = pt(i, v / sc);
+      h += '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="3" fill="' + col + '"/>';
+    });
+  });
+  return h + '</svg>';
+}
+function devHistorySVG(rec, opts){
+  opts = opts || {};
+  var tech = sortedByDate(rec.tech);
+  if(tech.length < 2) return "";
+  var W = 640, H = 230, padL = 40, padR = 16, padT = 22, padB = 40;
+  var iw = W - padL - padR, ih = H - padT - padB;
+  var labelFill = opts.light ? "#444" : "#9fb3ba";
+  var gridStroke = opts.light ? "#ddd" : "#33505a";
+  var lineCol = opts.light ? "#00a0a8" : "#00b2bc";
+  var X = function(i){ return tech.length === 1 ? padL + iw / 2 : padL + iw * i / (tech.length - 1); };
+  var Y = function(pct){ return padT + ih * (1 - pct); };
+  var h = '<svg class="devchart-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Historial del promedio de evaluación en el tiempo">';
+  [0, 0.25, 0.5, 0.75, 1].forEach(function(f){
+    var y = Y(f);
+    h += '<line x1="' + padL + '" y1="' + y + '" x2="' + (W - padR) + '" y2="' + y + '" stroke="' + gridStroke + '" stroke-width="1"/>'
+      + '<text x="' + (padL - 6) + '" y="' + (y + 3) + '" text-anchor="end" font-size="10" fill="' + labelFill + '">' + Math.round(f * 100) + '%</text>';
+  });
+  var pts = tech.map(function(ev, i){ return X(i).toFixed(1) + "," + Y(techAvgPct(ev)).toFixed(1); }).join(" ");
+  h += '<polyline points="' + pts + '" fill="none" stroke="' + lineCol + '" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>';
+  tech.forEach(function(ev, i){
+    var x = X(i), y = Y(techAvgPct(ev));
+    var anchor = i === 0 ? "start" : (i === tech.length - 1 ? "end" : "middle");
+    h += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="4" fill="' + lineCol + '"/>'
+      + '<text x="' + x.toFixed(1) + '" y="' + (y - 9) + '" text-anchor="' + anchor + '" font-size="11" font-weight="700" fill="' + labelFill + '">' + fmtScore(techAvg(ev)) + '/' + evalScale(ev) + '</text>'
+      + '<text x="' + x.toFixed(1) + '" y="' + (H - 14) + '" text-anchor="' + anchor + '" font-size="10" fill="' + labelFill + '">' + esc(ev.date ? fmtDate(ev.date) : "Sin fecha") + '</text>';
+  });
+  return h + '</svg>';
+}
+var devRadarOpen = {};
 var devPlayerId = null;
 var devTab = "tech";
 function devTeam(){ return (typeof activeTeam === "function") ? activeTeam() : null; }
@@ -7591,7 +7742,7 @@ function devSummaryHTML(team, p){
   var lastPhys = rec.phys.length ? sortedByDate(rec.phys)[rec.phys.length - 1] : null;
   var done = rec.goals.filter(function(g){ return g.status === "lograda"; }).length;
   var bits = [];
-  if(lastTech) bits.push(rec.tech.length + (rec.tech.length === 1 ? " evaluación técnica" : " evaluaciones técnicas") + " · última: promedio " + fmtScore(techAvg(lastTech)) + "/5" + (lastTech.date ? " (" + esc(fmtDate(lastTech.date)) + ")" : ""));
+  if(lastTech) bits.push(rec.tech.length + (rec.tech.length === 1 ? " evaluación técnica" : " evaluaciones técnicas") + " · última: promedio " + fmtScore(techAvg(lastTech)) + "/" + evalScale(lastTech) + (lastTech.date ? " (" + esc(fmtDate(lastTech.date)) + ")" : ""));
   if(lastPhys) bits.push(rec.phys.length + (rec.phys.length === 1 ? " medición física" : " mediciones físicas") + " · última: " + (DEV_ORIGEN[lastPhys.origen] || "Evaluación") + (lastPhys.date ? " (" + esc(fmtDate(lastPhys.date)) + ")" : ""));
   if(rec.goals.length) bits.push("Metas: " + done + " de " + rec.goals.length + " logradas");
   if(rec.plan.length) bits.push("Plan personalizado: " + rec.plan.length + (rec.plan.length === 1 ? " ejercicio" : " ejercicios"));
@@ -7651,55 +7802,193 @@ function renderDev(){
 /* ---------- Evaluaciones técnicas ---------- */
 function devTechHTML(team, p, rec){
   var TL = teamLang(team);
+  var cfg = devCfg();
   var list = sortedByDate(rec.tech).slice().reverse();
   var h = '<div class="gp-sec" style="margin-top:.4rem;"><h3>Evaluaciones técnicas</h3>'
-    + '<p>Cada evaluación puntúa de 1 a 5 los ocho criterios del formato de evaluación de Sideline. El promedio se calcula solo.</p>';
+    + '<p>Cada evaluación puntúa de 1 a ' + cfg.scale + ' los criterios activos de tu formato (' + devActiveCriteria().length + ' en uso). El promedio se calcula solo, y cada evaluación conserva los criterios y la escala con los que se hizo.</p>'
+    + '<div style="margin-bottom:.8rem;"><button class="btn" type="button" data-devact="criteria">' + IC.edit + ' Personalizar criterios y escala</button></div>';
   if(!list.length){
     h += '<div class="empty">Todavía no hay evaluaciones técnicas de ' + esc(p.name) + '. Registra la primera para empezar a medir su progreso.</div>';
   } else {
     h += list.map(function(ev){
+      var sc = evalScale(ev), crits = evalCriteria(ev);
+      var radarOpen = !!devRadarOpen[ev.id];
       return '<div class="scard"><div class="scard-top">'
         + '<span class="sc-pname">' + (ev.date ? esc(fmtDate(ev.date)) : "Sin fecha") + '</span>'
-        + '<span class="dev-avg">' + fmtScore(techAvg(ev)) + '<small>Promedio / 5</small></span>'
+        + '<span class="dev-avg">' + fmtScore(techAvg(ev)) + '<small>Promedio / ' + sc + '</small></span>'
+        + '<button class="btn sm" type="button" data-devact="radar" data-id="' + ev.id + '" aria-expanded="' + radarOpen + '">' + IC.target + ' Radar</button>'
         + '<button class="btn sm" type="button" data-devact="edit-tech" data-id="' + ev.id + '">' + IC.edit + ' Editar</button>'
         + '<button class="ibtn" type="button" data-devact="del-tech" data-id="' + ev.id + '" aria-label="Eliminar esta evaluación técnica">' + IC.trash + '</button></div>'
-        + '<div style="margin-top:.5rem;">' + DEV_CRITERIA.map(function(c){
-            return '<div class="critrow"><span class="cn">' + c.n + '</span>' + scorePips(ev.scores[c.k]) + '<span class="cv">' + ev.scores[c.k] + '/5</span></div>';
+        + '<div style="margin-top:.5rem;">' + crits.map(function(c){
+            return '<div class="critrow"><span class="cn">' + esc(c.n) + '</span>' + scorePips(ev.scores[c.k], sc) + '<span class="cv">' + ev.scores[c.k] + '/' + sc + '</span></div>';
           }).join("") + '</div>'
         + (ev.note ? '<p style="color:var(--muted);margin:.6rem 0 0;"><b style="color:var(--txt);">Nota general:</b> ' + esc(ev.note) + '</p>' : '')
+        + (radarOpen ? '<div class="dev-radarbox">' + radarSVG([ev]) + '</div>' : '')
         + '</div>';
     }).join("");
   }
-  h += '<button class="btn acc" type="button" data-devact="add-tech">' + IC.plus + ' Nueva evaluación técnica</button></div>';
+  h += '<button class="btn acc" type="button" data-devact="add-tech">' + IC.plus + ' Nueva evaluación técnica</button>'
+    + devRecsHTML(team, p, rec)
+    + '</div>';
   return h;
 }
 function techDialog(team, p, ev){
   var isNew = !ev;
-  ev = ev || { date: todayStr(), note:"", scores:{} };
-  DEV_CRITERIA.forEach(function(c){ if(!ev.scores[c.k]) ev.scores[c.k] = 3; });
-  var rows = DEV_CRITERIA.map(function(c){
-    var opts = [1,2,3,4,5].map(function(n){
+  var crits, scale;
+  if(isNew){
+    crits = devActiveCriteria().map(function(c){ return { k:c.k, n:c.n }; });
+    scale = devCfg().scale;
+    ev = { date: todayStr(), note:"", scores:{} };
+  } else {
+    /* Al editar se trabaja con la foto de criterios y la escala originales
+       de esa evaluación, no con la configuración actual. */
+    crits = evalCriteria(ev).map(function(c){ return { k:c.k, n:c.n }; });
+    scale = evalScale(ev);
+  }
+  var mid = Math.ceil(scale / 2);
+  crits.forEach(function(c){ if(!ev.scores[c.k]) ev.scores[c.k] = mid; });
+  var nums = [];
+  for(var n = 1; n <= scale; n++) nums.push(n);
+  var rows = crits.map(function(c){
+    var opts = nums.map(function(n){
       return '<option value="' + n + '"' + (n === +ev.scores[c.k] ? " selected" : "") + '>' + n + '</option>';
     }).join("");
-    return '<div class="critrow"><span class="cn">' + c.n + '</span><span class="scorectrl" style="flex:0 1 130px;"><select id="dvS_' + c.k + '" aria-label="Puntuación de ' + c.n + '">' + opts + '</select></span></div>';
+    return '<div class="critrow"><span class="cn">' + esc(c.n) + '</span><span class="scorectrl" style="flex:0 1 130px;"><select id="dvS_' + c.k + '" aria-label="Puntuación de ' + esc(c.n) + '">' + opts + '</select></span></div>';
   }).join("");
   showDialog({
     title: isNew ? "Nueva evaluación técnica" : "Editar evaluación técnica",
     bodyHTML: '<div class="dlgform">'
       + '<div><label for="dvDate">Fecha de la evaluación</label><input id="dvDate" type="date" value="' + esc(ev.date || "") + '" /></div>'
       + '<div>' + rows + '</div>'
+      + '<p class="dlgtext" style="margin:0;">Escala de esta evaluación: 1 a ' + scale + '. Los criterios son los ' + (isNew ? "activos de tu formato personalizado" : "con los que se hizo esta evaluación") + '.</p>'
       + '<div><label for="dvNote">Nota general</label><textarea id="dvNote" maxlength="600" placeholder="Lectura general de la evaluación: qué mejoró, qué sigue en trabajo…">' + esc(ev.note || "") + '</textarea></div>'
       + '</div>',
     buttons: [ { label:"Cancelar" }, { label: isNew ? "Guardar evaluación" : "Guardar cambios", cls:"acc", onClick:function(){
       var rec = devRec(team.id, p.id, true);
-      var data = { date: document.getElementById("dvDate").value || "", note: document.getElementById("dvNote").value, scores:{} };
-      DEV_CRITERIA.forEach(function(c){ data.scores[c.k] = Math.max(1, Math.min(5, +document.getElementById("dvS_" + c.k).value || 3)); });
+      var data = { date: document.getElementById("dvDate").value || "", note: document.getElementById("dvNote").value, scores:{},
+        criteria: crits.map(function(c){ return { k:c.k, n:c.n }; }), scale: scale };
+      crits.forEach(function(c){ data.scores[c.k] = Math.max(1, Math.min(scale, +document.getElementById("dvS_" + c.k).value || mid)); });
       if(isNew){ data.id = uid("te"); rec.tech.push(data); }
-      else { ev.date = data.date; ev.note = data.note; ev.scores = data.scores; }
+      else { ev.date = data.date; ev.note = data.note; ev.scores = data.scores; ev.criteria = data.criteria; ev.scale = data.scale; }
       save(); renderDev();
-      toast(isNew ? "Evaluación técnica registrada · promedio " + fmtScore(techAvg(data)) + "/5" : "Evaluación técnica actualizada");
+      toast(isNew ? "Evaluación técnica registrada · promedio " + fmtScore(techAvg(data)) + "/" + scale : "Evaluación técnica actualizada");
     } } ]
   });
+}
+
+/* ---------- Criterios personalizables y escala ---------- */
+function devCriteriaDialog(){
+  var cfg = devCfg();
+  var rowHTML = function(c){
+    return '<div class="dvc-row" data-k="' + esc(c.k) + '">'
+      + '<input type="text" maxlength="48" value="' + esc(c.n) + '" aria-label="Nombre del criterio" />'
+      + '<button class="btn sm dvc-toggle" type="button" aria-pressed="' + (c.active ? "true" : "false") + '">' + (c.active ? "Activo" : "Inactivo") + '</button>'
+      + '</div>';
+  };
+  showDialog({
+    title: "Criterios de evaluación y escala",
+    bodyHTML: '<div class="dlgform">'
+      + '<p class="dlgtext" style="margin:0;">Estos son los criterios de tus próximas evaluaciones técnicas. Puedes renombrarlos, desactivar los que no uses y añadir los tuyos. Las evaluaciones ya guardadas conservan los criterios y la escala con los que se hicieron.</p>'
+      + '<div id="dvcList" style="display:grid;gap:.5rem;">' + cfg.criteria.map(rowHTML).join("") + '</div>'
+      + '<div class="frow"><div><label for="dvcNew">Añadir criterio</label><input id="dvcNew" maxlength="48" placeholder="Ej. Tiro libre, Rebote, Liderazgo…" /></div>'
+      + '<div style="align-self:end;"><button class="btn" type="button" id="dvcAdd">' + IC.plus + ' Añadir</button></div></div>'
+      + '<div><label for="dvcScale">Escala de puntuación (evaluaciones nuevas)</label><select id="dvcScale">'
+      + '<option value="5"' + (cfg.scale === 5 ? " selected" : "") + '>1 a 5</option>'
+      + '<option value="10"' + (cfg.scale === 10 ? " selected" : "") + '>1 a 10</option></select></div>'
+      + '</div>',
+    buttons: [ { label:"Cancelar" }, { label:"Guardar criterios", cls:"acc", onClick:function(){
+      var rows = Array.prototype.slice.call(document.querySelectorAll("#dvcList .dvc-row"));
+      var list = rows.map(function(r){
+        var name = r.querySelector("input").value.trim();
+        return { k: r.getAttribute("data-k"), n: name || r.getAttribute("data-k"), active: r.querySelector(".dvc-toggle").getAttribute("aria-pressed") === "true" };
+      }).filter(function(c){ return c.k; });
+      if(!list.length){ toast("Debe quedar al menos un criterio"); return false; }
+      if(!list.some(function(c){ return c.active; })){ toast("Activa al menos un criterio"); return false; }
+      state.devCfg.criteria = list;
+      state.devCfg.scale = +document.getElementById("dvcScale").value === 10 ? 10 : 5;
+      devCfg();
+      save(); renderDev();
+      toast("Criterios y escala guardados · escala 1 a " + state.devCfg.scale);
+    } } ],
+    onOpen: function(){
+      var list = document.getElementById("dvcList");
+      list.addEventListener("click", function(e){
+        var t = e.target.closest(".dvc-toggle"); if(!t) return;
+        var on = t.getAttribute("aria-pressed") !== "true";
+        t.setAttribute("aria-pressed", on ? "true" : "false");
+        t.textContent = on ? "Activo" : "Inactivo";
+      });
+      document.getElementById("dvcAdd").addEventListener("click", function(){
+        var inp = document.getElementById("dvcNew");
+        var name = inp.value.trim();
+        if(!name){ toast("Escribe el nombre del criterio"); return; }
+        var div = document.createElement("div");
+        div.innerHTML = rowHTML({ k: uid("c"), n: name, active: true });
+        list.appendChild(div.firstChild);
+        inp.value = "";
+        toast("Criterio «" + name + "» añadido a la lista — guarda para aplicarlo");
+      });
+    }
+  });
+}
+
+/* ---------- Recomendaciones automáticas según la última evaluación ----------
+   Lee los criterios más bajos de la última evaluación técnica y busca en la
+   Drill Library (catálogo base, Mi biblioteca y plantillas) ejercicios
+   relacionados, para añadirlos al plan personalizado o a la práctica. */
+var DEV_REC_MAP = {
+  manejo:   { cats:["ofensiva"], kw:["manejo","drible","balon"] },
+  pases:    { cats:["ofensiva"], kw:["pase","pases"] },
+  tiro:     { cats:["tiro"], kw:["tiro","mecanica"] },
+  iq:       { cats:["ofensiva"], kw:["conceptos","lectura","decision"] },
+  sistemas: { cats:["ofensiva","defensiva"], kw:["sistemas","conceptos"] },
+  defensa:  { cats:["defensiva"], kw:["defensa","ayuda","closeout"] },
+  actitud:  { cats:["fisico"], kw:[] },
+  condicion:{ cats:["fisico"], kw:["fisico","condicion","carrera"] }
+};
+function devRecsFor(rec){
+  if(!rec.tech.length) return [];
+  var last = sortedByDate(rec.tech)[rec.tech.length - 1];
+  var sc = evalScale(last);
+  var lows = evalCriteria(last).map(function(c){
+    return { k:c.k, n:c.n, v:+last.scores[c.k] || 0, pct:(+last.scores[c.k] || 0) / sc };
+  }).filter(function(x){ return x.pct < 0.8; })
+    .sort(function(a, b){ return a.pct - b.pct || a.v - b.v; })
+    .slice(0, 3);
+  return lows.map(function(x){
+    var m = DEV_REC_MAP[x.k];
+    var kw = m ? m.kw.slice() : [];
+    if(!m){
+      iqNorm(x.n).split(/\s+/).forEach(function(w){ if(w.length >= 4) kw.push(w); });
+    }
+    return { crit:x, drills: aiFindDrills(m ? m.cats : [], kw, 2) };
+  }).filter(function(r){ return r.drills.length; });
+}
+function devRecsHTML(team, p, rec){
+  if(!rec.tech.length) return "";
+  var last = sortedByDate(rec.tech)[rec.tech.length - 1];
+  var recs = devRecsFor(rec);
+  var h = '<div style="margin-top:1.1rem;"><h3 style="font-size:1.35rem;">Recomendaciones según su última evaluación</h3>'
+    + '<p style="color:var(--muted);">Los criterios más bajos de la evaluación del ' + (last.date ? esc(fmtDate(last.date)) : "sin fecha") + ' (promedio ' + fmtScore(techAvg(last)) + '/' + evalScale(last) + ') se cruzan con tu Drill Library: añade el ejercicio a su plan personalizado o directo a la práctica del Planificador.</p>';
+  if(!recs.length){
+    h += '<div class="empty">Ningún criterio quedó por debajo del 80% en su última evaluación, o la biblioteca no tiene ejercicios relacionados con los criterios bajos. Buen trabajo — sigue midiendo.</div>';
+  } else {
+    h += recs.map(function(r){
+      return '<div class="dev-rec"><div class="dr-crit">A trabajar: <b>' + esc(r.crit.n) + '</b> · ' + r.crit.v + '/' + evalScale(last) + ' en su última evaluación</div>'
+        + r.drills.map(function(d){
+            var x = d.x;
+            return '<div class="dr-row"><div class="libmain"><div class="libname">' + esc(x.name) + '</div>'
+              + '<div class="libmeta">' + catChip(x.cat) + '<span class="chip lvl">' + esc(x.lvl || "Intermedio") + '</span><span>' + (+x.min || 10) + ' min</span><span class="ai-src">' + esc(d.src) + '</span></div>'
+              + (x.desc ? '<div class="libdesc">' + esc(x.desc) + '</div>' : '')
+              + '</div><div class="dr-btns">'
+              + '<button class="btn sm acc" type="button" data-devact="rec-plan" data-did="' + x.id + '">' + IC.plus + ' A su plan</button>'
+              + '<button class="btn sm" type="button" data-devact="rec-practice" data-did="' + x.id + '">A la práctica</button>'
+              + '</div></div>';
+          }).join("")
+        + '</div>';
+    }).join("");
+  }
+  return h + '</div>';
 }
 
 /* ---------- Evaluaciones físicas (incluye combine y tryouts) ---------- */
@@ -7886,15 +8175,47 @@ function devProgressHTML(team, p, rec){
     + '<p>La primera evaluación contra la última, criterio por criterio, con la diferencia visible. Cuando haya dos o más mediciones físicas, también se comparan sus números.</p>';
   /* Técnicas */
   var tech = sortedByDate(rec.tech);
+  /* Radar (última, o primera vs última superpuestas) e historial en línea */
+  if(tech.length){
+    var lf = tech[0], ll = tech[tech.length - 1];
+    var two = tech.length >= 2 && lf.id !== ll.id;
+    var radarEvs = two ? [ll, lf] : [ll];
+    h += '<div class="devcharts">'
+      + '<div class="card devchart-card"><h3>Radar de evaluación</h3>'
+      + '<p class="dc-sub">' + (two
+          ? 'Primera (' + (lf.date ? esc(fmtDate(lf.date)) : "sin fecha") + ') y última (' + (ll.date ? esc(fmtDate(ll.date)) : "sin fecha") + ') superpuestas: cada eje es un criterio, normalizado por su escala.'
+          : 'Su evaluación del ' + (ll.date ? esc(fmtDate(ll.date)) : "sin fecha") + ': cada eje es un criterio, normalizado por su escala.') + '</p>'
+      + radarSVG(radarEvs)
+      + '<div class="dev-legend"><span><i style="background:#00b2bc;"></i>Última · prom. ' + fmtScore(techAvg(ll)) + '/' + evalScale(ll) + '</span>'
+      + (two ? '<span><i style="background:#69808a;"></i>Primera · prom. ' + fmtScore(techAvg(lf)) + '/' + evalScale(lf) + '</span>' : '')
+      + '</div></div>';
+    if(tech.length >= 2){
+      h += '<div class="card devchart-card"><h3>Historial de progreso</h3>'
+        + '<p class="dc-sub">Promedio de cada evaluación técnica en orden de fecha, en % de su escala, para comparar aunque cambie la escala (1–5 / 1–10).</p>'
+        + devHistorySVG(rec)
+        + '</div>';
+    } else {
+      h += '<div class="card devchart-card"><h3>Historial de progreso</h3>'
+        + '<p class="dc-sub">Con una segunda evaluación técnica, aquí verás la línea de su promedio en el tiempo.</p></div>';
+    }
+    h += '</div>';
+  }
   if(tech.length >= 2){
     var f = tech[0], l = tech[tech.length - 1];
+    var fs = evalScale(f), ls = evalScale(l);
     h += '<div class="card" style="margin-bottom:1rem;"><h3 style="font-size:1.3rem;margin-bottom:.2rem;">Progreso técnico</h3>'
-      + '<p style="color:var(--muted);margin:0 0 .4rem;">Primera: ' + (f.date ? esc(fmtDate(f.date)) : "sin fecha") + ' · promedio ' + fmtScore(techAvg(f)) + '/5 — Última: ' + (l.date ? esc(fmtDate(l.date)) : "sin fecha") + ' · promedio ' + fmtScore(techAvg(l)) + '/5</p>'
-      + DEV_CRITERIA.map(function(c){
-          var a = +f.scores[c.k], b = +l.scores[c.k], d = Math.round((b - a) * 10) / 10;
-          return '<div class="cmp"><div class="cmp-head"><span class="cmp-name">' + c.n + '</span>' + cmpDeltaHTML(d, "", false) + '</div>'
-            + '<div class="cmpbar first"><span class="cl">Primera</span><span class="ct"><i style="width:' + (a / 5 * 100) + '%"></i></span><span class="cval">' + a + '/5</span></div>'
-            + '<div class="cmpbar last"><span class="cl">Última</span><span class="ct"><i style="width:' + (b / 5 * 100) + '%"></i></span><span class="cval">' + b + '/5</span></div></div>';
+      + '<p style="color:var(--muted);margin:0 0 .4rem;">Primera: ' + (f.date ? esc(fmtDate(f.date)) : "sin fecha") + ' · promedio ' + fmtScore(techAvg(f)) + '/' + fs + ' — Última: ' + (l.date ? esc(fmtDate(l.date)) : "sin fecha") + ' · promedio ' + fmtScore(techAvg(l)) + '/' + ls + '</p>'
+      + radarAxes([f, l]).map(function(c){
+          var a = f.scores[c.k], b = l.scores[c.k];
+          if(a == null && b == null) return "";
+          var pa = a == null ? 0 : a / fs, pb = b == null ? 0 : b / ls;
+          var d = Math.round((pb - pa) * 100);
+          return '<div class="cmp"><div class="cmp-head"><span class="cmp-name">' + esc(c.n) + '</span>'
+            + (a == null || b == null
+                ? '<span class="cmp-delta flat">' + (a == null ? "Sin dato en la primera" : "Sin dato en la última") + '</span>'
+                : cmpDeltaHTML(d, "%", false)) + '</div>'
+            + '<div class="cmpbar first"><span class="cl">Primera</span><span class="ct"><i style="width:' + (pa * 100) + '%"></i></span><span class="cval">' + (a == null ? "—" : a + '/' + fs) + '</span></div>'
+            + '<div class="cmpbar last"><span class="cl">Última</span><span class="ct"><i style="width:' + (pb * 100) + '%"></i></span><span class="cval">' + (b == null ? "—" : b + '/' + ls) + '</span></div></div>';
         }).join("")
       + '</div>';
   } else {
@@ -7934,14 +8255,29 @@ function buildDevSheet(team, p, rec){
   var TL = teamLang(team);
   var psTxt = function(v){ return v && v.trim() ? '<p>' + esc(v) + '</p>' : '<p class="none">Sin registrar.</p>'; };
   var tech = sortedByDate(rec.tech);
+  var techAxes = radarAxes(tech);
   var techHTML = tech.length
-    ? '<table><thead><tr><th>Fecha</th>' + DEV_CRITERIA.map(function(c){ return '<th>' + c.n + '</th>'; }).join("") + '<th>Prom.</th><th>Nota general</th></tr></thead><tbody>'
+    ? '<table><thead><tr><th>Fecha</th>' + techAxes.map(function(c){ return '<th>' + esc(c.n) + '</th>'; }).join("") + '<th>Prom.</th><th>Nota general</th></tr></thead><tbody>'
       + tech.map(function(ev){
           return '<tr><td style="white-space:nowrap;">' + (ev.date ? esc(fmtDate(ev.date)) : "—") + '</td>'
-            + DEV_CRITERIA.map(function(c){ return '<td>' + ev.scores[c.k] + '</td>'; }).join("")
-            + '<td><b>' + fmtScore(techAvg(ev)) + '</b></td><td>' + esc(ev.note || "—") + '</td></tr>';
+            + techAxes.map(function(c){ return '<td>' + (ev.scores[c.k] == null ? "—" : ev.scores[c.k]) + '</td>'; }).join("")
+            + '<td><b>' + fmtScore(techAvg(ev)) + '/' + evalScale(ev) + '</b></td><td>' + esc(ev.note || "—") + '</td></tr>';
         }).join("") + '</tbody></table>'
     : '<p class="none">Sin evaluaciones técnicas registradas.</p>';
+  var radarHTML = "";
+  if(tech.length){
+    var rf = tech[0], rl = tech[tech.length - 1];
+    var rTwo = tech.length >= 2 && rf.id !== rl.id;
+    radarHTML = '<div class="ps-sec"><h3>Radar de evaluación' + (rTwo ? ' — primera vs última' : '') + '</h3>'
+      + '<div style="max-width:430px;margin:0 auto;">' + radarSVG(rTwo ? [rl, rf] : [rl], { light:true }) + '</div>'
+      + '<p style="font-size:12px;color:#444;">' + (rTwo
+          ? 'Cyan: última evaluación (' + (rl.date ? esc(fmtDate(rl.date)) : "sin fecha") + ', prom. ' + fmtScore(techAvg(rl)) + '/' + evalScale(rl) + ') · Gris: primera (' + (rf.date ? esc(fmtDate(rf.date)) : "sin fecha") + ', prom. ' + fmtScore(techAvg(rf)) + '/' + evalScale(rf) + '). Cada eje es un criterio, normalizado por su escala.'
+          : 'Evaluación del ' + (rl.date ? esc(fmtDate(rl.date)) : "sin fecha") + ' · promedio ' + fmtScore(techAvg(rl)) + '/' + evalScale(rl) + '. Cada eje es un criterio, normalizado por su escala.') + '</p></div>';
+  }
+  var histHTML = tech.length >= 2
+    ? '<div class="ps-sec"><h3>Historial de progreso</h3><div style="max-width:640px;margin:0 auto;">' + devHistorySVG(rec, { light:true }) + '</div>'
+      + '<p style="font-size:12px;color:#444;">Promedio de cada evaluación técnica en orden de fecha, en % de su escala.</p></div>'
+    : "";
   var phys = sortedByDate(rec.phys);
   var physHTML = phys.length
     ? '<table><thead><tr><th>Fecha</th><th>Origen</th><th>Estatura</th><th>Peso (lb)</th><th>Salto vertical (pulg.)</th><th>Velocidad</th><th>Agilidad</th><th>Notas</th></tr></thead><tbody>'
@@ -7966,12 +8302,15 @@ function buildDevSheet(team, p, rec){
   var progHTML = '<p class="none">Se necesitan dos o más evaluaciones para comparar el progreso.</p>';
   if(tech.length >= 2){
     var f = tech[0], l = tech[tech.length - 1];
+    var fs2 = evalScale(f), ls2 = evalScale(l);
     progHTML = '<table><thead><tr><th>Criterio</th><th>Primera (' + (f.date ? esc(fmtDate(f.date)) : "sin fecha") + ')</th><th>Última (' + (l.date ? esc(fmtDate(l.date)) : "sin fecha") + ')</th><th>Diferencia</th></tr></thead><tbody>'
-      + DEV_CRITERIA.map(function(c){
-          var a = +f.scores[c.k], b = +l.scores[c.k], d = Math.round((b - a) * 10) / 10;
-          return '<tr><td>' + c.n + '</td><td>' + a + '/5</td><td>' + b + '/5</td><td><b>' + (d > 0 ? "+" + d : (d < 0 ? "−" + Math.abs(d) : "0")) + '</b></td></tr>';
+      + radarAxes([f, l]).map(function(c){
+          var a = f.scores[c.k], b = l.scores[c.k];
+          if(a == null && b == null) return "";
+          var d = (a == null || b == null) ? null : Math.round(((b / ls2) - (a / fs2)) * 100);
+          return '<tr><td>' + esc(c.n) + '</td><td>' + (a == null ? "—" : a + '/' + fs2) + '</td><td>' + (b == null ? "—" : b + '/' + ls2) + '</td><td><b>' + (d === null ? "—" : (d > 0 ? "+" + d + "%" : (d < 0 ? "−" + Math.abs(d) + "%" : "0%"))) + '</b></td></tr>';
         }).join("")
-      + '<tr><td><b>Promedio general</b></td><td><b>' + fmtScore(techAvg(f)) + '</b></td><td><b>' + fmtScore(techAvg(l)) + '</b></td><td><b>' + (function(){ var d = Math.round((techAvg(l) - techAvg(f)) * 10) / 10; return d > 0 ? "+" + fmtScore(d) : (d < 0 ? "−" + fmtScore(Math.abs(d)) : "0.0"); })() + '</b></td></tr>'
+      + '<tr><td><b>Promedio general</b></td><td><b>' + fmtScore(techAvg(f)) + '/' + fs2 + '</b></td><td><b>' + fmtScore(techAvg(l)) + '/' + ls2 + '</b></td><td><b>' + (function(){ var d = Math.round((techAvgPct(l) - techAvgPct(f)) * 100); return d > 0 ? "+" + d + "%" : (d < 0 ? "−" + Math.abs(d) + "%" : "0%"); })() + '</b></td></tr>'
       + '</tbody></table>';
   }
   return '<div class="psheet"><div class="ps-head"><span class="ps-brand">Side<em>line</em></span><span class="ps-sub">Player Development · Desarrollo individual</span></div>'
@@ -7981,6 +8320,8 @@ function buildDevSheet(team, p, rec){
     + ' · Informe preparado el ' + esc(fmtDate(todayStr())) + '</div>'
     + (p.notes ? '<div class="ps-sec"><h3>Notas del coach (expediente)</h3>' + psTxt(p.notes) + '</div>' : '')
     + '<div class="ps-sec"><h3>Evaluaciones técnicas</h3>' + techHTML + '</div>'
+    + radarHTML
+    + histHTML
     + '<div class="ps-sec"><h3>Evaluaciones físicas · Combine · Tryouts</h3>' + physHTML + '</div>'
     + '<div class="ps-sec"><h3>Metas individuales</h3>' + goalsHTML + '</div>'
     + '<div class="ps-sec"><h3>Plan personalizado de entrenamiento</h3>' + planHTML + '</div>'
@@ -7994,7 +8335,7 @@ function exportDevPDF(){
   var psHTML = buildDevSheet(team, p, rec);
   document.getElementById("printSheet").innerHTML = psHTML;
   showDialog({ title:"Informe individual (PDF)",
-    bodyHTML:'<p class="dlgtext">Esta es la hoja de <b>' + esc(p.name) + '</b>, lista para guardar como PDF: sus datos, evaluaciones técnicas y físicas, metas, plan personalizado y la comparación de su progreso, con el encabezado de Sideline.</p>'
+    bodyHTML:'<p class="dlgtext">Esta es la hoja de <b>' + esc(p.name) + '</b>, lista para guardar como PDF: sus datos, evaluaciones técnicas y físicas, el radar y el historial de su progreso, metas, plan personalizado y la comparación primera vs última, con el encabezado de Sideline.</p>'
       + '<p class="dlgtext">Para guardarla: abre esta página en tu navegador y usa <b>Imprimir → Guardar como PDF</b>; la página imprime únicamente esta hoja.</p>'
       + '<div class="psheet ps-preview" id="psDevPreview"></div>',
     buttons:[ { label:"Listo", cls:"acc" } ],
@@ -8017,6 +8358,25 @@ document.getElementById("devRoot").addEventListener("click", function(e){
   var rec = devRec(team.id, p.id, true);
   var act = b.getAttribute("data-devact"), id = b.getAttribute("data-id");
   if(act === "report"){ exportDevPDF(); return; }
+  if(act === "criteria"){ devCriteriaDialog(); return; }
+  if(act === "radar"){
+    if(devRadarOpen[id]) delete devRadarOpen[id]; else devRadarOpen[id] = true;
+    renderDev(); return;
+  }
+  if(act === "rec-plan" || act === "rec-practice"){
+    var found = aiPoolFind(b.getAttribute("data-did"));
+    if(!found){ toast("Ese ejercicio ya no está en la biblioteca"); return; }
+    if(act === "rec-plan"){
+      var copy2 = drillCopy(found.x, uid("dp"));
+      copy2.dias = ""; copy2.notas = "";
+      rec.plan.push(copy2);
+      save(); renderDev();
+      toast("«" + copy2.name + "» añadido al plan de " + p.name);
+    } else {
+      addBlockToPractice(drillCopy(found.x, uid("b")));
+    }
+    return;
+  }
   if(act === "add-tech"){ techDialog(team, p, null); return; }
   if(act === "edit-tech"){ var ev1 = rec.tech.find(function(x){ return x.id === id; }); if(ev1) techDialog(team, p, ev1); return; }
   if(act === "del-tech"){
