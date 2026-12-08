@@ -191,6 +191,19 @@
       .saveform{ display:grid; gap:.7rem; margin-top:1rem; }
       @media (min-width:760px){ .saveform{ grid-template-columns:2fr 1.2fr 1.2fr auto; align-items:end; } }
       .hint{ color:var(--faint); font-size:.88rem; margin-top:.7rem; }
+      /* ---------- Pizarra: opciones (cancha, defensores, colores, velocidad) ---------- */
+      .boardopts{ display:grid; gap:.75rem; margin-bottom:1rem; }
+      @media (min-width:900px){ .boardopts{ grid-template-columns:1fr 1fr; } .boardopts .bo-wide{ grid-column:1/-1; } }
+      .bo-row{ display:flex; align-items:center; gap:.6rem; flex-wrap:wrap; }
+      .bo-row .flabel{ font-size:.8rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--faint); min-width:6.2rem; }
+      .segbtns{ display:inline-flex; border:1px solid var(--line2); border-radius:var(--r-sm); overflow:hidden; }
+      .segbtns button{ border:none; background:var(--panel2); color:var(--muted); font-weight:700; font-size:.9rem; padding:.5rem .85rem; min-height:2.6rem; }
+      .segbtns button + button{ border-left:1px solid var(--line2); }
+      .segbtns button[aria-pressed="true"]{ background:var(--acc-grad); color:var(--ink); }
+      .swatches{ display:inline-flex; gap:.45rem; flex-wrap:wrap; }
+      .swatch{ width:2.3rem; height:2.3rem; min-height:2.3rem; border-radius:50%; border:2px solid var(--line2); padding:0; flex:none; }
+      .swatch[aria-pressed="true"]{ border-color:var(--acc); box-shadow:0 0 0 2px var(--acc-soft); }
+      #bigSvg.fullcourt{ max-width:430px; margin:0 auto; }
 
       /* ---------- Calendario ---------- */
       .calhead{ display:flex; align-items:center; gap:.6rem; margin-bottom:.8rem; }
@@ -212,7 +225,21 @@
       .evrow .et{ font-weight:700; }
       .evrow .em{ color:var(--muted); font-size:.88rem; }
       .evform{ display:grid; gap:.7rem; margin-top:1rem; }
-      @media (min-width:760px){ .evform{ grid-template-columns:1fr 1fr 2fr 1fr auto; align-items:end; } }
+      @media (min-width:760px){ .evform{ grid-template-columns:repeat(3,1fr); align-items:end; } .evform .ev-wide{ grid-column:1/-1; } }
+      /* ---------- Calendario: temporadas, recurrencia, recordatorios ---------- */
+      .seasonbar{ display:flex; align-items:center; gap:.6rem; flex-wrap:wrap; margin-bottom:1rem; background:var(--panel); border:1px solid var(--line); border-radius:var(--r-lg); padding:.8rem 1rem; }
+      .seasonbar label{ margin:0; }
+      .seasonbar select{ min-width:11rem; }
+      .wdchips{ display:flex; gap:.4rem; flex-wrap:wrap; }
+      .wdchip{ border:1px solid var(--line2); background:var(--panel2); color:var(--muted); border-radius:99px; padding:.4rem .8rem; font-weight:700; font-size:.88rem; min-height:2.5rem; }
+      .wdchip[aria-pressed="true"]{ background:var(--acc-grad); border-color:var(--acc-deep); color:var(--ink); }
+      .repgrid{ display:grid; gap:.7rem; background:var(--panel2); border:1px solid var(--line); border-radius:var(--r-md); padding:.8rem; }
+      @media (min-width:760px){ .repgrid{ grid-template-columns:1fr 1fr 1fr; } .repgrid .rep-wide{ grid-column:1/-1; } }
+      .remstrip{ border:1px solid #fbbf24; background:rgba(251,191,36,.1); border-radius:var(--r-lg); padding:.9rem 1.05rem; margin-bottom:1rem; }
+      .remstrip h3{ font-size:1.15rem; color:#fcd34d; margin-bottom:.45rem; }
+      .remstrip .remitem{ display:flex; gap:.6rem; align-items:baseline; flex-wrap:wrap; padding:.3rem 0; }
+      .remstrip .remitem b{ font-size:1rem; }
+      .remstrip .remitem span{ color:var(--muted); font-size:.92rem; }
 
       /* ---------- Plan de juego ---------- */
       .planform{ display:grid; gap:.8rem; margin-bottom:1rem; }
@@ -698,8 +725,9 @@
       <section class="view" id="view-pizarra">
         <div class="viewhead">
           <h2>Pizarra</h2>
-          <p>Media cancha FIBA a escala. Arrastra las jugadoras, dibuja los símbolos y reproduce los pasos.</p>
+          <p>Cancha FIBA a escala — media cancha o cancha completa. Arrastra las jugadoras y las defensoras, dibuja los símbolos y reproduce los pasos.</p>
         </div>
+        <div class="card boardopts" id="boardOpts" aria-label="Opciones de la pizarra"></div>
         <div class="toolbar" id="toolBar" role="group" aria-label="Herramientas de dibujo"></div>
         <div class="formrow">
           <span class="flabel">Formación</span>
@@ -712,6 +740,8 @@
           <div class="stepsbar" id="stepsBar"></div>
           <button class="bigplay" id="bigPlayBtn"></button>
           <div class="boardactions">
+            <button class="btn" id="exportPngBtn" type="button">Exportar paso como PNG</button>
+            <button class="btn" id="printPlayBtn" type="button">Imprimir jugada paso a paso</button>
             <button class="btn" id="clearArrowsBtn" type="button">Borrar símbolos del paso</button>
             <button class="btn danger" id="clearAllBtn" type="button">Reiniciar pizarra</button>
           </div>
@@ -738,7 +768,15 @@
       <section class="view" id="view-cal">
         <div class="viewhead">
           <h2>Calendario</h2>
-          <p>Prácticas y juegos del equipo. Toca un día para ver o añadir eventos.</p>
+          <p>Prácticas y juegos del equipo, organizados por temporada. Toca un día para ver o añadir eventos.</p>
+        </div>
+        <div class="seasonbar">
+          <label for="calSeasonFilter">Temporada</label>
+          <select id="calSeasonFilter" aria-label="Filtrar eventos por temporada"></select>
+          <button class="btn" type="button" id="seasonNewBtn">Nueva temporada</button>
+          <button class="btn" type="button" id="seasonManageBtn">Gestionar temporadas</button>
+          <span style="flex:1"></span>
+          <button class="btn acc" type="button" id="icsBtn">Exportar calendario (.ics)</button>
         </div>
         <div class="card">
           <div class="calhead">
@@ -769,6 +807,51 @@
               <div>
                 <label for="evTime">Hora</label>
                 <input id="evTime" maxlength="12" placeholder="6:30 PM" />
+              </div>
+              <div>
+                <label for="evSeason">Temporada</label>
+                <select id="evSeason"></select>
+              </div>
+              <div>
+                <label for="evReminder">Recordatorio</label>
+                <select id="evReminder">
+                  <option value="">Sin recordatorio</option>
+                  <option value="1">1 hora antes</option>
+                  <option value="3">3 horas antes</option>
+                  <option value="12">12 horas antes</option>
+                  <option value="24">24 horas antes</option>
+                  <option value="48">48 horas antes</option>
+                </select>
+              </div>
+              <div>
+                <label for="evRepeat">Repetición</label>
+                <select id="evRepeat">
+                  <option value="">No se repite</option>
+                  <option value="weekly">Semanal</option>
+                </select>
+              </div>
+              <div class="ev-wide" id="evRepeatOpts" hidden>
+                <div class="repgrid">
+                  <div class="rep-wide">
+                    <label>Días de la semana</label>
+                    <div class="wdchips" id="evWeekdays"></div>
+                  </div>
+                  <div>
+                    <label for="evRepMode">Termina</label>
+                    <select id="evRepMode">
+                      <option value="count">Tras unas semanas</option>
+                      <option value="until">En una fecha</option>
+                    </select>
+                  </div>
+                  <div id="evRepCountWrap">
+                    <label for="evRepCount">Número de semanas</label>
+                    <input id="evRepCount" type="number" min="1" max="52" value="8" />
+                  </div>
+                  <div id="evRepUntilWrap" hidden>
+                    <label for="evRepUntil">Repetir hasta</label>
+                    <input id="evRepUntil" type="date" />
+                  </div>
+                </div>
               </div>
               <button class="btn acc" type="submit">Añadir evento</button>
             </form>
@@ -1095,6 +1178,7 @@ function normPlay(p){
   if(typeof p.fav !== "boolean") p.fav = false;
   if(!Array.isArray(p.tags)) p.tags = [];
   if(typeof p.folderId !== "string") p.folderId = "";
+  if(p.court !== "full") p.court = "half";
   return p;
 }
 state.plays.forEach(normPlay);
@@ -1118,6 +1202,37 @@ function normBlock(b){
 state.blocks.forEach(normBlock);
 state.myBlocks.forEach(normBlock);
 state.templates.forEach(function(t){ (t.blocks || []).forEach(normBlock); });
+/* Fase 02 — Pizarra: cancha completa, colores personalizados y velocidad.
+   Migración aditiva: preferencias del coach con la paleta suave por defecto. */
+var OFF_COLORS = ["#f2e8d5","#cfe0d8","#f0d9b5","#d7dee6","#ecd7d2"];
+var DEF_COLORS = ["#e0a458","#b7c49a","#d99f83","#c0b2d6","#9fbccb"];
+var COURT_COLORS = ["#2b3f47","#274156","#2f463c","#3a3f45","#46323a"];
+if(!state.boardPrefs || typeof state.boardPrefs !== "object") state.boardPrefs = {};
+if(OFF_COLORS.indexOf(state.boardPrefs.off) < 0) state.boardPrefs.off = OFF_COLORS[0];
+if(DEF_COLORS.indexOf(state.boardPrefs.def) < 0) state.boardPrefs.def = DEF_COLORS[0];
+if(COURT_COLORS.indexOf(state.boardPrefs.court) < 0) state.boardPrefs.court = COURT_COLORS[0];
+if(["lenta","normal","rapida"].indexOf(state.boardPrefs.speed) < 0) state.boardPrefs.speed = "normal";
+if(typeof state.boardPrefs.showDef !== "boolean") state.boardPrefs.showDef = true;
+if(state.board.court !== "full") state.board.court = "half";
+function animSpeed(){
+  var s = (state.boardPrefs && state.boardPrefs.speed) || "normal";
+  if(s === "lenta") return { tween:1500, gap:620 };
+  if(s === "rapida") return { tween:520, gap:140 };
+  return { tween:950, gap:320 };
+}
+/* Fase 02 — Calendario: temporadas, recordatorios y series recurrentes.
+   Migración aditiva sobre los eventos ya guardados. */
+if(!Array.isArray(state.seasons)) state.seasons = [];
+function normEvent(e){
+  if(typeof e.seasonId !== "string") e.seasonId = "";
+  if(e.reminder === undefined || e.reminder === null) e.reminder = "";
+  if(typeof e.seriesId !== "string") e.seriesId = "";
+  return e;
+}
+if(!Array.isArray(state.events)) state.events = [];
+state.events.forEach(normEvent);
+function findSeason(id){ return state.seasons.find(function(s){ return s.id === id; }) || null; }
+function seasonName(id){ var s = findSeason(id); return s ? s.name : ""; }
 function findPlay(id){ return state.plays.find(function(p){ return p.id === id; }) || null; }
 function playOptions(sel){
   return '<option value="">Sin diagrama</option>' + state.plays.map(function(p){
@@ -1130,14 +1245,17 @@ function refreshPlaySelects(){
 }
 /* Mini-pizarra estática (paso 1) para bloques, ejecución e impresión */
 var staticSeq = 0;
-function mountStaticBoard(svg, play){
+function mountStaticBoard(svg, play, stepIdx){
   if(!svg || !play) return;
+  var si = Math.min(stepIdx || 0, play.steps.length - 1);
+  var dims = courtDims(play.court);
+  svg.setAttribute("viewBox", "0 0 " + dims.w + " " + dims.h);
   var uidp = "st" + (++staticSeq);
-  svg.innerHTML = courtMarkup(uidp);
+  svg.innerHTML = courtMarkup(uidp, play.court);
   var al = el("g", {}, svg);
-  (play.steps[0].arrows || []).forEach(function(a){ drawArrow(al, a, uidp); });
+  (play.steps[si].arrows || []).forEach(function(a){ drawArrow(al, a, uidp); });
   var built = buildTokens(svg, play.tokens, 6.4);
-  placeTokens(built, play.steps[0].pos, play.steps[0].ball, 6.4);
+  placeTokens(built, play.steps[si].pos, play.steps[si].ball, 6.4);
 }
 var DEFAULT_PLAY_IDS = {};
 DEFAULT_PLAYS.forEach(function(p){ DEFAULT_PLAY_IDS[p.id] = true; });
@@ -1189,18 +1307,35 @@ function el(tag, attrs, parent){
   if(parent) parent.appendChild(n);
   return n;
 }
-function courtMarkup(uidp){
+function courtDims(mode){ return mode === "full" ? { w:150, h:280 } : { w:150, h:140 }; }
+function courtEndMarkup(){
   return ''
-  + '<rect x="0" y="0" width="150" height="140" fill="#2b3f47"/>'
-  + '<rect x="0" y="0" width="150" height="140" fill="none" stroke="#ece5d8" stroke-width="1.4"/>'
   + '<rect x="50.5" y="0" width="49" height="58" fill="rgba(0,178,188,.15)" stroke="#ece5d8" stroke-width="1.2"/>'
   + '<circle cx="75" cy="58" r="18" fill="none" stroke="#ece5d8" stroke-width="1.2"/>'
   + '<path d="M9 0 L9 30.2 A67.5 67.5 0 0 0 141 30.2 L141 0" fill="none" stroke="#ece5d8" stroke-width="1.2"/>'
   + '<path d="M62.5 16 A12.5 12.5 0 0 0 87.5 16" fill="none" stroke="#ece5d8" stroke-width="1.1"/>'
   + '<rect x="60" y="3.5" width="30" height="4.5" fill="none" stroke="#ece5d8" stroke-width="1.2"/>'
-  + '<circle cx="75" cy="16" r="2.6" fill="none" stroke="#00b2bc" stroke-width="1.6"/>'
+  + '<circle cx="75" cy="16" r="2.6" fill="none" stroke="#00b2bc" stroke-width="1.6"/>';
+}
+function courtMarkup(uidp, mode){
+  var fill = (state.boardPrefs && state.boardPrefs.court) || "#2b3f47";
+  var marker = '<defs><marker id="ah-'+uidp+'" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.2" markerHeight="5.2" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#d8e2da"/></marker></defs>';
+  if(mode === "full"){
+    return ''
+    + '<rect x="0" y="0" width="150" height="280" fill="'+fill+'"/>'
+    + '<rect x="0" y="0" width="150" height="280" fill="none" stroke="#ece5d8" stroke-width="1.4"/>'
+    + '<g>' + courtEndMarkup() + '</g>'
+    + '<g transform="translate(0 280) scale(1 -1)">' + courtEndMarkup() + '</g>'
+    + '<line x1="0" y1="140" x2="150" y2="140" stroke="#ece5d8" stroke-width="1.2"/>'
+    + '<circle cx="75" cy="140" r="18" fill="none" stroke="#ece5d8" stroke-width="1.2"/>'
+    + marker;
+  }
+  return ''
+  + '<rect x="0" y="0" width="150" height="140" fill="'+fill+'"/>'
+  + '<rect x="0" y="0" width="150" height="140" fill="none" stroke="#ece5d8" stroke-width="1.4"/>'
+  + courtEndMarkup()
   + '<path d="M57 140 A18 18 0 0 1 93 140" fill="none" stroke="#ece5d8" stroke-width="1.2"/>'
-  + '<defs><marker id="ah-'+uidp+'" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.2" markerHeight="5.2" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#d8e2da"/></marker></defs>';
+  + marker;
 }
 function arrowPath(a){
   if(a.type === "dribble"){
@@ -1234,11 +1369,17 @@ var KIND_STYLE = {
   def:{ fill:"#e0a458", stroke:"#7c4f1c", txt:"#38220d" },
   opp:{ fill:"#54646c", stroke:"#bcc7c1", txt:"#f4f1e8" }
 };
+function kindStyle(kind){
+  var bp = state.boardPrefs || {};
+  if(kind === "off") return { fill:bp.off || KIND_STYLE.off.fill, stroke:KIND_STYLE.off.stroke, txt:KIND_STYLE.off.txt };
+  if(kind === "def") return { fill:bp.def || KIND_STYLE.def.fill, stroke:KIND_STYLE.def.stroke, txt:KIND_STYLE.def.txt };
+  return KIND_STYLE.opp;
+}
 function buildTokens(svg, tokens, radius){
   var layer = el("g", { "class":"token-layer" }, svg);
   var map = {};
   tokens.forEach(function(tk){
-    var st = KIND_STYLE[tk.kind] || KIND_STYLE.off;
+    var st = kindStyle(tk.kind);
     var g = el("g", { "class":"token", "data-id":tk.id }, layer);
     el("circle", { r:radius, fill:st.fill, stroke:st.stroke, "stroke-width":1.5 }, g);
     var tx = el("text", { "text-anchor":"middle", "dominant-baseline":"central", "font-size":radius*0.92,
@@ -1264,7 +1405,9 @@ var animSeq = 0;
 function PlayAnimator(svg, play, ui){
   this.svg = svg; this.data = play; this.ui = ui;
   this.uidp = "m" + (++animSeq);
-  svg.innerHTML = courtMarkup(this.uidp);
+  var dims = courtDims(play.court);
+  svg.setAttribute("viewBox", "0 0 " + dims.w + " " + dims.h);
+  svg.innerHTML = courtMarkup(this.uidp, play.court);
   this.arrowLayer = el("g", {}, svg);
   this.built = buildTokens(svg, play.tokens, 6.4);
   this.step = 0; this.playing = false; this.raf = null; this.timer = null;
@@ -1316,11 +1459,12 @@ PlayAnimator.prototype.advance = function(){
   if(this.step >= this.data.steps.length-1){ this.stop(); return; }
   var next = this.step + 1, self = this;
   this.renderArrows(next);
-  this.tweenTo(this.data.steps[next].pos, this.data.steps[next].ball, 950, function(){
+  var spd = animSpeed();
+  this.tweenTo(this.data.steps[next].pos, this.data.steps[next].ball, spd.tween, function(){
     if(!self.playing) return;
     self.step = next; self.ballId = self.play.steps[next].ball; self.syncUI();
     if(next >= self.play.steps.length-1){ self.stop(); return; }
-    self.timer = setTimeout(function(){ self.advance(); }, 320);
+    self.timer = setTimeout(function(){ self.advance(); }, spd.gap);
   });
 };
 PlayAnimator.prototype.play = function(){
@@ -1402,7 +1546,7 @@ function mountPlayCard(cardEl, play){
   var meta = cardEl.querySelector('[data-act="meta"]');
   if(meta) meta.addEventListener("click", function(){ playMetaDialog(play); });
   var btn = cardEl.querySelector('[data-act="play"]');
-  if(!btn) return;
+  if(!btn){ mountStaticBoard(svg, play); return; }
   var anim = new PlayAnimator(svg, play, {
     btn: btn,
     label: cardEl.querySelector(".stepind"),
@@ -1674,6 +1818,7 @@ function renderDashboard(){
     + '<p class="dash-lema">Tu equipo. Tu estrategia. Tu temporada.</p>'
     + '<p class="dash-date">'+esc(dateLine)+'</p></div>'
     + band
+    + remindersHTML()
     + '<div class="dash-grid">' + practiceCard + matchCard + libCard + eventCard + '</div>'
     + '<div class="dash-quick"><h3>Accesos rápidos</h3><div class="quickrow">' + quick + '</div></div>'
     + '<div class="dash-foot">SIDELINE PR · COACHING PLATFORM</div>';
@@ -1956,10 +2101,88 @@ function applyFormation(name){
   save(); renderBoardTokens(); toast("Formación " + name + " aplicada al paso " + (board.cur+1));
 }
 function curStep(){ return board.steps[board.cur]; }
+function boardHasDef(){ return board.tokens.some(function(t){ return t.kind === "def"; }); }
+function renderBoardOpts(){
+  var root = document.getElementById("boardOpts"); if(!root) return;
+  var bp = state.boardPrefs;
+  function seg(items, cur, attr){
+    return '<span class="segbtns">' + items.map(function(it){
+      return '<button type="button" data-'+attr+'="'+it.v+'" aria-pressed="'+(cur===it.v)+'">'+it.n+'</button>';
+    }).join("") + '</span>';
+  }
+  function sw(list, cur, attr, label){
+    return '<span class="swatches" role="group" aria-label="'+label+'">' + list.map(function(c){
+      return '<button type="button" class="swatch" data-'+attr+'="'+c+'" style="background:'+c+'" aria-pressed="'+(cur===c)+'" aria-label="'+label+': '+c+'" title="'+c+'"></button>';
+    }).join("") + '</span>';
+  }
+  root.innerHTML =
+      '<div class="bo-row"><span class="flabel">Cancha</span>'
+    +   seg([{v:"half",n:"Media cancha"},{v:"full",n:"Cancha completa"}], board.court, "court") + '</div>'
+    + '<div class="bo-row"><span class="flabel">Defensoras</span>'
+    +   seg([{v:"show",n:"Mostrar (X)"},{v:"hide",n:"Ocultar"}], boardHasDef() ? "show" : "hide", "defvis")
+    +   '<span style="color:var(--faint);font-size:.88rem;">Piezas X que se mueven como las ofensivas</span></div>'
+    + '<div class="bo-row"><span class="flabel">Velocidad</span>'
+    +   seg([{v:"lenta",n:"Lenta"},{v:"normal",n:"Normal"},{v:"rapida",n:"Rápida"}], bp.speed, "speed") + '</div>'
+    + '<div class="bo-row bo-wide"><span class="flabel">Colores</span><span>Ofensivas</span>'
+    +   sw(OFF_COLORS, bp.off, "offcolor", "Color de las piezas ofensivas")
+    +   '<span>Defensivas</span>' + sw(DEF_COLORS, bp.def, "defcolor", "Color de las piezas defensivas")
+    +   '<span>Cancha</span>' + sw(COURT_COLORS, bp.court, "courtcolor", "Tono de la superficie de la cancha") + '</div>';
+}
+document.getElementById("boardOpts").addEventListener("click", function(e){
+  var b = e.target.closest("button"); if(!b) return;
+  if(b.hasAttribute("data-court")){ setCourtMode(b.getAttribute("data-court")); return; }
+  if(b.hasAttribute("data-defvis")){ setDefenders(b.getAttribute("data-defvis") === "show"); return; }
+  if(b.hasAttribute("data-speed")){ state.boardPrefs.speed = b.getAttribute("data-speed"); save(); renderBoardOpts(); toast("Velocidad de animación: " + state.boardPrefs.speed); return; }
+  if(b.hasAttribute("data-offcolor")){ state.boardPrefs.off = b.getAttribute("data-offcolor"); save(); renderBoard(); return; }
+  if(b.hasAttribute("data-defcolor")){ state.boardPrefs.def = b.getAttribute("data-defcolor"); save(); renderBoard(); return; }
+  if(b.hasAttribute("data-courtcolor")){ state.boardPrefs.court = b.getAttribute("data-courtcolor"); save(); renderBoard(); return; }
+});
+function setCourtMode(mode){
+  if(board.court === mode) return;
+  stopBigPlay();
+  board.court = mode;
+  if(mode === "half"){
+    board.steps.forEach(function(st){
+      for(var id in st.pos) st.pos[id] = [st.pos[id][0], Math.min(136, st.pos[id][1])];
+      (st.arrows || []).forEach(function(a){ a.y1 = Math.min(136, a.y1); a.y2 = Math.min(136, a.y2); });
+    });
+  }
+  save(); renderBoard();
+  toast(mode === "full" ? "Cancha completa FIBA, con sus dos aros" : "Media cancha FIBA");
+}
+function setDefenders(show){
+  state.boardPrefs.showDef = show;
+  if(show && !boardHasDef()){
+    ["1","2","3","4","5"].forEach(function(n){ board.tokens.push(T("X"+n, "X"+n, "def")); });
+    var dims = courtDims(board.court);
+    board.steps.forEach(function(st){
+      board.tokens.forEach(function(tk){
+        if(tk.kind !== "def" || st.pos[tk.id]) return;
+        var off = st.pos[tk.id.slice(1)];
+        st.pos[tk.id] = off ? [off[0], Math.max(5, Math.min(dims.h - 5, off[1] - 8))] : [75, Math.min(92, dims.h - 5)];
+      });
+    });
+    toast("Defensoras (X) añadidas a todos los pasos");
+  }
+  if(!show && boardHasDef()){
+    var defIds = {};
+    board.tokens = board.tokens.filter(function(t){ if(t.kind === "def"){ defIds[t.id] = true; return false; } return true; });
+    board.steps.forEach(function(st){
+      for(var id in defIds) delete st.pos[id];
+      if(defIds[st.ball]) st.ball = board.tokens.length ? board.tokens[0].id : st.ball;
+    });
+    toast("Defensoras ocultas en esta jugada");
+  }
+  save(); renderBoard();
+}
 function renderBoard(){
   stopBigPlay();
   var svg = document.getElementById("bigSvg");
-  svg.innerHTML = courtMarkup("big");
+  var dims = courtDims(board.court);
+  svg.setAttribute("viewBox", "0 0 " + dims.w + " " + dims.h);
+  svg.classList.toggle("fullcourt", board.court === "full");
+  svg.setAttribute("aria-label", board.court === "full" ? "Pizarra de cancha completa" : "Pizarra de media cancha");
+  svg.innerHTML = courtMarkup("big", board.court);
   boardEls.arrows = el("g", {}, svg);
   boardBuilt = buildTokens(svg, board.tokens, 6.4);
   boardEls.preview = el("g", {}, svg);
@@ -1967,6 +2190,7 @@ function renderBoard(){
   renderBoardTokens();
   renderStepsBar();
   syncBigPlayBtn();
+  renderBoardOpts();
 }
 function renderBoardTokens(){
   if(!boardBuilt) return;
@@ -2054,11 +2278,12 @@ function bigAdvance(){
   var next = board.cur + 1;
   board.cur = next;
   renderBoardArrows(); renderStepsBar();
-  bigTween(board.steps[next].pos, board.steps[next].ball, 950, function(){
+  var spd = animSpeed();
+  bigTween(board.steps[next].pos, board.steps[next].ball, spd.tween, function(){
     if(!bigAnim.playing) return;
     renderBoardTokens();
     if(board.cur >= board.steps.length-1){ stopBigPlay(); return; }
-    bigAnim.timer = setTimeout(bigAdvance, 320);
+    bigAnim.timer = setTimeout(bigAdvance, spd.gap);
   });
 }
 document.getElementById("bigPlayBtn").addEventListener("click", function(){
@@ -2075,15 +2300,80 @@ document.getElementById("clearArrowsBtn").addEventListener("click", function(){
 });
 document.getElementById("clearAllBtn").addEventListener("click", function(){
   stopBigPlay();
-  state.board = defaultBoard(); board = state.board;
-  save(); renderBoard(); toast("Pizarra reiniciada");
+  var cm = board.court;
+  state.board = defaultBoard(); state.board.court = cm; board = state.board;
+  save(); renderBoard();
+  if(boardHasDef() !== state.boardPrefs.showDef) setDefenders(state.boardPrefs.showDef);
+  toast("Pizarra reiniciada");
+});
+/* ================= Exportación de la pizarra (PNG + impresión) ================= */
+function downloadBlob(blob, name){
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 500);
+}
+document.getElementById("exportPngBtn").addEventListener("click", function(){
+  stopBigPlay(); renderBoardTokens();
+  var svg = document.getElementById("bigSvg");
+  var dims = courtDims(board.court);
+  var clone = svg.cloneNode(true);
+  clone.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+  clone.removeAttribute("class");
+  clone.setAttribute("width", dims.w * 6); clone.setAttribute("height", dims.h * 6);
+  var str = new XMLSerializer().serializeToString(clone);
+  var url = URL.createObjectURL(new Blob([str], { type:"image/svg+xml;charset=utf-8" }));
+  var img = new Image();
+  img.onload = function(){
+    var c = document.createElement("canvas"); c.width = dims.w * 6; c.height = dims.h * 6;
+    c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+    URL.revokeObjectURL(url);
+    if(c.toBlob) c.toBlob(function(b){
+      if(b){ downloadBlob(b, "sideline-jugada-paso-" + (board.cur + 1) + ".png"); toast("Imagen PNG del paso " + (board.cur + 1) + " descargada"); }
+    }, "image/png");
+  };
+  img.onerror = function(){ URL.revokeObjectURL(url); toast("No se pudo generar la imagen"); };
+  img.src = url;
+});
+document.getElementById("printPlayBtn").addEventListener("click", function(){
+  stopBigPlay();
+  var playLike = { tokens:board.tokens, steps:board.steps, court:board.court };
+  var name = document.getElementById("spName").value.trim() || "Jugada de la pizarra";
+  var stepsHTML = board.steps.map(function(st, i){
+    return '<div class="ps-diag"><div class="cap">Paso ' + (i + 1) + ' de ' + board.steps.length + '</div>'
+      + '<svg preserveAspectRatio="xMidYMid meet" data-pstep="' + i + '"></svg></div>';
+  }).join("");
+  var psHTML = '<div class="psheet"><div class="ps-head"><span class="ps-brand">Side<em>line</em></span><span class="ps-sub">Plataforma para coaches de baloncesto</span></div>'
+    + '<h2>' + esc(name) + '</h2>'
+    + '<div class="ps-meta">' + (board.court === "full" ? "Cancha completa FIBA" : "Media cancha FIBA") + ' · ' + board.steps.length + (board.steps.length === 1 ? " paso" : " pasos") + '</div>'
+    + '<div class="ps-diagrams">' + stepsHTML + '</div>'
+    + '<div class="ps-foot">Sideline — Pizarra táctica. Cada diagrama muestra un paso de la jugada, en orden.</div></div>';
+  document.getElementById("printSheet").innerHTML = psHTML;
+  document.querySelectorAll("#printSheet svg[data-pstep]").forEach(function(svg){
+    mountStaticBoard(svg, playLike, +svg.getAttribute("data-pstep"));
+  });
+  showDialog({ title:"Imprimir jugada paso a paso",
+    bodyHTML:'<p class="dlgtext">Esta es la jugada completa, un diagrama por paso y en orden, lista para guardar como PDF o imprimir.</p>'
+      + '<p class="dlgtext">Para guardarla: abre esta página en tu navegador y usa <b>Imprimir → Guardar como PDF</b>; la página imprime únicamente esta hoja, con la identidad de Sideline.</p>'
+      + '<div class="psheet ps-preview" id="psPlayPreview"></div>',
+    buttons:[ { label:"Listo", cls:"acc" } ],
+    onOpen:function(){
+      var pv = document.getElementById("psPlayPreview");
+      if(pv){
+        pv.innerHTML = psHTML.replace('class="psheet"', 'class="psheet-in"');
+        pv.querySelectorAll("svg[data-pstep]").forEach(function(svg){
+          mountStaticBoard(svg, playLike, +svg.getAttribute("data-pstep"));
+        });
+      }
+    }
+  });
 });
 document.getElementById("savePlayForm").addEventListener("submit", function(e){
   e.preventDefault();
   var name = document.getElementById("spName").value.trim();
   if(!name){ toast("Escribe un nombre para la jugada"); return; }
   var play = { id:uid("p"), name:name, cat:document.getElementById("spCat").value,
-    lvl:document.getElementById("spLvl").value, desc:"Jugada creada en la pizarra.",
+    lvl:document.getElementById("spLvl").value, desc:"Jugada creada en la pizarra.", court:board.court,
     tokens:JSON.parse(JSON.stringify(board.tokens)), steps:JSON.parse(JSON.stringify(board.steps)) };
   normPlay(play);
   state.plays.push(play);
@@ -2097,7 +2387,7 @@ function openInBoard(playId){
   var play = state.plays.find(function(p){ return p.id===playId; });
   if(!play) return;
   stopBigPlay();
-  state.board = { tokens:JSON.parse(JSON.stringify(play.tokens)), steps:JSON.parse(JSON.stringify(play.steps)), cur:0 };
+  state.board = { tokens:JSON.parse(JSON.stringify(play.tokens)), steps:JSON.parse(JSON.stringify(play.steps)), cur:0, court:play.court || "half" };
   board = state.board;
   save();
   showView("pizarra");
@@ -2107,9 +2397,10 @@ function openInBoard(playId){
 /* Interacción con la pizarra: arrastrar y dibujar */
 function svgPoint(svg, ev){
   var r = svg.getBoundingClientRect();
-  return { x:(ev.clientX - r.left) / r.width * 150, y:(ev.clientY - r.top) / r.height * 140 };
+  var dims = courtDims(board.court);
+  return { x:(ev.clientX - r.left) / r.width * dims.w, y:(ev.clientY - r.top) / r.height * dims.h };
 }
-function clampPt(p){ return { x:Math.max(4, Math.min(146, p.x)), y:Math.max(4, Math.min(136, p.y)) }; }
+function clampPt(p){ var dims = courtDims(board.court); return { x:Math.max(4, Math.min(dims.w - 4, p.x)), y:Math.max(4, Math.min(dims.h - 4, p.y)) }; }
 var bigSvg = document.getElementById("bigSvg");
 bigSvg.addEventListener("pointerdown", function(ev){
   if(bigAnim.playing) return;
@@ -2162,8 +2453,71 @@ var MONTHS = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto",
 var DOWS = ["lunes","martes","miércoles","jueves","viernes","sábado","domingo"];
 var calCursor = { y:2026, m:11 };
 var calSel = "2026-12-08";
+var calSeasonFilter = "";
 function dstr(y, m, d){ return y + "-" + String(m+1).padStart(2,"0") + "-" + String(d).padStart(2,"0"); }
+function addDays(ds, n){ var p = ds.split("-"); var d = new Date(+p[0], +p[1]-1, +p[2] + n); return dstr(d.getFullYear(), d.getMonth(), d.getDate()); }
+function weekdayIdx(ds){ var p = ds.split("-"); var d = new Date(+p[0], +p[1]-1, +p[2]); return (d.getDay() + 6) % 7; }
+function calEvents(){
+  if(!calSeasonFilter) return state.events;
+  if(calSeasonFilter === "none") return state.events.filter(function(e){ return !e.seasonId; });
+  return state.events.filter(function(e){ return e.seasonId === calSeasonFilter; });
+}
+function renderSeasonControls(){
+  var f = document.getElementById("calSeasonFilter");
+  if(f){
+    f.innerHTML = '<option value="">Todas las temporadas</option><option value="none">Sin temporada</option>'
+      + state.seasons.map(function(s){ return '<option value="'+s.id+'">'+esc(s.name)+'</option>'; }).join("");
+    f.value = (calSeasonFilter === "none" || findSeason(calSeasonFilter)) ? calSeasonFilter : "";
+    calSeasonFilter = f.value;
+  }
+  var es = document.getElementById("evSeason");
+  if(es){
+    var v = es.value;
+    es.innerHTML = '<option value="">Sin temporada</option>'
+      + state.seasons.map(function(s){ return '<option value="'+s.id+'">'+esc(s.name)+'</option>'; }).join("");
+    if(findSeason(v)) es.value = v;
+  }
+}
+function parseTimeStr(t){
+  if(!t) return null;
+  var m = String(t).trim().match(/^(\d{1,2})(?::(\d{2}))?\s*([AaPp][Mm])?$/);
+  if(!m) return null;
+  var hh = +m[1], mm = +(m[2] || 0), ap = (m[3] || "").toUpperCase();
+  if(ap === "PM" && hh < 12) hh += 12;
+  if(ap === "AM" && hh === 12) hh = 0;
+  if(hh > 23 || mm > 59) return null;
+  return { h:hh, m:mm };
+}
+function eventDateTime(e){
+  var p = (e.date || "").split("-"); if(p.length !== 3) return null;
+  var t = parseTimeStr(e.time) || { h:9, m:0 };
+  return new Date(+p[0], +p[1]-1, +p[2], t.h, t.m);
+}
+function upcomingReminders(){
+  var now = new Date(), out = [];
+  var today0 = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  state.events.forEach(function(e){
+    var h = parseFloat(e.reminder); if(!(h > 0)) return;
+    var dt = eventDateTime(e); if(!dt) return;
+    var dayDiff = Math.round((new Date(dt.getFullYear(), dt.getMonth(), dt.getDate()) - today0) / 86400000);
+    if(dayDiff !== 0 && dayDiff !== 1) return;
+    if(now.getTime() < dt.getTime() - h * 3600000) return;
+    if(dt.getTime() < now.getTime() - 3600000) return;
+    out.push({ e:e, dt:dt, dayDiff:dayDiff });
+  });
+  return out.sort(function(a, b){ return a.dt - b.dt; });
+}
+function remindersHTML(){
+  var rems = upcomingReminders();
+  if(!rems.length) return "";
+  return '<div class="remstrip"><h3>Recordatorios próximos</h3>' + rems.map(function(r){
+    var when = (r.dayDiff === 0 ? "Hoy" : "Mañana") + (r.e.time ? " · " + esc(r.e.time) : "");
+    var sn = seasonName(r.e.seasonId);
+    return '<div class="remitem"><b>' + esc(r.e.title) + '</b><span>' + when + (sn ? " · " + esc(sn) : "") + ' · recordatorio ' + (+r.e.reminder) + ' h antes</span></div>';
+  }).join("") + '</div>';
+}
 function renderCalendar(){
+  renderSeasonControls();
   var y = calCursor.y, m = calCursor.m;
   document.getElementById("calTitle").textContent = MONTHS[m] + " " + y;
   var first = new Date(y, m, 1);
@@ -2178,7 +2532,7 @@ function renderCalendar(){
     else if(i >= startOffset + daysIn){ dnum = i - startOffset - daysIn + 1; mm = m+1; if(mm>11){ mm=0; yy=y+1; } dim = true; }
     else dnum = i - startOffset + 1;
     ds = dstr(yy, mm, dnum);
-    var evs = state.events.filter(function(e){ return e.date===ds; });
+    var evs = calEvents().filter(function(e){ return e.date===ds; });
     cells += '<button type="button" class="day'+(dim?" dim":"")+(ds===todayStr?" today":"")+(ds===calSel?" sel":"")+'" data-date="'+ds+'">'
       + '<span class="dn">'+dnum+'</span>'
       + evs.slice(0,2).map(function(e){ return '<span class="ev '+e.type+'">'+esc(e.time ? e.time+" · " : "")+esc(e.title)+'</span>'; }).join("")
@@ -2193,10 +2547,15 @@ function renderDayPanel(){
   var dt = new Date(+parts[0], +parts[1]-1, +parts[2]);
   document.getElementById("dayTitle").textContent = DOWS[(dt.getDay()+6)%7] + " " + (+parts[2]) + " de " + MONTHS[+parts[1]-1];
   document.getElementById("evDate").value = calSel;
-  var evs = state.events.filter(function(e){ return e.date===calSel; });
+  if(!Object.keys(evWeekdaysSel).length) syncWeekdayToDate();
+  var evs = calEvents().filter(function(e){ return e.date===calSel; });
   document.getElementById("dayEvents").innerHTML = evs.length ? evs.map(function(e){
+    var sn = seasonName(e.seasonId);
     return '<div class="evrow"><span class="chip" style="--c:'+(e.type==="juego"?"#03fafb":"#38bdf8")+'"><span class="dot"></span>'+(e.type==="juego"?"Juego":"Práctica")+'</span>'
       + '<span class="et">'+esc(e.title)+'</span><span class="em">'+esc(e.time||"")+'</span>'
+      + (sn ? '<span class="chip">'+esc(sn)+'</span>' : '')
+      + (e.seriesId ? '<span class="chip">Semanal</span>' : '')
+      + (+e.reminder > 0 ? '<span class="chip">Recordatorio '+(+e.reminder)+' h antes</span>' : '')
       + '<span style="flex:1"></span><button class="ibtn" type="button" data-del="'+e.id+'" aria-label="Eliminar evento">'+IC.trash+'</button></div>';
   }).join("") : '<p style="color:var(--muted);margin:.4rem 0 0;">Sin eventos este día.</p>';
 }
@@ -2223,12 +2582,151 @@ document.getElementById("addEventForm").addEventListener("submit", function(e){
   var date = document.getElementById("evDate").value;
   var title = document.getElementById("evTitle").value.trim();
   if(!date || !title) return;
-  state.events.push({ id:uid("e"), date:date, type:document.getElementById("evType").value,
-    title:title, time:document.getElementById("evTime").value.trim() });
+  var base = { type:document.getElementById("evType").value, title:title,
+    time:document.getElementById("evTime").value.trim(),
+    seasonId:document.getElementById("evSeason").value || "",
+    reminder:document.getElementById("evReminder").value || "" };
+  var dates = [date];
+  if(document.getElementById("evRepeat").value === "weekly"){
+    var W = Object.keys(evWeekdaysSel).filter(function(k){ return evWeekdaysSel[k]; }).map(function(k){ return +k; });
+    if(W.length){
+      var mode = document.getElementById("evRepMode").value;
+      var untilVal = document.getElementById("evRepUntil").value || "";
+      var weeksTarget = mode === "count" ? Math.max(1, Math.min(52, +document.getElementById("evRepCount").value || 1)) : 53;
+      var gen = [], cur = date, weeksSeen = 0, lastMonday = null, guard = 0;
+      while(guard++ < 420){
+        if(mode === "until" && untilVal && cur > untilVal) break;
+        var monday = addDays(cur, -weekdayIdx(cur));
+        if(monday !== lastMonday){ weeksSeen++; lastMonday = monday; }
+        if(weeksSeen > weeksTarget) break;
+        if(W.indexOf(weekdayIdx(cur)) >= 0) gen.push(cur);
+        if(gen.length >= 120) break;
+        cur = addDays(cur, 1);
+      }
+      if(gen.length > 1) dates = gen;
+    }
+  }
+  var sid = dates.length > 1 ? uid("sr") : "";
+  dates.forEach(function(d){
+    state.events.push(normEvent({ id:uid("e"), date:d, type:base.type, title:base.title, time:base.time,
+      seasonId:base.seasonId, reminder:base.reminder, seriesId:sid }));
+  });
   document.getElementById("evTitle").value = ""; document.getElementById("evTime").value = "";
   calSel = date;
   var p = date.split("-"); calCursor = { y:+p[0], m:+p[1]-1 };
-  save(); renderCalendar(); toast("Evento añadido al calendario");
+  save(); renderCalendar();
+  toast(dates.length > 1 ? "Serie semanal creada: " + dates.length + " eventos" : "Evento añadido al calendario");
+});
+
+/* ---------- Temporadas: crear, gestionar, filtrar ---------- */
+document.getElementById("calSeasonFilter").addEventListener("change", function(){
+  calSeasonFilter = this.value;
+  renderCalendar();
+});
+document.getElementById("seasonNewBtn").addEventListener("click", function(){
+  showDialog({ title:"Nueva temporada",
+    bodyHTML:'<label for="snName">Nombre de la temporada</label><input id="snName" maxlength="60" placeholder="Ej. Temporada 2026-27" style="width:100%;" />'
+      + '<div style="display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin-top:.7rem;">'
+      + '<div><label for="snFrom">Desde</label><input id="snFrom" type="date" style="width:100%;" /></div>'
+      + '<div><label for="snTo">Hasta</label><input id="snTo" type="date" style="width:100%;" /></div></div>',
+    buttons:[ { label:"Cancelar" }, { label:"Crear temporada", cls:"acc", onClick:function(){
+      var n = document.getElementById("snName").value.trim();
+      if(!n){ toast("Escribe el nombre de la temporada"); return false; }
+      state.seasons.push({ id:uid("s"), name:n, from:document.getElementById("snFrom").value || "", to:document.getElementById("snTo").value || "" });
+      save(); renderCalendar(); toast("Temporada «" + n + "» creada");
+    } } ],
+    onOpen:function(){ var i = document.getElementById("snName"); if(i) i.focus(); }
+  });
+});
+document.getElementById("seasonManageBtn").addEventListener("click", function(){
+  if(!state.seasons.length){ toast("Todavía no tienes temporadas. Crea la primera con «Nueva temporada»."); return; }
+  var body = '<div class="dlglist">' + state.seasons.map(function(s){
+    var cnt = state.events.filter(function(e){ return e.seasonId === s.id; }).length;
+    var range = (s.from || s.to) ? " · " + (s.from ? fmtDate(s.from) : "…") + " – " + (s.to ? fmtDate(s.to) : "…") : "";
+    return '<div class="pickrow" style="cursor:default;"><span class="pn">' + esc(s.name) + '</span>'
+      + '<span class="st">' + cnt + (cnt === 1 ? " evento" : " eventos") + range + '</span>'
+      + '<button class="ibtn" type="button" data-delseason="' + s.id + '" aria-label="Eliminar la temporada ' + esc(s.name) + '">' + IC.trash + '</button></div>';
+  }).join("") + '</div>'
+    + '<p class="dlgtext">Al eliminar una temporada, sus eventos se quedan en el calendario, sin temporada asignada.</p>';
+  showDialog({ title:"Gestionar temporadas", bodyHTML:body, buttons:[ { label:"Listo", cls:"acc" } ],
+    onOpen:function(){
+      document.querySelectorAll("[data-delseason]").forEach(function(b){
+        b.addEventListener("click", function(){
+          var s = findSeason(b.getAttribute("data-delseason")); if(!s) return;
+          confirmDlg("Eliminar temporada", "«" + s.name + "» se eliminará. Sus eventos quedan en el calendario, sin temporada.", "Eliminar", function(){
+            state.events.forEach(function(e){ if(e.seasonId === s.id) e.seasonId = ""; });
+            state.seasons = state.seasons.filter(function(x){ return x.id !== s.id; });
+            if(calSeasonFilter === s.id) calSeasonFilter = "";
+            save(); renderCalendar(); toast("Temporada eliminada");
+          });
+        });
+      });
+    }
+  });
+});
+
+/* ---------- Repetición semanal: días y término ---------- */
+var evWeekdaysSel = {};
+function renderWeekdayChips(){
+  var wrap = document.getElementById("evWeekdays"); if(!wrap) return;
+  wrap.innerHTML = DOWS.map(function(d, i){
+    return '<button type="button" class="wdchip" data-wd="'+i+'" aria-pressed="'+(!!evWeekdaysSel[i])+'">'+d.slice(0,3)+'</button>';
+  }).join("");
+}
+function syncWeekdayToDate(){
+  var dv = document.getElementById("evDate"); if(!dv || !dv.value) return;
+  evWeekdaysSel = {}; evWeekdaysSel[weekdayIdx(dv.value)] = true;
+  renderWeekdayChips();
+}
+document.getElementById("evWeekdays").addEventListener("click", function(e){
+  var b = e.target.closest("[data-wd]"); if(!b) return;
+  var i = b.getAttribute("data-wd");
+  evWeekdaysSel[i] = !evWeekdaysSel[i];
+  renderWeekdayChips();
+});
+document.getElementById("evDate").addEventListener("change", syncWeekdayToDate);
+document.getElementById("evRepeat").addEventListener("change", function(){
+  document.getElementById("evRepeatOpts").hidden = this.value !== "weekly";
+  if(this.value === "weekly") syncWeekdayToDate();
+});
+document.getElementById("evRepMode").addEventListener("change", function(){
+  var until = this.value === "until";
+  document.getElementById("evRepCountWrap").hidden = until;
+  document.getElementById("evRepUntilWrap").hidden = !until;
+});
+renderWeekdayChips();
+
+/* ---------- Exportación .ics (Apple Calendar / Google Calendar) ---------- */
+function icsEscape(s){ return String(s == null ? "" : s).replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n"); }
+function icsLocalDT(d){
+  function p(n){ return String(n).padStart(2, "0"); }
+  return d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + "T" + p(d.getHours()) + p(d.getMinutes()) + "00";
+}
+function buildICS(){
+  var lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Sideline PR//Piloto//ES", "CALSCALE:GREGORIAN", "METHOD:PUBLISH", "X-WR-CALNAME:Sideline"];
+  var stamp = new Date().toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
+  state.events.forEach(function(e){
+    var p = (e.date || "").split("-"); if(p.length !== 3) return;
+    var t = parseTimeStr(e.time);
+    lines.push("BEGIN:VEVENT");
+    lines.push("UID:" + e.id + "@sideline-piloto");
+    lines.push("DTSTAMP:" + stamp);
+    if(t) lines.push("DTSTART:" + icsLocalDT(eventDateTime(e)));
+    else lines.push("DTSTART;VALUE=DATE:" + p[0] + p[1] + p[2]);
+    var parts = [e.type === "juego" ? "Juego" : "Práctica"];
+    var sn = seasonName(e.seasonId); if(sn) parts.push(sn);
+    lines.push("SUMMARY:" + icsEscape(e.title + " (" + parts.join(" · ") + ")"));
+    var h = parseFloat(e.reminder);
+    if(h > 0) lines.push("BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:" + icsEscape(e.title), "TRIGGER:-PT" + Math.round(h * 60) + "M", "END:VALARM");
+    lines.push("END:VEVENT");
+  });
+  lines.push("END:VCALENDAR");
+  return lines.join("\r\n");
+}
+document.getElementById("icsBtn").addEventListener("click", function(){
+  if(!state.events.length){ toast("No hay eventos para exportar todavía"); return; }
+  downloadBlob(new Blob([buildICS()], { type:"text/calendar;charset=utf-8" }), "sideline-calendario.ics");
+  toast("Calendario exportado (.ics) — impórtalo en Apple Calendar o Google Calendar");
 });
 
 /* ================= Plan de juego ================= */
