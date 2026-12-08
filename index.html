@@ -840,7 +840,7 @@
       @media (max-width:560px){ .ai-vizthumb{ width:88px; } }
 
       /* ---------- Modo de ejecución en cancha ---------- */
-      .runov{ position:fixed; inset:0; z-index:200; background:var(--bg); overflow:auto; padding:1rem 1rem max(1.2rem, env(safe-area-inset-bottom)); }
+      .runov{ position:fixed; inset:0; z-index:200; background:var(--bg); overflow:auto; padding:1rem 1rem max(1.2rem, env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
       .runov[hidden]{ display:none; }
       .runov [hidden]{ display:none !important; }
       .run-in{ max-width:900px; margin:0 auto; display:flex; flex-direction:column; gap:1rem; min-height:100%; }
@@ -865,12 +865,37 @@
       .run-diagram svg{ display:block; width:100%; height:auto; }
       .run-ctrls{ display:grid; grid-template-columns:1fr 1.6fr 1fr; gap:.6rem; margin-top:auto; }
       .run-ctrls .btn{ min-height:4.2rem; font-size:1.1rem; border-radius:var(--r-md); }
-      .run-ctrls2{ display:grid; grid-template-columns:1fr 1fr; gap:.6rem; }
+      .run-ctrls2{ display:grid; grid-template-columns:1fr 1fr 1.25fr; gap:.6rem; }
       .run-ctrls2 .btn{ min-height:3.6rem; font-size:1.02rem; border-radius:var(--r-md); }
+      .run-total{ text-align:center; color:var(--muted); font-size:1.08rem; font-variant-numeric:tabular-nums; }
+      .run-total b{ color:var(--txt); font-weight:700; }
       .run-sum{ text-align:center; display:flex; flex-direction:column; gap:.8rem; align-items:center; padding-top:2rem; }
       .run-sum h3{ font-size:2.6rem; font-weight:700; }
       .run-sum .big{ font-family:"Barlow Condensed",sans-serif; font-size:3.4rem; font-weight:700; color:var(--acc); line-height:1; }
       .run-sum p{ color:var(--muted); font-size:1.05rem; margin:0; }
+      .run-sumtab{ width:100%; max-width:640px; text-align:left; display:grid; gap:.45rem; margin-top:.4rem; }
+      .run-sumtab .rs-cap{ font-weight:700; font-size:1.02rem; color:var(--txt); text-align:left; }
+      .run-srow{ display:flex; align-items:center; gap:.6rem; flex-wrap:wrap; background:var(--bg2); border:1px solid var(--line); border-radius:10px; padding:.55rem .8rem; }
+      .run-srow .rs-name{ flex:1 1 10rem; font-weight:600; color:var(--txt); }
+      .run-srow .rs-num{ color:var(--muted); font-variant-numeric:tabular-nums; white-space:nowrap; }
+      .run-srow .rs-num b{ color:var(--txt); }
+      .rs-diff{ font-weight:700; font-variant-numeric:tabular-nums; white-space:nowrap; border-radius:99px; padding:.12rem .6rem; font-size:.92rem; }
+      .rs-diff.ok{ color:var(--good); background:color-mix(in srgb, var(--good) 14%, transparent); }
+      .rs-diff.warn{ color:#fbbf24; background:rgba(251,191,36,.13); }
+      .rs-diff.bad{ color:var(--bad); background:color-mix(in srgb, var(--bad) 14%, transparent); }
+
+      /* ---------- Historial de prácticas ejecutadas ---------- */
+      #runHistCard h3{ margin:0 0 .3rem; font-size:1.25rem; }
+      #runHistCard .rh-hint{ color:var(--muted); margin:0 0 .8rem; font-size:.95rem; }
+      .rh-empty{ color:var(--faint); margin:0; }
+      .rh-item{ border:1px solid var(--line); border-radius:10px; background:var(--bg2); margin-bottom:.55rem; overflow:hidden; }
+      .rh-item summary{ cursor:pointer; list-style:none; display:flex; align-items:center; gap:.6rem; flex-wrap:wrap; padding:.7rem .9rem; min-height:3.2rem; }
+      .rh-item summary::-webkit-details-marker{ display:none; }
+      .rh-item summary .rh-date{ font-weight:700; color:var(--txt); }
+      .rh-item summary .rh-meta{ color:var(--muted); font-variant-numeric:tabular-nums; }
+      .rh-item summary .rh-meta b{ color:var(--txt); }
+      .rh-item .rh-body{ padding:0 .9rem .8rem; display:grid; gap:.45rem; }
+      .rh-item .rh-note{ color:var(--faint); margin:0; font-size:.92rem; }
 
       /* ---------- Hoja de impresión (Exportar PDF) ---------- */
       #printSheet{ display:none; }
@@ -1569,6 +1594,11 @@
             Añadir bloque
           </button>
         </form>
+        <div class="card" id="runHistCard">
+          <h3>Historial de prácticas ejecutadas</h3>
+          <p class="rh-hint">Cada práctica que ejecutas en el modo en vivo queda registrada aquí: duración planificada frente a la real, bloques completados y el cumplimiento bloque por bloque. Este mismo registro alimenta la carga real del Season Planner.</p>
+          <div id="runHistList"></div>
+        </div>
       </section>
 
       <!-- ============ BIBLIOTECA ============ -->
@@ -1998,6 +2028,7 @@
         <div class="run-meta" id="runMeta"></div>
         <div class="run-diagram" id="runDiagram" hidden></div>
         <div class="run-clock" id="runClock">0:00</div>
+        <div class="run-total" id="runTotalLine"></div>
         <div class="run-barwrap">
           <label>Bloque actual</label>
           <div class="run-bar"><i id="runBarBlock" style="width:0%"></i></div>
@@ -2017,7 +2048,8 @@
           <button class="btn" type="button" id="runNextBtn">Siguiente</button>
         </div>
         <div class="run-ctrls2">
-          <button class="btn" type="button" id="runPlus">+1 min a este bloque</button>
+          <button class="btn" type="button" id="runMinus">−1 min</button>
+          <button class="btn" type="button" id="runPlus">+1 min</button>
           <button class="btn danger" type="button" id="runEnd">Terminar práctica</button>
         </div>
       </div>
@@ -2028,6 +2060,8 @@
           <p>Duración real total</p>
         </div>
         <p id="runSumBlocks"></p>
+        <p id="runSumPlan"></p>
+        <div class="run-sumtab" id="runSumDetail"></div>
         <button class="btn acc" type="button" id="runClose" style="min-height:3.6rem;padding:.6rem 2rem;font-size:1.05rem;">Volver al Planificador</button>
       </div>
     </div>
@@ -3574,6 +3608,7 @@ function renderPlanner(){
   list.querySelectorAll("svg[data-vizthumb]").forEach(function(svg){
     mountVizThumb(svg, state.blocks[+svg.getAttribute("data-vizthumb")]);
   });
+  if(typeof renderRunHistory === "function") renderRunHistory();
 }
 document.getElementById("blockList").addEventListener("click", function(e){
   var hb = e.target.closest("[data-howbtn]");
@@ -6011,6 +6046,8 @@ function runRender(){
   document.getElementById("runBarBlock").style.width = bPct + "%";
   var tPct = run.totalPlanned > 0 ? Math.min(100, run.elapsed / run.totalPlanned * 100) : 0;
   document.getElementById("runBarTotal").style.width = tPct + "%";
+  document.getElementById("runTotalLine").innerHTML =
+    'Tiempo total: <b>' + fmtClock(run.elapsed) + '</b> de <b>' + fmtClock(run.totalPlanned) + '</b> planificados';
   var next = state.blocks[run.idx + 1];
   document.getElementById("runNext").innerHTML = next
     ? 'Siguiente: <b>'+esc(next.name)+'</b> · '+(+next.min||0)+' min'
@@ -6021,7 +6058,7 @@ function runRender(){
 function runLoadBlock(idx){
   run.idx = idx;
   var b = state.blocks[idx];
-  run.blockTotal = Math.max(1, (+b.min || 10)) * 60;
+  run.blockTotal = (run.planSecs && run.planSecs[idx] > 0) ? run.planSecs[idx] : Math.max(1, (+b.min || 10)) * 60;
   run.remain = run.blockTotal;
   runRender();
 }
@@ -6038,12 +6075,31 @@ function runTick(){
   run.last = now;
   run.remain -= dt;
   run.elapsed += dt;
+  if(run.blockSecs) run.blockSecs[run.idx] = (run.blockSecs[run.idx] || 0) + dt;
   if(run.remain <= 0){
     runBeep(); runVibrate();
     runAdvance(true);
     return;
   }
   runRender();
+}
+/* Cumplimiento de un bloque: diferencia real − planificado en segundos.
+   En punto si |dif| ≤ 30 s; desviación leve (ámbar) hasta 1 min o el 20%
+   del bloque; desviación mayor en rojo. */
+function runDiffInfo(planSec, realSec){
+  var d = Math.round(realSec - planSec), ad = Math.abs(d);
+  var cls = ad <= 30 ? "ok" : (ad <= Math.max(60, planSec * 0.2) ? "warn" : "bad");
+  var lbl = ad < 30 ? "En punto" : ((d > 0 ? "+" : "−") + fmtClock(ad));
+  return { cls:cls, lbl:lbl };
+}
+function runDetailRows(detail){
+  return detail.map(function(d){
+    var info = runDiffInfo(d.plan, d.real);
+    return '<div class="run-srow"><span class="rs-name">' + esc(d.n) + '</span>'
+      + '<span class="rs-num">Plan <b>' + fmtClock(d.plan) + '</b></span>'
+      + '<span class="rs-num">Real <b>' + fmtClock(d.real) + '</b></span>'
+      + '<span class="rs-diff ' + info.cls + '">' + info.lbl + '</span></div>';
+  }).join("");
 }
 function runFinish(){
   if(!run) return;
@@ -6056,20 +6112,63 @@ function runFinish(){
   document.getElementById("runSumTime").textContent = fmtClock(run.elapsed);
   document.getElementById("runSumBlocks").textContent =
     "Bloques completados: " + run.completed + " de " + state.blocks.length;
+  /* Detalle por bloque: minutos planificados (con los ajustes ±1 min ya
+     aplicados) frente a los reales cronometrados en cada bloque. */
+  var detail = state.blocks.map(function(b, i){
+    return { n:b.name, plan:Math.round((run.planSecs && run.planSecs[i]) || Math.max(1, (+b.min || 10)) * 60),
+             real:Math.round((run.blockSecs && run.blockSecs[i]) || 0) };
+  });
+  var totInfo = runDiffInfo(run.totalPlanned, run.elapsed);
+  document.getElementById("runSumPlan").innerHTML =
+    'Planificado total: <b>' + fmtClock(run.totalPlanned) + '</b> · Real: <b>' + fmtClock(run.elapsed) + '</b>'
+    + ' · <span class="rs-diff ' + totInfo.cls + '">' + totInfo.lbl + '</span>';
+  document.getElementById("runSumDetail").innerHTML =
+    '<div class="rs-cap">Cumplimiento por bloque</div>' + runDetailRows(detail);
   /* Season Planner: la ejecución queda registrada (fecha y minutos reales)
-     para alimentar la carga real del microciclo de esa semana. */
+     para alimentar la carga real del microciclo de esa semana. El registro
+     se amplía con el total planificado y el detalle por bloque, que es lo
+     que pinta el Historial de prácticas ejecutadas del Planificador. */
   try{
-    if(!Array.isArray(state.practiceRuns)) state.practiceRuns = [];
-    state.practiceRuns.push({ id:uid("pr"), date:todayStr(), mins:Math.max(1, Math.round(run.elapsed / 60)), blocks:run.completed, total:state.blocks.length });
-    save();
+    if(!run.recorded){
+      run.recorded = true;
+      if(!Array.isArray(state.practiceRuns)) state.practiceRuns = [];
+      state.practiceRuns.push({ id:uid("pr"), date:todayStr(), mins:Math.max(1, Math.round(run.elapsed / 60)), blocks:run.completed, total:state.blocks.length,
+        plannedSecs:Math.round(run.totalPlanned), realSecs:Math.round(run.elapsed), detail:detail });
+      save();
+    }
   }catch(e){}
+}
+/* Historial de prácticas ejecutadas (Planificador): lee el mismo registro
+   state.practiceRuns que alimenta la carga real del Season Planner. */
+function renderRunHistory(){
+  var box = document.getElementById("runHistList");
+  if(!box) return;
+  var runs = (state.practiceRuns || []).slice().reverse();
+  if(!runs.length){
+    box.innerHTML = '<p class="rh-empty">Todavía no ejecutaste ninguna práctica en el modo en vivo. Cuando termines una, su resumen de cumplimiento aparecerá aquí.</p>';
+    return;
+  }
+  box.innerHTML = runs.map(function(r){
+    var realSec = r.realSecs ? +r.realSecs : (+r.mins || 0) * 60;
+    var head = '<span class="rh-date">' + esc(fmtDate(r.date)) + '</span>'
+      + '<span class="rh-meta">Real <b>' + fmtClock(realSec) + '</b></span>'
+      + (r.plannedSecs ? '<span class="rh-meta">Planificado <b>' + fmtClock(r.plannedSecs) + '</b></span>'
+        + '<span class="rs-diff ' + runDiffInfo(r.plannedSecs, realSec).cls + '">' + runDiffInfo(r.plannedSecs, realSec).lbl + '</span>' : '')
+      + '<span class="rh-meta">Bloques <b>' + (+r.blocks || 0) + ' de ' + (+r.total || 0) + '</b></span>';
+    var body = (Array.isArray(r.detail) && r.detail.length)
+      ? runDetailRows(r.detail)
+      : '<p class="rh-note">Esta ejecución es anterior al detalle por bloque; solo guarda la duración real total.</p>';
+    return '<details class="rh-item"><summary>' + head + '</summary><div class="rh-body">' + body + '</div></details>';
+  }).join("");
 }
 function startRun(){
   if(!state.blocks.length){ toast("Añade bloques antes de iniciar la práctica"); return; }
   runBeepPrep();
   var totalPlanned = state.blocks.reduce(function(s,b){ return s + Math.max(1, (+b.min||10)) * 60; }, 0);
   run = { idx:0, remain:0, blockTotal:0, elapsed:0, completed:0, paused:false, finished:false,
-          totalPlanned:totalPlanned, last:Date.now(), timer:null };
+          totalPlanned:totalPlanned, last:Date.now(), timer:null,
+          planSecs:state.blocks.map(function(b){ return Math.max(1, (+b.min || 10)) * 60; }),
+          blockSecs:state.blocks.map(function(){ return 0; }), recorded:false };
   document.getElementById("runSummary").hidden = true;
   document.getElementById("runMain").hidden = false;
   document.getElementById("runOverlay").hidden = false;
@@ -6125,13 +6224,25 @@ document.getElementById("runPlus").addEventListener("click", function(){
   run.remain += 60;
   run.blockTotal += 60;
   run.totalPlanned += 60;
+  if(run.planSecs) run.planSecs[run.idx] += 60;
   runRender();
-  toast("+1 min añadido a este bloque");
+  toast("+1 min a este bloque · La práctica queda en " + Math.round(run.totalPlanned / 60) + " min");
+});
+document.getElementById("runMinus").addEventListener("click", function(){
+  if(!run || run.finished) return;
+  if(run.remain <= 65){ toast("Este bloque ya casi termina: no se le puede restar 1 min"); return; }
+  run.remain -= 60;
+  run.blockTotal -= 60;
+  run.totalPlanned -= 60;
+  if(run.planSecs) run.planSecs[run.idx] -= 60;
+  runRender();
+  toast("−1 min a este bloque · La práctica queda en " + Math.round(run.totalPlanned / 60) + " min");
 });
 document.getElementById("runEnd").addEventListener("click", endRunEarly);
 document.getElementById("runClose").addEventListener("click", function(){
   document.getElementById("runOverlay").hidden = true;
   run = null;
+  renderRunHistory();
 });
 
 /* ================= Team Manager ================= */
