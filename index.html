@@ -1389,6 +1389,22 @@
       .ss-actions{ display:flex; gap:.55rem; flex-wrap:wrap; margin-top:1rem; }
       .ss-actions .btn{ min-height:3rem; }
       @media (prefers-reduced-motion: reduce){ .ss-card{ transition:none; } }
+
+      /* ---------- Defensive Lab ---------- */
+      .dl-filters{ display:flex; gap:.45rem; flex-wrap:wrap; margin-bottom:1.2rem; }
+      .dl-fchip{ display:inline-flex; align-items:center; gap:.45rem; background:var(--panel); border:1px solid var(--line2); color:var(--muted); border-radius:99px; padding:.5rem .9rem; min-height:2.7rem; font:inherit; font-weight:700; font-size:.92rem; cursor:pointer; }
+      .dl-fchip .dot{ width:.55rem; height:.55rem; border-radius:50%; flex:none; }
+      .dl-fchip:hover{ border-color:var(--acc); color:var(--txt); }
+      .dl-fchip.on{ border-color:var(--acc); color:var(--acc2); background:var(--bg2); }
+      .dl-resp{ display:grid; gap:.7rem; margin-top:.4rem; }
+      .dl-rrow{ display:flex; gap:.75rem; align-items:flex-start; }
+      .dl-xbadge{ flex:none; width:2.6rem; height:2.6rem; border-radius:50%; background:var(--bg2); border:1.5px solid var(--acc); color:var(--acc2); display:grid; place-items:center; font-family:"Barlow Condensed",sans-serif; font-weight:700; font-size:1rem; letter-spacing:.02em; }
+      .dl-rrow p{ margin:0; color:var(--muted); font-size:.95rem; }
+      .dl-rrow .dl-rwho{ color:var(--txt); font-weight:700; }
+      .dl-err{ border-top:1px solid var(--line); padding:.65rem 0 .15rem; }
+      .dl-err:first-of-type{ border-top:none; padding-top:.1rem; }
+      .dl-err .dl-ename{ font-weight:700; }
+      .dl-err p{ margin:.2rem 0 .45rem; }
     </style>
   <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -1509,6 +1525,10 @@
         <button class="side-item" type="button" data-nav="iq">
           <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a5 5 0 0 1 5 5c0 2-1 3.2-1.9 4.3-.7.8-1.1 1.4-1.1 2.7h-4c0-1.3-.4-1.9-1.1-2.7C8 11.2 7 10 7 8a5 5 0 0 1 5-5Z"/><path d="M10 18.5h4M10.8 21h2.4"/></svg>
           <span>Basketball IQ</span>
+        </button>
+        <button class="side-item" type="button" data-nav="deflab">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 2.8v5.4c0 4.6-3 7.6-7 9.3-4-1.7-7-4.7-7-9.3V5.8z"/><path d="M9 11.5l2.2 2.2L15.5 9.5"/></svg>
+          <span>Defensive Lab</span>
         </button>
         <button class="side-item" type="button" data-nav="ai">
           <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="10" y="10" width="4" height="4"/><path d="M9 6V3M15 6V3M9 21v-3M15 21v-3M6 9H3M6 15H3M21 9h-3M21 15h-3"/></svg>
@@ -1966,6 +1986,14 @@
         <div id="iqRoot"></div>
       </section>
 
+      <!-- ============ DEFENSIVE LAB ============ -->
+      <section class="view" id="view-deflab">
+        <div class="viewhead">
+          <h2>Defensive Lab</h2>
+          <p>El laboratorio defensivo: la capa profunda de los conceptos que viven en el Basketball IQ Center. Cada sistema trae su diagrama animado, la responsabilidad de cada defensor (X1–X5) sobre la acción principal, sus ventajas, por dónde lo ataca un buen rival, los errores más comunes al enseñarlo con su corrección, y los ejercicios de tu Drill Library para trabajarlo. Busca por nombre o palabra clave, o filtra por grupo.</p>
+        </div>
+        <div id="dlRoot"></div>
+      </section>
       <!-- ============ COACHING ACADEMY ============ -->
       <section class="view" id="view-academy">
         <div class="viewhead">
@@ -3313,7 +3341,7 @@ function deleteMyPlay(id){
 
 /* ================= Navegación (menú lateral) ================= */
 var currentNav = "inicio";
-var VIEW_TO_NAV = { inicio:"inicio", plan:"plan", biblio:"biblio", pizarra:"pizarra", cal:"cal", season:"season", juego:"juego", scouting:"scouting", especiales:"especiales", envivo:"envivo", stats:"stats", lineups:"lineups", informe:"informe", film:"film", desarrollo:"desarrollo", tryout:"tryout", iq:"iq", academy:"academy", ai:"ai", equipos:"equipos-roster" };
+var VIEW_TO_NAV = { inicio:"inicio", plan:"plan", biblio:"biblio", pizarra:"pizarra", cal:"cal", season:"season", juego:"juego", scouting:"scouting", especiales:"especiales", envivo:"envivo", stats:"stats", lineups:"lineups", informe:"informe", film:"film", desarrollo:"desarrollo", tryout:"tryout", iq:"iq", deflab:"deflab", academy:"academy", ai:"ai", equipos:"equipos-roster" };
 function setActiveNav(navId){
   currentNav = navId;
   document.querySelectorAll(".side-item").forEach(function(b){
@@ -3338,7 +3366,7 @@ function showView(name, navId){
   if(name === "equipos" && !navId && ["equipos-mis","equipos-roster","equipos-asist"].indexOf(currentNav) >= 0) nid = currentNav;
   setActiveNav(nid);
   document.querySelectorAll("section.view").forEach(function(s){ s.classList.toggle("on", s.id==="view-"+name); });
-  if(name !== "biblio" && name !== "juego" && name !== "iq" && name !== "especiales") killAnimators();
+  if(name !== "biblio" && name !== "juego" && name !== "iq" && name !== "especiales" && name !== "deflab") killAnimators();
   if(name === "inicio") renderDashboard();
   if(name === "biblio") renderLibrary();
   if(name === "juego") renderPlan();
@@ -3353,6 +3381,7 @@ function showView(name, navId){
   if(name === "desarrollo") renderDev();
   if(name === "tryout") renderTryout();
   if(name === "iq") renderIQ();
+  if(name === "deflab") renderDefLab();
   if(name === "academy") renderAcademy();
   if(name === "ai") renderAI();
   if(name === "pizarra") renderBoard();
@@ -3385,6 +3414,7 @@ function navigate(navId){
   if(navId === "desarrollo"){ showView("desarrollo","desarrollo"); return; }
   if(navId === "tryout"){ tryoutOpenId = null; showView("tryout","tryout"); return; }
   if(navId === "iq"){ iqOpenId = null; iqMode = "home"; showView("iq","iq"); return; }
+  if(navId === "deflab"){ dlOpenId = null; showView("deflab","deflab"); return; }
   if(navId === "academy"){ acCourseId = null; acLessonId = null; acMode = "home"; acQuiz = null; showView("academy","academy"); return; }
   if(navId === "ai"){ aiTool = "home"; showView("ai","ai"); return; }
   if(navId === "lib"){ setActiveNav("lib"); closeSidebar(); openLibrary(); return; }
@@ -12148,6 +12178,632 @@ document.getElementById("view-especiales").addEventListener("click", function(e)
   if(act === "togameplan" && sit){ ssSendToGamePlan(sit); return; }
   if(act === "iq" && sit && sit.iqId){
     iqOpenId = sit.iqId; iqMode = "home"; iqQuiz = null;
+    showView("iq", "iq");
+    return;
+  }
+  if(act === "open-drill"){
+    var entO = (typeof aiPoolFind === "function") ? aiPoolFind(b.getAttribute("data-exid")) : null;
+    if(entO) openHowTo(entO.x);
+    return;
+  }
+  if(act === "add-drill"){
+    var entA = (typeof aiPoolFind === "function") ? aiPoolFind(b.getAttribute("data-exid")) : null;
+    if(!entA) return;
+    addBlockToPractice(drillCopy(entA.x, uid("b")));
+    return;
+  }
+});
+
+/* ================= Defensive Lab =================
+   La capa profunda de los conceptos defensivos del Basketball IQ Center:
+   cada sistema reutiliza el diagrama animado de su ficha del IQ Center
+   (iqFind) y enlaza a ella, y añade lo que la enciclopedia no baja a
+   detalle — la responsabilidad de cada defensor (X1–X5) sobre la acción
+   principal, las vulnerabilidades (por dónde lo ataca un buen rival), los
+   errores comunes al aprenderlo con su corrección y los ejercicios
+   específicos para enseñarlo, buscados en la Drill Library real con el
+   mismo buscador del IQ Center (iqLibMatch). Contenido fijo, sin estado
+   persistente nuevo: la navegación vive en memoria (dlOpenId, dlQuery,
+   dlGroupF), como en Special Situations. Stunt and Recover no tiene ficha
+   propia en el IQ Center — vive dentro de Nail Help — así que trae su
+   propio diagrama y enlaza a esa ficha como concepto base. */
+var DL_GROUPS = [
+  { key:"pnr", n:"Coberturas del pick and roll", c:"#38bdf8" },
+  { key:"help", n:"Ayudas y rotaciones", c:"#34d399" },
+  { key:"switch", n:"Cambios (switch)", c:"#fbbf24" },
+  { key:"team", n:"Sistemas de equipo", c:"#a78bfa" }
+];
+function dlGroup(key){ return DL_GROUPS.find(function(g){ return g.key === key; }) || DL_GROUPS[0]; }
+
+var DL_SYSTEMS = [
+{ id:"dl-drop", grp:"pnr", iqId:"drop", name:"Drop",
+  tag:"Cobertura base del P&R · protege el aro · la de abrir el partido mientras lees al rival",
+  short:"El grande retrocede a su línea y contiene; el del balón pasa por encima y recupera. La pintura nunca queda sola.",
+  intro:["El drop es la cobertura de la paciencia: aceptas conceder el tiro de media distancia a cambio de no regalar nunca la pintura ni desarmar al resto de la defensa. Funciona cuando tu grande no es el más rápido pero sí el más listo posicionándose, y se cae en cuanto el manejador rival demuestra que su pull-up es un tiro de porcentaje alto. Todo el sistema descansa en dos trabajos: la altura exacta a la que retrocede X5 y la persecución por encima de X1."],
+  resp:[
+    { x:"X1", w:"Sobre el balón", t:"Pasa la cortina por encima (over), pegado a la cadera del manejador, y sprinta a recuperar para contestar el pull-up. Su trabajo es doble: que el manejador no gire la esquina y que no se detenga cómodo a tirar." },
+    { x:"X5", w:"Sobre el bloqueador", t:"Retrocede en drop hasta su línea — el borde de la pintura / la línea de tiros libres — quedando entre el balón y el aro. Contiene la penetración sin perder de vista al grande que rueda, y sube un paso si el manejador se detiene para el pull-up." },
+    { x:"X2", w:"Ala del lado del balón", t:"Se mantiene a un pase de distancia de su marca, listo para un amago de ayuda si X5 es superado, sin abandonar al tirador de su lado: en el drop, su ayuda es un stunt, no una rotación completa." },
+    { x:"X3", w:"Ala del lado débil", t:"Posición de ayuda con un pie hacia el nail: es quien etiqueta (tag) al grande que rueda en su paso por la pintura, tocándolo para frenarlo, y recupera a su tirador al pase de salida." },
+    { x:"X4", w:"Bajo del lado débil — low man", t:"Protege la pintura como última línea: si el rodador pasa el tag o X5 queda superado, suya es la ayuda al aro; después cierra el rebote de su lado." }
+  ],
+  vuln:[
+    "El pull-up de media distancia: el espacio entre X1 que persigue y X5 que espera es exactamente el tiro que el drop concede; un armador con pull-up fiable lo anota toda la noche.",
+    "El pop: si el grande rival se abre tras la cortina en vez de rodar, X5 está demasiado hundido para llegar a su tiro.",
+    "El rechazo de la cortina: si el manejador rechaza y ataca el lado contrario, X5 queda del lado equivocado y la ayuda del lado débil llega tarde.",
+    "La cortina trasera sobre X5 (Spain): un tercer atacante lo cortina por la espalda y el grande rueda libre mientras X5 pelea por salir."
+  ],
+  errors:[
+    { e:"X5 se hunde hasta debajo del aro", f:"concede el pull-up y el pase al pop. Corrección: el drop tiene una línea — retrocede solo hasta el borde de la pintura, viendo balón y hombre a la vez; desde ahí sí llega al tiro corto." },
+    { e:"X1 pasa la cortina por debajo (under) por comodidad", f:"el tirador sale libre y el drop deja de existir. Corrección: el drop exige pasar por encima; si X1 va por debajo, hay que cambiar la cobertura, no disimularla." },
+    { e:"X5 salta sobre el manejador y abandona al rodador", f:"bandeja del grande. Corrección: X5 contiene con el cuerpo entre el balón y el aro y confía en la recuperación de X1; el rodador es del tag del lado débil." },
+    { e:"Nadie etiqueta al grande que rueda", f:"el low man llega tarde y el rodador recibe solo. Corrección: el defensor del lado débil toca (tag) al rodador en su paso por la pintura, siempre, y recupera al pase." }
+  ],
+  drills:[
+    { n:"2 contra 2 — El drop en vivo", d:"P&R central y de banda sin más ayuda: X5 anuncia «¡drop!» y retrocede a su línea; X1 pasa por encima. La pareja defensiva puntúa si el manejador no anota ni pull-up cómodo ni bandeja.", lib:["defensa","ayuda"] },
+    { n:"Shell de drop 4 contra 4", d:"Se añade el tag del lado débil sobre el rodador y la recuperación al pase. El entrenador congela la acción cada vez que el grande cruza la pintura sin ser tocado.", lib:["defensa","rotacion"] }
+  ] },
+{ id:"dl-hedge", grp:"pnr", iqId:"hedge", name:"Hedge / Show",
+  tag:"El grande sale alto a frenar al manejador y recupera · protege el tiro tras la cortina sin cambiar marcas",
+  short:"Una muestra agresiva de dos dribles: X5 se planta frente al manejador, lo frena, y vuelve a su grande en diagonal.",
+  intro:["El hedge (o show) es el punto medio entre el drop y el blitz: el grande sale a enseñarle el cuerpo al manejador el tiempo justo para que X1 recupere, y después cada quien vuelve a su marca. Su éxito se mide en décimas: una muestra que llega tarde o blanda no es una cobertura, es un hueco. La clave táctica es la recuperación de X5 en diagonal — primero cierra el roll, después el pop — y la etiqueta del lado débil durante el instante en que X5 está fuera."],
+  resp:[
+    { x:"X1", w:"Sobre el balón", t:"Pasa por encima pegado al manejador y, tras la muestra, sprinta a recuperar a su marca por fuera. Su recuperación es lo que permite a X5 volver: si X1 se relaja, el manejador tira o penetra sobre la muestra." },
+    { x:"X5", w:"Sobre el bloqueador", t:"Sale alto y rápido a mostrarse frente al manejador — pecho cuadrado, manos activas, un paso por encima del nivel de la cortina —, lo frena dos dribles forzándolo a retroceder o a la banda, y recupera a su grande en diagonal." },
+    { x:"X4", w:"Bajo del lado débil", t:"Durante la muestra baja un paso a etiquetar al grande rival si intenta rodar: es el seguro de X5 mientras está fuera de la pintura." },
+    { x:"X2", w:"Ala del lado del balón", t:"Se aprieta un paso hacia el balón sin perder a su tirador; si el manejador parte la muestra por el medio, es el primer cierre del carril." },
+    { x:"X3", w:"Ala del lado débil", t:"Posición de ayuda hacia el nail: vigila el pase de salida de la muestra y está listo para el X-Out si el balón cruza al lado débil." }
+  ],
+  vuln:[
+    "El instante de la muestra: X5 está fuera de posición medio segundo y un grande que lee rápido — roll corto o pop — recibe con ventaja antes de la recuperación.",
+    "La muestra partida por el medio: si X5 sale sin convicción, el manejador lo ataca entre X1 y X5 y la defensa queda 4 contra 5.",
+    "El slip (cortina fantasma): el bloqueador finge la cortina y se escapa antes de que X5 salga; la muestra persigue a nadie y el fantasma queda libre.",
+    "El pase por encima al ala: contra pasadores altos que no se alteran, la muestra no quita el pase y el balón sale limpio al lado débil."
+  ],
+  errors:[
+    { e:"Muestra tardía o a media velocidad", f:"el manejador ya giró la esquina cuando X5 llega. Corrección: X5 sale con el primer paso del bloqueador, no con la cortina ya puesta; la voz («¡show!») va antes del contacto." },
+    { e:"X5 se muestra de lado y abre el medio", f:"el manejador entra por el carril interior. Corrección: pecho frente al manejador y pie exterior arriba, forzándolo a retroceder o hacia la banda, nunca al centro." },
+    { e:"X5 no recupera y se queda con el manejador", f:"su grande rueda solo a la bandeja. Corrección: la muestra dura dos dribles como máximo; la vuelta es en diagonal al cuerpo del grande, no corriendo detrás de él." },
+    { e:"X1 se detiene tras la muestra creyendo el trabajo hecho", f:"pull-up libre mientras X5 recupera. Corrección: X1 persigue por encima durante toda la acción; la muestra compra tiempo, no termina la jugada." }
+  ],
+  drills:[
+    { n:"Muestra y recupera 2 contra 2", d:"El defensor del grande sale a mostrarse dos pasos por encima de la cortina, contiene dos dribles y recupera a la voz de «¡vuelve!». El manejador alterna atacar la muestra y detenerse a tirar.", lib:["defensa","ayuda"] },
+    { n:"Hedge contra el pop y el slip 3 contra 3", d:"Se añade la lectura: el grande rival rueda, se abre (pop) o se escapa (slip) según la tarjeta del entrenador; X5 recupera en diagonal cerrando primero el roll. La pareja defensiva nombra la lectura en voz alta.", lib:["defensa","rotacion"] }
+  ] },
+{ id:"dl-blitz", grp:"pnr", iqId:"blitz", name:"Blitz",
+  tag:"Trampa 2 contra 1 sobre el manejador al salir de la cortina · cambio de ritmo, no cobertura de todo el partido",
+  short:"Dos defensores saltan sobre el balón y los otros tres juegan una zona de 3 contra 4: aro primero, esquina al final.",
+  intro:["El blitz es una apuesta: regalas superioridad numérica en el resto de la cancha a cambio de sacar el balón de las manos del mejor jugador rival en el peor momento para él. Solo funciona si los cinco lo ejecutan como una sola acción — la trampa sin rotación es un regalo, y la rotación sin trampa agresiva es una zona mala. Es un arma de momentos: tras tiempo muerto, abajo en el marcador, o contra el manejador que se altera cuando le quitan el espacio."],
+  resp:[
+    { x:"X1", w:"Sobre el balón", t:"Llega a la trampa por encima de la cortina y se pega hombro con hombro a X5, sin dejar carril interior. Manos activas a la altura del balón, sin manotazos: su pie exterior cierra la salida hacia el medio." },
+    { x:"X5", w:"Sobre el bloqueador", t:"Salta a la trampa bajo control — llega sprintando y se planta, sin chocar con el cuerpo — con las manos arriba y activas. Él pone la agresividad: el manejador debe sentir que no tiene ni el pase ni el drible." },
+    { x:"X3", w:"Lado del balón, el primero que rota", t:"En cuanto nace la trampa se hunde a la pintura y toma al grande que continúa (el roll): suya es la bandeja si la trampa funciona. Solo sale de ahí cuando el balón ya salió hacia el lado débil." },
+    { x:"X2", w:"Lado débil alto — el interceptor", t:"Se coloca en el nail repartiéndose entre los dos receptores del lado débil: lee los ojos del atrapado y salta al pase apurado, o cierra sobre quien reciba si el pase llega." },
+    { x:"X4", w:"Lado débil bajo — el último seguro", t:"Protege el aro primero y la esquina después. No sale a cazar pases hasta que el balón cruza el medio: si todos cazan, nadie protege la canasta." }
+  ],
+  vuln:[
+    "El 4 contra 3 tras el pase: si el manejador suelta el balón a tiempo y con precisión, la defensa rota en desventaja y concede tiros abiertos, sobre todo en la esquina del lado débil.",
+    "El short roll: el grande recibe corto, en el 4 contra 3 reducido, y decide como armador con ventaja — es la respuesta moderna al blitz.",
+    "El grande que se abre (pop) tras la cortina: queda fuera del alcance de X3 y tira sobre la rotación.",
+    "Las faltas en la trampa: dos defensores agresivos sobre el balón acumulan contactos; una trampa que llega tarde es falta, y en bonus son tiros libres."
+  ],
+  errors:[
+    { e:"Trampa con hueco en el medio", f:"X1 y X5 no se juntan y el manejador pasa entre ambos o pasa el balón por el carril. Corrección: hombro con hombro y sin carril interior; el único escape permitido del atrapado es hacia atrás." },
+    { e:"Manos bajas o a golpear el balón", f:"falta o pase fácil por encima de la trampa. Corrección: manos activas espejando el balón a su altura, sin bajarlas nunca a manotear." },
+    { e:"Los tres de atrás se quedan con sus marcas", f:"el roll queda solo porque nadie rotó. Corrección: al grito de «¡blitz!» los tres juegan zona de 3 contra 4 — aro primero, balón después, esquina al final — y lo saben antes de la jugada." },
+    { e:"Blitz lanzado desde demasiado lejos", f:"X5 corre cuatro metros, llega tarde y con falta. Corrección: el blitz nace de distancias cortas; si X5 está lejos del manejador, la cobertura correcta es hedge, no blitz." }
+  ],
+  drills:[
+    { n:"Trampa y primera rotación 4 contra 4", d:"Blitz en el P&R central: el tercer y cuarto defensor se reparten roll, ala y esquina. La defensa puntúa si fuerza pase hacia atrás, tiro forzado o pérdida; la posesión se juega hasta el rebote.", lib:["presion","trampa"] },
+    { n:"El blitz desde las dos caras 4 contra 4", d:"Las mismas series enseñan la salida ofensiva (proteger, retroceder un drible, pasar al short roll): la defensa aprende qué pase la castiga y ajusta la trampa a ese pase.", lib:["defensa","ayuda"] }
+  ] },
+{ id:"dl-ice", grp:"pnr", iqId:"ice", name:"ICE",
+  tag:"P&R de banda: se niega la cortina y el balón se fuerza a la línea lateral · la banda defiende contigo",
+  short:"X1 se pone sobre la cortina y empuja al manejador a la banda; X5 contiene abajo. El centro de la cancha no se toca.",
+  intro:["El ICE parte de una idea simple: el centro de la cancha es el territorio más valioso del ataque, así que en el pick and roll de banda la defensa lo cierra con el cuerpo de X1 y convierte la línea lateral en un defensor extra. Bien ejecutado, es la cobertura que menos ayuda necesita: se defiende 2 contra 2 y el resto de la defensa se queda en casa. Mal ejecutado — aviso tardío o X1 pasado de largo — regala justo lo que protege: el medio."],
+  resp:[
+    { x:"X1", w:"Sobre el balón", t:"Niega la cortina: coloca cadera y pie exterior sobre el lado del bloqueador antes de que la cortina llegue, y fuerza al manejador hacia la banda y la línea de fondo. Lo contiene ahí con los pies y el pecho, sin falta: la banda es su segunda defensora." },
+    { x:"X5", w:"Sobre el bloqueador", t:"Se queda abajo («down»), entre el balón y el aro a la altura del codo bajo, conteniendo la penetración. Si el manejador ataca la línea de fondo, lo espera plantado; si se detiene, sube un paso al pull-up corto. Es quien grita «¡ice!» antes de la cortina." },
+    { x:"X2", w:"Esquina del lado del balón", t:"Se mantiene a un pase de distancia de su tirador, listo para ayudar un paso si X5 es superado por la línea de fondo, sin abandonar la esquina: en el ICE su ayuda es corta y vuelve." },
+    { x:"X3", w:"Ala del lado débil", t:"Posición de ayuda en el nail: vigila que el grande rival no ruede tras la finta de cortina y está listo para el pase cruzado si el manejador escapa de la banda." },
+    { x:"X4", w:"Bajo del lado débil — low man", t:"Protege la pintura: si la acción de banda colapsa la defensa, suya es la primera ayuda al aro y el cierre del rebote débil." }
+  ],
+  vuln:[
+    "El rechazo de la cortina: si X1 se pasa de largo negando, el manejador rechaza y ataca el medio que quedó vacío — el castigo exacto al ICE mal angulado.",
+    "El tiro hacia la línea de fondo: el manejador que se detiene en la media distancia de fondo tira sobre un X5 que contiene abajo y llega justo.",
+    "El re-screen: el grande cambia el ángulo y recoloca la cortina hacia el medio, dejando a X1 del lado contrario y a X5 sin aviso.",
+    "El pase de salida al grande que se abre (pop) hacia el codo: X5 contiene abajo pensando en la penetración y el pop queda a un pase."
+  ],
+  errors:[
+    { e:"El aviso «¡ice!» llega tarde o no llega", f:"X5 sube a hedge por costumbre y choca con el plan. Corrección: la llamada es de X5 (o del banco) en cuanto el grande rival cruza hacia la banda; sin llamada, no hay ICE." },
+    { e:"X1 niega con el pecho pero abre los pies al medio", f:"el manejador gira la esquina por el carril que X1 dejó. Corrección: cadera y pie exterior sobre la cortina, pecho orientado a la banda; el medio se cierra con el cuerpo entero." },
+    { e:"X5 sube demasiado y regala la línea de fondo", f:"penetración por el fondo con el aro desprotegido. Corrección: X5 contiene a la altura del bloque con un pie en la pintura: a la línea de fondo se llega plantado, no persiguiendo." },
+    { e:"X1 fuerza hacia la banda con las manos", f:"falta lejos del aro y posesión regalada. Corrección: se fuerza con pies y pecho; cuando el manejador ataca, las manos van atrás y el cuerpo hace el trabajo." }
+  ],
+  drills:[
+    { n:"ICE en banda 2 contra 2", d:"P&R fijo en el ala derecha e izquierda: X5 grita «¡ice!» al ver venir al grande, X1 se coloca sobre la cortina y X5 contiene abajo. Series por ambos lados hasta que el ángulo salga sin pensar.", lib:["defensa","ayuda"] },
+    { n:"Rechazo y re-screen contra el ICE 3 contra 3", d:"El ataque gana si anota rechazando la cortina o recolocándola; la defensa ajusta el ángulo de X1 y la altura de X5. Se enseña el ICE defendiéndolo contra sus dos castigos.", lib:["defensa","rotacion"] }
+  ] },
+{ id:"dl-lowman", grp:"help", iqId:"lowman", name:"Low Man",
+  tag:"La primera ayuda al aro nace del lado débil bajo · su ayuda dispara el X-Out de los demás",
+  short:"El defensor más bajo del lado débil detiene la penetración y el roll; su marca de esquina es el precio — y el X-Out lo paga.",
+  intro:["El low man es el seguro de vida de toda defensa de ayudas: el aro nunca queda solo porque siempre hay un defensor designado para llegar primero, sin importar dónde empiece la acción. Su trabajo es el más ingrato de la defensa — abandona a un tirador para proteger la canasta — y solo funciona si los demás ejecutan el X-Out detrás de él. Enseñar el low man es enseñar un sistema de relevos, no un gesto individual."],
+  resp:[
+    { x:"X4", w:"El low man (lado débil bajo)", t:"Es la primera ayuda: baja a la pintura a detener la penetración o a tomar al grande que rueda, llegando con el pecho, plantado y fuera del semicírculo. Tras el pase de salida, recupera a su marca o cruza en el X-Out según dónde vaya el balón." },
+    { x:"X5", w:"Sobre el grande / contención inicial", t:"Contiene el primer momento de la acción con su cobertura y comunica «¡rueda!» o «¡pasa!» para que el low man llegue a tiempo. Si el low man toma al rodador, X5 sale a la siguiente amenaza (el pop o el tirador)." },
+    { x:"X1", w:"Sobre el balón", t:"Tras la cortina o la penetración, persigue y se convierte en ayuda sobre el pase de salida: su presión sobre el balón es lo que hace que el pase a la esquina del low man salga apurado." },
+    { x:"X3", w:"El siguiente del lado débil", t:"Ejecuta el X-Out detrás del low man: cierra sobre el receptor más peligroso del lado débil y deja que el low man cruce a la marca restante. Sin su rotación, la ayuda del low man regala un triple." },
+    { x:"X2", w:"Lado del balón", t:"Se mantiene a un pase de distancia sin hundirse: si el balón vuelve a su lado tras la ayuda, él es la primera recuperación; si hay tiro, bloquea a su hombre en el rebote." }
+  ],
+  vuln:[
+    "El triple de esquina: la marca del low man suele ser el tirador de esquina, y el pase de salida de su ayuda es el tiro más eficiente del baloncesto moderno.",
+    "El pase por encima al rodador: si el low man llega bajo, tarde o saltando, el grande recibe sobre él y anota o saca la falta.",
+    "La segunda penetración: tras recuperar a la esquina, el low man llega en carrera y es vulnerable al amago y al ataque de su closeout — la posesión se pierde en la segunda acción.",
+    "El rebote ofensivo de su marca: si el low man ayuda y hay tiro de otro, su tirador llega al rebote sin bloqueo."
+  ],
+  errors:[
+    { e:"Low man pegado a su marca en la esquina", f:"llega tarde a todo: su posición inicial debe ser a mitad de camino, con un pie en la pintura, viendo balón y hombre. Corrección: la esquina se recupera corriendo; el aro, no." },
+    { e:"Ayuda saltando o con las manos", f:"falta o canasta y falta (2+1). Corrección: llega plantado, pecho arriba y manos en vertical (verticality): detener sin regalar el tiro libre extra." },
+    { e:"Ayuda cuando no toca", f:"si X5 contiene la acción, el low man que baja igual regala la esquina sin necesidad. Corrección: ayuda solo si el balón pasa la línea de tiros libres o el rodador queda libre; si la acción está contenida, se queda." },
+    { e:"Nadie hace el X-Out detrás de él", f:"el segundo receptor del lado débil tira solo. Corrección: la ayuda del low man y el X-Out son una sola acción entrenada junta, con la voz del que cruza." }
+  ],
+  drills:[
+    { n:"Low man y recuperación 3 contra 3", d:"Penetración desde el ala con tirador en la esquina contraria: el low man baja a detener el balón y recupera a la esquina al pase. El entrenador varía si el penetrador termina o pasa, para que la lectura sea real.", lib:["defensa","ayuda"] },
+    { n:"Detener el roll con X-Out 4 contra 4", d:"P&R central con la esquina débil ocupada: el low man toma al rodador y el resto ejecuta el X-Out detrás. Se repite por ambos lados; la defensa puntúa solo si la posesión termina sin tiro abierto.", lib:["defensa","rotacion"] }
+  ] },
+{ id:"dl-nail", grp:"help", iqId:"nail", name:"Nail Help",
+  tag:"La ayuda del lado débil se planta en el nail — el centro de la línea de tiros libres — y frena el medio",
+  short:"Un pie en el nail, cuerpo abierto viendo balón y hombre: desde ahí se frena la penetración central sin regalar al tirador.",
+  intro:["El nail — el punto central de la línea de tiros libres — es la dirección postal de la ayuda moderna: el defensor del lado débil que se coloca ahí está a un paso de frenar la penetración por el centro y a un paso de recuperar a su tirador. No es una posición fija sino una decisión repetida cada posesión: cuánto me acerco al balón según quién lo trae, quién es mi marca y qué cobertura juega el equipo. El Lab lo trata como sistema porque de su disciplina dependen el drop, el hedge y casi todo lo demás."],
+  resp:[
+    { x:"X3", w:"El del nail (lado débil alto)", t:"Se coloca con un pie en el nail y el cuerpo abierto viendo balón y hombre. Frena la penetración central con un stunt — paso y mano al carril — y recupera a su tirador en cuanto el balón se detiene o sale. Él decide en cada posesión cuánto ayuda." },
+    { x:"X1", w:"Sobre el balón", t:"Contiene el primer drible y fuerza al manejador hacia la ayuda del nail, manteniéndose en su cadera: su presión es lo que convierte el stunt en una detención y no en un saludo." },
+    { x:"X5", w:"Sobre el grande", t:"En el P&R central juega su cobertura sabiendo que el nail cubre el primer ataque del manejador; comunica si necesita que el del nail se quede (rotación completa) o recupere (stunt)." },
+    { x:"X4", w:"Low man, la segunda ayuda", t:"Protege la pintura detrás del nail: si el defensor del nail se compromete con la penetración, él es la ayuda real al aro y el X-Out cierra la posesión entre los dos." },
+    { x:"X2", w:"Lado del balón", t:"A un pase de distancia, sin hundirse: si el balón sale hacia su lado tras el stunt, es la primera recuperación; su disciplina evita que la ayuda del nail arrastre a todo el equipo hacia el centro." }
+  ],
+  vuln:[
+    "El tirador del defensor del nail: si se hunde de más o se queda mirando el balón, su marca recibe en el ala con el espacio justo para el triple.",
+    "La penetración que no se frena: un manejador que ataca sin dudar pasa por el lado del stunt y llega al aro con el defensor a la espalda y el low man solo.",
+    "El pase skip a la esquina contraria: cuando el nail y el low man se juntan en el medio, el pase cruzado por encima castiga a los dos.",
+    "El grande que se abre al codo (pop corto): recibe justo detrás del defensor del nail, que quedó de espaldas ayudando."
+  ],
+  errors:[
+    { e:"Defensor del nail pegado a su marca en el ala", f:"llega tarde a la penetración y no ayuda en nada. Corrección: la posición es un pie en el nail y vista en los dos; la marca se defiende desde la ayuda, no al revés." },
+    { e:"Stunt con el cuerpo entero", f:"se compromete, no recupera, y su tirador tira solo. Corrección: el stunt es un paso y una mano al carril del balón, con el peso listo para volver — amago con consecuencias, no ayuda completa." },
+    { e:"Stunt silencioso", f:"el manejador ni lo ve y X1 no sabe que tiene ayuda detrás. Corrección: el stunt se anuncia («¡estoy!») para que X1 presione con confianza y el manejador dude." },
+    { e:"Recuperación en línea recta y a toda velocidad", f:"el tirador ataca el closeout descontrolado. Corrección: sprint corto y últimos dos pasos cortos, mano alta, bajo control: llegar equilibrado vale más que llegar rápido." }
+  ],
+  drills:[
+    { n:"Stunt en el nail 3 contra 3", d:"El manejador ataca el medio desde el ala; el defensor del nail hace el stunt con paso, mano y voz, y recupera a su marca al pase. Se puntúa no regalar ni la penetración ni el tiro en la misma posesión.", lib:["defensa","ayuda"] },
+    { n:"Nail contra el P&R central 4 contra 4", d:"P&R en el centro con tirador en el ala débil: el del nail frena el primer drible del manejador y decide según la cobertura anunciada (drop: recupera; blitz: se queda). Lectura antes que velocidad.", lib:["defensa","rotacion"] }
+  ] },
+{ id:"dl-xout", grp:"help", iqId:"xout", name:"X-Out",
+  tag:"La rotación en X del lado débil tras la ayuda del low man · el más cercano cierra, el otro cruza detrás",
+  short:"Cuando el low man ayuda quedan dos marcas para dos defensores: se reparten por dónde va el balón, no por la asignación inicial.",
+  intro:["El X-Out es la segunda mitad de toda ayuda: la primera ayuda (el low man) casi siempre funciona; las posesiones se pierden en la rotación que viene después. Su regla es de una simplicidad engañosa — el defensor más cercano al pase cierra sobre el receptor, el otro cruza por detrás a la marca restante, y sus trayectorias dibujan una X — pero exige que dos jugadores lean lo mismo al mismo tiempo sin hablarse. Por eso se entrena como un solo movimiento con la ayuda que lo provoca."],
+  resp:[
+    { x:"X4", w:"El low man que ayudó", t:"Tras detener la acción en el aro lee el pase: si sale a su marca original, corre a ella; si sale al otro receptor del lado débil, cruza (la X) a esa marca y su compañero toma la suya. La decisión es por dónde va el balón, no por quién era «su» hombre." },
+    { x:"X3", w:"El otro defensor del lado débil", t:"Es el primero en cerrar sobre el receptor más peligroso — normalmente quien recibe el pase — en sprint controlado y mano alta. Su cierre marca el ritmo: si duda, los dos llegan tarde." },
+    { x:"X1", w:"Sobre el balón", t:"Tras la penetración contenida recupera al balón o al pase de vuelta arriba; no se queda dentro de la pintura mirando la rotación de los demás." },
+    { x:"X5", w:"Interior", t:"Tras contener al rodador o al penetrador, sale a la siguiente amenaza interior o cierra el rebote si la rotación termina en tiro." },
+    { x:"X2", w:"Lado del balón", t:"Se mantiene en posición de ayuda corta: si el balón cruza dos veces y vuelve a su lado, él inicia la siguiente rotación; si hay tiro, bloquea a su hombre." }
+  ],
+  vuln:[
+    "La duda compartida: si ambos cierran sobre el mismo receptor, el otro tira solo; si ninguno cierra creyendo que va el otro, tira el primero. El X-Out castiga la indecisión, no la lentitud.",
+    "El pase extra: los equipos que mueven el balón un pase más castigan la segunda rotación, que siempre llega en carrera.",
+    "El closeout en carrera: el receptor amaga y penetra sobre el defensor que llega descontrolado, y la rotación entera vuelve a empezar con la defensa girada.",
+    "El rebote tras la rotación: con los defensores cruzados, nadie tiene asignado el bloqueo y el ataque carga el rebote con ventaja."
+  ],
+  errors:[
+    { e:"Los dos corren al receptor y nadie cruza", f:"el otro atacante queda solo en la esquina. Corrección: la regla se grita — el más cercano al pase cierra; el otro cruza detrás nombrando su marca («¡esquina mía!»)." },
+    { e:"Cierre sin equilibrio", f:"sprint completo hasta el tirador, que amaga y penetra. Corrección: sprint al 80 % y pasos cortos al final, mano alta y sin saltar al primer amago." },
+    { e:"La rotación camina tras una buena ayuda", f:"la posesión se pierde en la segunda acción, no en la primera. Corrección: la misma urgencia en el X-Out que en la ayuda; en práctica se puntúa la rotación, no solo la detención." },
+    { e:"El low man se queda mirando su ayuda", f:"no cruza ni recupera y su marca original recibe el segundo pase. Corrección: al salir el pase, el low man ya está corriendo: su trabajo termina en la siguiente marca, no en la ayuda." }
+  ],
+  drills:[
+    { n:"X-Out 4 contra 4 en shell", d:"La ofensiva mueve el balón de lado a lado y penetra a la señal: la defensa ejecuta ayuda del low man y X-Out en cadena. El entrenador congela la acción para corregir trayectorias y voces.", lib:["defensa","rotacion"] },
+    { n:"Cierre tras la ayuda 3 contra 3", d:"Penetración, ayuda del low man y pase a la esquina: los dos defensores restantes ejecutan el X-Out y cierran en equilibrio. Series cortas a alta velocidad por ambos lados.", lib:["defensa","ayuda"] }
+  ] },
+{ id:"dl-stunt", grp:"help", iqId:"nail", name:"Stunt and Recover",
+  tag:"El amago de ayuda que frena la penetración sin comprometerse · un paso, una mano, una voz — y vuelta",
+  short:"El defensor de ayuda da un paso decidido hacia el penetrador, lo obliga a dudar o recoger el drible, y recupera a su tirador.",
+  intro:["El stunt and recover es la ayuda en su versión mínima: en vez de rotar por completo, el defensor finta la ayuda — un paso hacia el penetrador con la mano en el carril del balón (el «dig») — para robarle medio segundo y una decisión, y vuelve a su marca antes de que el pase le castigue. Es el gesto que separa a las defensas que aguantan de las que regalan esquinas: ayuda suficiente para frenar, nunca tanta que no puedas volver. Su ficha base en el IQ Center es Nail Help, porque el stunt nace casi siempre desde el nail."],
+  resp:[
+    { x:"X2", w:"El que hace el stunt", t:"Desde su posición de ayuda (el nail o un paso dentro del ala) da un paso decidido hacia el penetrador con la mano baja en el carril del drible y la voz puesta («¡estoy!»). Obliga al penetrador a recoger el balón, dudar o cambiar de mano, y recupera a su marca en cuanto el balón se detiene o sale." },
+    { x:"X1", w:"Sobre el balón", t:"Presiona al penetrador sabiendo que el stunt viene: lo fuerza hacia el lado de la ayuda y se mantiene en su cadera para que el pase de salida a la marca del stunt no sea cómodo ni rápido." },
+    { x:"X4", w:"Low man", t:"Lee el stunt: si el penetrador lo supera, él es la ayuda real al aro; si el stunt frena la acción, se queda con su marca y no duplica la ayuda." },
+    { x:"X3", w:"El otro del lado débil", t:"Mantiene su posición sin hundirse: el stunt funciona porque el resto no regala sus marcas; si el pase sale cruzado a su lado, él inicia el X-Out." },
+    { x:"X5", w:"Interior", t:"Contiene su acción (roll o poste) sin salir a la penetración que el stunt está frenando; si el penetrador llega al aro pese al stunt, X5 y el low man comparten la última ayuda." }
+  ],
+  vuln:[
+    "El tirador del que hace el stunt: si el amago es largo o el defensor se compromete, su marca recibe sola en el ala o la esquina — el castigo diseñado contra el stunt.",
+    "El pase antes del stunt: penetradores que sueltan el balón temprano dejan al defensor del stunt en tierra de nadie, ni ayudando ni recuperado.",
+    "El stunt leído: el penetrador élite amaga el pase al tirador para provocar la recuperación, y ataca el hueco que el defensor deja al volver.",
+    "El segundo stunt de la misma posesión: tras recuperar, el defensor llega justo; una segunda penetración inmediata lo encuentra a mitad de camino."
+  ],
+  errors:[
+    { e:"Stunt de cuerpo entero", f:"el defensor sale dos metros a «ayudar» y no hay recuperación posible. Corrección: un paso, mano al balón y peso listo para volver: es un amago con consecuencias, no una rotación." },
+    { e:"Stunt sin mano al balón («hacer sombra»)", f:"el penetrador ni lo nota y sigue su camino. Corrección: la mano (dig) va al carril del drible, a la altura del balón; el cuerpo frena, pero la mano es la que obliga a recoger el drible." },
+    { e:"Recuperación mirando el balón", f:"pierde a su marca, que se mueve a la esquina mientras él vuelve de espaldas. Corrección: al recuperar, primero encuentra a su hombre con la vista y la mano, luego se coloca entre él y el aro." },
+    { e:"Todos hacen stunt a la vez", f:"tres defensores amagan y, si el penetrador pasa al primero, nadie ayuda de verdad. Corrección: solo el más cercano al carril hace el stunt; el low man es la ayuda real y los demás se quedan." }
+  ],
+  drills:[
+    { n:"Stunt y recupera 3 contra 3", d:"Penetración desde el ala contra stunt del nail: paso, mano y voz, y recuperación al pase. El entrenador puntúa la posesión completa: ni penetración ni tiro abierto del tirador del stunt.", lib:["defensa","ayuda"] },
+    { n:"Stunt contra penetración de banda 4 contra 4", d:"Se añade el low man leyendo detrás: si el stunt frena, nadie más se mueve; si el penetrador pasa, el low man ayuda y el X-Out cierra. La defensa aprende la diferencia entre amagar y rotar.", lib:["defensa","rotacion"] }
+  ],
+  diagram:{ court:"half",
+    tokens:[T("1","1","off"),T("2","2","off"),T("X1","X1","def"),T("X2","X2","def")],
+    steps:[
+      S({"1":[112,74],"2":[26,80],"X1":[104,68],"X2":[50,64]},"1"),
+      S({"1":[86,60],"2":[26,80],"X1":[95,63],"X2":[76,56]},"1",[A("dribble",109,71,89,62), A("cut",53,63,73,57)]),
+      S({"1":[84,58],"2":[26,80],"X1":[90,60],"X2":[35,73]},"2",[A("pass",85,59,29,77), A("cut",74,57,38,71)])
+    ] } },
+{ id:"dl-switchall", grp:"switch", iqId:"switchall", name:"Switch Everything",
+  tag:"Cambiar en todas las cortinas, con y sin balón · nadie persigue a su marca a través de la cancha",
+  short:"La regla es una sola y no tiene excepciones: si hay cortina, hay cambio. El ataque debe ganar en el 1 contra 1 o en el mismatch.",
+  intro:["Cambiar todo es la defensa de la simplicidad radical: elimina las decisiones (nunca hay que elegir entre pasar por encima, por debajo o mostrarse) a cambio de aceptar los desajustes que crea. Su éxito no está en el cambio mismo, sino en sobrevivir lo que viene después: el pequeño defendiendo el poste y el grande conteniendo al armador. Los equipos que la usan bien no son los que mejor cambian, sino los que mejor aguantan el mismatch sin ayuda que desarme el resto."],
+  resp:[
+    { x:"X5", w:"Sobre el bloqueador en el P&R", t:"Al contacto de la cortina se queda con el manejador: contiene con distancia de un brazo, manos abajo y pies activos, obligándolo a tirar por encima o a atacar contra su tamaño. No salta a los amagos: su trabajo es contestar sin falta." },
+    { x:"X1", w:"Sobre el balón en el P&R", t:"Se va con el grande que puso la cortina: pelea por delante o en tres cuartos camino al poste para que el pase interior no sea gratis, y pide la ayuda del low man o el scram si el grande sella profundo." },
+    { x:"X2", w:"Ala del lado del balón", t:"Cambia en todas las cortinas sin balón de su zona (pin downs, flares, cruces): el que le llega, se queda. Si tras un cambio queda con el grande cerca del aro, se convierte en candidato a ser rescatado por el scram." },
+    { x:"X3", w:"Ala del lado débil", t:"Igual que X2 en su lado, y además es el primer candidato a ejecutar el scram cuando el mismatch interior es de su zona: rescata al pequeño y manda a su marca al perímetro." },
+    { x:"X4", w:"Low man — el seguro del mismatch", t:"Protege la pintura y es el seguro del sistema: si el grande rival sella al pequeño tras el cambio, dobla en el momento del pase o ejecuta el scram antes de que el balón llegue al poste." }
+  ],
+  vuln:[
+    "Los mismatch buscados con aclarado: el rival aísla al pequeño contra su grande en el poste y al grande contra su armador en el perímetro; el sistema acepta ese duelo y debe sobrevivirlo posesión a posesión.",
+    "El rebote ofensivo: con tu grande defendiendo fuera y tu pequeño dentro, el rival carga el rebote con ventaja de tamaño y posición.",
+    "El slip antes del cambio: el bloqueador se escapa en cuanto huele el switch y queda libre camino al aro antes de que X1 pueda tomarlo.",
+    "El jugador que no puede cambiar: basta un defensor que no aguante ni el poste ni el perímetro para que el rival diseñe cada posesión contra él."
+  ],
+  errors:[
+    { e:"Cambio a medias", f:"los dos dudan y ambos van con el balón — o ninguno. Corrección: la voz («¡cambio!») es del que se queda con el balón y suena antes del contacto, no después." },
+    { e:"El pequeño acepta el sello sin pelear", f:"deja que el grande lo entierre bajo el aro y el pase es una bandeja. Corrección: el pequeño pelea por delante (front) o en tres cuartos, y el low man dobla en el pase: el poste se defiende entre dos, no se regala." },
+    { e:"El grande salta sobre el armador en el perímetro", f:"penetración limpia y falta. Corrección: distancia de un brazo, manos abajo y contener: el tiro de media distancia sobre un grande es un buen resultado defensivo." },
+    { e:"Alguien «olvida» cambiar en una cortina sin balón", f:"persigue a su marca, dos defensores acaban con el mismo jugador y un tirador queda solo. Corrección: la regla no tiene excepciones ni memoria: si hay cortina, hay cambio, la ponga quien la ponga." }
+  ],
+  drills:[
+    { n:"Cambiar todo 4 contra 4 en shell", d:"La ofensiva encadena cortinas con y sin balón; la defensa cambia en todas sin excepción. El entrenador congela cada vez que alguien persiga a su marca original o dude en el cambio.", lib:["defensa","rotacion"] },
+    { n:"Sobrevivir al mismatch 2 contra 2", d:"Tras el cambio forzado, el pequeño defiende el poste (cuerpo por delante, ayuda simulada del low man) y el grande contiene la penetración del armador con distancia. Series cortas por parejas, cambiando los roles.", lib:["defensa","ayuda"] }
+  ] },
+{ id:"dl-peel", grp:"switch", iqId:"peel", name:"Peel Switch",
+  tag:"El cambio que rescata una penetración ya perdida · el compañero «pela» y el superado busca la marca libre",
+  short:"Si tu compañero ya fue batido, no lo llores: cruza a detener al penetrador y deja que él tome tu marca. La bandeja se evita entre dos.",
+  intro:["El peel switch es el cambio de emergencia: nace cuando la defensa ya perdió — el penetrador superó a su defensor — y convierte una bandeja segura en una posesión defendida. Su mecánica es contraintuitiva y por eso hay que entrenarla: el defensor superado no persigue (su instinto), sino que corre a la marca que su compañero abandonó al pelar. La posesión se salva con dos decisiones simultáneas: la del que pela y la del que no persigue."],
+  resp:[
+    { x:"X2", w:"El que pela", t:"Al ver a su compañero superado, abandona su marca y se cruza delante del penetrador para detenerlo, llegando en diagonal, bajo control y con el pecho. Él pone el cuerpo que salva la bandeja, y grita «¡peel!» al salir para que el cambio se complete." },
+    { x:"X1", w:"El superado", t:"No persigue por detrás: sigue su carrera en diagonal a tomar la marca que X2 dejó libre, llegando en posición de ayuda. Su disciplina completa el cambio; si persigue, hay dos defensores tras el balón y un atacante solo." },
+    { x:"X4", w:"Low man", t:"Mantiene la pintura hasta que el cambio se completa: si el penetrador supera también el peel, él es la última ayuda al aro; si el peel detiene la acción, cierra su marca y el rebote." },
+    { x:"X3", w:"El otro del lado débil", t:"Se ajusta si el ataque mueve el balón tras el peel: los emparejamientos nuevos son los que valen, no los originales; su posición de ayuda cubre el pase de salida del penetrador detenido." },
+    { x:"X5", w:"Interior", t:"Si el peel ocurre lejos de la pintura, mantiene su marca interior sin salir a la acción; si el penetrador detenido pasa dentro, X5 es la ayuda sobre ese pase." }
+  ],
+  vuln:[
+    "La marca que el que pela abandona: queda libre un instante, y si el penetrador la ve y pasa a tiempo, el peel se convierte en tiro abierto regalado.",
+    "El mismatch tras el peel: el cambio puede dejar al pequeño con el grande o al lento con el rápido, y el ataque lo busca en la misma posesión.",
+    "El peel tardío: si llega cuando el penetrador ya está en el aire hacia el aro, es falta o canasta con tiro adicional.",
+    "El penetrador que frena: si detiene su carrera al ver el peel y pasa atrás, la defensa cruzada debe reorganizarse en un segundo o el tiro de tres queda libre."
+  ],
+  errors:[
+    { e:"El superado persigue por detrás (su instinto)", f:"dos defensores tras el balón y un atacante solo. Corrección: la regla se grita en cada práctica — «el batido no persigue: busca la marca libre» — hasta que salga sin pensar." },
+    { e:"Nadie pela por no «abandonar» a su hombre", f:"la bandeja entra limpia. Corrección: el peel es obligatorio si el penetrador pasa la línea de tiros libres con ventaja; la marca libre la toma el superado, para eso existe el sistema." },
+    { e:"Peel descontrolado, llegando de lado", f:"falta o penetración igualmente. Corrección: el peel llega en diagonal y se planta en el carril, pecho al balón, como una ayuda que se queda, no como un choque." },
+    { e:"Peel sin voz", f:"el superado no sabe que debe cruzar y persigue. Corrección: quien pela grita «¡peel!» antes de salir; sin grito, no hay cambio, hay dos decisiones distintas." }
+  ],
+  drills:[
+    { n:"Peel en penetración 3 contra 3", d:"El entrenador ordena al manejador atacar fuerte a su defensor; al ser superado, el defensor del nail ejecuta el peel y el batido corre a la marca libre. Se repite hasta que el grito y el cruce sean automáticos.", lib:["defensa","ayuda"] },
+    { n:"Ventaja creada 2 contra 2 + ayuda", d:"El manejador parte con medio paso de ventaja (su defensor empieza detrás): el compañero debe decidir en una fracción entre peel completo o amago y recuperación. Trabaja la lectura, no solo la mecánica.", lib:["defensa","rotacion"] }
+  ] },
+{ id:"dl-scram", grp:"switch", iqId:"scram", name:"Scram Switch",
+  tag:"El rescate planificado del mismatch: un compañero releva al pequeño atrapado con el grande, lejos del balón",
+  short:"El cambio previo dejó a tu pequeño con su grande en el poste: el scram lo rescata antes de que el balón llegue, sin doblar ni desarmarse.",
+  intro:["El scram switch es el precio de cambiar todo: si tu sistema crea desajustes, necesitas una herramienta para deshacerlos antes de que el rival los cobre. El scram se ejecuta lejos del balón y con el balón lejos — cuando está en el lado contrario o en el aire — porque durante el cruce una marca queda libre un instante. Bien cronometrado, el rival entra el balón al poste y se encuentra con que el grande defensor ya está ahí; mal cronometrado, es peor que el mismatch."],
+  resp:[
+    { x:"X4", w:"El que rescata", t:"El defensor del lado débil más cercano al mismatch cruza a tomar al grande en el poste y manda al pequeño a su marca del perímetro, nombrando el destino en voz alta («¡scram, esquina!»). El cruce se hace cuando el balón está en el lado contrario o en el aire." },
+    { x:"X1", w:"El pequeño rescatado", t:"Al oír la llamada sale del poste sin dudar hacia la marca indicada, llegando en posición de ayuda y bajo control. No se queda «ayudando» en el poste: dos pequeños no defienden a un grande, solo regalan un tirador." },
+    { x:"X3", w:"El otro del perímetro débil", t:"Ajusta su marca si el scram mueve dos emparejamientos, y se aprieta un paso hacia el poste por si el pase interior llega durante el cruce." },
+    { x:"X2", w:"Sobre el balón o su lado", t:"Gana el tiempo que el scram necesita: presiona el pase al poste sin hacer falta, forzando al pasador a esperar o a mirar a otro lado mientras el rescate se completa." },
+    { x:"X5", w:"Interior restante", t:"Si él es el grande atrapado fuera, lee si el scram lo involucra (su marca puede ser el destino del pequeño) y comunica; si no, mantiene la pintura como seguro del cruce." }
+  ],
+  vuln:[
+    "El instante del cruce: una de las dos marcas queda libre durante el scram, y un pase rápido al jugador en tránsito lo castiga sin remedio.",
+    "El poste rápido: si el rival entra el balón al grande antes de que el scram se complete, el rescate llega tarde y encima desordenado.",
+    "El tirador al que corre el pequeño: llega en carrera tras cruzar media pintura, y un tirador paciente ataca su closeout descontrolado.",
+    "El scram leído por el rival: los equipos que lo esperan mueven el balón justo cuando empieza el cruce, atacando al defensor que está de espaldas."
+  ],
+  errors:[
+    { e:"Scram demasiado tarde", f:"se intenta cuando el balón ya va camino al poste. Corrección: el scram se llama en cuanto nace el mismatch y con el balón lejos; si el balón ya entró, lo que toca es doblar en el poste, no scram." },
+    { e:"Los dos cruzan al mismo jugador", f:"nadie toma la marca del perímetro. Corrección: el que rescata nombra el destino del pequeño antes de moverse; el cruce sin nombre no se hace." },
+    { e:"El pequeño se queda rondando el poste «por si acaso»", f:"dos sobre el grande y un tirador solo. Corrección: al oír la llamada, sale completo a su nueva marca; la duda es lo único que el scram no perdona." },
+    { e:"Scram sin necesidad", f:"se rescata un «mismatch» que el rival no puede explotar (un grande sin juego de poste) y se desordena la defensa gratis. Corrección: se rescata tamaño con juego interior real, no cualquier diferencia de centímetros." }
+  ],
+  drills:[
+    { n:"Scram a la señal 5 contra 5 en shell", d:"La ofensiva crea el mismatch con un cambio y mueve el balón al lado contrario; al pase, la defensa ejecuta el scram. El entrenador congela la acción si el balón llega al poste antes de que el relevo se complete.", lib:["defensa","rotacion"] },
+    { n:"Scram contra reloj 4 contra 4", d:"El ataque tiene 4 segundos para entrar el balón al poste tras el mismatch; la defensa debe completar el scram antes. Series cortas y competitivas por ambos lados de la cancha.", lib:["defensa","ayuda"] }
+  ] },
+{ id:"dl-matchup", grp:"team", iqId:"matchup", name:"Match-Up Zone",
+  tag:"Zona con principios de individual: defiendes tu área como si fuera tu marca, y entregas los cortes con voz",
+  short:"Parece zona, se comporta como hombre a hombre dentro de cada área: la pintura de la zona con la presión de la individual.",
+  intro:["La match-up es la defensa de las entregas: parte de una estructura zonal, pero cada defensor defiende al atacante que entra en su área con principios individuales — lo presiona, lo acompaña si corta hacia un área cercana y lo entrega a un compañero con comunicación cuando sale de ella. Su promesa es quedarse con lo mejor de dos mundos; su precio es ser la defensa que más comunicación exige de las cinco. Sin voces, la match-up no es una defensa híbrida: es una zona con huecos."],
+  resp:[
+    { x:"X1", w:"Arriba", t:"Presiona el balón como individual cuando entra en su área alta. Si el armador se mueve a un área vecina, lo entrega con voz («¡te lo doy!») y toma al siguiente atacante que entre en la suya: nunca persigue fuera de su zona de responsabilidad." },
+    { x:"X2", w:"Ala derecha de la línea media", t:"Defiende su ala con principios individuales: cierra sobre el tirador de su área contestando el tiro, acompaña el corte que la cruza hasta entregarlo, y baja a la esquina de su lado si el balón va allí." },
+    { x:"X3", w:"Ala izquierda de la línea media", t:"El mismo trabajo en su lado, y del lado débil se pega al tirador que se instala en su área extendida: en la match-up el lado débil no descansa, porque su área llega hasta donde llegue su atacante." },
+    { x:"X5", w:"Centro bajo — el ancla", t:"Protege el aro y el poste, sale al poste alto si el balón entra en su área extendida y manda las entregas de los cortes que cruzan el medio: es la voz que ordena la línea baja." },
+    { x:"X4", w:"Bajo del lado débil", t:"Cierra el rebote y la esquina débil; si un cortador cruza toda la zona hacia su lado, lo toma como marca individual hasta que salga de su área, y lo entrega igual que lo recibió: con voz." }
+  ],
+  vuln:[
+    "Los cortes entre áreas: el atacante que se instala en la costura entre dos defensores («la tierra de nadie») recibe sin que nadie lo reclame si las entregas fallan.",
+    "La sobrecarga: tres atacantes en el área de dos defensores fuerzan entregas constantes, y un solo error de comunicación deja a uno completamente solo.",
+    "El poste alto: el balón en el codo rompe la estructura — los cinco miran el balón — y habilita los cortes por la espalda y el tiro del propio poste.",
+    "Los equipos pacientes que mueven el balón: cada pase exige desplazamientos y entregas; la match-up se desgasta más que la zona pura contra ataques largos."
+  ],
+  errors:[
+    { e:"Defensor que persigue a «su» marca fuera del área", f:"dos defensores acaban en un área y un hueco en otra. Corrección: se defiende el área con principios individuales; fuera del área, el atacante se entrega con voz y se toma al siguiente." },
+    { e:"Entregas silenciosas", f:"nadie dice «mío» ni «te lo doy» y el cortador cruza libre entre dos defensores que se miran. Corrección: cada corte entre áreas se nombra en voz alta, siempre, aunque parezca obvio." },
+    { e:"Los de abajo juegan zona pura y no salen al balón de su área", f:"tiros cómodos en el ala sobre defensores plantados. Corrección: dentro del área la defensa es individual — se cierra y se contesta como hombre a hombre; la zona es la estructura, no la excusa." },
+    { e:"La defensa se mueve al drible en vez de al pase", f:"llega tarde a cada recepción y cada cierre. Corrección: los cinco se desplazan con el balón en el aire, no cuando el receptor ya lo tiene en las manos." }
+  ],
+  drills:[
+    { n:"Entrega de cortes 4 contra 4", d:"La ofensiva hace cortar jugadores de un área a otra sin balón: los defensores deben nombrar «mío» o «te lo doy» en cada corte. Primero sin balón; después con balón y tiro al final de la posesión.", lib:["defensa","rotacion"] },
+    { n:"Match-Up contra sobrecarga 5 contra 5", d:"El ataque sobrecarga un lado con tres jugadores en dos áreas: la defensa ajusta con principios individuales y el del lado débil se pega al tirador de su zona extendida. Se congela en cada entrega fallida.", lib:["defensa","ayuda"] }
+  ] },
+{ id:"dl-boxone", grp:"team", iqId:"boxone", name:"Box & One",
+  tag:"Defensa combinada: cuatro en caja alrededor de la pintura y una pegada a la estrella rival, sin otra asignación",
+  short:"El plan es personal: la estrella no juega, y los otros cuatro rivales deben ganar el partido contra tu caja. Si no pueden, ganas tú.",
+  intro:["El box and one es una declaración de intenciones: aceptas defender 4 contra 4 en zona al resto del equipo rival a cambio de borrar a su estrella del partido. Funciona contra equipos de una sola estrella y se desmorona contra equipos equilibrados, así que su primera decisión no es cómo se juega, sino contra quién. Dentro del sistema, la disciplina es extrema en los dos extremos: la del «one», que no tiene ninguna otra asignación en el mundo, y la de la caja, que debe seguir siendo una caja aunque el balón la tiente a abrirse."],
+  resp:[
+    { x:"X1", w:"El «one» — sobre la estrella", t:"Su único trabajo en el partido es la estrella rival: negación total del balón en toda la cancha, cuerpo entre el pase y ella, sin regalar el backdoor y sin ayudar a nadie más en ninguna acción. Si la estrella no tiene el balón, X1 niega el pase de vuelta; si lo tiene, la contiene sin falta." },
+    { x:"X2", w:"Arriba derecha de la caja", t:"Defiende la parte alta del box como zona: cierra sobre el balón de su lado contestando el tiro, protege el poste alto de su mitad y se reparte con X3 a los dos atacantes altos rivales según el lado del balón." },
+    { x:"X3", w:"Arriba izquierda de la caja", t:"El mismo trabajo en su mitad; del lado débil se hunde un paso hacia el poste alto sin abandonar su esquina alta, y avisa a X1 del lado al que se mueve la estrella en cada cambio de posesión." },
+    { x:"X4", w:"Abajo derecha de la caja", t:"Protege el aro, el poste y la esquina de su lado; junto a X5 es dueño del rebote defensivo: la caja existe para que entre los dos cierren la pintura y el rebote contra los interiores rivales." },
+    { x:"X5", w:"Abajo izquierda de la caja", t:"El mismo trabajo en su lado, y es la voz de la línea baja: manda los cierres de esquina y avisa los cortes que cruzan la caja por detrás del balón." }
+  ],
+  vuln:[
+    "Los secundarios: si el segundo y tercer anotador rival castigan la caja, el plan muere — estás jugando 4 contra 4 en zona contra el resto de un equipo completo.",
+    "La estrella como pasadora: si acepta el rol y fabrica tiros para otros desde la negación o tras recibir, tu mejor defensora queda pegada a una jugadora que ya no necesita anotar.",
+    "El desgaste y las faltas del «one»: perseguir a una estrella todo el partido acumula faltas y vacía las piernas; sin un relevo preparado, el plan tiene fecha de caducidad dentro del propio partido.",
+    "Los cortes a la espalda de la caja: los atacantes sin balón que cortan entre los cuatro encuentran huecos si la caja mira solo el balón y olvida los cuerpos que cruzan."
+  ],
+  errors:[
+    { e:"El «one» ayuda «un poco» en otra acción", f:"la estrella recibe sola una vez y el plan pierde credibilidad y efecto. Corrección: X1 no tiene otra asignación; si su estrella no está en la acción, X1 está negando el pase de vuelta, no ayudando." },
+    { e:"La caja se abre persiguiendo el balón", f:"deja de ser caja y aparecen los huecos entre los cuatro. Corrección: los cuatro se mueven con el balón sin salir de la estructura, manteniendo distancias de ayuda entre ellos." },
+    { e:"Nadie comunica dónde está la estrella", f:"cuando cambia de lado, X1 la busca a ciegas y la caja se desordena. Corrección: los cuatro avisan el lado de la estrella en cada cambio de posesión y en cada corte suyo." },
+    { e:"Sin relevo preparado para el «one»", f:"entra en faltas o se vacía y no hay plan B. Corrección: dos jugadoras preparadas para el rol y tramos de vuelta a la individual para que el «one» respire sin que la estrella lo note." }
+  ],
+  drills:[
+    { n:"Negación total + caja 4 contra 4", d:"La defensora del «one» practica negar el balón a la estrella en media cancha (cuerpo entre el pase y ella, sin regalar el backdoor) mientras la caja se orienta al balón. El rol rota cada 4 posesiones.", lib:["defensa","ayuda"] },
+    { n:"Box & One en vivo 5 contra 5", d:"La ofensiva juega libre con su estrella buscando recibir; la defensa alterna entre box and one y volver a individual a la señal del entrenador, para no ser predecible ni depender de un solo plan.", lib:["defensa","rotacion"] }
+  ] },
+{ id:"dl-zona131", grp:"team", iqId:"zona131", name:"Zona 1-3-1",
+  tag:"Un defensor arriba, tres en línea media y uno corriendo la línea de fondo · trampas en las esquinas y ritmo acelerado",
+  short:"La zona que ataca: empuja el balón a las esquinas, lo atrapa ahí entre dos y la banda, y vive de las deflecciones de su línea media.",
+  intro:["La 1-3-1 es la zona agresiva por diseño: su estructura — un defensor arriba, tres en la línea media y uno recorriendo la línea de fondo — está pensada para invitar el balón a las esquinas y atraparlo ahí, con las líneas de la cancha como defensoras extra. A cambio concede lo que concede: el espacio detrás de la línea media y el rebote. Es una defensa de ritmo y de pérdidas, ideal como cambio de velocidad o contra equipos sin pasadores seguros, y un problema contra equipos que mueven el balón rápido de lado a lado."],
+  resp:[
+    { x:"X1", w:"Arriba", t:"Presiona el balón arriba y lo empuja hacia un ala: él elige el lado donde vivirá la trampa. No deja que el armador cruce cómodo de lado a lado por arriba: cada cruce regalado es una posesión sin trampa." },
+    { x:"X2", w:"Ala derecha de la línea media", t:"Cierra sobre el receptor de su ala con las manos en la línea de pase; cuando el balón baja a su esquina, él es la mitad de la trampa junto al defensor de fondo, cerrando el pase de vuelta y el del medio." },
+    { x:"X3", w:"Ala izquierda de la línea media", t:"El mismo trabajo en su lado; del lado débil se aprieta hacia el centro para interceptar el pase cruzado que sale de la trampa contraria — su deflección es el robo típico de la 1-3-1." },
+    { x:"X5", w:"Centro de la línea media", t:"Protege el poste alto y el medio: es el interceptor de los pases cruzados y quien cubre al atacante que se instala en el codo. Si el balón entra al poste alto, él lo defiende y las alas cierran a los tiradores." },
+    { x:"X4", w:"El de fondo — corre la línea entera", t:"Recorre toda la línea de fondo de esquina a esquina con el balón: cierra la esquina con balón junto al ala para formar la trampa, protege el aro si el balón entra por el medio y es el primer responsable del rebote del lado débil. Su sprint es el motor de la zona." }
+  ],
+  vuln:[
+    "Las esquinas si la trampa no llega: el tiro de esquina queda libre, y el pase de salida de la trampa a la esquina contraria castiga la rotación más larga de la zona.",
+    "Detrás de la línea media: los cortes por la línea de fondo a la espalda del defensor de fondo encuentran espacio cada vez que él sube a la trampa.",
+    "El rebote ofensivo: sin marcas fijas, los atacantes cargan el rebote contra defensores que miran el balón; la 1-3-1 pierde rebotes por diseño si no bloquea por zonas.",
+    "El poste alto con pase y corte: el balón en el codo obliga a X5 a salir y desarma la línea media, abriendo el aro y las esquinas a la vez."
+  ],
+  errors:[
+    { e:"Trampa blanda en la esquina", f:"los dos llegan sin cerrar las salidas y el balón sale fácil por donde entró. Corrección: la trampa se cierra con los cuerpos pegados, manos activas y la banda como tercer defensor; el pase de vuelta arriba debe ser imposible." },
+    { e:"El de fondo se queda en una esquina mirando", f:"la otra esquina y el aro quedan solos. Corrección: su trabajo es correr la línea entera con el balón: llega con el pase, no después del pase." },
+    { e:"Línea media con las manos bajas", f:"los pases cruzados pasan limpios por encima. Corrección: manos en las líneas de pase y el cuerpo entre el balón y el poste alto: la 1-3-1 vive de deflecciones, no de esperas." },
+    { e:"X1 deja cruzar el balón de lado a lado sin empujarlo a un ala", f:"la zona corre todo el partido sin atrapar nunca. Corrección: X1 fuerza un lado desde la primera recepción; la trampa nace de su primera presión, no de la esquina." }
+  ],
+  drills:[
+    { n:"Trampa de esquina 5 contra 5 guiado", d:"La ofensiva lleva el balón a la esquina a la señal: el ala de la línea media y el defensor de fondo ejecutan la trampa mientras el resto tapa las líneas de pase. Se congela la primera vez que falle un relevo.", lib:["presion","trampa"] },
+    { n:"Línea media activa: deflecciones", d:"Los tres de la línea media trabajan con manos en las líneas de pase contra pases de ala a ala y al poste alto. Se cuentan deflecciones por minuto para competir entre grupos.", lib:["defensa","ayuda"] }
+  ] },
+{ id:"dl-zona23", grp:"team", iqId:"zona23", name:"Zona 2-3",
+  tag:"Dos arriba y tres abajo · la pintura sellada con tres cuerpos · el tiro exterior es el precio aceptado",
+  short:"La zona clásica: protege el aro, el poste y el rebote, se mueve entera con cada pase y obliga al rival a ganar desde fuera.",
+  intro:["La 2-3 es la zona de la paciencia: no persigue pérdidas ni acelera a nadie; simplemente sella la pintura con tres cuerpos, cierra el poste y acepta que el rival intente ganarla desde el perímetro contra cierres en carrera. Su virtud es colectiva — los cinco se mueven como un solo bloque con cada pase — y su disciplina es de rebote: sin marcas fijas, el rebote defensivo se gana bloqueando cuerpos, no ocupando espacios. Es la defensa de proteger a tus grandes de las faltas y de cambiar el ritmo sin cambiar el personal."],
+  resp:[
+    { x:"X1", w:"Arriba, lado del balón", t:"Cierra sobre el manejador a distancia de tiro contestado — llega con la mano alta, sin saltar — y lo contiene si intenta penetrar entre los dos de arriba: el hueco entre ambos es su responsabilidad compartida y se cierra con el cuerpo." },
+    { x:"X2", w:"Arriba, lado débil", t:"Se hunde al poste alto — el codo es su hueco — y vigila el corte central: desde ahí llega al pase de vuelta arriba y baja si el balón va a la esquina contraria. Su error típico es hundirse hasta la pintura y regalar el triple de vuelta." },
+    { x:"X5", w:"Centro de la línea baja — el ancla", t:"Protege el aro y el poste: sale un paso si el balón entra al medio y manda los cierres de esquina de su línea. Es la voz de la zona: nombra el lado del balón y los cortes que cruzan por detrás." },
+    { x:"X3", w:"Abajo, lado del balón", t:"Cierra la esquina de su lado cuando el balón baja — en diagonal y bajo control —, protege el poste bajo y es el primero al rebote de su mitad. Al pase de vuelta al ala, recupera su espacio sin perseguir el balón." },
+    { x:"X4", w:"Abajo, lado débil", t:"Cierra el rebote y la esquina débil: se mantiene entre el aro y su esquina según el balón, y al tiro es el bloqueador del atacante que carga desde el lado contrario." }
+  ],
+  vuln:[
+    "El triple, sobre todo de esquina y tras la rotación al lado débil: la zona concede tiros exteriores por diseño, y un equipo caliente desde fuera la obliga a salir y dejar de ser 2-3.",
+    "El poste alto: el balón en el codo pone a los cinco a mirar el balón y habilita los cortes a la espalda de la línea baja y el tiro del propio poste.",
+    "El rebote ofensivo: sin marca fija, los atacantes llegan al rebote en carrera contra defensores que deben girarse y bloquear; es el punto débil histórico de la zona.",
+    "La sobrecarga de un lado: tres atacantes contra los dos defensores de ese lado fabrican el tiro o el corte libre si la zona no desliza entera."
+  ],
+  errors:[
+    { e:"La zona se mueve al drible en vez de al pase", f:"llega tarde a cada cierre y cada tiro sale cómodo. Corrección: los cinco se desplazan mientras el balón está en el aire; el pase mueve la zona, el drible solo mueve a uno." },
+    { e:"El de arriba débil se hunde hasta la pintura con el balón en el ala", f:"el pase de vuelta arriba es un triple libre. Corrección: su casa es el poste alto; desde el codo llega al balón de vuelta y al corte, desde la pintura no llega a ninguno." },
+    { e:"Cierres de esquina en línea recta y saltando", f:"el tirador amaga y penetra o saca la falta. Corrección: cierre en diagonal, últimos pasos cortos, mano alta sobre el tiro y pies en el suelo." },
+    { e:"Nadie bloquea en el rebote («cada uno a su zona»)", f:"el rival rebotea sobre defensores que miran el balón. Corrección: al tiro, cada defensor busca al atacante más cercano y lo bloquea con el cuerpo: la zona también bloquea cuerpos, no espacios." }
+  ],
+  drills:[
+    { n:"La zona se mueve al pase 5 contra 5 guiado", d:"La ofensiva solo puede pasar (sin drible) de lado a lado y al poste alto: la zona debe llegar entera con cada pase, con manos activas. Se congela si un defensor se queda en el lado contrario al balón.", lib:["defensa","rotacion"] },
+    { n:"Cerrar la esquina y volver 4 contra 4", d:"Pase del ala a la esquina: el defensor bajo de ese lado cierra en equilibrio y el central cubre el aro; al pase de vuelta, todos recuperan su espacio. Series rápidas por ambos lados.", lib:["defensa","ayuda"] }
+  ] }
+];
+var dlOpenId = null, dlQuery = "", dlGroupF = "all";
+function dlFind(id){ return DL_SYSTEMS.find(function(s){ return s.id === id; }) || null; }
+function dlNorm(s){ return (typeof iqNorm === "function") ? iqNorm(s) : String(s || "").toLowerCase(); }
+function dlMatches(s){
+  if(dlGroupF !== "all" && s.grp !== dlGroupF) return false;
+  if(!dlQuery) return true;
+  var q = dlNorm(dlQuery);
+  var respTxt = s.resp.map(function(r){ return r.w + " " + r.t; }).join(" ");
+  var hay = dlNorm(s.name + " " + dlGroup(s.grp).n + " " + s.tag + " " + s.short + " " + respTxt + " " + s.vuln.join(" "));
+  return q.split(/\s+/).every(function(w){ return !w || hay.indexOf(w) >= 0; });
+}
+function dlPros(s){
+  var c = s.iqId ? iqFind(s.iqId) : null;
+  if(c && c.pros) return c.pros;
+  return s.pros || [];
+}
+function dlDiagram(s){
+  if(s.diagram) return s.diagram;
+  var c = s.iqId ? iqFind(s.iqId) : null;
+  return c ? c.diagram : null;
+}
+
+var DL_ICONS = {
+  back: SS_ICONS.back,
+  go: SS_ICONS.go,
+  book: SS_ICONS.book,
+  search: IQ_ICONS.search,
+  check: IQ_ICONS.check,
+  x: IQ_ICONS.x,
+  target: IQ_ICONS.target,
+  plus: IQ_ICONS.plus,
+  shield:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 2.8v5.4c0 4.6-3 7.6-7 9.3-4-1.7-7-4.7-7-9.3V5.8z"/><path d="M9 11.5l2.2 2.2L15.5 9.5"/></svg>',
+  warn:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 2.8 20h18.4z"/><path d="M12 10v4.2"/><circle cx="12" cy="17.2" r=".7" fill="currentColor"/></svg>',
+  err:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><circle cx="12" cy="16.6" r=".7" fill="currentColor"/></svg>'
+};
+
+function renderDefLab(){
+  var root = document.getElementById("dlRoot");
+  if(!root) return;
+  killAnimators();
+  var sys = dlOpenId ? dlFind(dlOpenId) : null;
+  if(sys){ dlRenderDetail(root, sys); return; }
+  var html = '<div class="iq-topbar">'
+    + '<div class="iq-search">' + DL_ICONS.search + '<input type="search" id="dlSearch" placeholder="Buscar sistema… (ej. drop, esquina, mismatch, trampa)" value="' + esc(dlQuery) + '" aria-label="Buscar sistemas defensivos" /></div>'
+    + '</div>'
+    + '<div class="dl-filters" role="group" aria-label="Filtrar por grupo">'
+    + '<button class="dl-fchip' + (dlGroupF === "all" ? " on" : "") + '" type="button" data-dl="filter" data-g="all">Todos</button>'
+    + DL_GROUPS.map(function(g){
+        return '<button class="dl-fchip' + (dlGroupF === g.key ? " on" : "") + '" type="button" data-dl="filter" data-g="' + g.key + '"><span class="dot" style="background:' + g.c + '"></span>' + esc(g.n) + '</button>';
+      }).join("")
+    + '</div>';
+  var anyVisible = false;
+  DL_GROUPS.forEach(function(g){
+    if(dlGroupF !== "all" && dlGroupF !== g.key) return;
+    var list = DL_SYSTEMS.filter(function(s){ return s.grp === g.key && dlMatches(s); });
+    if(!list.length) return;
+    anyVisible = true;
+    html += '<div class="ss-cathead"><span class="dot" style="--c:' + g.c + ';background:' + g.c + '"></span><h3>' + esc(g.n) + '</h3><span class="ss-count">' + list.length + (list.length === 1 ? ' sistema' : ' sistemas') + '</span></div><div class="ss-grid">';
+    list.forEach(function(s){
+      html += '<button class="ss-card" type="button" data-dl="open" data-id="' + s.id + '">'
+        + '<span class="ss-cname">' + esc(s.name) + '</span>'
+        + '<span class="ss-cctx">' + esc(s.tag) + '</span>'
+        + '<p class="ss-cshort">' + esc(s.short) + '</p>'
+        + '<span class="ss-cgo">Ver sistema: responsabilidades, vulnerabilidades y errores ' + DL_ICONS.go + '</span>'
+        + '</button>';
+    });
+    html += '</div>';
+  });
+  if(!anyVisible){
+    html += '<div class="empty">Ningún sistema coincide con «' + esc(dlQuery) + '»' + (dlGroupF !== "all" ? ' en el grupo «' + esc(dlGroup(dlGroupF).n) + '»' : '') + '. Prueba con el nombre en inglés (Drop, Blitz, ICE…) o una palabra clave como «esquina», «mismatch» o «poste».</div>';
+  }
+  root.innerHTML = html;
+  var sEl = document.getElementById("dlSearch");
+  if(sEl){
+    sEl.addEventListener("input", function(){
+      dlQuery = this.value;
+      var pos = this.selectionStart;
+      renderDefLab();
+      var s2 = document.getElementById("dlSearch");
+      if(s2){ s2.focus(); try{ s2.setSelectionRange(pos, pos); }catch(e){} }
+    });
+  }
+}
+
+function dlRenderDetail(root, sys){
+  var g = dlGroup(sys.grp);
+  var c = sys.iqId ? iqFind(sys.iqId) : null;
+  var d = dlDiagram(sys);
+  var playLike = d ? { tokens:d.tokens, steps:d.steps, court:d.court || "half" } : null;
+  var multi = playLike && playLike.steps.length > 1;
+  var html = '<button class="btn ghost" type="button" data-dl="back">' + DL_ICONS.back + ' Volver al Defensive Lab</button>'
+    + '<div class="ss-head"><h3>' + esc(sys.name) + '</h3>'
+    + '<span class="chip" style="--c:' + g.c + '"><span class="dot"></span>' + esc(g.n) + '</span></div>'
+    + '<div class="ss-ctxrow"><span class="chip">' + esc(sys.tag) + '</span></div>';
+  if(playLike){
+    html += '<div class="card ss-diag-card"><div class="boardwrap"><svg preserveAspectRatio="xMidYMid meet" aria-label="Diagrama animado de ' + esc(sys.name) + '"></svg></div>'
+      + (multi
+        ? '<div class="pctrl"><button class="playbtn" type="button" data-dl="play" aria-label="Reproducir animación">' + IC.play + '</button>'
+          + '<span class="stepind"></span><span class="stepdots"></span><span class="sp"></span>'
+          + '<button class="ibtn" type="button" data-dl="replay" aria-label="Repetir animación">' + IC.replay + '</button></div>'
+        : '<div class="pctrl"><span class="stepind">Formación del sistema</span></div>')
+      + '<p class="ss-diag-cap">Diagrama animado con el mismo motor de la Pizarra táctica' + (c && !sys.diagram ? ' — es el diagrama de su ficha del Basketball IQ Center, profundizado aquí abajo defensor por defensor' : '') + ': reproduce para ver la acción principal paso a paso. Las responsabilidades de X1–X5 se refieren a este diagrama.</p></div>';
+  }
+  html += '<div class="ss-cols">'
+    + '<div class="card ss-sec ss-wide"><h3>' + DL_ICONS.book + ' La idea central</h3>'
+    + sys.intro.map(function(p){ return '<p>' + esc(p) + '</p>'; }).join("") + '</div>'
+    + '<div class="card ss-sec ss-wide"><h3>' + DL_ICONS.shield + ' Responsabilidad de cada defensor</h3>'
+    + '<p>Sobre la acción principal del diagrama: qué hace cada defensor, de X1 a X5.</p>'
+    + '<div class="dl-resp">'
+    + sys.resp.slice().sort(function(a, b){ return a.x < b.x ? -1 : (a.x > b.x ? 1 : 0); }).map(function(r){
+        return '<div class="dl-rrow"><span class="dl-xbadge">' + esc(r.x) + '</span>'
+          + '<p><span class="dl-rwho">' + esc(r.x) + ' — ' + esc(r.w) + '.</span> ' + esc(r.t) + '</p></div>';
+      }).join("")
+    + '</div></div>'
+    + '<div class="card ss-sec"><h3><span style="color:var(--good)">' + DL_ICONS.check + '</span> Ventajas</h3><ul class="iq-list good">'
+    + dlPros(sys).map(function(p){ return '<li>' + DL_ICONS.check + '<span>' + esc(p) + '</span></li>'; }).join("") + '</ul></div>'
+    + '<div class="card ss-sec"><h3>' + DL_ICONS.warn + ' Vulnerabilidades</h3>'
+    + '<p>Por dónde ataca un buen rival este sistema — lo que el scouting contrario ya sabe de ti cuando lo juegas:</p>'
+    + '<ul class="iq-list bad">'
+    + sys.vuln.map(function(p){ return '<li>' + DL_ICONS.x + '<span>' + esc(p) + '</span></li>'; }).join("") + '</ul></div>'
+    + '<div class="card ss-sec ss-wide"><h3>' + DL_ICONS.err + ' Errores comunes al aprenderlo</h3>'
+    + '<p>Los errores que tus jugadoras cometerán al principio — y la corrección exacta para cada uno:</p>';
+  sys.errors.forEach(function(er){
+    html += '<div class="dl-err"><div class="dl-ename">' + esc(er.e) + '</div><p>' + esc(er.f) + '</p></div>';
+  });
+  html += '</div>'
+    + '<div class="card ss-sec ss-wide"><h3>' + DL_ICONS.plus + ' Ejercicios específicos para enseñarlo</h3>'
+    + '<p>Progresiones de enseñanza buscadas en tu Drill Library real — tu biblioteca, el catálogo base y tus plantillas —. Si el ejercicio existe, ábrelo desde aquí o añádelo directo a la práctica actual del Planificador.</p>';
+  sys.drills.forEach(function(dr){
+    var m = (typeof iqLibMatch === "function") ? iqLibMatch(dr) : null;
+    html += '<div class="ss-drill"><div class="ss-dname">' + esc(dr.n) + '</div><p>' + esc(dr.d) + '</p>';
+    if(m){
+      html += '<span class="chip"><span class="dot" style="background:var(--good)"></span>'
+        + (m.src === "Tu biblioteca" ? 'En tu Drill Library' : 'En la Drill Library · ' + esc(m.src)) + ': ' + esc(m.x.name) + '</span>'
+        + '<div class="ss-drillbtns">'
+        + '<button class="btn sm" type="button" data-dl="open-drill" data-exid="' + esc(m.x.id) + '">Ver ejercicio</button>'
+        + '<button class="btn sm acc" type="button" data-dl="add-drill" data-exid="' + esc(m.x.id) + '">Añadir a la práctica actual</button>'
+        + '</div>';
+    }
+    html += '</div>';
+  });
+  html += '</div></div>';
+  if(c){
+    html += '<div class="ss-actions">'
+      + '<button class="btn" type="button" data-dl="iq">' + DL_ICONS.target + ' Ver la ficha base en el IQ Center: ' + esc(c.name) + '</button>'
+      + '</div>'
+      + '<p class="hint">El Defensive Lab es la capa profunda de esa ficha: la enciclopedia define el concepto; aquí se trabaja cómo se defiende, por dónde te lo atacan y cómo se enseña.</p>';
+  }
+  root.innerHTML = html;
+  var svg = root.querySelector(".ss-diag-card svg");
+  if(svg && multi){
+    var anim = new PlayAnimator(svg, playLike, {
+      btn: root.querySelector('[data-dl="play"]'),
+      label: root.querySelector(".stepind"),
+      dots: root.querySelector(".stepdots"),
+      replay: root.querySelector('[data-dl="replay"]')
+    });
+    registerAnimator(anim);
+    root.querySelector('[data-dl="play"]').addEventListener("click", function(){ anim.play(); });
+    root.querySelector('[data-dl="replay"]').addEventListener("click", function(){ anim.replay(); });
+  } else if(svg){
+    mountStaticBoard(svg, playLike);
+  }
+}
+document.getElementById("view-deflab").addEventListener("click", function(e){
+  var b = e.target.closest("[data-dl]");
+  if(!b) return;
+  var act = b.getAttribute("data-dl");
+  if(act === "open"){ dlOpenId = b.getAttribute("data-id"); renderDefLab(); window.scrollTo({ top:0 }); return; }
+  if(act === "back"){ dlOpenId = null; renderDefLab(); window.scrollTo({ top:0 }); return; }
+  if(act === "filter"){ dlGroupF = b.getAttribute("data-g") || "all"; dlOpenId = null; renderDefLab(); return; }
+  if(act === "play" || act === "replay") return;
+  var sys = dlOpenId ? dlFind(dlOpenId) : null;
+  if(act === "iq" && sys && sys.iqId){
+    iqOpenId = sys.iqId; iqMode = "home"; iqQuiz = null;
     showView("iq", "iq");
     return;
   }
