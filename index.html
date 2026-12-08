@@ -190,7 +190,14 @@
       footer{ max-width:1180px; margin:0 auto; padding:0 1rem 2rem; color:var(--faint); font-size:.85rem; display:flex; gap:.5rem; align-items:center; }
       footer .dotsep{ width:4px; height:4px; border-radius:50%; background:var(--faint); }
     </style>
-  </head>
+  <link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Sideline">
+<meta name="theme-color" content="#06090c">
+</head>
   <body>
     <header class="topbar">
       <div class="topbar-in">
@@ -1241,6 +1248,9 @@ renderToolbar();
 renderPlanner();
 renderCalendar();
 renderBoard();
+</script>
+<script>
+if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js").catch(function () {}); }
 </script>
 </body>
 </html>
