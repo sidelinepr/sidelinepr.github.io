@@ -392,6 +392,35 @@
       .scout-banner .sb-txt{ flex:1; min-width:200px; font-weight:600; }
       .scout-banner .sb-txt span{ color:var(--muted); font-weight:500; display:block; font-size:.9rem; }
 
+      /* ---------- Scouting Report avanzado (Parte 2): tendencias, plan individual, matchups ---------- */
+      .modal-panel.small.wide2{ max-width:700px; }
+      .dlg-sec{ font-family:"Barlow Condensed",sans-serif; font-size:1.2rem; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:var(--acc2); border-top:1px solid var(--line); padding-top:.8rem; margin-top:.3rem; }
+      .dlg-sec:first-child{ border-top:none; padding-top:0; margin-top:0; }
+      .dlg-sec p{ font-family:"Barlow",sans-serif; font-size:.86rem; font-weight:500; letter-spacing:0; text-transform:none; color:var(--muted); margin:.15rem 0 0; }
+      .sc-chiprow{ display:flex; gap:.4rem; flex-wrap:wrap; margin-top:.5rem; }
+      .sc-subh{ font-size:.76rem; font-weight:700; letter-spacing:.07em; text-transform:uppercase; color:var(--acc2); margin:.75rem 0 .35rem; }
+      .sc-defbox{ border:1px solid var(--acc-deep); background:var(--acc-soft); border-radius:var(--r-md); padding:.65rem .75rem; margin-top:.7rem; }
+      .sc-defbox .sc-subh{ margin-top:0; }
+      .sc-defbox .scard-fields{ margin-top:.35rem; }
+      .sc-warn{ display:inline-flex; align-items:center; gap:.35rem; font-size:.78rem; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:#fcd34d; border:1px solid #b45309; border-radius:99px; padding:.22rem .6rem; }
+      .sc-ok{ display:inline-flex; align-items:center; gap:.35rem; font-size:.78rem; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:var(--good); border:1px solid var(--good); border-radius:99px; padding:.22rem .6rem; }
+      .sc-covbar{ height:14px; border-radius:99px; background:var(--bg2); border:1px solid var(--line); overflow:hidden; margin:.55rem 0 .4rem; }
+      .sc-covbar i{ display:block; height:100%; background:var(--acc-grad); border-radius:99px; transition:width .3s ease; }
+      .sc-alert{ border:1px solid #b45309; background:rgba(251,191,36,.09); border-radius:var(--r-md); padding:.65rem .8rem; margin-bottom:.7rem; font-size:.93rem; }
+      .sc-alert b{ color:#fcd34d; }
+      .sc-mu{ display:grid; gap:.6rem; background:var(--panel); border:1px solid var(--line); border-radius:var(--r-md); padding:.75rem; margin-bottom:.6rem; align-items:end; }
+      @media (min-width:900px){ .sc-mu{ grid-template-columns:1.1fr 1.1fr 1fr .85fr auto; } .sc-mu .sc-mu-plan{ grid-column:1/-2; } }
+      .sc-mu .sc-mu-vs{ display:flex; align-items:center; gap:.5rem; font-weight:700; flex-wrap:wrap; }
+      .sc-mu .sc-mu-vs .vsn{ color:var(--acc); font-family:"Barlow Condensed",sans-serif; font-size:1.2rem; font-weight:700; }
+      .sc-gpbox{ border:1px solid var(--line); border-radius:var(--r-lg); padding:.9rem 1rem; margin-bottom:1rem; background:var(--panel); }
+      .sc-gpbox h4{ font-family:"Barlow Condensed",sans-serif; font-size:1.25rem; font-weight:700; letter-spacing:.04em; text-transform:uppercase; margin:0 0 .5rem; }
+      .sc-gprow{ display:flex; gap:.6rem; align-items:center; flex-wrap:wrap; padding:.5rem 0; border-bottom:1px solid var(--line); }
+      .sc-gprow:last-of-type{ border-bottom:none; }
+      .sc-gprow .gp-name{ font-weight:700; flex:1 1 170px; min-width:0; }
+      .sc-gprow .gp-name span{ display:block; color:var(--muted); font-weight:500; font-size:.88rem; }
+      .psheet .ps-perfil{ border-top:2px solid #0b2b2e; padding-top:8px; margin-top:12px; }
+      .psheet .ps-perfil h4{ font-size:13.5px; text-transform:none; letter-spacing:0; color:#111; margin:0 0 2px; }
+
       /* ---------- Stats Center ---------- */
       .st-form{ display:grid; gap:.7rem; margin-bottom:1rem; }
       @media (min-width:760px){ .st-form{ grid-template-columns:2fr 1fr auto; align-items:end; } }
@@ -1732,7 +1761,7 @@
       <section class="view" id="view-scouting">
         <div class="viewhead">
           <h2>Scouting Report</h2>
-          <p>Análisis de rivales: evaluación individual de sus jugadores, tendencias del equipo, jugadas frecuentes y el plan para neutralizarlos. Cada informe se puede exportar en PDF.</p>
+          <p>Análisis de rivales: perfil de cada jugadora con sus tendencias, plan defensivo individual para neutralizarla, matchups completos contra tu roster, tendencias del equipo y jugadas frecuentes. Todo se envía directo al Game Plan y cada informe se exporta en PDF.</p>
         </div>
         <div id="scoutRoot"></div>
       </section>
@@ -2156,6 +2185,7 @@ state.teams.forEach(function(t){
 /* Scouting Report: informes por rival (migración aditiva, no toca datos previos) */
 if(!Array.isArray(state.scouting)) state.scouting = [];
 function normScoutPlayer(pl){
+  if(typeof pl.id !== "string" || !pl.id) pl.id = uid("sp");
   if(typeof pl.name !== "string") pl.name = "";
   if(pl.num === undefined || pl.num === null) pl.num = "";
   if(typeof pl.pos !== "string") pl.pos = "";
@@ -2163,6 +2193,13 @@ function normScoutPlayer(pl){
   if(typeof pl.strengths !== "string") pl.strengths = "";
   if(typeof pl.weaknesses !== "string") pl.weaknesses = "";
   if(typeof pl.notes !== "string") pl.notes = "";
+  /* Parte 2 — perfil avanzado: identidad de juego, tendencias por jugadora y
+     plan defensivo individual para neutralizarla. Aditivo: los perfiles ya
+     guardados reciben los campos vacíos y no pierden nada. */
+  ["hand","role","estatura",
+   "tendTiro","tendPenetracion","tendSinBalon","tendPase","tendDefensa","tendRebote",
+   "defPid","defAltPid","defMain","defHelp","defScreen","defCloseout","defAvoid","defPlanB"
+  ].forEach(function(k){ if(typeof pl[k] !== "string") pl[k] = ""; });
   return pl;
 }
 function normScout(r){
@@ -2178,6 +2215,15 @@ function normScout(r){
     if(typeof j.name !== "string") j.name = "";
     if(typeof j.desc !== "string") j.desc = "";
     if(typeof j.playId !== "string") j.playId = "";
+  });
+  /* Parte 2 — matchups completos del informe: rivalPid apunta a una jugadora
+     del propio informe; ourPid/altPid apuntan al roster del equipo activo. */
+  if(!Array.isArray(r.matchups)) r.matchups = [];
+  r.matchups.forEach(function(m){
+    if(typeof m.id !== "string" || !m.id) m.id = uid("smu");
+    ["rivalPid","ourPid","altPid","edge","plan"].forEach(function(k){
+      if(typeof m[k] !== "string") m[k] = "";
+    });
   });
   return r;
 }
@@ -4930,6 +4976,8 @@ document.getElementById("gpExportBtn").addEventListener("click", exportGamePlanP
 function closeDlg(){ document.getElementById("dlgModal").hidden = true; }
 function showDialog(opts){
   var m = document.getElementById("dlgModal");
+  var panel = m.querySelector(".modal-panel");
+  if(panel) panel.classList.toggle("wide2", !!opts.wide);
   document.getElementById("dlgTitle").textContent = opts.title || "";
   document.getElementById("dlgBody").innerHTML = opts.bodyHTML || "";
   var btns = document.getElementById("dlgBtns");
@@ -8567,6 +8615,133 @@ function scoutMaxThreat(rep){
   if(!rep.players.length) return null;
   return Math.max.apply(null, rep.players.map(function(p){ return +p.threat || 0; }));
 }
+/* ===== Parte 2: tendencias, plan defensivo individual y matchups ===== */
+var SCOUT_TEND = [
+  { k:"tendTiro",        lbl:"Tiro",                    ph:"Zonas calientes, catch & shoot o tras drible, tiro tras pantalla, % y volumen…" },
+  { k:"tendPenetracion", lbl:"Penetración y finalización", ph:"Lado fuerte, primer paso, eurostep, floater, contacto, mano de finalización…" },
+  { k:"tendSinBalon",    lbl:"Sin balón",               ph:"Cortes, salidas de pantalla (curl/flare), se queda en la esquina, backdoor…" },
+  { k:"tendPase",        lbl:"Pase y creación",         ph:"Crea para otras, pase tras P&R, pérdidas bajo presión, visión en transición…" },
+  { k:"tendDefensa",     lbl:"Defensa",                 ph:"Presiona el balón, pasa pantallas por arriba/abajo, ayuda mucho o se queda, foul trouble…" },
+  { k:"tendRebote",      lbl:"Rebote y transición",     ph:"Ataca el rebote ofensivo, corre el carril, primera en llegar o se queda atrás…" }
+];
+var SCOUT_DEF = [
+  { k:"defMain",    lbl:"Consigna principal", ph:"La orden clara: negarle la recepción, forzarla a su mano débil, defenderla por debajo…" },
+  { k:"defHelp",    lbl:"Ayuda y rotación",   ph:"Quién ayuda cuando penetra, de dónde NO se ayuda, cómo se cierra al tirador…" },
+  { k:"defScreen",  lbl:"Pantallas y P&R",    ph:"Cómo se defiende su pick and roll: drop, show, cambio, ICE, pasar por arriba…" },
+  { k:"defCloseout",lbl:"Closeout",           ph:"Llegada corta o larga, mano alta, forzar el drible hacia su lado débil…" },
+  { k:"defAvoid",   lbl:"Qué no hacer",       ph:"Errores a evitar: morder el amague, ayudar de más, falta en el tiro, dejarla recibir cómoda…" },
+  { k:"defPlanB",   lbl:"Plan B si entra en ritmo", ph:"Cambio de defensora, doble marca al recibir, zona sobre ella, negación total…" }
+];
+var SCOUT_HANDS = ["Derecha","Izquierda","Ambidiestra"];
+var SCOUT_EDGE = { "":"Sin definir", "rival":"Ventaja rival", "parejo":"Parejo", "nuestra":"Ventaja nuestra" };
+function scoutHasTend(p){
+  return !!(p.hand || p.role || p.estatura || SCOUT_TEND.some(function(t){ return (p[t.k] || "").trim(); }));
+}
+function scoutHasDefPlan(p){
+  return !!(p.defPid || p.defAltPid || SCOUT_DEF.some(function(t){ return (p[t.k] || "").trim(); }));
+}
+function scoutOurPlayer(pid){
+  var t = (typeof activeTeam === "function") ? activeTeam() : null;
+  if(!t || !pid) return null;
+  return t.players.find(function(p){ return p.id === pid; }) || null;
+}
+function scoutOurName(pid){
+  var p = scoutOurPlayer(pid);
+  if(!p) return "";
+  return (p.num !== "" && p.num != null ? "#" + p.num + " " : "") + p.name;
+}
+function scoutOurOptions(selId, emptyLabel){
+  var t = (typeof activeTeam === "function") ? activeTeam() : null;
+  var h = '<option value="">' + esc(emptyLabel) + '</option>';
+  if(!t) return h;
+  return h + sortedPlayers(t).map(function(p){
+    return '<option value="' + p.id + '"' + (p.id === selId ? " selected" : "") + '>'
+      + esc((p.num !== "" && p.num != null ? "#" + p.num + " " : "") + p.name) + (p.pos ? " (" + esc(p.pos) + ")" : "") + '</option>';
+  }).join("");
+}
+function scoutRivalById(rep, pid){
+  return rep.players.find(function(p){ return p.id === pid; }) || null;
+}
+function scoutCoverage(rep){
+  var covered = {};
+  rep.matchups.forEach(function(m){ if(m.rivalPid) covered[m.rivalPid] = true; });
+  rep.players.forEach(function(p){ if(p.defPid) covered[p.id] = true; });
+  var ids = Object.keys(covered).filter(function(id){ return !!scoutRivalById(rep, id); });
+  return {
+    total: rep.players.length,
+    covered: ids.length,
+    withDef: rep.players.filter(scoutHasDefPlan).length,
+    withTend: rep.players.filter(scoutHasTend).length,
+    uncoveredHigh: rep.players.filter(function(p){ return (+p.threat || 0) >= 4 && !covered[p.id]; }),
+    noPlanHigh: rep.players.filter(function(p){ return (+p.threat || 0) >= 4 && !scoutHasDefPlan(p); })
+  };
+}
+function scoutGPCoveredNames(){
+  var set = {};
+  (state.plan.matchups || []).forEach(function(m){ set[scoutNormName(m.rival)] = true; });
+  return set;
+}
+/* Envía los matchups completos y los planes defensivos individuales de este
+   informe al Game Plan activo: actualiza (sin duplicar) state.plan.matchups
+   por nombre de rival, deja el plan individual como nota de cada matchup,
+   añade el bloque de consignas a los ajustes defensivos y enlaza las jugadas
+   frecuentes. Devuelve cuántos matchups quedaron sincronizados. */
+function scoutSyncToGamePlan(rep){
+  if(typeof normPlan === "function") normPlan();
+  state.plan.rival = rep.rival || state.plan.rival || "";
+  if(rep.fecha) state.plan.fecha = rep.fecha;
+  if(!state.plan.enfoque && rep.plan) state.plan.enfoque = rep.plan.slice(0, 300);
+  var byName = {};
+  state.plan.matchups.forEach(function(m){ byName[scoutNormName(m.rival)] = m; });
+  var desired = [];
+  var seen = {};
+  rep.matchups.forEach(function(mu){
+    var rp = scoutRivalById(rep, mu.rivalPid); if(!rp) return;
+    seen[rp.id] = true;
+    var parts = [];
+    if(mu.plan) parts.push(mu.plan);
+    if(rp.defMain && rp.defMain !== mu.plan) parts.push(rp.defMain);
+    if(mu.edge) parts.push("Ventaja: " + (SCOUT_EDGE[mu.edge] || mu.edge));
+    desired.push({ name: rp.name, pid: mu.ourPid || rp.defPid || "", note: parts.join(" · ") });
+  });
+  rep.players.slice().sort(function(a, b){ return (+b.threat || 0) - (+a.threat || 0); }).forEach(function(rp){
+    if(seen[rp.id] || !scoutHasDefPlan(rp)) return;
+    desired.push({ name: rp.name, pid: rp.defPid || "", note: rp.defMain || "" });
+  });
+  desired.forEach(function(d){
+    var key = scoutNormName(d.name);
+    var ex = byName[key];
+    if(ex){
+      if(d.pid) ex.pid = d.pid;
+      if(d.note) ex.note = d.note;
+    } else {
+      var nm = { id: uid("mu"), pid: d.pid, rival: d.name, note: d.note };
+      state.plan.matchups.push(nm);
+      byName[key] = nm;
+    }
+  });
+  var lines = rep.players.slice().sort(function(a, b){ return (+b.threat || 0) - (+a.threat || 0); })
+    .filter(function(p){ return (p.defMain || "").trim(); })
+    .map(function(p){
+      var who = scoutOurName(p.defPid);
+      return (p.num !== "" && p.num != null ? "#" + p.num + " " : "") + p.name + ": " + p.defMain
+        + (who ? " (" + who + ")" : "") + (p.defPlanB ? " Plan B: " + p.defPlanB : "");
+    });
+  if(rep.plan) lines.unshift(rep.plan);
+  var marker = "— Desde el Scouting Report de " + (rep.rival || "este rival") + " —";
+  if(lines.length){
+    var block = marker + "\n" + lines.join("\n");
+    var cur = state.plan.defAdj.scheme || "";
+    if(cur.indexOf(marker) < 0){
+      state.plan.defAdj.scheme = cur ? cur + "\n\n" + block : block;
+    }
+  }
+  rep.plays.forEach(function(j){
+    if(j.playId && state.plan.plays.indexOf(j.playId) < 0) state.plan.plays.push(j.playId);
+  });
+  save();
+  return desired.length;
+}
 function openScouting(id){
   if(!findScout(id)) return;
   scoutOpenId = id;
@@ -8582,10 +8757,13 @@ function renderScouting(){
 function renderScoutList(root){
   var cards = state.scouting.map(function(r){
     var mx = scoutMaxThreat(r);
+    var cov = scoutCoverage(r);
     return '<div class="scout-card"><div class="sc-main"><div class="sc-name">' + esc(r.rival || "Rival sin nombre") + '</div>'
       + '<div class="sc-meta">' + (r.fecha ? "Partido: " + esc(fmtDate(r.fecha)) : "Fecha del partido por definir")
       + " · " + r.players.length + (r.players.length === 1 ? " jugador evaluado" : " jugadores evaluados")
-      + (mx ? " · Amenaza máxima " + mx + "/5" : "") + '</div></div>'
+      + (mx ? " · Amenaza máxima " + mx + "/5" : "")
+      + (r.players.length ? " · Matchups " + cov.covered + "/" + cov.total + " · Planes defensivos " + cov.withDef + "/" + cov.total : "")
+      + '</div></div>'
       + '<button class="btn acc" type="button" data-sact="open" data-id="' + r.id + '">Abrir informe</button>'
       + '<button class="ibtn" type="button" data-sact="del" data-id="' + r.id + '" aria-label="Eliminar el informe de ' + esc(r.rival) + '">' + IC.trash + '</button></div>';
   }).join("");
@@ -8603,22 +8781,62 @@ function scoutPlayOptions(){
 function scoutFieldHTML(label, field, val, ph){
   return '<div><label>' + label + '</label><textarea data-sfield="' + field + '" maxlength="900" placeholder="' + ph + '">' + esc(val) + '</textarea></div>';
 }
+function scoutTendHTML(p){
+  var items = SCOUT_TEND.filter(function(t){ return (p[t.k] || "").trim(); });
+  if(!items.length) return "";
+  return '<div class="sc-subh">Tendencias</div><div class="scard-fields" style="margin-top:0;">'
+    + items.map(function(t){ return '<div class="sf"><b>' + t.lbl + '</b>' + esc(p[t.k]) + '</div>'; }).join("") + '</div>';
+}
+function scoutDefHTML(rep, p){
+  if(!scoutHasDefPlan(p)) return "";
+  var items = SCOUT_DEF.filter(function(t){ return (p[t.k] || "").trim(); });
+  var mainName = scoutOurName(p.defPid), altName = scoutOurName(p.defAltPid);
+  var assign = "";
+  if(mainName || altName){
+    assign = '<div class="sf wide"><b>Defensora asignada</b>' + esc(mainName || "Sin asignar")
+      + (altName ? ' · Alternativa: ' + esc(altName) : '') + '</div>';
+  } else if(p.defPid || p.defAltPid){
+    assign = '<div class="sf wide"><b>Defensora asignada</b>La asignada ya no está en el roster activo; vuelve a elegirla en «Editar perfil».</div>';
+  }
+  return '<div class="sc-defbox"><div class="sc-subh">Plan defensivo individual — cómo neutralizarla</div>'
+    + '<div class="scard-fields" style="margin-top:0;">' + assign
+    + items.map(function(t){ return '<div class="sf"><b>' + t.lbl + '</b>' + esc(p[t.k]) + '</div>'; }).join("")
+    + '</div></div>';
+}
 function renderScoutDetail(root, rep){
   var players = rep.players.slice().sort(function(a, b){ return (+b.threat || 0) - (+a.threat || 0); });
+  var cov = scoutCoverage(rep);
+  var muByRival = {};
+  rep.matchups.forEach(function(m){ if(m.rivalPid) muByRival[m.rivalPid] = m; });
   var pHTML = players.length ? players.map(function(p){
     var fields = "";
     if(p.strengths) fields += '<div class="sf"><b>Fortalezas</b>' + esc(p.strengths) + '</div>';
     if(p.weaknesses) fields += '<div class="sf"><b>Debilidades</b>' + esc(p.weaknesses) + '</div>';
     if(p.notes) fields += '<div class="sf wide"><b>Notas</b>' + esc(p.notes) + '</div>';
-    if(!fields) fields = '<div class="sf wide">Sin evaluación registrada todavía. Toca «Editar evaluación» para añadir fortalezas, debilidades y notas.</div>';
+    if(!fields) fields = '<div class="sf wide">Sin evaluación registrada todavía. Toca «Editar perfil» para añadir fortalezas, debilidades y notas.</div>';
+    var chips = "";
+    if(p.hand) chips += '<span class="chip">Mano: ' + esc(p.hand) + '</span>';
+    if(p.estatura) chips += '<span class="chip">' + esc(p.estatura) + '</span>';
+    if(p.role) chips += '<span class="chip">' + esc(p.role) + '</span>';
+    var mu = muByRival[p.id];
+    if(mu && mu.ourPid) chips += '<span class="chip">Matchup: ' + esc(scoutOurName(mu.ourPid) || "asignada") + '</span>';
+    var status = "";
+    if((+p.threat || 0) >= 4 && !scoutHasDefPlan(p)) status = '<span class="sc-warn">Amenaza alta sin plan defensivo</span>';
+    else if(scoutHasDefPlan(p)) status = '<span class="sc-ok">Con plan defensivo</span>';
+    if(!scoutHasTend(p)) status += (status ? " " : "") + '<span class="sc-warn">Sin tendencias</span>';
     return '<div class="scard"><div class="scard-top">'
       + (p.num !== "" && p.num != null ? '<span class="sc-pnum">#' + esc(p.num) + '</span>' : '')
       + '<span class="sc-pname">' + esc(p.name) + '</span>'
       + (p.pos ? '<span class="chip lvl">' + esc(p.pos) + '</span>' : '')
       + threatHTML(p.threat)
-      + '<button class="btn sm" type="button" data-sact="editplayer" data-pid="' + p.id + '">' + IC.edit + ' Editar evaluación</button>'
+      + '<button class="btn sm" type="button" data-sact="editplayer" data-pid="' + p.id + '">' + IC.edit + ' Editar perfil</button>'
       + '<button class="ibtn" type="button" data-sact="delplayer" data-pid="' + p.id + '" aria-label="Eliminar a ' + esc(p.name) + ' del informe">' + IC.trash + '</button></div>'
-      + '<div class="scard-fields">' + fields + '</div></div>';
+      + (chips ? '<div class="sc-chiprow">' + chips + '</div>' : '')
+      + '<div class="scard-fields">' + fields + '</div>'
+      + scoutTendHTML(p)
+      + scoutDefHTML(rep, p)
+      + (status ? '<div class="sc-chiprow">' + status + '</div>' : '')
+      + '</div>';
   }).join("") : '<div class="empty">Este rival todavía no tiene jugadores evaluados. Añade el primero con el botón de abajo.</div>';
 
   var playsHTML = rep.plays.length ? rep.plays.map(function(j){
@@ -8634,6 +8852,62 @@ function renderScoutDetail(root, rep){
       + '</div></div>';
   }).join("") : '<div class="empty">Sin jugadas frecuentes registradas. Añade las que más corre este rival y enlaza su diagrama de la pizarra o la biblioteca.</div>';
 
+  /* --- Matchups completos (Parte 2) --- */
+  var teamForMu = (typeof activeTeam === "function") ? activeTeam() : null;
+  var covPct = cov.total ? Math.round(cov.covered / cov.total * 100) : 0;
+  var rivalOpts = function(sel){
+    return '<option value="">— Jugadora rival —</option>' + players.map(function(p){
+      return '<option value="' + p.id + '"' + (p.id === sel ? " selected" : "") + '>'
+        + (p.num !== "" && p.num != null ? "#" + esc(p.num) + " " : "") + esc(p.name)
+        + (p.pos ? " (" + esc(p.pos) + ")" : "") + " · Amenaza " + (+p.threat || 3) + "/5</option>";
+    }).join("");
+  };
+  var edgeOpts = function(sel){
+    return Object.keys(SCOUT_EDGE).map(function(k){
+      return '<option value="' + k + '"' + (k === sel ? " selected" : "") + '>' + SCOUT_EDGE[k] + '</option>';
+    }).join("");
+  };
+  var muHTML = "";
+  if(!rep.players.length){
+    muHTML = '<div class="empty">Primero evalúa jugadoras del rival en la sección de arriba: los matchups se arman contra esos perfiles.</div>';
+  } else {
+    muHTML = '<div class="card" style="margin-bottom:.8rem;"><b>Cobertura de matchups: ' + cov.covered + ' de ' + cov.total + '</b>'
+      + ' · Planes defensivos individuales: ' + cov.withDef + ' de ' + cov.total
+      + ' · Perfiles con tendencias: ' + cov.withTend + ' de ' + cov.total
+      + '<div class="sc-covbar"><i style="width:' + covPct + '%"></i></div>'
+      + '<span style="color:var(--muted);font-size:.9rem;">Una jugadora cuenta como cubierta si tiene matchup aquí o defensora asignada en su plan defensivo individual.</span></div>';
+    if(cov.uncoveredHigh.length){
+      muHTML += '<div class="sc-alert"><b>Sin cobertura:</b> ' + cov.uncoveredHigh.map(function(p){ return esc(p.name) + " (amenaza " + (+p.threat || 3) + "/5)"; }).join(", ")
+        + '. Asígnale un matchup o una defensora en su perfil antes del partido.</div>';
+    }
+    if(cov.noPlanHigh.length){
+      muHTML += '<div class="sc-alert"><b>Sin plan defensivo individual:</b> ' + cov.noPlanHigh.map(function(p){ return esc(p.name); }).join(", ")
+        + '. Abre su perfil y escribe cómo neutralizarla: consigna, ayuda, pantallas y plan B.</div>';
+    }
+    if(!teamForMu || !teamForMu.players.length){
+      muHTML += '<div class="sc-alert">No hay un equipo activo con roster en Team Manager: puedes elegir la rival y la ventaja ahora, y asignar a tus jugadoras cuando el roster esté listo.</div>';
+    }
+    muHTML += rep.matchups.length ? rep.matchups.map(function(m){
+      var rp = scoutRivalById(rep, m.rivalPid);
+      return '<div class="sc-mu">'
+        + '<div><label>Jugadora rival</label><select data-smu-rival="' + m.id + '">' + rivalOpts(m.rivalPid) + '</select></div>'
+        + '<div><label>La defiende</label><select data-smu-our="' + m.id + '">' + scoutOurOptions(m.ourPid, "— Nuestra jugadora —") + '</select></div>'
+        + '<div><label>Alternativa</label><select data-smu-alt="' + m.id + '">' + scoutOurOptions(m.altPid, "— Sin alternativa —") + '</select></div>'
+        + '<div><label>Ventaja</label><select data-smu-edge="' + m.id + '">' + edgeOpts(m.edge) + '</select></div>'
+        + '<button class="ibtn" type="button" data-sact="delmu" data-mid="' + m.id + '" aria-label="Eliminar este matchup">' + IC.trash + '</button>'
+        + '<div class="sc-mu-plan"><label>Instrucción del matchup</label><input type="text" maxlength="220" data-smu-plan="' + m.id + '" value="' + esc(m.plan) + '" placeholder="' + (rp && rp.defMain ? "Del perfil: " + esc(rp.defMain.slice(0, 60)) : "Ej. Negarle la mano derecha; ayuda desde la esquina débil") + '" /></div>'
+        + '</div>';
+    }).join("") : '<div class="empty">Todavía no hay matchups. Añade el primero o genéralos por posición y amenaza.</div>';
+    muHTML += '<div style="display:flex;gap:.5rem;flex-wrap:wrap;">'
+      + '<button class="btn" type="button" data-sact="addmu">' + IC.plus + ' Añadir matchup</button>'
+      + '<button class="btn" type="button" data-sact="genmu">Generar por posición y amenaza</button>'
+      + '<button class="btn acc" type="button" data-sact="syncgp">Enviar matchups y planes al Game Plan</button>'
+      + '</div>';
+  }
+  var gpLinked = state.plan && scoutNormName(state.plan.rival || "") && scoutNormName(state.plan.rival) === scoutNormName(rep.rival);
+  var gpCov = scoutGPCoveredNames();
+  var gpSynced = rep.players.filter(function(p){ return gpCov[scoutNormName(p.name)]; }).length;
+
   root.innerHTML =
       '<button class="btn" type="button" data-sact="back"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg> Volver a los informes</button>'
     + '<div class="card" style="margin-top:.8rem;"><div class="scout-head">'
@@ -8644,11 +8918,19 @@ function renderScoutDetail(root, rep){
     + '</div>'
     + '<p style="color:var(--muted);margin:0;">' + rep.players.length + (rep.players.length === 1 ? " jugador evaluado" : " jugadores evaluados")
     + (scoutMaxThreat(rep) ? " · Amenaza máxima del rival: " + scoutMaxThreat(rep) + "/5" : "")
-    + '. Todo lo que escribas se guarda automáticamente.</p></div>'
+    + (rep.players.length ? " · Cobertura: " + cov.covered + "/" + cov.total + " con matchup · " + cov.withDef + "/" + cov.total + " con plan defensivo individual" : "")
+    + '. Todo lo que escribas se guarda automáticamente.</p>'
+    + (rep.players.length ? '<div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.7rem;align-items:center;"><button class="btn acc" type="button" data-sact="syncgp">Enviar al Game Plan</button><span style="color:var(--muted);font-size:.9rem;">' + (gpLinked
+        ? "El Game Plan ya apunta a este rival: " + gpSynced + " de " + rep.players.length + " perfiles están en sus matchups. Enviar actualiza sin duplicar."
+        : "El Game Plan pasará a este rival con su fecha, y recibirá los matchups, las consignas individuales en los ajustes defensivos y las jugadas frecuentes enlazadas.") + '</span></div>' : '')
+    + '</div>'
 
-    + '<div class="scout-sec"><h3>Jugadores del rival</h3><p>Evaluación individual: fortalezas, debilidades, notas y nivel de amenaza de 1 a 5. La lista se ordena por amenaza, de mayor a menor.</p>'
+    + '<div class="scout-sec"><h3>Perfiles del rival</h3><p>Perfil completo de cada jugadora: evaluación, tendencias por jugadora (tiro, penetración, sin balón, pase, defensa, rebote y transición) y su plan defensivo individual para neutralizarla. La lista se ordena por amenaza, de mayor a menor.</p>'
     + pHTML
     + '<button class="btn acc" type="button" data-sact="addplayer">' + IC.plus + ' Añadir jugador del rival</button></div>'
+
+    + '<div class="scout-sec"><h3>Matchups completos</h3><p>El duelo completo contra tu roster: quién la defiende, quién es la alternativa, dónde está la ventaja y la instrucción de cada emparejamiento. Se alimenta de los planes defensivos individuales y se envía al Game Plan con un toque.</p>'
+    + muHTML + '</div>'
 
     + '<div class="scout-sec"><h3>Tendencias del equipo</h3><p>Cómo juega este rival como equipo: su ataque, su defensa, sus fortalezas y debilidades, y cómo usa el pick and roll en ambos lados de la cancha.</p>'
     + '<div class="card"><div class="scout-grid">'
@@ -8669,8 +8951,9 @@ function renderScoutDetail(root, rep){
     + '<div style="grid-column:1/-1;"><label for="scPlayDesc">Descripción (opcional)</label><input id="scPlayDesc" maxlength="200" placeholder="Ej. La corren tras tiempo muerto; el 4 abre a la esquina" /></div>'
     + '</form></div>'
 
-    + '<div class="scout-sec"><h3>Estrategias para neutralizar al rival</h3><p>Nuestro plan: ajustes defensivos y ofensivos, matchups y las claves del partido.</p>'
-    + '<div class="card">' + scoutFieldHTML("Plan contra este rival", "plan", rep.plan, "Ej. Negar el lado fuerte de su armador, cambiar en las pantallas del 4, atacar su drop en el pick and roll…") + '</div></div>';
+    + '<div class="scout-sec"><h3>Estrategias para neutralizar al rival</h3><p>Nuestro plan de equipo: ajustes defensivos y ofensivos y las claves del partido. Los planes individuales viven en cada perfil y los duelos en Matchups completos; al enviar al Game Plan, este plan encabeza las consignas en los ajustes defensivos.</p>'
+    + '<div class="card">' + scoutFieldHTML("Plan contra este rival", "plan", rep.plan, "Ej. Negar el lado fuerte de su armador, cambiar en las pantallas del 4, atacar su drop en el pick and roll…")
+    + '<div style="margin-top:.7rem;"><button class="btn" type="button" data-sact="syncgp">Enviar plan y matchups al Game Plan</button></div></div></div>';
 
   root.querySelectorAll("svg[data-sboard]").forEach(function(svg){
     mountStaticBoard(svg, findPlay(svg.getAttribute("data-sboard")));
@@ -8685,49 +8968,126 @@ function scoutPlayerDialog(rep, player){
   var thrOpts = [1,2,3,4,5].map(function(n){
     return '<option value="' + n + '"' + (n === +player.threat ? " selected" : "") + '>' + n + " · " + SCOUT_THREAT_LBL[n] + '</option>';
   }).join("");
+  var handOpts = '<option value="">Sin definir</option>' + SCOUT_HANDS.map(function(x){
+    return '<option value="' + x + '"' + (x === player.hand ? " selected" : "") + '>' + x + '</option>';
+  }).join("");
+  var tendFields = SCOUT_TEND.map(function(t){
+    return '<div><label for="scf-' + t.k + '">' + t.lbl + '</label><textarea id="scf-' + t.k + '" maxlength="600" placeholder="' + t.ph + '">' + esc(player[t.k] || "") + '</textarea></div>';
+  }).join("");
+  var defFields = SCOUT_DEF.map(function(t){
+    return '<div><label for="scf-' + t.k + '">' + t.lbl + '</label><textarea id="scf-' + t.k + '" maxlength="600" placeholder="' + t.ph + '">' + esc(player[t.k] || "") + '</textarea></div>';
+  }).join("");
+  var teamNow = (typeof activeTeam === "function") ? activeTeam() : null;
   showDialog({
-    title: isNew ? "Añadir jugador del rival" : "Editar evaluación",
+    wide: true,
+    title: isNew ? "Añadir jugadora del rival" : "Editar perfil — " + (player.name || "rival"),
     bodyHTML: '<div class="dlgform">'
-      + '<div class="frow"><div><label for="scfName">Nombre</label><input id="scfName" maxlength="60" value="' + esc(player.name) + '" placeholder="Nombre del jugador" /></div>'
+      + '<div class="dlg-sec">Perfil<p>Identidad de juego y evaluación general.</p></div>'
+      + '<div class="frow"><div><label for="scfName">Nombre</label><input id="scfName" maxlength="60" value="' + esc(player.name) + '" placeholder="Nombre de la jugadora" /></div>'
       + '<div><label for="scfNum">Número</label><input id="scfNum" maxlength="4" inputmode="numeric" value="' + esc(player.num) + '" placeholder="Ej. 7" /></div></div>'
       + '<div class="frow"><div><label for="scfPos">Posición</label><select id="scfPos">' + posOpts + '</select></div>'
       + '<div><label for="scfThreat">Nivel de amenaza</label><select id="scfThreat">' + thrOpts + '</select></div></div>'
+      + '<div class="frow"><div><label for="scfHand">Mano dominante</label><select id="scfHand">' + handOpts + '</select></div>'
+      + '<div><label for="scfEstatura">Estatura</label><input id="scfEstatura" maxlength="12" value="' + esc(player.estatura || "") + '" placeholder="Ej. 5\'9&quot; · 175 cm" /></div></div>'
+      + '<div><label for="scfRole">Rol en su equipo</label><input id="scfRole" maxlength="60" value="' + esc(player.role || "") + '" placeholder="Ej. Anotadora principal, base organizadora, especialista defensiva…" /></div>'
       + '<div><label for="scfStr">Fortalezas</label><textarea id="scfStr" maxlength="600" placeholder="Lo que mejor hace: tiro, penetración, rebote…">' + esc(player.strengths) + '</textarea></div>'
       + '<div><label for="scfWeak">Debilidades</label><textarea id="scfWeak" maxlength="600" placeholder="Lo que se le puede atacar: mano débil, tiro libre, defensa…">' + esc(player.weaknesses) + '</textarea></div>'
-      + '<div><label for="scfNotes">Notas</label><textarea id="scfNotes" maxlength="600" placeholder="Tendencias, mano dominante, cómo defenderlo…">' + esc(player.notes) + '</textarea></div>'
+      + '<div><label for="scfNotes">Notas</label><textarea id="scfNotes" maxlength="600" placeholder="Lectura general, historial contra nosotras, contexto…">' + esc(player.notes) + '</textarea></div>'
+      + '<div class="dlg-sec">Tendencias por jugadora<p>Cómo juega de verdad: lo que repite en cada partido, por faceta.</p></div>'
+      + tendFields
+      + '<div class="dlg-sec">Plan defensivo individual — cómo neutralizarla<p>La asignación y las consignas para quitarle su juego. La defensora sale del roster de tu equipo activo' + (teamNow ? " («" + esc(teamNow.name) + "»)" : "") + '.</p></div>'
+      + '<div class="frow"><div><label for="scfDefPid">La defiende</label><select id="scfDefPid">' + scoutOurOptions(player.defPid || "", "— Sin asignar —") + '</select></div>'
+      + '<div><label for="scfDefAlt">Alternativa</label><select id="scfDefAlt">' + scoutOurOptions(player.defAltPid || "", "— Sin alternativa —") + '</select></div></div>'
+      + (teamNow && teamNow.players.length ? "" : '<p class="dlgtext" style="margin:0;">Sin roster en el equipo activo: crea el equipo en Team Manager para poder asignar defensoras aquí y en los matchups.</p>')
+      + defFields
       + '</div>',
     buttons: [
       { label:"Cancelar" },
-      { label: isNew ? "Añadir jugador" : "Guardar evaluación", cls:"acc", onClick:function(){
+      { label: isNew ? "Añadir jugadora" : "Guardar perfil", cls:"acc", onClick:function(){
           var name = document.getElementById("scfName").value.trim();
-          if(!name){ toast("Escribe el nombre del jugador"); return false; }
+          if(!name){ toast("Escribe el nombre de la jugadora"); return false; }
           var data = {
             name: name,
             num: document.getElementById("scfNum").value.trim(),
             pos: document.getElementById("scfPos").value,
             threat: +document.getElementById("scfThreat").value || 3,
+            hand: document.getElementById("scfHand").value,
+            estatura: document.getElementById("scfEstatura").value.trim(),
+            role: document.getElementById("scfRole").value.trim(),
             strengths: document.getElementById("scfStr").value,
             weaknesses: document.getElementById("scfWeak").value,
-            notes: document.getElementById("scfNotes").value
+            notes: document.getElementById("scfNotes").value,
+            defPid: document.getElementById("scfDefPid").value,
+            defAltPid: document.getElementById("scfDefAlt").value
           };
-          if(isNew){ data.id = uid("sp"); rep.players.push(data); }
+          SCOUT_TEND.forEach(function(t){ data[t.k] = document.getElementById("scf-" + t.k).value; });
+          SCOUT_DEF.forEach(function(t){ data[t.k] = document.getElementById("scf-" + t.k).value; });
+          if(isNew){ data.id = uid("sp"); rep.players.push(normScoutPlayer(data)); }
           else { Object.keys(data).forEach(function(k){ player[k] = data[k]; }); }
           save(); renderScouting();
-          toast(isNew ? "Jugador añadido al informe" : "Evaluación guardada");
+          toast(isNew ? "Jugadora añadida al informe" : "Perfil guardado");
         } }
     ]
   });
 }
 function buildScoutSheet(rep){
   var psTxt = function(v){ return v && v.trim() ? '<p>' + esc(v) + '</p>' : '<p class="none">Sin registrar.</p>'; };
-  var pRows = rep.players.length ? rep.players.slice().sort(function(a, b){ return (+b.threat || 0) - (+a.threat || 0); }).map(function(p){
+  var sorted = rep.players.slice().sort(function(a, b){ return (+b.threat || 0) - (+a.threat || 0); });
+  var covS = scoutCoverage(rep);
+  var muByRivalS = {};
+  rep.matchups.forEach(function(m){ if(m.rivalPid) muByRivalS[m.rivalPid] = m; });
+  var defNameFor = function(p){
+    var mu = muByRivalS[p.id];
+    return scoutOurName((mu && mu.ourPid) || p.defPid) || "—";
+  };
+  var pRows = sorted.map(function(p){
     return '<tr><td>' + (p.num !== "" && p.num != null ? "#" + esc(p.num) : "—") + '</td><td><b>' + esc(p.name) + '</b></td>'
       + '<td>' + esc(p.pos || "—") + '</td><td class="ps-threat">' + (+p.threat || 3) + ' / 5</td>'
-      + '<td>' + esc(p.strengths || "—") + '</td><td>' + esc(p.weaknesses || "—") + '</td><td>' + esc(p.notes || "—") + '</td></tr>';
-  }).join("") : "";
+      + '<td>' + esc(defNameFor(p)) + '</td></tr>';
+  }).join("");
   var playersHTML = rep.players.length
-    ? '<div class="ps-sec"><h3>Jugadores del rival</h3><table><thead><tr><th>#</th><th>Jugador</th><th>Pos</th><th>Amenaza</th><th>Fortalezas</th><th>Debilidades</th><th>Notas</th></tr></thead><tbody>' + pRows + '</tbody></table></div>'
-    : '<div class="ps-sec"><h3>Jugadores del rival</h3><p class="none">Sin jugadores evaluados.</p></div>';
+    ? '<div class="ps-sec"><h3>Resumen de perfiles</h3>'
+      + '<p>Cobertura: ' + covS.covered + ' de ' + covS.total + ' con matchup · ' + covS.withDef + ' de ' + covS.total + ' con plan defensivo individual · ' + covS.withTend + ' de ' + covS.total + ' con tendencias registradas.</p>'
+      + '<table><thead><tr><th>#</th><th>Jugadora</th><th>Pos</th><th>Amenaza</th><th>La defiende</th></tr></thead><tbody>' + pRows + '</tbody></table></div>'
+    : '<div class="ps-sec"><h3>Perfiles del rival</h3><p class="none">Sin jugadoras evaluadas.</p></div>';
+  var perfilesHTML = rep.players.length
+    ? '<div class="ps-sec"><h3>Perfiles, tendencias y plan defensivo individual</h3>' + sorted.map(function(p){
+        var meta = [p.pos || "", p.hand ? "Mano " + p.hand.toLowerCase() : "", p.estatura || "", p.role || ""].filter(Boolean).join(" · ");
+        var h = '<div class="ps-perfil"><h4>' + (p.num !== "" && p.num != null ? "#" + esc(p.num) + " " : "") + esc(p.name)
+          + ' — Amenaza ' + (+p.threat || 3) + '/5' + (meta ? " · " + esc(meta) : "") + '</h4>';
+        if(p.strengths) h += '<h4>Fortalezas</h4><p>' + esc(p.strengths) + '</p>';
+        if(p.weaknesses) h += '<h4>Debilidades</h4><p>' + esc(p.weaknesses) + '</p>';
+        if(p.notes) h += '<h4>Notas</h4><p>' + esc(p.notes) + '</p>';
+        var tends = SCOUT_TEND.filter(function(t){ return (p[t.k] || "").trim(); });
+        if(tends.length){
+          h += '<h4>Tendencias</h4>' + tends.map(function(t){ return '<p><b>' + t.lbl + ':</b> ' + esc(p[t.k]) + '</p>'; }).join("");
+        }
+        if(scoutHasDefPlan(p)){
+          var mu = muByRivalS[p.id];
+          var mainN = scoutOurName((mu && mu.ourPid) || p.defPid);
+          var altN = scoutOurName((mu && mu.altPid) || p.defAltPid);
+          h += '<h4>Plan defensivo individual — cómo neutralizarla</h4>';
+          if(mainN || altN) h += '<p><b>Defensora asignada:</b> ' + esc(mainN || "Sin asignar") + (altN ? ' · <b>Alternativa:</b> ' + esc(altN) : '') + '</p>';
+          if(mu && mu.plan) h += '<p><b>Instrucción del matchup:</b> ' + esc(mu.plan) + (mu.edge ? ' (' + esc(SCOUT_EDGE[mu.edge] || mu.edge) + ')' : '') + '</p>';
+          h += SCOUT_DEF.filter(function(t){ return (p[t.k] || "").trim(); }).map(function(t){
+            return '<p><b>' + t.lbl + ':</b> ' + esc(p[t.k]) + '</p>';
+          }).join("");
+        } else if((+p.threat || 0) >= 4){
+          h += '<h4>Plan defensivo individual</h4><p class="none">Sin plan registrado — amenaza alta pendiente de plan.</p>';
+        }
+        return h + '</div>';
+      }).join("") + '</div>'
+    : "";
+  var muRows = rep.matchups.map(function(m){
+    var rp = scoutRivalById(rep, m.rivalPid); if(!rp) return "";
+    return '<tr><td><b>' + esc(rp.name) + '</b>' + (rp.pos ? " (" + esc(rp.pos) + ")" : "") + '</td>'
+      + '<td>' + esc(scoutOurName(m.ourPid) || "—") + '</td><td>' + esc(scoutOurName(m.altPid) || "—") + '</td>'
+      + '<td>' + esc(SCOUT_EDGE[m.edge] || "Sin definir") + '</td><td>' + esc(m.plan || rp.defMain || "—") + '</td></tr>';
+  }).join("");
+  var matchupsHTML = '<div class="ps-sec"><h3>Matchups completos</h3>'
+    + (rep.matchups.length && muRows
+        ? '<table><thead><tr><th>Rival</th><th>La defiende</th><th>Alternativa</th><th>Ventaja</th><th>Instrucción</th></tr></thead><tbody>' + muRows + '</tbody></table>'
+        : '<p class="none">Sin matchups registrados.</p>') + '</div>';
   var linkedPlays = rep.plays.filter(function(j){ return j.playId && findPlay(j.playId); });
   var playsList = rep.plays.length
     ? rep.plays.map(function(j){ return '<h4>' + esc(j.name) + '</h4>' + (j.desc ? '<p>' + esc(j.desc) + '</p>' : '<p class="none">Sin descripción.</p>'); }).join("")
@@ -8744,6 +9104,8 @@ function buildScoutSheet(rep){
     + '<h2>Informe de scouting — ' + esc(rep.rival || "Rival sin nombre") + '</h2>'
     + '<div class="ps-meta">' + (rep.fecha ? "Partido: " + esc(fmtDate(rep.fecha)) : "Fecha del partido por definir") + ' · Informe preparado el ' + esc(fmtDate(todayStr())) + '</div>'
     + playersHTML
+    + perfilesHTML
+    + matchupsHTML
     + '<div class="ps-sec"><h3>Tendencias del equipo</h3>'
     + '<h4>Tendencias ofensivas</h4>' + psTxt(rep.off)
     + '<h4>Tendencias defensivas</h4>' + psTxt(rep.def)
@@ -8767,7 +9129,7 @@ function exportScoutPDF(id){
     mountStaticBoard(svg, findPlay(svg.getAttribute("data-sdiag")));
   });
   showDialog({ title:"Exportar informe (PDF)",
-    bodyHTML:'<p class="dlgtext">Esta es la hoja del informe de <b>' + esc(rep.rival) + '</b>, lista para guardar como PDF: jugadores con sus evaluaciones, tendencias del equipo, jugadas frecuentes con sus diagramas y las estrategias para neutralizar al rival.</p>'
+    bodyHTML:'<p class="dlgtext">Esta es la hoja del informe de <b>' + esc(rep.rival) + '</b>, lista para guardar como PDF: resumen de perfiles, el perfil completo de cada jugadora con sus tendencias y su plan defensivo individual, los matchups completos, las tendencias del equipo, las jugadas frecuentes con sus diagramas y las estrategias para neutralizar al rival.</p>'
       + '<p class="dlgtext">Para guardarla: abre esta página en tu navegador y usa <b>Imprimir → Guardar como PDF</b>; la página imprime únicamente esta hoja, con la identidad de Sideline.</p>'
       + '<div class="psheet ps-preview" id="psScoutPreview"></div>',
     buttons:[ { label:"Listo", cls:"acc" } ],
@@ -8800,6 +9162,48 @@ document.getElementById("scoutRoot").addEventListener("click", function(e){
   }
   if(!rep) return;
   if(act === "export"){ exportScoutPDF(rep.id); return; }
+  if(act === "syncgp"){
+    var n = scoutSyncToGamePlan(rep);
+    renderScouting();
+    toast(n ? "Game Plan actualizado: " + n + (n === 1 ? " matchup sincronizado" : " matchups sincronizados") + ", consignas en ajustes defensivos"
+            : "Game Plan apuntando a «" + (rep.rival || "este rival") + "»: añade matchups o planes individuales para sincronizarlos");
+    return;
+  }
+  if(act === "addmu"){
+    rep.matchups.push({ id: uid("smu"), rivalPid:"", ourPid:"", altPid:"", edge:"", plan:"" });
+    save(); renderScouting();
+    return;
+  }
+  if(act === "genmu"){
+    var teamG = (typeof activeTeam === "function") ? activeTeam() : null;
+    var roster = teamG ? sortedPlayers(teamG) : [];
+    var used = {};
+    rep.matchups.forEach(function(m){ if(m.ourPid) used[m.ourPid] = true; });
+    var added = 0;
+    rep.players.slice().sort(function(a, b){ return (+b.threat || 0) - (+a.threat || 0); }).forEach(function(p){
+      if(rep.matchups.some(function(m){ return m.rivalPid === p.id; })) return;
+      var pick = "";
+      if(p.defPid && !used[p.defPid]) pick = p.defPid;
+      if(!pick){
+        var samePos = roster.find(function(r){ return r.pos === p.pos && !used[r.id]; });
+        var anyFree = roster.find(function(r){ return !used[r.id]; });
+        pick = samePos ? samePos.id : (anyFree ? anyFree.id : (p.defPid || ""));
+      }
+      if(pick) used[pick] = true;
+      rep.matchups.push({ id: uid("smu"), rivalPid: p.id, ourPid: pick, altPid: "", edge: "", plan: p.defMain || "" });
+      added++;
+    });
+    save(); renderScouting();
+    toast(added ? added + (added === 1 ? " matchup generado" : " matchups generados") + " por posición y amenaza — revisa las asignaciones"
+                 : "Todas las jugadoras ya tienen matchup");
+    return;
+  }
+  if(act === "delmu"){
+    rep.matchups = rep.matchups.filter(function(m){ return m.id !== b.getAttribute("data-mid"); });
+    save(); renderScouting();
+    toast("Matchup eliminado");
+    return;
+  }
   if(act === "addplayer"){ scoutPlayerDialog(rep, null); return; }
   if(act === "editplayer"){
     var pl = rep.players.find(function(x){ return x.id === b.getAttribute("data-pid"); });
@@ -8809,8 +9213,9 @@ document.getElementById("scoutRoot").addEventListener("click", function(e){
   if(act === "delplayer"){
     var pl2 = rep.players.find(function(x){ return x.id === b.getAttribute("data-pid"); });
     if(!pl2) return;
-    confirmDlg("Eliminar jugador", "«" + pl2.name + "» se quitará del informe de " + (rep.rival || "este rival") + ".", "Eliminar", function(){
+    confirmDlg("Eliminar jugador", "«" + pl2.name + "» se quitará del informe de " + (rep.rival || "este rival") + " junto con su matchup.", "Eliminar", function(){
       rep.players = rep.players.filter(function(x){ return x.id !== pl2.id; });
+      rep.matchups = rep.matchups.filter(function(m){ return m.rivalPid !== pl2.id; });
       save(); renderScouting();
       toast("Jugador eliminado del informe");
     });
@@ -8830,6 +9235,15 @@ document.getElementById("scoutRoot").addEventListener("change", function(e){
   var hf = e.target.getAttribute("data-hfield");
   if(hf === "rival"){ rep.rival = e.target.value; save(); return; }
   if(hf === "fecha"){ rep.fecha = e.target.value; save(); return; }
+  var muMap = [["data-smu-rival","rivalPid"],["data-smu-our","ourPid"],["data-smu-alt","altPid"],["data-smu-edge","edge"],["data-smu-plan","plan"]];
+  for(var i = 0; i < muMap.length; i++){
+    var mid = e.target.getAttribute(muMap[i][0]);
+    if(mid){
+      var mu = rep.matchups.find(function(m){ return m.id === mid; });
+      if(mu){ mu[muMap[i][1]] = e.target.value; save(); if(muMap[i][1] === "rivalPid" || muMap[i][1] === "ourPid") renderScouting(); }
+      return;
+    }
+  }
   var sf = e.target.getAttribute("data-sfield");
   if(sf){ rep[sf] = e.target.value; save(); }
 });
@@ -8863,13 +9277,46 @@ function renderPlanScout(){
   if(!box) return;
   var rep = state.plan && state.plan.rival ? findScoutForRival(state.plan.rival) : null;
   if(!rep){ box.innerHTML = ""; return; }
+  var cov = scoutCoverage(rep);
+  var gpCov = scoutGPCoveredNames();
+  var synced = rep.players.filter(function(p){ return gpCov[scoutNormName(p.name)]; }).length;
+  var muByRival = {};
+  rep.matchups.forEach(function(m){ if(m.rivalPid) muByRival[m.rivalPid] = m; });
+  var top = rep.players.slice().sort(function(a, b){ return (+b.threat || 0) - (+a.threat || 0); }).slice(0, 5);
+  var rows = top.map(function(p){
+    var mu = muByRival[p.id];
+    var defName = scoutOurName((mu && mu.ourPid) || p.defPid);
+    var instr = (mu && mu.plan) || p.defMain || "";
+    var inGP = !!gpCov[scoutNormName(p.name)];
+    return '<div class="sc-gprow"><div class="gp-name">' + (p.num !== "" && p.num != null ? "#" + esc(p.num) + " " : "") + esc(p.name)
+      + ' <span style="display:inline;color:var(--bad);font-weight:700;">Amenaza ' + (+p.threat || 3) + '/5</span>'
+      + '<span>' + (defName ? "La defiende: " + esc(defName) : "Sin defensora asignada en el scouting")
+      + (instr ? " · " + esc(instr) : "") + '</span></div>'
+      + (inGP ? '<span class="sc-ok">En los matchups</span>' : (scoutHasDefPlan(p) || mu ? '<span class="sc-warn">Pendiente de enviar</span>' : '<span class="sc-warn">Sin plan individual</span>'))
+      + '</div>';
+  }).join("");
   box.innerHTML = '<div class="scout-banner">' + IC.target
-    + '<div class="sb-txt">Ya tienes un Scouting Report de este rival<span>'
-    + rep.players.length + (rep.players.length === 1 ? " jugador evaluado" : " jugadores evaluados")
+    + '<div class="sb-txt">Scouting Report de este rival vinculado<span>'
+    + rep.players.length + (rep.players.length === 1 ? " perfil evaluado" : " perfiles evaluados")
+    + " · Matchups con cobertura " + cov.covered + "/" + cov.total
+    + " · Planes defensivos individuales " + cov.withDef + "/" + cov.total
+    + " · Ya en este Game Plan: " + synced + "/" + rep.players.length
     + (rep.fecha ? " · Partido: " + esc(fmtDate(rep.fecha)) : "") + '</span></div>'
-    + '<button class="btn acc" type="button" data-planscout="' + rep.id + '">Abrir Scouting Report</button></div>';
+    + '<button class="btn" type="button" data-planscout="' + rep.id + '">Abrir Scouting Report</button>'
+    + '<button class="btn acc" type="button" data-planscout-sync="' + rep.id + '">Sincronizar matchups y planes</button></div>'
+    + (top.length ? '<div class="sc-gpbox"><h4>Amenazas principales — su plan individual</h4>' + rows
+      + '<p style="color:var(--muted);font-size:.9rem;margin:.6rem 0 0;">Sincronizar actualiza los matchups de abajo por nombre de rival (sin duplicar), deja la instrucción de cada duelo como nota y añade las consignas individuales a los ajustes defensivos.</p></div>' : '');
 }
 document.getElementById("planScout").addEventListener("click", function(e){
+  var s = e.target.closest("[data-planscout-sync]");
+  if(s){
+    var rep = findScout(s.getAttribute("data-planscout-sync")); if(!rep) return;
+    var n = scoutSyncToGamePlan(rep);
+    renderPlan();
+    toast(n ? "Game Plan sincronizado con el scouting: " + n + (n === 1 ? " matchup" : " matchups")
+            : "Este informe aún no tiene matchups ni planes individuales para sincronizar");
+    return;
+  }
   var b = e.target.closest("[data-planscout]"); if(!b) return;
   openScouting(b.getAttribute("data-planscout"));
 });
