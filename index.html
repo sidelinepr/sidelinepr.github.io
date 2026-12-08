@@ -261,6 +261,47 @@
       .pickrow .ck{ width:24px; height:24px; border-radius:7px; border:2px solid var(--line2); display:grid; place-items:center; color:transparent; flex:none; }
       .pickrow[aria-pressed="true"] .ck{ background:var(--acc-grad); border-color:var(--acc-deep); color:var(--ink); }
 
+      /* ---------- Game Plan avanzado: quinteto, rotación, matchups, ajustes, situaciones ---------- */
+      .gp-sec{ margin-top:1.7rem; }
+      .gp-sec > h3{ font-size:1.5rem; font-weight:700; margin-bottom:.3rem; }
+      .gp-sec > p{ color:var(--muted); font-size:.92rem; margin:0 0 .8rem; }
+      .starters{ display:grid; gap:.7rem; grid-template-columns:repeat(2,1fr); }
+      @media (min-width:700px){ .starters{ grid-template-columns:repeat(3,1fr); } }
+      @media (min-width:1020px){ .starters{ grid-template-columns:repeat(5,1fr); } }
+      .starter{ background:var(--panel); border:1px solid var(--line); border-radius:var(--r-lg); padding:.85rem .8rem; display:flex; flex-direction:column; gap:.5rem; align-items:center; text-align:center; }
+      .starter .spos{ font-family:"Barlow Condensed",sans-serif; font-size:1.35rem; font-weight:700; color:var(--acc); letter-spacing:.08em; line-height:1; }
+      .starter .sname{ font-weight:700; font-size:1.02rem; line-height:1.2; }
+      .starter .snum{ color:var(--acc); font-family:"Barlow Condensed",sans-serif; font-size:1.25rem; font-weight:700; line-height:1; }
+      .starter select{ width:100%; }
+      .rotbar{ height:16px; border-radius:99px; background:var(--bg2); border:1px solid var(--line); overflow:hidden; margin-top:.7rem; }
+      .rotbar i{ display:block; height:100%; background:var(--acc-grad); border-radius:99px; transition:width .3s ease; }
+      .rotbar.over{ border-color:var(--bad); }
+      .rotbar.over i{ background:var(--bad); }
+      .rotrow{ display:flex; gap:.6rem; align-items:center; background:var(--panel); border:1px solid var(--line); border-radius:var(--r-md); padding:.55rem .7rem; margin-bottom:.5rem; flex-wrap:wrap; }
+      .rotrow.over{ border-color:var(--bad); background:rgba(251,113,133,.07); }
+      .rotrow .rname{ font-weight:700; flex:1 1 140px; min-width:0; }
+      .rotrow .rpos{ color:var(--faint); font-weight:600; font-size:.88rem; }
+      .rotrow .stepper{ margin-left:0; }
+      .rotrow input.rotnum{ width:4.4rem; text-align:center; font-weight:700; }
+      .rotrow .rres{ flex:1 1 180px; }
+      .rotrow .alertline{ color:var(--bad); font-weight:700; font-size:.9rem; flex:1 1 100%; }
+      .chip.starterchip{ color:var(--ink); background:var(--acc-grad); border-color:var(--acc-deep); margin-left:.45rem; }
+      .murow{ display:grid; gap:.6rem; background:var(--panel); border:1px solid var(--line); border-radius:var(--r-md); padding:.75rem; margin-bottom:.6rem; align-items:end; }
+      @media (min-width:820px){ .murow{ grid-template-columns:1fr 1fr 1.3fr auto; } }
+      .murow .ibtn{ margin-bottom:.1rem; }
+      .defadj-grid{ display:grid; gap:.8rem; }
+      @media (min-width:760px){ .defadj-grid{ grid-template-columns:1fr 1fr; } }
+      .defadj-grid textarea{ min-height:5.5rem; }
+      .sitrow{ display:flex; gap:.8rem; background:var(--panel); border:1px solid var(--line); border-radius:var(--r-md); padding:.75rem; margin-bottom:.6rem; flex-wrap:wrap; align-items:flex-start; }
+      .sitrow .sit-main{ flex:1; min-width:210px; display:grid; gap:.55rem; }
+      .sitrow .sit-board{ width:180px; flex:none; border:1px solid var(--line); border-radius:10px; overflow:hidden; }
+      .sitrow .sit-board svg{ display:block; width:100%; height:auto; }
+      .sitrow .sit-board .bdcap{ font-size:.72rem; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:var(--muted); background:var(--panel2); padding:.3rem .5rem; }
+      .sit-add{ display:grid; gap:.6rem; background:var(--panel); border:1px dashed var(--line2); border-radius:var(--r-md); padding:.8rem; align-items:end; }
+      @media (min-width:760px){ .sit-add{ grid-template-columns:1.2fr 1.4fr auto; } }
+      .sit-presets{ display:flex; gap:.4rem; flex-wrap:wrap; margin-bottom:.6rem; align-items:center; }
+      .sit-presets .flabel{ font-size:.8rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--faint); }
+
       /* ---------- Scouting Report ---------- */
       .scout-form{ display:grid; gap:.7rem; margin-bottom:1rem; }
       @media (min-width:760px){ .scout-form{ grid-template-columns:2fr 1fr auto; align-items:end; } }
@@ -601,6 +642,10 @@
           <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>
           <span>Drill Library</span>
         </button>
+        <button class="side-item" type="button" data-nav="rotacion">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+          <span>Rotation Manager</span>
+        </button>
         <div class="side-group">Game Preparation</div>
         <button class="side-item" type="button" data-nav="scouting">
           <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>
@@ -933,7 +978,13 @@
       <section class="view" id="view-juego">
         <div class="viewhead">
           <h2>Plan de juego</h2>
-          <p>Define el rival y el enfoque, y elige las jugadas que vas a correr. Cada jugada se puede reproducir aquí mismo.</p>
+          <p>Prepara el partido contra un rival: quinteto inicial, rotación de minutos, matchups, ajustes defensivos y situaciones especiales, usando el roster de tu equipo activo.</p>
+        </div>
+        <div class="plan-actions">
+          <button class="btn acc" type="button" id="gpExportBtn">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7"/></svg>
+            Exportar Game Plan (PDF)
+          </button>
         </div>
         <div class="card planform">
           <div>
@@ -950,7 +1001,12 @@
           </div>
         </div>
         <div id="planScout"></div>
-        <h3 style="font-size:1.35rem;margin-bottom:.6rem;">Jugadas del plan</h3>
+        <div id="gpStarters"></div>
+        <div id="gpRotation"></div>
+        <div id="gpMatchups"></div>
+        <div id="gpDefAdj"></div>
+        <div id="gpSituations"></div>
+        <h3 style="font-size:1.35rem;margin:1.7rem 0 .6rem;">Jugadas del plan</h3>
         <div id="planPicker"></div>
         <div class="grid plays" id="planPlays" style="margin-top:1rem;"></div>
         <div class="empty" id="planEmpty" hidden>Todavía no elegiste jugadas para este plan. Marca las que quieras en la lista de arriba.</div>
@@ -1292,6 +1348,35 @@ function findScoutForRival(name){
     return rn === n || (rn.length >= 4 && n.indexOf(rn) >= 0) || (n.length >= 4 && rn.indexOf(n) >= 0);
   }) || null;
 }
+/* Game Plan avanzado: quinteto inicial, Rotation Manager, matchups, ajustes
+   defensivos y situaciones especiales. Migración aditiva sobre state.plan:
+   conserva rival, fecha, enfoque y las jugadas ya elegidas. */
+function normPlan(){
+  var p = state.plan;
+  if(!p || typeof p !== "object") p = state.plan = JSON.parse(JSON.stringify(DEFAULT_PLAN));
+  if(!p.starters || typeof p.starters !== "object") p.starters = {};
+  ["PG","SG","SF","PF","C"].forEach(function(pos){ if(typeof p.starters[pos] !== "string") p.starters[pos] = ""; });
+  if(!(p.gameMins >= 10 && p.gameMins <= 60)) p.gameMins = 40;
+  if(!p.rotation || typeof p.rotation !== "object") p.rotation = {};
+  if(!p.restrictions || typeof p.restrictions !== "object") p.restrictions = {};
+  if(!Array.isArray(p.matchups)) p.matchups = [];
+  p.matchups.forEach(function(m){
+    if(typeof m.pid !== "string") m.pid = "";
+    if(typeof m.rival !== "string") m.rival = "";
+    if(typeof m.note !== "string") m.note = "";
+  });
+  if(!p.defAdj || typeof p.defAdj !== "object") p.defAdj = {};
+  if(typeof p.defAdj.scheme !== "string") p.defAdj.scheme = "";
+  if(typeof p.defAdj.change !== "string") p.defAdj.change = "";
+  if(!Array.isArray(p.situations)) p.situations = [];
+  p.situations.forEach(function(s){
+    if(typeof s.name !== "string") s.name = "";
+    if(typeof s.playId !== "string") s.playId = "";
+  });
+  if(!Array.isArray(p.plays)) p.plays = [];
+  return p;
+}
+normPlan();
 state.teams.forEach(function(t){
   /* Rama del equipo (inclusividad): los equipos ya creados reciben Femenina,
      que es la rama que el coach usa hoy; se puede cambiar al editar el equipo. */
@@ -1748,6 +1833,10 @@ function navigate(navId){
   if(navId === "pizarra"){ showView("pizarra","pizarra"); return; }
   if(navId === "biblio"){ showView("biblio","biblio"); return; }
   if(navId === "juego"){ showView("juego","juego"); return; }
+  if(navId === "rotacion"){ showView("juego","rotacion"); setTimeout(function(){
+    var el = document.getElementById("gpRotation");
+    if(el) el.scrollIntoView({ block:"start" });
+  }, 60); return; }
   if(navId === "scouting"){ scoutOpenId = null; showView("scouting","scouting"); return; }
   if(navId === "lib"){ setActiveNav("lib"); closeSidebar(); openLibrary(); return; }
   showView(navId);
@@ -2897,6 +2986,7 @@ function renderPlan(){
   document.getElementById("planEmpty").hidden = chosen.length > 0;
   Array.prototype.forEach.call(grid.children, function(card, i){ mountPlayCard(card, chosen[i]); });
   renderPlanScout();
+  renderGamePlanSections();
 }
 document.getElementById("planPicker").addEventListener("click", function(e){
   var b = e.target.closest("[data-pick]"); if(!b) return;
@@ -2910,8 +3000,417 @@ document.getElementById("planPicker").addEventListener("click", function(e){
     state.plan.fecha = document.getElementById("planFecha").value;
     state.plan.enfoque = document.getElementById("planEnfoque").value;
     save();
+    renderPlanScout();
+    renderGPMatchups();
   });
 });
+
+/* ================= Game Plan avanzado ================= */
+var GP_POS = ["PG","SG","SF","PF","C"];
+var GP_MINUS = '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14"/></svg>';
+var GP_PLUS = '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
+function gpTeam(){ return (typeof activeTeam === "function") ? activeTeam() : null; }
+function gpPlayer(id){
+  var t = gpTeam(); if(!t || !id) return null;
+  return t.players.find(function(p){ return p.id === id; }) || null;
+}
+function gpIsStarter(pid){
+  return !!pid && GP_POS.some(function(pos){ return state.plan.starters[pos] === pid; });
+}
+function gpRotTotal(){ return (state.plan.gameMins || 40) * 5; }
+function gpRotAssigned(){
+  var t = gpTeam(), r = state.plan.rotation || {};
+  return Object.keys(r).reduce(function(s, k){
+    if(t && !t.players.some(function(p){ return p.id === k; })) return s;
+    return s + (+r[k] || 0);
+  }, 0);
+}
+function gpRestrictionMax(txt){
+  var m = String(txt || "").match(/(\d+(?:[.,]\d+)?)/);
+  return m ? parseFloat(m[1].replace(",", ".")) : null;
+}
+function gpNoTeamHTML(what){
+  return '<div class="empty">Para preparar ' + what + ' necesitas un equipo con roster en Team Manager.'
+    + '<div style="margin-top:.7rem;"><button class="btn acc" type="button" data-goto="equipos-roster">Ir a Team Manager</button></div></div>';
+}
+function gpPlayerOptions(selId, emptyLabel){
+  var t = gpTeam(); if(!t) return '<option value="">—</option>';
+  return '<option value="">' + esc(emptyLabel) + '</option>' + sortedPlayers(t).map(function(p){
+    return '<option value="' + p.id + '"' + (p.id === selId ? " selected" : "") + '>'
+      + esc(numPrefix(p) + p.name) + (p.pos ? " (" + esc(p.pos) + ")" : "") + '</option>';
+  }).join("");
+}
+
+function renderGPStarters(){
+  var box = document.getElementById("gpStarters"); if(!box) return;
+  var team = gpTeam(), TL = activeLang();
+  var h = '<div class="gp-sec"><h3>Quinteto inicial</h3>'
+    + '<p>Las cinco titulares salen del roster de tu equipo activo, una por posición. Se marcan como titulares en el Rotation Manager.</p>';
+  if(!team || !team.players.length){ box.innerHTML = h + gpNoTeamHTML("el quinteto inicial") + '</div>'; return; }
+  h += '<div class="starters">' + GP_POS.map(function(pos){
+    var pid = state.plan.starters[pos] || "";
+    var pl = pid ? gpPlayer(pid) : null;
+    return '<div class="starter"><span class="spos">' + pos + '</span>'
+      + (pl
+          ? avatarHTML(pl) + '<span class="sname">' + esc(pl.name) + '</span>' + (pl.num !== "" && pl.num != null ? '<span class="snum">#' + esc(pl.num) + '</span>' : '')
+          : '<span class="avatar avatar-fb" aria-hidden="true">?</span><span class="sname" style="color:var(--faint);">Sin asignar</span>')
+      + '<select data-starter="' + pos + '" aria-label="' + TL.cap + ' titular en la posición ' + pos + '">'
+      + gpPlayerOptions(pid, "— Sin asignar —") + '</select></div>';
+  }).join("") + '</div></div>';
+  box.innerHTML = h;
+}
+
+/* Antes de re-renderizar la rotación, recoge lo escrito en los campos de
+   restricción para no perder texto que aún no disparó el evento change. */
+function gpSyncRestrictions(){
+  document.querySelectorAll("#gpRotation [data-res]").forEach(function(inp){
+    var pid = inp.getAttribute("data-res");
+    if(inp.value.trim()) state.plan.restrictions[pid] = inp.value; else delete state.plan.restrictions[pid];
+  });
+}
+function renderGPRotation(){
+  var box = document.getElementById("gpRotation"); if(!box) return;
+  var team = gpTeam(), TL = activeLang();
+  var total = gpRotTotal(), asg = gpRotAssigned(), over = asg > total;
+  var gm = state.plan.gameMins || 40;
+  var h = '<div class="gp-sec"><h3>Rotation Manager</h3>'
+    + '<p>Distribuye los minutos del partido antes de jugarlo. El total disponible es la duración del partido × 5 ' + TL.plural + ' en cancha.</p>'
+    + '<div class="card" style="margin-bottom:.8rem;">'
+    + '<div class="totalrow"><span class="totalnum">' + asg + '</span>'
+    + '<span class="lbl">minutos asignados<span class="ofdur">de ' + total + ' disponibles</span></span>'
+    + (over
+        ? '<span class="delta over">Te pasaste por ' + (asg - total) + ' min</span>'
+        : (asg === total ? '<span class="delta ok">Rotación completa</span>' : '<span class="delta under">Quedan ' + (total - asg) + ' min por asignar</span>'))
+    + '</div>'
+    + '<div class="rotbar' + (over ? " over" : "") + '" role="progressbar" aria-valuemin="0" aria-valuemax="' + total + '" aria-valuenow="' + asg + '" aria-label="Minutos asignados"><i style="width:' + (total ? Math.min(100, asg / total * 100) : 0) + '%"></i></div>'
+    + (over ? '<p class="alertline" style="margin:.6rem 0 0;">Alerta: la rotación supera los minutos del partido. Baja minutos a alguien antes del juego.</p>' : '')
+    + '<div class="durrow"><div><label for="gpDurInput">Duración del partido</label>'
+    + '<div class="durstep"><button class="ibtn" type="button" data-gpdur="-5" aria-label="Reducir la duración del partido 5 minutos">' + GP_MINUS + '</button>'
+    + '<input id="gpDurInput" type="number" min="10" max="60" step="1" value="' + gm + '" inputmode="numeric" />'
+    + '<span class="unit">min × 5 = ' + total + ' min</span>'
+    + '<button class="ibtn" type="button" data-gpdur="5" aria-label="Aumentar la duración del partido 5 minutos">' + GP_PLUS + '</button></div></div></div>'
+    + '</div>';
+  if(!team || !team.players.length){ box.innerHTML = h + gpNoTeamHTML("la rotación") + '</div>'; return; }
+  h += sortedPlayers(team).map(function(p){
+    var mins = +(state.plan.rotation[p.id] || 0);
+    var res = state.plan.restrictions[p.id] || "";
+    var mx = gpRestrictionMax(res);
+    var resOver = mx !== null && mins > mx;
+    return '<div class="rotrow' + (resOver ? " over" : "") + '">'
+      + avatarHTML(p, "sm")
+      + '<span class="rname">' + esc(numPrefix(p) + p.name)
+      + (p.pos ? ' <span class="rpos">' + esc(p.pos) + '</span>' : '')
+      + (gpIsStarter(p.id) ? '<span class="chip starterchip">Titular</span>' : '') + '</span>'
+      + '<span class="stepper"><button class="ibtn" type="button" data-rot="' + p.id + '" data-delta="-1" aria-label="Quitar un minuto a ' + esc(p.name) + '">' + GP_MINUS + '</button>'
+      + '<input class="rotnum" type="number" min="0" max="' + gm + '" step="1" value="' + mins + '" data-rotmin="' + p.id + '" aria-label="Minutos asignados a ' + esc(p.name) + '" />'
+      + '<button class="ibtn" type="button" data-rot="' + p.id + '" data-delta="1" aria-label="Añadir un minuto a ' + esc(p.name) + '">' + GP_PLUS + '</button></span>'
+      + '<span style="color:var(--faint);font-weight:600;font-size:.88rem;">min</span>'
+      + '<input class="rres" type="text" maxlength="80" data-res="' + p.id + '" value="' + esc(res) + '" placeholder="Restricción (ej. máx 15 min por lesión)" aria-label="Restricción de ' + esc(p.name) + '" />'
+      + (resOver ? '<span class="alertline">Alerta: ' + mins + ' min superan su restricción de ' + mx + ' min.</span>' : '')
+      + '</div>';
+  }).join("");
+  box.innerHTML = h + '</div>';
+}
+
+function renderGPMatchups(){
+  var box = document.getElementById("gpMatchups"); if(!box) return;
+  var team = gpTeam(), TL = activeLang();
+  var rep = state.plan.rival ? findScoutForRival(state.plan.rival) : null;
+  var rivals = rep ? rep.players : [];
+  var h = '<div class="gp-sec"><h3>Matchups</h3>'
+    + '<p>Quién defiende a quién. '
+    + (rivals.length
+        ? 'Los jugadores del rival salen del Scouting Report de «' + esc(rep.rival) + '»; también puedes escribir un nombre libre.'
+        : 'Sin un Scouting Report de este rival, escribe el nombre del jugador contrario en texto libre.')
+    + '</p>';
+  if(!team || !team.players.length){ box.innerHTML = h + gpNoTeamHTML("los matchups") + '</div>'; return; }
+  if(!state.plan.matchups.length){
+    h += '<div class="empty">Todavía no hay matchups. Añade el primero o crea los de las cinco titulares de una vez.</div>';
+  }
+  h += state.plan.matchups.map(function(m){
+    var inList = rivals.some(function(rp){ return rp.name === m.rival; });
+    var rivalCtl;
+    if(rivals.length){
+      var opts = '<option value="">— Jugador rival —</option>' + rivals.map(function(rp){
+        return '<option value="' + esc(rp.name) + '"' + (m.rival === rp.name ? " selected" : "") + '>'
+          + (rp.num !== "" && rp.num != null ? "#" + esc(rp.num) + " " : "") + esc(rp.name) + (rp.pos ? " (" + esc(rp.pos) + ")" : "") + '</option>';
+      }).join("") + '<option value="__free"' + (m.rival && !inList ? " selected" : "") + '>Texto libre…</option>';
+      rivalCtl = '<div><label>Defiende a</label><select data-mu-rivalsel="' + m.id + '">' + opts + '</select></div>'
+        + ((!m.rival || !inList)
+            ? '<div><label>Nombre del rival (texto libre)</label><input type="text" maxlength="60" data-mu-rival="' + m.id + '" value="' + esc(m.rival) + '" placeholder="Ej. La armadora #7" /></div>'
+            : '');
+    } else {
+      rivalCtl = '<div><label>Defiende a (rival)</label><input type="text" maxlength="60" data-mu-rival="' + m.id + '" value="' + esc(m.rival) + '" placeholder="Nombre del jugador rival" /></div>';
+    }
+    return '<div class="murow">'
+      + '<div><label>' + TL.cap + ' (defiende)</label><select data-mu-our="' + m.id + '">' + gpPlayerOptions(m.pid, "— " + TL.cap + " —") + '</select></div>'
+      + rivalCtl
+      + '<div><label>Nota</label><input type="text" maxlength="140" data-mu-note="' + m.id + '" value="' + esc(m.note) + '" placeholder="Ej. Negarle la mano derecha" /></div>'
+      + '<button class="ibtn" type="button" data-mu-del="' + m.id + '" aria-label="Eliminar este matchup">' + IC.trash + '</button>'
+      + '</div>';
+  }).join("");
+  h += '<div style="display:flex;gap:.5rem;flex-wrap:wrap;">'
+    + '<button class="btn" type="button" data-mu-add>' + GP_PLUS + ' Añadir matchup</button>'
+    + '<button class="btn" type="button" data-mu-starters>Crear matchups de las titulares</button>'
+    + '</div></div>';
+  box.innerHTML = h;
+}
+
+function renderGPDefAdj(){
+  var box = document.getElementById("gpDefAdj"); if(!box) return;
+  box.innerHTML = '<div class="gp-sec"><h3>Ajustes defensivos</h3>'
+    + '<p>El esquema con el que sales y el ajuste preparado si el plan no funciona.</p>'
+    + '<div class="defadj-grid">'
+    + '<div><label for="gpDefScheme">Esquema principal</label>'
+    + '<textarea id="gpDefScheme" data-defadj="scheme" maxlength="800" placeholder="Ej. Individual con ayuda del lado débil; ICE en los pick and roll laterales…">' + esc(state.plan.defAdj.scheme) + '</textarea></div>'
+    + '<div><label for="gpDefChange">Si algo no funciona, cambiamos a…</label>'
+    + '<textarea id="gpDefChange" data-defadj="change" maxlength="800" placeholder="Ej. Si nos castigan en el poste bajo, zona 2-3 y trampa en la primera pasada…">' + esc(state.plan.defAdj.change) + '</textarea></div>'
+    + '</div></div>';
+}
+
+var GP_SIT_PRESETS = ["Última posesión", "Salir de presión", "Falta intencional", "Saque lateral", "Saque bajo el canasto", "Tras tiempo fuera"];
+function renderGPSituations(){
+  var box = document.getElementById("gpSituations"); if(!box) return;
+  var playOpts = function(sel){
+    return '<option value="">— Sin jugada enlazada —</option>' + state.plays.map(function(p){
+      return '<option value="' + p.id + '"' + (p.id === sel ? " selected" : "") + '>' + esc(p.name) + '</option>';
+    }).join("");
+  };
+  var h = '<div class="gp-sec"><h3>Situaciones especiales</h3>'
+    + '<p>Las situaciones que pueden decidir el partido, cada una con su jugada de la biblioteca y su diagrama, listas para el día del juego.</p>';
+  if(!state.plan.situations.length){
+    h += '<div class="empty">Todavía no hay situaciones especiales. Añade la primera abajo.</div>';
+  }
+  h += state.plan.situations.map(function(s){
+    var pl = s.playId ? findPlay(s.playId) : null;
+    return '<div class="sitrow"><div class="sit-main">'
+      + '<div><label>Situación</label><input type="text" maxlength="60" data-sit-name="' + s.id + '" value="' + esc(s.name) + '" /></div>'
+      + '<div><label>Jugada enlazada</label><select data-sit-play="' + s.id + '">' + playOpts(s.playId) + '</select></div>'
+      + '<div><button class="btn danger" type="button" data-sit-del="' + s.id + '">Eliminar situación</button></div>'
+      + '</div>'
+      + (pl ? '<div class="sit-board"><svg viewBox="0 0 150 140" preserveAspectRatio="xMidYMid meet" data-sitdiag="' + pl.id + '" aria-label="Diagrama de ' + esc(pl.name) + '"></svg><div class="bdcap">' + esc(pl.name) + '</div></div>' : '')
+      + '</div>';
+  }).join("");
+  h += '<div class="sit-presets"><span class="flabel">Sugerencias</span>'
+    + GP_SIT_PRESETS.map(function(n){ return '<button class="fchip" type="button" data-sit-preset="' + esc(n) + '">' + esc(n) + '</button>'; }).join("")
+    + '</div>'
+    + '<div class="sit-add">'
+    + '<div><label for="sitNewName">Nueva situación</label><input id="sitNewName" type="text" maxlength="60" placeholder="Ej. Última posesión" /></div>'
+    + '<div><label for="sitNewPlay">Jugada enlazada</label><select id="sitNewPlay">' + playOpts("") + '</select></div>'
+    + '<button class="btn acc" type="button" data-sit-add>Añadir situación</button>'
+    + '</div></div>';
+  box.innerHTML = h;
+  box.querySelectorAll("svg[data-sitdiag]").forEach(function(svg){
+    mountStaticBoard(svg, findPlay(svg.getAttribute("data-sitdiag")));
+  });
+}
+
+function renderGamePlanSections(){
+  renderGPStarters();
+  renderGPRotation();
+  renderGPMatchups();
+  renderGPDefAdj();
+  renderGPSituations();
+}
+
+function gpFindMatchup(id){ return state.plan.matchups.find(function(m){ return m.id === id; }) || null; }
+function gpFindSituation(id){ return state.plan.situations.find(function(s){ return s.id === id; }) || null; }
+
+var gpView = document.getElementById("view-juego");
+gpView.addEventListener("click", function(e){
+  var go = e.target.closest("[data-goto]");
+  if(go){ navigate(go.getAttribute("data-goto")); return; }
+  var dur = e.target.closest("[data-gpdur]");
+  if(dur){
+    gpSyncRestrictions();
+    var gm = (state.plan.gameMins || 40) + (+dur.getAttribute("data-gpdur") || 0);
+    state.plan.gameMins = Math.max(10, Math.min(60, gm));
+    save(); renderGPRotation(); return;
+  }
+  var rot = e.target.closest("[data-rot]");
+  if(rot){
+    gpSyncRestrictions();
+    var pid = rot.getAttribute("data-rot");
+    var cur = +(state.plan.rotation[pid] || 0);
+    var nv = Math.max(0, Math.min(state.plan.gameMins || 40, cur + (+rot.getAttribute("data-delta") || 0)));
+    if(nv > 0) state.plan.rotation[pid] = nv; else delete state.plan.rotation[pid];
+    save(); renderGPRotation(); return;
+  }
+  if(e.target.closest("[data-mu-add]")){
+    state.plan.matchups.push({ id:uid("mu"), pid:"", rival:"", note:"" });
+    save(); renderGPMatchups(); return;
+  }
+  if(e.target.closest("[data-mu-starters]")){
+    var added = 0;
+    GP_POS.forEach(function(pos){
+      var pid = state.plan.starters[pos];
+      if(pid && !state.plan.matchups.some(function(m){ return m.pid === pid; })){
+        state.plan.matchups.push({ id:uid("mu"), pid:pid, rival:"", note:"" }); added++;
+      }
+    });
+    save(); renderGPMatchups();
+    toast(added ? "Matchups creados para las titulares" : "Primero asigna el quinteto inicial");
+    return;
+  }
+  var muDel = e.target.closest("[data-mu-del]");
+  if(muDel){
+    state.plan.matchups = state.plan.matchups.filter(function(m){ return m.id !== muDel.getAttribute("data-mu-del"); });
+    save(); renderGPMatchups(); return;
+  }
+  var preset = e.target.closest("[data-sit-preset]");
+  if(preset){
+    var inp = document.getElementById("sitNewName");
+    if(inp){ inp.value = preset.getAttribute("data-sit-preset"); inp.focus(); }
+    return;
+  }
+  if(e.target.closest("[data-sit-add]")){
+    var nm = document.getElementById("sitNewName").value.trim();
+    if(!nm){ toast("Escribe el nombre de la situación"); return; }
+    state.plan.situations.push({ id:uid("sit"), name:nm, playId:document.getElementById("sitNewPlay").value || "" });
+    save(); renderGPSituations();
+    toast("Situación «" + nm + "» añadida");
+    return;
+  }
+  var sitDel = e.target.closest("[data-sit-del]");
+  if(sitDel){
+    state.plan.situations = state.plan.situations.filter(function(s){ return s.id !== sitDel.getAttribute("data-sit-del"); });
+    save(); renderGPSituations(); return;
+  }
+});
+gpView.addEventListener("change", function(e){
+  var t = e.target;
+  var st = t.getAttribute("data-starter");
+  if(st){
+    state.plan.starters[st] = t.value;
+    save(); renderGPStarters(); renderGPRotation(); return;
+  }
+  if(t.id === "gpDurInput"){
+    gpSyncRestrictions();
+    var gm = parseInt(t.value, 10);
+    state.plan.gameMins = isNaN(gm) ? 40 : Math.max(10, Math.min(60, gm));
+    save(); renderGPRotation(); return;
+  }
+  var rm = t.getAttribute("data-rotmin");
+  if(rm){
+    gpSyncRestrictions();
+    var v = parseInt(t.value, 10);
+    v = isNaN(v) ? 0 : Math.max(0, Math.min(state.plan.gameMins || 40, v));
+    if(v > 0) state.plan.rotation[rm] = v; else delete state.plan.rotation[rm];
+    save(); renderGPRotation(); return;
+  }
+  var rs = t.getAttribute("data-res");
+  if(rs){
+    if(t.value.trim()) state.plan.restrictions[rs] = t.value; else delete state.plan.restrictions[rs];
+    save(); renderGPRotation(); return;
+  }
+  var mo = t.getAttribute("data-mu-our");
+  if(mo){ var m1 = gpFindMatchup(mo); if(m1){ m1.pid = t.value; save(); } return; }
+  var ms = t.getAttribute("data-mu-rivalsel");
+  if(ms){
+    var m2 = gpFindMatchup(ms); if(!m2) return;
+    if(t.value !== "__free") m2.rival = t.value;
+    save(); renderGPMatchups(); return;
+  }
+  var mr = t.getAttribute("data-mu-rival");
+  if(mr){ var m3 = gpFindMatchup(mr); if(m3){ m3.rival = t.value; save(); } return; }
+  var mn = t.getAttribute("data-mu-note");
+  if(mn){ var m4 = gpFindMatchup(mn); if(m4){ m4.note = t.value; save(); } return; }
+  var da = t.getAttribute("data-defadj");
+  if(da){ state.plan.defAdj[da] = t.value; save(); return; }
+  var sn = t.getAttribute("data-sit-name");
+  if(sn){ var s1 = gpFindSituation(sn); if(s1){ s1.name = t.value; save(); } return; }
+  var sp = t.getAttribute("data-sit-play");
+  if(sp){ var s2 = gpFindSituation(sp); if(s2){ s2.playId = t.value; save(); renderGPSituations(); } return; }
+});
+
+/* ---------- Exportación del Game Plan (hoja de impresión) ---------- */
+function buildGamePlanSheet(){
+  var p = state.plan;
+  var team = gpTeam(), TL = team ? teamLang(team) : RAMAS.mixta;
+  var psTxt = function(v){ return v && v.trim() ? '<p>' + esc(v) + '</p>' : '<p class="none">Sin registrar.</p>'; };
+  var starterRows = GP_POS.map(function(pos){
+    var pl = p.starters[pos] ? gpPlayer(p.starters[pos]) : null;
+    return '<tr><td><b>' + pos + '</b></td><td>' + (pl && pl.num !== "" && pl.num != null ? "#" + esc(pl.num) : "—") + '</td><td>' + (pl ? "<b>" + esc(pl.name) + "</b>" : "Sin asignar") + '</td></tr>';
+  }).join("");
+  var rotList = team ? sortedPlayers(team).map(function(pl){
+    return { pl:pl, mins:+(p.rotation[pl.id] || 0), res:p.restrictions[pl.id] || "" };
+  }).sort(function(a, b){ return b.mins - a.mins; }) : [];
+  var rotRows = rotList.map(function(r){
+    return '<tr><td>' + (r.pl.num !== "" && r.pl.num != null ? "#" + esc(r.pl.num) : "—") + '</td><td><b>' + esc(r.pl.name) + '</b></td>'
+      + '<td>' + esc(r.pl.pos || "—") + '</td><td>' + (gpIsStarter(r.pl.id) ? "Titular" : "Reserva") + '</td>'
+      + '<td><b>' + r.mins + ' min</b></td><td>' + esc(r.res || "—") + '</td></tr>';
+  }).join("");
+  var total = gpRotTotal(), asg = gpRotAssigned();
+  var muRows = p.matchups.map(function(m){
+    var pl = m.pid ? gpPlayer(m.pid) : null;
+    return '<tr><td>' + (pl ? "<b>" + esc(pl.name) + "</b>" + (pl.num !== "" && pl.num != null ? " (#" + esc(pl.num) + ")" : "") : "—") + '</td>'
+      + '<td>' + esc(m.rival || "—") + '</td><td>' + esc(m.note || "—") + '</td></tr>';
+  }).join("");
+  var linkedSits = p.situations.filter(function(s){ return s.playId && findPlay(s.playId); });
+  var sitList = p.situations.length
+    ? p.situations.map(function(s){
+        var pl = s.playId ? findPlay(s.playId) : null;
+        return '<h4>' + esc(s.name) + '</h4><p>' + (pl ? "Jugada: " + esc(pl.name) : "Sin jugada enlazada.") + '</p>';
+      }).join("")
+    : '<p class="none">Sin situaciones especiales registradas.</p>';
+  var sitDiag = linkedSits.length
+    ? '<div class="ps-diagrams"><h3>Diagramas de las situaciones especiales</h3>' + linkedSits.map(function(s){
+        var pl = findPlay(s.playId);
+        return '<div class="ps-diag"><div class="cap">' + esc(s.name) + ' — ' + esc(pl.name) + '</div>'
+          + '<svg preserveAspectRatio="xMidYMid meet" data-gpdiag="' + pl.id + '"></svg></div>';
+      }).join("") + '</div>'
+    : "";
+  var planPlayNames = (p.plays || []).map(function(id){ var pl = findPlay(id); return pl ? pl.name : null; }).filter(Boolean);
+  return '<div class="psheet"><div class="ps-head"><span class="ps-brand">Side<em>line</em></span><span class="ps-sub">Game Plan · Preparación del partido</span></div>'
+    + '<h2>Plan de juego — vs ' + esc(p.rival || "Rival por definir") + '</h2>'
+    + '<div class="ps-meta">' + (team ? "Equipo: " + esc(team.name) + (team.cat ? " · " + esc(team.cat) : "") + " · " : "")
+    + (p.fecha ? "Partido: " + esc(fmtDate(p.fecha)) : "Fecha del partido por definir")
+    + ' · Hoja preparada el ' + esc(fmtDate(todayStr())) + '</div>'
+    + (p.enfoque ? '<div class="ps-sec"><h3>Enfoque del partido</h3>' + psTxt(p.enfoque) + '</div>' : '')
+    + '<div class="ps-sec"><h3>Quinteto inicial</h3><table><thead><tr><th>Posición</th><th>#</th><th>' + TL.cap + '</th></tr></thead><tbody>' + starterRows + '</tbody></table></div>'
+    + '<div class="ps-sec"><h3>Rotación — minutos por ' + TL.singular + '</h3>'
+    + (rotList.length
+        ? '<table><thead><tr><th>#</th><th>' + TL.cap + '</th><th>Pos</th><th>Rol</th><th>Minutos</th><th>Restricción</th></tr></thead><tbody>' + rotRows + '</tbody></table>'
+          + '<p style="margin-top:6px;"><b>Minutos asignados: ' + asg + ' / ' + total + '</b> (partido de ' + (p.gameMins || 40) + ' min × 5)' + (asg > total ? ' — <b style="color:#b91c1c;">supera el total disponible</b>' : '') + '</p>'
+        : '<p class="none">Sin equipo activo: la rotación se prepara desde el roster de Team Manager.</p>')
+    + '</div>'
+    + '<div class="ps-sec"><h3>Matchups</h3>'
+    + (p.matchups.length
+        ? '<table><thead><tr><th>Defiende</th><th>Al rival</th><th>Nota</th></tr></thead><tbody>' + muRows + '</tbody></table>'
+        : '<p class="none">Sin matchups registrados.</p>')
+    + '</div>'
+    + '<div class="ps-sec"><h3>Ajustes defensivos</h3>'
+    + '<h4>Esquema principal</h4>' + psTxt(p.defAdj.scheme)
+    + '<h4>Si algo no funciona, cambiamos a…</h4>' + psTxt(p.defAdj.change)
+    + '</div>'
+    + '<div class="ps-sec"><h3>Situaciones especiales</h3>' + sitList + '</div>'
+    + sitDiag
+    + (planPlayNames.length ? '<div class="ps-sec"><h3>Jugadas del plan</h3><p>' + planPlayNames.map(esc).join(" · ") + '</p></div>' : '')
+    + '<div class="ps-foot">Sideline — Game Plan. Hoja interna del cuerpo técnico para el día del partido.</div></div>';
+}
+function exportGamePlanPDF(){
+  var psHTML = buildGamePlanSheet();
+  document.getElementById("printSheet").innerHTML = psHTML;
+  document.querySelectorAll("#printSheet svg[data-gpdiag]").forEach(function(svg){
+    mountStaticBoard(svg, findPlay(svg.getAttribute("data-gpdiag")));
+  });
+  showDialog({ title:"Exportar Game Plan (PDF)",
+    bodyHTML:'<p class="dlgtext">Esta es la hoja del partido contra <b>' + esc(state.plan.rival || "el rival") + '</b>, lista para guardar como PDF: quinteto inicial, rotación con los minutos, matchups, ajustes defensivos y situaciones especiales con sus diagramas.</p>'
+      + '<p class="dlgtext">Para guardarla: abre esta página en tu navegador y usa <b>Imprimir → Guardar como PDF</b>; la página imprime únicamente esta hoja, con la identidad de Sideline.</p>'
+      + '<div class="psheet ps-preview" id="psGpPreview"></div>',
+    buttons:[ { label:"Listo", cls:"acc" } ],
+    onOpen:function(){
+      var pv = document.getElementById("psGpPreview");
+      if(pv){
+        pv.innerHTML = psHTML.replace('class="psheet"', 'class="psheet-in"');
+        pv.querySelectorAll("svg[data-gpdiag]").forEach(function(svg){
+          mountStaticBoard(svg, findPlay(svg.getAttribute("data-gpdiag")));
+        });
+      }
+    }
+  });
+}
+document.getElementById("gpExportBtn").addEventListener("click", exportGamePlanPDF);
 
 /* ================= Diálogo genérico (confirmar / nombrar) ================= */
 function closeDlg(){ document.getElementById("dlgModal").hidden = true; }
