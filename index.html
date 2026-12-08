@@ -1190,6 +1190,19 @@
       .ai-quote{ border-left:3px solid var(--acc-deep); background:var(--panel2); border-radius:0 var(--r-md) var(--r-md) 0; padding:.6rem .85rem; color:var(--muted); font-size:.93rem; margin:.4rem 0 .7rem; }
       .ai-quote b{ color:var(--txt); display:block; margin-bottom:.15rem; }
 
+      /* ---------- Drill Builder: pizarra integrada al ejercicio ---------- */
+      .boardlink-bar{ display:flex; gap:.8rem; align-items:center; flex-wrap:wrap; background:var(--acc-soft); border:1px solid var(--acc-deep); border-radius:var(--r-lg); padding:.7rem .9rem; margin-bottom:.9rem; }
+      .boardlink-bar[hidden]{ display:none; }
+      .boardlink-bar .blb-txt{ flex:1; min-width:220px; color:var(--muted); font-size:.92rem; }
+      .boardlink-bar .blb-txt b{ display:block; color:var(--txt); font-size:1rem; margin-bottom:.1rem; }
+      .dfboard{ display:flex; gap:.6rem; align-items:center; flex-wrap:wrap; }
+      .dfboard .dfboard-note{ color:var(--muted); font-size:.88rem; flex:1; min-width:180px; }
+      .ai-diag{ display:flex; gap:.8rem; align-items:flex-start; background:var(--panel2); border:1px solid var(--line); border-radius:var(--r-md); padding:.7rem .8rem; }
+      .ai-diag .ai-vizthumb{ cursor:default; }
+      .ai-diag .ai-diag-txt{ flex:1; min-width:180px; color:var(--muted); font-size:.93rem; }
+      .ai-diag .ai-diag-txt b{ color:var(--txt); }
+      .ai-diag .ai-diag-txt p{ margin:0 0 .55rem; }
+
       /* Sidebar: ajustes finales (van tras .ibtn para ganar la cascada) */
       .sidebar .brandlogo{ height:44px; }
       .sidebar .side-brandname{ font-size:1.28rem; letter-spacing:.05em; }
@@ -1737,6 +1750,10 @@
         <div class="viewhead">
           <h2>Pizarra</h2>
           <p>Cancha FIBA a escala — media cancha o cancha completa. Arrastra las fichas ofensivas y las defensivas, dibuja los símbolos y reproduce los pasos.</p>
+        </div>
+        <div class="boardlink-bar" id="boardLinkBar" hidden>
+          <div class="blb-txt"><b id="boardLinkTitle"></b><span id="boardLinkText"></span></div>
+          <button class="btn" type="button" id="boardLinkBack">Volver sin guardar el diagrama</button>
         </div>
         <div class="boardopts-bar">
           <button class="btn boardopts-toggle" type="button" id="boardOptsToggle" aria-expanded="false" aria-controls="boardOpts">
@@ -2990,6 +3007,10 @@ function normBlock(b){
      base (para enlazar su diagrama ilustrativo). Migración aditiva. */
   if(typeof b.pasos !== "string") b.pasos = "";
   if(typeof b.baseId !== "string") b.baseId = "";
+  /* Drill Builder completo: intensidad y variaciones del ejercicio.
+     Migración aditiva: los ejercicios ya guardados reciben los campos vacíos. */
+  if(typeof b.intensidad !== "string") b.intensidad = "";
+  if(typeof b.variaciones !== "string") b.variaciones = "";
   return b;
 }
 state.blocks.forEach(normBlock);
@@ -3697,6 +3718,8 @@ document.getElementById("dashRoot").addEventListener("click", function(e){
 /* ================= Planificador ================= */
 function catOptions(sel){ return Object.keys(CATS).map(function(k){ return '<option value="'+k+'"'+(k===sel?" selected":"")+'>'+CATS[k].n+'</option>'; }).join(""); }
 function lvlOptions(sel){ return LEVELS.map(function(l){ return '<option'+(l===sel?" selected":"")+'>'+l+'</option>'; }).join(""); }
+var INTENSIDADES = ["Baja","Media","Alta","Competitiva"];
+function intensidadOptions(sel){ return INTENSIDADES.map(function(l){ return '<option'+(l===sel?" selected":"")+'>'+l+'</option>'; }).join(""); }
 
 function renderPlanner(){
   var list = document.getElementById("blockList");
@@ -4254,10 +4277,78 @@ document.getElementById("printPlayBtn").addEventListener("click", function(){
     }
   });
 });
+/* ================= Drill Builder: pizarra integrada al ejercicio =================
+   Desde el creador de ejercicios (AI Assistant) o desde el editor de un
+   ejercicio de Mi biblioteca / del Planificador, el coach dibuja el diagrama
+   en esta misma pizarra. Al tocar «Guardar jugada», el diagrama se crea — o
+   se actualiza si el ejercicio ya tenía uno — como su jugada enlazada
+   (playId), y la app regresa sola al ejercicio. Sin estado persistente
+   nuevo: el contexto vive solo en memoria durante la visita a la pizarra. */
+var boardLinkCtx = null;
+function syncBoardLinkBar(){
+  var bar = document.getElementById("boardLinkBar");
+  if(!bar) return;
+  if(!boardLinkCtx){ bar.hidden = true; return; }
+  bar.hidden = false;
+  document.getElementById("boardLinkTitle").textContent = "Diagrama del ejercicio «" + boardLinkCtx.name + "»";
+  document.getElementById("boardLinkText").textContent = boardLinkCtx.playId
+    ? "Estás editando el diagrama ya enlazado a este ejercicio: ajusta fichas, símbolos y pasos, y toca «Guardar jugada» para actualizarlo y volver al ejercicio."
+    : "Dibuja el ejercicio paso a paso — fichas, símbolos y balón — y toca «Guardar jugada»: el diagrama quedará enlazado al ejercicio y se verá animado en su ficha «Cómo se hace».";
+  var bb = document.getElementById("boardLinkBack");
+  if(bb) bb.textContent = boardLinkCtx.backLabel || "Volver sin guardar el diagrama";
+}
+function boardLinkFinish(play){
+  var ctx = boardLinkCtx;
+  boardLinkCtx = null;
+  syncBoardLinkBar();
+  if(!ctx) return;
+  if(play && ctx.onLinked) ctx.onLinked(play);
+  else if(!play && ctx.onCancel) ctx.onCancel();
+  if(ctx.backView) showView(ctx.backView);
+}
+function openBoardForDrill(opts){
+  var cur = document.querySelector("section.view.on");
+  var backView = cur ? cur.id.replace(/^view-/, "") : "";
+  boardLinkCtx = { name:opts.name || "Ejercicio", cat:opts.cat || "ofensiva", lvl:opts.lvl || "Intermedio",
+    playId:opts.playId || "", backLabel:opts.backLabel || "", onLinked:opts.onLinked || null,
+    onCancel:opts.onCancel || null, backView:(backView && backView !== "pizarra") ? backView : "" };
+  var play = opts.playId ? findPlay(opts.playId) : null;
+  if(play){
+    openInBoard(play.id);
+    document.getElementById("spName").value = play.name;
+    document.getElementById("spCat").value = play.cat;
+    document.getElementById("spLvl").value = play.lvl;
+  } else {
+    showView("pizarra");
+    document.getElementById("spName").value = opts.name || "";
+    if(opts.cat) document.getElementById("spCat").value = opts.cat;
+    if(opts.lvl) document.getElementById("spLvl").value = opts.lvl;
+  }
+  syncBoardLinkBar();
+  window.scrollTo({ top:0 });
+}
+document.getElementById("boardLinkBack").addEventListener("click", function(){ boardLinkFinish(null); });
 document.getElementById("savePlayForm").addEventListener("submit", function(e){
   e.preventDefault();
   var name = document.getElementById("spName").value.trim();
+  var ctx = boardLinkCtx;
+  var existing = ctx && ctx.playId ? findPlay(ctx.playId) : null;
+  if(!name && existing) name = existing.name;
   if(!name){ toast("Escribe un nombre para la jugada"); return; }
+  if(existing){
+    /* El ejercicio ya tenía diagrama: se actualiza la misma jugada enlazada */
+    existing.name = name;
+    existing.cat = document.getElementById("spCat").value;
+    existing.lvl = document.getElementById("spLvl").value;
+    existing.court = board.court;
+    existing.tokens = JSON.parse(JSON.stringify(board.tokens));
+    existing.steps = JSON.parse(JSON.stringify(board.steps));
+    save();
+    refreshPlaySelects();
+    document.getElementById("spName").value = "";
+    boardLinkFinish(existing);
+    return;
+  }
   var play = { id:uid("p"), name:name, cat:document.getElementById("spCat").value,
     lvl:document.getElementById("spLvl").value, desc:"Jugada creada en la pizarra.", court:board.court,
     tokens:JSON.parse(JSON.stringify(board.tokens)), steps:JSON.parse(JSON.stringify(board.steps)) };
@@ -4267,6 +4358,7 @@ document.getElementById("savePlayForm").addEventListener("submit", function(e){
   save();
   refreshPlaySelects();
   document.getElementById("spName").value = "";
+  if(ctx){ boardLinkFinish(play); return; }
   toast("«" + name + "» guardada en Mi biblioteca");
 });
 function openInBoard(playId){
@@ -5492,6 +5584,7 @@ function drillCopy(x, newId){
     jugMin:(x.jugMin === "" || x.jugMin == null) ? "" : x.jugMin,
     jugMax:(x.jugMax === "" || x.jugMax == null) ? "" : x.jugMax,
     progresiones:x.progresiones || "", puntos:x.puntos || "",
+    intensidad:x.intensidad || "", variaciones:x.variaciones || "",
     pasos:x.pasos || "",
     baseId:x.baseId || (DEFAULT_BLOCK_IDS[x.id] ? x.id : "") };
 }
@@ -5508,10 +5601,12 @@ function puntosArr(t){
 function drillExtrasHTML(x){
   var js = jugStr(x), pts = puntosArr(x.puntos);
   var hasVideo = /^https?:\/\//i.test(x.video || "");
-  if(!js && !x.progresiones && !pts.length && !hasVideo) return "";
+  if(!js && !x.progresiones && !x.variaciones && !x.intensidad && !pts.length && !hasVideo) return "";
   var h = '<div class="bextra">';
   if(js) h += '<span class="bline"><b>Participantes:</b> ' + esc(js) + '</span>';
+  if(x.intensidad) h += '<span class="bline"><b>Intensidad:</b> ' + esc(x.intensidad) + '</span>';
   if(x.progresiones) h += '<span class="bline"><b>Progresiones:</b> ' + esc(x.progresiones) + '</span>';
+  if(x.variaciones) h += '<span class="bline"><b>Variaciones:</b> ' + esc(x.variaciones) + '</span>';
   if(pts.length) h += '<span class="bline"><b>Puntos de enseñanza:</b></span><ul class="puntos">'
     + pts.map(function(p){ return '<li>' + esc(p) + '</li>'; }).join("") + '</ul>';
   if(hasVideo) h += '<span style="margin-top:.35rem;"><a class="btn sm" href="' + esc(x.video) + '" target="_blank" rel="noopener noreferrer">' + IC.play + ' Ver video</a></span>';
@@ -5527,12 +5622,18 @@ function drillFieldsHTML(x){
     + '<div><label for="dfLvl">Dificultad</label><select id="dfLvl">' + lvlOptions(x.lvl || "Intermedio") + '</select></div></div>'
     + '<div class="frow"><div><label for="dfMin">Minutos</label><input id="dfMin" type="number" min="1" max="120" value="' + (+x.min || 10) + '" /></div>'
     + '<div><label>Cantidad de participantes</label><div class="hrow"><input id="dfJugMin" type="number" min="1" max="30" placeholder="Mín" aria-label="Participantes mínimo" value="' + (x.jugMin === "" || x.jugMin == null ? "" : x.jugMin) + '" /><span>a</span><input id="dfJugMax" type="number" min="1" max="30" placeholder="Máx" aria-label="Participantes máximo" value="' + (x.jugMax === "" || x.jugMax == null ? "" : x.jugMax) + '" /><span>part.</span></div></div></div>'
-    + '<div><label for="dfVideo">Enlace de video (opcional)</label><input id="dfVideo" type="url" maxlength="300" placeholder="https://youtube.com/…" value="' + esc(x.video || "") + '" /></div>'
+    + '<div class="frow"><div><label for="dfInt">Intensidad</label><select id="dfInt">' + intensidadOptions(x.intensidad || "Media") + '</select></div>'
+    + '<div><label for="dfVideo">Enlace de video (opcional)</label><input id="dfVideo" type="url" maxlength="300" placeholder="https://youtube.com/…" value="' + esc(x.video || "") + '" /></div></div>'
     + '<div><label for="dfObj">Objetivo</label><input id="dfObj" maxlength="200" value="' + esc(x.objetivo || "") + '" /></div>'
     + '<div><label for="dfMat">Materiales</label><input id="dfMat" maxlength="200" placeholder="Ej. 8 conos, 6 balones" value="' + esc(x.materiales || "") + '" /></div>'
     + '<div><label for="dfProg">Progresiones — cómo se avanza el ejercicio</label><textarea id="dfProg" maxlength="600" placeholder="Del básico al avanzado: qué cambia en cada nivel del ejercicio">' + esc(x.progresiones || "") + '</textarea></div>'
+    + '<div><label for="dfVar">Variaciones — las variantes del ejercicio</label><textarea id="dfVar" maxlength="600" placeholder="Ej. Con defensa que persigue por debajo&#10;Desde la esquina en vez del ala&#10;Con puntuación por paradas">' + esc(x.variaciones || "") + '</textarea></div>'
     + '<div><label for="dfPuntos">Puntos de enseñanza — una clave por línea</label><textarea id="dfPuntos" maxlength="600" placeholder="Ej. Hablar en cada pantalla&#10;Pie de pivote firme antes del pase">' + esc(x.puntos || "") + '</textarea></div>'
     + '<div><label for="dfPlay">Diagrama — jugada enlazada</label><select id="dfPlay">' + playOptions(x.playId || "") + '</select></div>'
+    + '<div class="dfboard"><button class="btn" type="button" id="dfBoardBtn">' + IC.board + ' ' + (x.playId && findPlay(x.playId) ? "Editar el diagrama en la pizarra" : "Dibujar el diagrama en la pizarra") + '</button>'
+    + '<span class="dfboard-note">' + (x.playId && findPlay(x.playId)
+        ? "Diagrama actual: «" + esc(findPlay(x.playId).name) + "» (" + findPlay(x.playId).steps.length + (findPlay(x.playId).steps.length === 1 ? " paso" : " pasos") + "). Al guardar desde la pizarra se actualiza este mismo diagrama."
+        : "Sin diagrama propio todavía: dibújalo en la pizarra y quedará enlazado a este ejercicio; su ficha «Cómo se hace» lo mostrará animado.") + '</span></div>'
     + '</div>';
 }
 function readDrillFields(x){
@@ -5546,9 +5647,11 @@ function readDrillFields(x){
   x.jugMax = jmx === "" ? "" : Math.max(1, Math.min(30, +jmx || 1));
   if(x.jugMin !== "" && x.jugMax !== "" && x.jugMax < x.jugMin){ var t = x.jugMin; x.jugMin = x.jugMax; x.jugMax = t; }
   x.video = document.getElementById("dfVideo").value.trim();
+  x.intensidad = document.getElementById("dfInt").value || "";
   x.objetivo = document.getElementById("dfObj").value.trim();
   x.materiales = document.getElementById("dfMat").value.trim();
   x.progresiones = document.getElementById("dfProg").value.trim();
+  x.variaciones = document.getElementById("dfVar").value.trim();
   x.puntos = document.getElementById("dfPuntos").value.trim();
   x.playId = document.getElementById("dfPlay").value || "";
   return x;
@@ -5557,6 +5660,29 @@ function editDrillDialog(item, onSaved){
   showDialog({
     title:"Editar ejercicio",
     bodyHTML: drillFieldsHTML(item),
+    onOpen:function(){
+      var bb = document.getElementById("dfBoardBtn");
+      if(!bb) return;
+      bb.addEventListener("click", function(){
+        if(!document.getElementById("dfName").value.trim()){ toast("Escribe el nombre del ejercicio"); return; }
+        readDrillFields(item);
+        closeDlg();
+        var lm = document.getElementById("libModal");
+        if(lm && !lm.hidden) closeLibrary();
+        openBoardForDrill({
+          name:item.name, cat:item.cat, lvl:item.lvl, playId:item.playId || "",
+          backLabel:"Volver al ejercicio sin guardar el diagrama",
+          onLinked:function(play){
+            item.playId = play.id;
+            save();
+            if(onSaved) onSaved();
+            editDrillDialog(item, onSaved);
+            toast("Diagrama «" + play.name + "» enlazado a «" + item.name + "»");
+          },
+          onCancel:function(){ editDrillDialog(item, onSaved); }
+        });
+      });
+    },
     buttons:[ { label:"Cancelar" }, { label:"Guardar ejercicio", cls:"acc", onClick:function(){
       if(!document.getElementById("dfName").value.trim()){ toast("Escribe el nombre del ejercicio"); return false; }
       readDrillFields(item);
@@ -5637,6 +5763,7 @@ function openHowTo(block){
   var js = jugStr(b);
   var h = '<div class="how-chips">' + catChip(b.cat) + '<span class="chip lvl">' + esc(b.lvl || "Intermedio") + '</span>'
     + '<span class="chip">' + (+b.min || 10) + ' min</span>'
+    + (b.intensidad ? '<span class="chip">Intensidad ' + esc(b.intensidad) + '</span>' : '')
     + (js ? '<span class="chip">' + esc(js) + '</span>' : '') + '</div>';
   if(viz){
     var multi = viz.play.steps.length > 1;
@@ -5665,6 +5792,13 @@ function openHowTo(block){
     h += '<div class="how-sec"><h4>Progresiones</h4>';
     if(prog.length > 1) h += '<ol class="how-steps">' + prog.map(function(s){ return '<li>' + esc(s) + '</li>'; }).join("") + '</ol>';
     else h += '<p>' + esc(b.progresiones) + '</p>';
+    h += '</div>';
+  }
+  if(b.variaciones){
+    var vars = splitSteps(b.variaciones);
+    h += '<div class="how-sec"><h4>Variaciones</h4>';
+    if(vars.length > 1) h += '<ol class="how-steps">' + vars.map(function(s){ return '<li>' + esc(s) + '</li>'; }).join("") + '</ol>';
+    else h += '<p>' + esc(b.variaciones) + '</p>';
     h += '</div>';
   }
   if(b.materiales) h += '<div class="how-sec"><h4>Materiales</h4><p>' + esc(b.materiales) + '</p></div>';
@@ -5768,7 +5902,7 @@ function addPlaybookToPractice(fid){
   if(!pls.length){ toast("Este playbook todavía no tiene jugadas"); return; }
   pls.forEach(function(p){
     state.blocks.push({ id:uid("b"), name:p.name, cat:p.cat, lvl:p.lvl, min:10, desc:p.desc || "",
-      objetivo:"", materiales:"", playId:p.id, video:"", jugMin:"", jugMax:"", progresiones:"", puntos:"" });
+      objetivo:"", materiales:"", playId:p.id, video:"", jugMin:"", jugMax:"", progresiones:"", puntos:"", intensidad:"", variaciones:"" });
   });
   save(); renderPlanner();
   toast("Playbook «" + f.name + "» añadido: " + pls.length + (pls.length === 1 ? " jugada" : " jugadas") + " a la práctica");
@@ -5971,7 +6105,7 @@ document.getElementById("libList").addEventListener("click", function(e){
   if(b.hasAttribute("data-add-play")){
     var p = state.plays.find(function(v){ return v.id === b.getAttribute("data-add-play"); });
     if(p) addBlockToPractice({ id:uid("b"), name:p.name, cat:p.cat, lvl:p.lvl, min:+p.min || 10, desc:p.desc || "",
-      objetivo:"", materiales:"", playId:p.id, video:"", jugMin:"", jugMax:"", progresiones:"", puntos:"" });
+      objetivo:"", materiales:"", playId:p.id, video:"", jugMin:"", jugMax:"", progresiones:"", puntos:"", intensidad:"", variaciones:"" });
   }
   if(b.hasAttribute("data-del-play")) deleteMyPlay(b.getAttribute("data-del-play"));
   if(b.hasAttribute("data-use-tpl")){
@@ -14786,7 +14920,7 @@ var AI_TOOLS = [
   { id:"plan",   t:"Generar plan de práctica",       d:"Arma una práctica completa con ejercicios de tu Drill Library, en orden lógico y con los minutos repartidos hasta llenar la duración." },
   { id:"def",    t:"Ajustes defensivos",             d:"Describe el problema que te está costando partidos y recibe ajustes concretos, fichas del IQ Center y ejercicios para trabajarlo." },
   { id:"stats",  t:"Análisis de estadísticas",       d:"Lee tus partidos del Stats Center y produce conclusiones claras: zonas del Shot Chart, eficiencia, pérdidas, cuartos y qué practicar." },
-  { id:"drill",  t:"Crear ejercicio personalizado",  d:"Un asistente paso a paso que genera la ficha completa del ejercicio y la guarda en Mi biblioteca, lista para usar." },
+  { id:"drill",  t:"Crear ejercicio personalizado",  d:"Un asistente paso a paso que genera la ficha completa del ejercicio — con su diagrama animado dibujado en la pizarra integrada — y la guarda en Mi biblioteca, lista para usar." },
   { id:"roster", t:"Sugerencias según el roster",    d:"Lee tu equipo activo — posiciones, estatura y evaluaciones — y sugiere enfoques coherentes con sistemas del IQ Center." },
   { id:"rival",  t:"Estrategia contra un rival",     d:"Escoge un informe del Scouting Report y genera las claves del partido: a quién frenar, cómo atacar y qué ajustes usar." }
 ];
@@ -15268,56 +15402,56 @@ function aiRenderStatsTool(root){
 /* ---------- 4 · Crear ejercicio personalizado ---------- */
 var AI_GOALS = [
   { id:"tiro-cortina", label:"Mejorar el tiro saliendo de cortinas",
-    name:"Tiro saliendo de cortinas — catch & shoot", cat:"tiro", lvl:"Intermedio", min:12, jugMin:4, jugMax:12,
+    name:"Tiro saliendo de cortinas — catch & shoot", cat:"tiro", lvl:"Intermedio", int:"Media", min:12, jugMin:4, jugMax:12,
     materiales:"2 balones, 4 conos (o compañeras como cortina)",
     objetivo:"Anotar tras cortina con los pies ya orientados al aro y en un solo tiempo.",
     desc:"Dos filas: pasadora en el ala y tiradora que sale de la cortina (cono o compañera) hacia el codo o la esquina. Recibe con los pies en el aire ya girados hacia el aro y tira en un tiempo. Series de 5 tiros por lado y se rota; la pasadora se convierte en tiradora.",
     puntos:"Pies orientados al aro antes de recibir\nManos listas, mostrando el blanco a la pasadora\nTiro en equilibrio, sin caer hacia adelante\nPedir el balón con la voz al salir de la cortina",
     progresiones:"1) Sin defensa, a ritmo de calentamiento. 2) Una defensora cierra tarde con la mano alta. 3) Lectura completa: si la defensora pasa por debajo, tiro; si persigue pegada, un bote y pull-up." },
   { id:"pnr-def", label:"Defender el pick and roll",
-    name:"Defensa del P&R — cobertura y recuperación", cat:"defensiva", lvl:"Intermedio", min:14, jugMin:4, jugMax:10,
+    name:"Defensa del P&R — cobertura y recuperación", cat:"defensiva", lvl:"Intermedio", int:"Alta", min:14, jugMin:4, jugMax:10,
     materiales:"2 balones, media cancha",
     objetivo:"Que la pareja defensiva ejecute la cobertura elegida (drop o hedge) con comunicación temprana y recuperación correcta.",
     desc:"2 contra 2 continuo en el centro y en ambas bandas. La pareja atacante corre el P&R libre; la defensiva anuncia la cobertura antes de la cortina y la ejecuta. La posesión sigue viva tras el tiro para trabajar el rebote. Series de 6 posesiones por pareja.",
     puntos:"El grande anuncia la cobertura antes de la cortina\nEl defensor del balón pasa por encima, nunca por debajo\nEl grande contiene dos dribles y recupera a su marca\nHablar en cada acción: «¡voy!», «¡vuelve!», «¡mía!»",
     progresiones:"1) Ataque guiado: solo roll. 2) Se añade el pop. 3) Ataque libre con puntuación: la defensa suma por parada sin falta." },
   { id:"rebote", label:"Dominar el rebote con box out",
-    name:"Box out y rebote — contacto primero", cat:"defensiva", lvl:"Principiante", min:10, jugMin:6, jugMax:12,
+    name:"Box out y rebote — contacto primero", cat:"defensiva", lvl:"Principiante", int:"Alta", min:10, jugMin:6, jugMax:12,
     materiales:"2 balones",
     objetivo:"Crear el hábito de buscar el cuerpo antes que el balón en cada tiro.",
     desc:"3 contra 3 en la pintura y el perímetro. El entrenador tira a fallar a propósito; la defensa hace box out con contacto a su marca y persigue el rebote, incluidos los largos. Si el ataque captura el rebote ofensivo, la posesión se repite.",
     puntos:"Primero el cuerpo, después el balón\nAntebrazo y cadera: sellar sin empujar con las manos\nLas perimetrales bajan a por los rebotes largos\nGritar «¡tiro!» en cuanto sale el balón",
     progresiones:"1) Sin salto: solo sellar y caminar el rebote. 2) Con salto y salida en drible. 3) 4 contra 4 con segunda jugada tras el rebote." },
   { id:"transicion", label:"Correr la transición con ventaja",
-    name:"Transición continua 3 contra 2 / 2 contra 1", cat:"transicion", lvl:"Intermedio", min:12, jugMin:7, jugMax:12,
+    name:"Transición continua 3 contra 2 / 2 contra 1", cat:"transicion", lvl:"Intermedio", int:"Alta", min:12, jugMin:7, jugMax:12,
     materiales:"2 balones, cancha completa",
     objetivo:"Atacar antes de que la defensa se plante: carriles abiertos y decisión en menos de 4 segundos.",
     desc:"Oleadas continuas: 3 atacan contra 2, quien defiende sale al siguiente ataque y se suma una defensora. El pase va adelantado, los carriles se llenan pegados a las bandas y el balón no se detiene en el medio.",
     puntos:"Carriles abiertos, pegados a las bandas\nPase adelantado: el balón viaja más rápido que el drible\nEl armador ataca el medio y decide antes del tiro libre\nLa última decide: bandeja, tiro abierto o frenar y jugar",
     progresiones:"1) Sin oposición en la vuelta (solo ida). 2) 3 contra 2 con recuperación. 3) 4 contra 3 con tráiler." },
   { id:"manejo-presion", label:"Manejo de balón bajo presión",
-    name:"Salir de la presión — manejo y pase", cat:"ofensiva", lvl:"Intermedio", min:10, jugMin:4, jugMax:10,
+    name:"Salir de la presión — manejo y pase", cat:"ofensiva", lvl:"Intermedio", int:"Media", min:10, jugMin:4, jugMax:10,
     materiales:"3 balones, 6 conos",
     objetivo:"Proteger el balón contra la trampa y encontrar la salida corta sin pérdidas.",
     desc:"2 contra 2 en un carril lateral: las defensoras atrapan a la manejadora contra la banda; ella protege, retrocede un drible para crear espacio y pasa por encima o entre la trampa a la compañera que se abre. Se rota tras cada posesión.",
     puntos:"Proteger el balón lejos del cuerpo de la defensora\nNunca driblear hacia la trampa: un drible atrás crea el espacio\nPivote y pase por encima, con amago previo\nLa receptora se abre hacia el balón, no espera parada",
     progresiones:"1) Trampa anunciada y estática. 2) Trampa en vivo desde el drible. 3) 3 contra 3 con trampa libre en toda la media cancha." },
   { id:"libres", label:"Subir el porcentaje de tiros libres",
-    name:"Tiros libres bajo fatiga — rutina fija", cat:"tiro", lvl:"Principiante", min:8, jugMin:2, jugMax:12,
+    name:"Tiros libres bajo fatiga — rutina fija", cat:"tiro", lvl:"Principiante", int:"Baja", min:8, jugMin:2, jugMax:12,
     materiales:"1 balón por pareja",
     objetivo:"Construir una rutina de tiro libre idéntica en cada intento y sostenerla con las piernas cansadas.",
     desc:"Por parejas: una tira, otra rebotea y pasa. Tras cada serie de 2 libres, sprint a la otra línea de fondo y vuelta antes de la siguiente serie — el tiro libre llega con el pulso alto, como en el partido. Se anota el porcentaje de cada serie.",
     puntos:"La misma rutina siempre: botes, respiración, mirada\nCodo bajo el balón y muñeca que termina hacia el aro\nNo mirar el resultado: terminar el gesto completo\nRespirar antes de recibir el balón de vuelta",
     progresiones:"1) Series tranquilas, técnica. 2) Con sprint entre series. 3) Con consecuencia de equipo: el % de la pareja suma o resta puntos." },
   { id:"cierre", label:"Ejecutar en el cierre del partido",
-    name:"Cierre de partido — últimos 30 segundos", cat:"ofensiva", lvl:"Avanzado", min:12, jugMin:10, jugMax:12,
+    name:"Cierre de partido — últimos 30 segundos", cat:"ofensiva", lvl:"Avanzado", int:"Competitiva", min:12, jugMin:10, jugMax:12,
     materiales:"1 balón, reloj visible",
     objetivo:"Ejecutar las situaciones especiales de cierre con calma: saque, ventaja corta y tiro libre.",
     desc:"5 contra 5 con escenarios que marca el entrenador: abajo por 2 con 24 segundos y saque lateral; arriba por 3 sin faltas por dar; empate con última posesión. Cada escenario se juega dos veces cambiando el rol. Se detiene solo para corregir la primera lectura.",
     puntos:"Saber el marcador, el reloj y las faltas antes del saque\nLa primera opción se busca con decisión; la segunda ya está leída\nSin faltas tontas con ventaja: defender vertical\nTras el tiro, el rebote cierra el partido",
     progresiones:"1) 5 contra 0 caminando la jugada. 2) Defensa al 75%. 3) En vivo con marcador y consecuencias reales." },
   { id:"libre", label:"Objetivo libre — lo escribo yo",
-    name:"", cat:"ofensiva", lvl:"Intermedio", min:10, jugMin:"", jugMax:"",
+    name:"", cat:"ofensiva", lvl:"Intermedio", int:"Media", min:10, jugMin:"", jugMax:"",
     materiales:"", objetivo:"", desc:"", puntos:"", progresiones:"" }
 ];
 function aiGoal(id){ return AI_GOALS.find(function(g){ return g.id === id; }) || AI_GOALS[0]; }
@@ -15325,19 +15459,22 @@ function aiRenderDrillTool(root){
   var d = aiDrillDraft;
   var preset = d ? (d.presetId || "libre") : "tiro-cortina";
   var base = d || aiGoal("tiro-cortina");
+  var baseInt = base.intensidad || base.int || "Media";
+  var linkedPlay = d && d.playId ? findPlay(d.playId) : null;
   var goalOpts = AI_GOALS.map(function(g){
     return '<option value="' + g.id + '"' + (g.id === preset ? " selected" : "") + '>' + esc(g.label) + '</option>';
   }).join("");
   root.innerHTML = aiBackHTML()
     + '<div class="card"><h3 class="ai-h">Crear ejercicio personalizado</h3>'
-    + '<p class="ai-sub">Paso a paso: elige el objetivo y el asistente propone la ficha completa — nombre, descripción, puntos de enseñanza y progresiones — lista para ajustar y guardar en Mi biblioteca.</p>'
+    + '<p class="ai-sub">Paso a paso: elige el objetivo y el asistente propone la ficha completa — nombre, descripción, intensidad, puntos de enseñanza, progresiones, variaciones y su diagrama dibujado en la pizarra — lista para ajustar y guardar en Mi biblioteca.</p>'
     + '<form id="aiDrillForm">'
     + '<div class="ai-step"><span class="n">1</span><h4>Objetivo del ejercicio</h4></div>'
     + '<div class="ai-form"><div class="wide"><label for="aiGoalPreset">¿Qué quieres trabajar?</label><select id="aiGoalPreset">' + goalOpts + '</select></div></div>'
-    + '<div class="ai-step"><span class="n">2</span><h4>Categoría, nivel y participantes</h4></div>'
+    + '<div class="ai-step"><span class="n">2</span><h4>Categoría, nivel, intensidad y participantes</h4></div>'
     + '<div class="ai-form">'
     + '<div><label for="aiDCat">Categoría</label><select id="aiDCat">' + catOptions(base.cat || "ofensiva") + '</select></div>'
     + '<div><label for="aiDLvl">Nivel</label><select id="aiDLvl">' + lvlOptions(base.lvl || "Intermedio") + '</select></div>'
+    + '<div><label for="aiDInt">Intensidad</label><select id="aiDInt">' + intensidadOptions(baseInt) + '</select></div>'
     + '<div><label for="aiDMin">Duración (min)</label><input id="aiDMin" type="number" min="1" max="120" value="' + (+base.min || 10) + '" required /></div>'
     + '<div><label for="aiDJugMin">Participantes (mín.)</label><input id="aiDJugMin" type="number" min="1" max="30" value="' + (base.jugMin === "" || base.jugMin == null ? "" : base.jugMin) + '" /></div>'
     + '<div><label for="aiDJugMax">Participantes (máx.)</label><input id="aiDJugMax" type="number" min="1" max="30" value="' + (base.jugMax === "" || base.jugMax == null ? "" : base.jugMax) + '" /></div>'
@@ -15350,16 +15487,31 @@ function aiRenderDrillTool(root){
     + '<div class="wide"><label for="aiDDesc">Descripción — cómo se organiza y cómo se juega</label><textarea id="aiDDesc" maxlength="900" rows="4" placeholder="Formaciones, rotaciones, cómo se puntúa y cuándo se detiene…">' + esc(base.desc || "") + '</textarea></div>'
     + '<div class="wide"><label for="aiDPuntos">Puntos de enseñanza (uno por línea)</label><textarea id="aiDPuntos" maxlength="700" rows="3" placeholder="Las claves de coaching que repetirás durante el ejercicio">' + esc(base.puntos || "") + '</textarea></div>'
     + '<div class="wide"><label for="aiDProg">Progresiones</label><textarea id="aiDProg" maxlength="700" rows="3" placeholder="Cómo sube la dificultad: del básico al avanzado">' + esc(base.progresiones || "") + '</textarea></div>'
+    + '<div class="wide"><label for="aiDVar">Variaciones — las variantes del ejercicio</label><textarea id="aiDVar" maxlength="700" rows="3" placeholder="Ej. Con defensa que persigue por debajo · Desde la esquina en vez del ala · Con puntuación por paradas">' + esc(base.variaciones || "") + '</textarea></div>'
     + '</div>'
-    + '<div class="ai-step"><span class="n">4</span><h4>Genera la ficha</h4></div>'
+    + '<div class="ai-step"><span class="n">4</span><h4>Diagrama en la pizarra</h4></div>'
+    + '<div class="ai-diag">'
+    + (linkedPlay ? '<span class="ai-vizthumb"><svg data-dthumb viewBox="0 0 150 140" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg><span class="bdcap" style="display:block;">Diagrama</span></span>' : '')
+    + '<div class="ai-diag-txt">'
+    + (linkedPlay
+        ? '<p><b>Diagrama enlazado:</b> «' + esc(linkedPlay.name) + '» · ' + linkedPlay.steps.length + (linkedPlay.steps.length === 1 ? ' paso' : ' pasos') + '. Se verá animado en la ficha «Cómo se hace» del ejercicio, igual que los demás ejercicios con diagrama.</p>'
+        : '<p>Este ejercicio todavía no tiene diagrama. Dibújalo con el editor de la pizarra — coloca las fichas, los símbolos y los pasos — y quedará guardado como el diagrama del ejercicio.</p>')
+    + '<div class="ai-btnrow" style="margin-top:0;">'
+    + '<button class="btn" type="button" data-ai="drill-board">' + IC.board + ' ' + (linkedPlay ? 'Editar el diagrama en la pizarra' : 'Dibujar el diagrama en la pizarra') + '</button>'
+    + (linkedPlay ? '<button class="btn" type="button" data-ai="drill-unlink">Quitar diagrama</button>' : '')
+    + '</div></div></div>'
+    + '<div class="ai-step"><span class="n">5</span><h4>Genera la ficha</h4></div>'
     + '<button class="btn acc" type="submit">' + AI_ICONS.drill + ' Generar la ficha del ejercicio</button>'
     + '</form></div>'
     + '<div class="ai-out" id="aiDrillPreview">' + (d ? aiDrillPreviewHTML() : '<div class="empty">La ficha generada aparecerá aquí, lista para guardarla en Mi biblioteca.</div>') + '</div>';
+  var th = root.querySelector("svg[data-dthumb]");
+  if(th && linkedPlay) mountStaticBoard(th, linkedPlay);
 }
 function aiApplyGoalPreset(id){
   var g = aiGoal(id);
   var set = function(elId, v){ var el = document.getElementById(elId); if(el) el.value = v; };
   set("aiDName", g.name); set("aiDCat", g.cat); set("aiDLvl", g.lvl); set("aiDMin", g.min);
+  set("aiDInt", g.int || "Media"); set("aiDVar", g.variaciones || "");
   set("aiDJugMin", g.jugMin === "" ? "" : g.jugMin); set("aiDJugMax", g.jugMax === "" ? "" : g.jugMax);
   set("aiDMat", g.materiales); set("aiDObj", g.objetivo); set("aiDDesc", g.desc);
   set("aiDPuntos", g.puntos); set("aiDProg", g.progresiones);
@@ -15380,7 +15532,9 @@ function aiBuildDrillDraft(){
     desc: v("aiDDesc").trim(),
     objetivo: v("aiDObj").trim(),
     materiales: v("aiDMat").trim(),
-    playId: "", video: "",
+    playId: aiDrillDraft ? (aiDrillDraft.playId || "") : "", video: "",
+    intensidad: v("aiDInt") || "Media",
+    variaciones: v("aiDVar").trim(),
     jugMin: v("aiDJugMin") === "" ? "" : Math.max(1, +v("aiDJugMin") || ""),
     jugMax: v("aiDJugMax") === "" ? "" : Math.max(1, +v("aiDJugMax") || ""),
     progresiones: v("aiDProg").trim(),
@@ -15394,15 +15548,21 @@ function aiDrillPreviewHTML(){
   if(!d) return "";
   var js = jugStr(d);
   var pts = puntosArr(d.puntos);
+  var lp = d.playId ? findPlay(d.playId) : null;
   var h = '<div class="ai-sec" style="margin-top:0;"><h3>Ficha generada</h3>'
     + '<div class="ai-ficha"><div class="fname">' + esc(d.name) + '</div>'
     + '<div class="libmeta" style="display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.4rem;">' + catChip(d.cat) + '<span class="chip lvl">' + esc(d.lvl) + '</span><span class="chip">' + d.min + ' min</span>'
+    + (d.intensidad ? '<span class="chip">Intensidad ' + esc(d.intensidad) + '</span>' : '')
     + (js ? '<span class="chip">' + esc(js) + '</span>' : '') + '</div>'
     + (d.objetivo ? '<p style="color:var(--muted);margin:.6rem 0 0;"><b style="color:var(--txt);">Objetivo:</b> ' + esc(d.objetivo) + '</p>' : '')
     + (d.desc ? '<p style="color:var(--muted);margin:.45rem 0 0;">' + esc(d.desc) + '</p>' : '')
     + (d.materiales ? '<p style="color:var(--muted);margin:.45rem 0 0;"><b style="color:var(--txt);">Materiales:</b> ' + esc(d.materiales) + '</p>' : '')
     + (pts.length ? '<p style="color:var(--muted);margin:.45rem 0 0;"><b style="color:var(--txt);">Puntos de enseñanza:</b></p><ul class="puntos">' + pts.map(function(p){ return '<li>' + esc(p) + '</li>'; }).join("") + '</ul>' : '')
     + (d.progresiones ? '<p style="color:var(--muted);margin:.45rem 0 0;"><b style="color:var(--txt);">Progresiones:</b> ' + esc(d.progresiones) + '</p>' : '')
+    + (d.variaciones ? '<p style="color:var(--muted);margin:.45rem 0 0;"><b style="color:var(--txt);">Variaciones:</b> ' + esc(d.variaciones) + '</p>' : '')
+    + (lp
+        ? '<p style="color:var(--muted);margin:.45rem 0 0;"><b style="color:var(--txt);">Diagrama:</b> «' + esc(lp.name) + '» (' + lp.steps.length + (lp.steps.length === 1 ? ' paso' : ' pasos') + ') — se verá animado en su ficha «Cómo se hace».</p>'
+        : '<p style="color:var(--muted);margin:.45rem 0 0;"><b style="color:var(--txt);">Diagrama:</b> todavía sin diagrama — dibújalo en el paso 4 con la pizarra integrada.</p>')
     + '</div>';
   if(aiDrillSaved){
     h += '<div class="ai-btnrow"><span class="chip" style="border-color:var(--good);color:var(--good);">Guardado en Mi biblioteca</span>'
@@ -15431,6 +15591,42 @@ function aiSaveDrill(andPractice){
   }
   toast("Ejercicio «" + item.name + "» guardado en Mi biblioteca");
   renderAI();
+}
+/* Pizarra integrada del Drill Builder: captura la ficha tal como está en el
+   formulario y abre el editor de la pizarra; al guardar la jugada, esta
+   queda como el diagrama enlazado del ejercicio y la app vuelve al creador.
+   Si la ficha ya se guardó, el diagrama se edita sobre el ejercicio real de
+   Mi biblioteca (mismo id) para no crear borradores duplicados. */
+function aiOpenBoardForDraft(){
+  if(aiDrillSaved && aiDrillDraft){
+    var item = state.myBlocks.find(function(x){ return x.id === aiDrillDraft.id; });
+    if(item){
+      openBoardForDrill({
+        name:item.name, cat:item.cat, lvl:item.lvl, playId:item.playId || "",
+        backLabel:"Volver al creador de ejercicios",
+        onLinked:function(play){
+          item.playId = play.id;
+          aiDrillDraft.playId = play.id;
+          save();
+          toast("Diagrama «" + play.name + "» enlazado a «" + item.name + "»");
+        }
+      });
+      return;
+    }
+  }
+  var nmEl = document.getElementById("aiDName");
+  if(nmEl && !nmEl.value.trim()){ toast("Escribe el nombre del ejercicio"); return; }
+  aiBuildDrillDraft();
+  if(!aiDrillDraft) return;
+  var d = aiDrillDraft;
+  openBoardForDrill({
+    name:d.name, cat:d.cat, lvl:d.lvl, playId:d.playId || "",
+    backLabel:"Volver al creador de ejercicios",
+    onLinked:function(play){
+      if(aiDrillDraft){ aiDrillDraft.playId = play.id; aiDrillSaved = false; }
+      toast("Diagrama «" + play.name + "» enlazado al ejercicio");
+    }
+  });
 }
 
 /* ---------- 5 · Sugerencias tácticas según el roster ---------- */
@@ -15765,6 +15961,18 @@ if(aiRootEl){
     if(act === "to-gameplan"){ aiSendToGamePlan(); return; }
     if(act === "drill-save"){ aiSaveDrill(false); return; }
     if(act === "drill-save-add"){ aiSaveDrill(true); return; }
+    if(act === "drill-board"){ aiOpenBoardForDraft(); return; }
+    if(act === "drill-unlink"){
+      if(aiDrillDraft){
+        aiDrillDraft.playId = "";
+        if(aiDrillSaved){
+          var it = state.myBlocks.find(function(x){ return x.id === aiDrillDraft.id; });
+          if(it){ it.playId = ""; save(); }
+        }
+      }
+      renderAI();
+      return;
+    }
     if(act === "drill-new"){ aiDrillDraft = null; aiDrillSaved = false; renderAI(); window.scrollTo({ top:0 }); return; }
   });
   aiRootEl.addEventListener("submit", function(e){
