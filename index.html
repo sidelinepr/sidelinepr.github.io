@@ -460,6 +460,39 @@
       .seasonstats{ color:var(--muted); font-size:.9rem; white-space:nowrap; }
       .qgrid > *, .sf-grid > div, .oppgrid > div, .st-tiles > .st-tile{ min-width:0; }
 
+      /* ---------- Post Game Report ---------- */
+      .pgr-cols{ display:grid; gap:.8rem; }
+      @media (min-width:820px){ .pgr-cols{ grid-template-columns:1fr 1fr; } }
+      .pgr-acard{ background:var(--panel); border:1px solid var(--line); border-radius:var(--r-lg); padding:.9rem 1rem; }
+      .pgr-acard h4{ font-family:"Barlow Condensed",sans-serif; font-size:1.3rem; font-weight:700; letter-spacing:.04em; text-transform:uppercase; margin:0 0 .5rem; }
+      .pgr-acard h4.off{ color:#ff8a50; }
+      .pgr-acard h4.def{ color:#5cc8f5; }
+      .pgr-list{ margin:0; padding-left:1.15rem; color:var(--muted); font-size:.95rem; }
+      .pgr-list li{ margin:.32rem 0; }
+      .pgr-list li b{ color:var(--txt); }
+      .pgr-pace{ margin-top:.8rem; }
+      .pgr-goal{ display:flex; gap:.7rem; align-items:center; background:var(--panel); border:1px solid var(--line); border-radius:var(--r-md); padding:.65rem .8rem; margin-bottom:.5rem; flex-wrap:wrap; }
+      .pgr-goal .gtext{ flex:1 1 220px; font-weight:600; }
+      .pgr-goal .gsrc{ display:block; color:var(--faint); font-size:.8rem; font-weight:600; }
+      .pgr-mark{ display:inline-flex; gap:.35rem; }
+      .pgr-mark button{ border:1px solid var(--line2); background:var(--panel2); color:var(--muted); border-radius:99px; padding:.42rem .8rem; font-weight:700; font-size:.88rem; min-height:2.5rem; }
+      .pgr-mark button[aria-pressed="true"].mk-yes{ background:rgba(46,230,168,.16); border-color:var(--good); color:var(--good); }
+      .pgr-mark button[aria-pressed="true"].mk-no{ background:rgba(251,113,133,.13); border-color:var(--bad); color:var(--bad); }
+      .pgr-item{ display:flex; gap:.7rem; align-items:flex-start; background:var(--panel); border:1px solid var(--line); border-radius:var(--r-md); padding:.7rem .8rem; margin-bottom:.5rem; flex-wrap:wrap; }
+      .pgr-item .itext{ flex:1 1 220px; font-weight:600; }
+      .pgr-item .isrc{ display:block; color:var(--faint); font-size:.8rem; font-weight:600; margin-top:.15rem; }
+      .pgr-item .iops{ display:flex; gap:.4rem; flex-wrap:wrap; align-items:center; }
+      .pgr-item.transferred{ border-color:var(--acc-deep); }
+      .chip.tr-done{ color:var(--acc2); border-color:var(--acc-deep); }
+      .pgr-sug{ border:1px dashed var(--line2); border-radius:var(--r-md); padding:.65rem .8rem; margin-bottom:.5rem; display:flex; gap:.7rem; align-items:center; flex-wrap:wrap; background:var(--panel2); }
+      .pgr-sug .stext{ flex:1 1 220px; font-weight:600; font-size:.95rem; }
+      .pgr-sug .stext span{ display:block; color:var(--faint); font-size:.8rem; font-weight:600; }
+      .pgr-addform{ display:flex; gap:.5rem; flex-wrap:wrap; margin-top:.6rem; }
+      .pgr-addform input{ flex:1 1 220px; }
+      .pgr-transferbar{ display:flex; gap:.6rem; align-items:center; flex-wrap:wrap; border:1px solid var(--acc-deep); background:var(--acc-soft); border-radius:var(--r-lg); padding:.85rem 1rem; margin-top:1rem; }
+      .pgr-transferbar .tb-txt{ flex:1 1 240px; font-weight:600; }
+      .pgr-transferbar .tb-txt span{ display:block; color:var(--muted); font-weight:500; font-size:.9rem; }
+
       /* ---------- Player Development ---------- */
       .dev-head{ display:flex; gap:1rem; align-items:center; flex-wrap:wrap; }
       .dev-head .dev-sel{ flex:1 1 230px; }
@@ -1115,6 +1148,10 @@
           <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5.5 21v-7M10.5 21V5M15.5 21v-10M20.5 21V8"/></svg>
           <span>Stats Center</span>
         </button>
+        <button class="side-item" type="button" data-nav="informe">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4.5V3h6v1.5M9 13l2 2 4-4.5"/></svg>
+          <span>Post Game Report</span>
+        </button>
         <button class="side-item" type="button" data-nav="film">
           <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18M3 15h18M8 5v14M16 5v14"/><path d="M10.5 10.2v3.6l3-1.8z" fill="currentColor" stroke="none"/></svg>
           <span>Film Room</span>
@@ -1505,6 +1542,15 @@
           <p>Estadísticas por partido del equipo activo: líneas individuales, colectivas calculadas, eficiencia ofensiva y defensiva, puntos por cuarto, rendimiento de quintetos y mapa de tiros. El resumen de temporada alimenta el récord del Dashboard.</p>
         </div>
         <div id="statsRoot"></div>
+      </section>
+
+      <!-- ============ POST GAME REPORT ============ -->
+      <section class="view" id="view-informe">
+        <div class="viewhead">
+          <h2>Post Game Report</h2>
+          <p>La evaluación después del partido: un informe por cada partido registrado en el Stats Center, alimentado solo de sus números — análisis ofensivo y defensivo automático, cumplimiento de los objetivos del Game Plan, fortalezas y deficiencias confirmadas por ti, y el pase directo de las áreas de mejora al Planificador de prácticas.</p>
+        </div>
+        <div id="pgrRoot"></div>
       </section>
 
       <!-- ============ FILM ROOM ============ -->
@@ -2701,7 +2747,7 @@ function deleteMyPlay(id){
 
 /* ================= Navegación (menú lateral) ================= */
 var currentNav = "inicio";
-var VIEW_TO_NAV = { inicio:"inicio", plan:"plan", biblio:"biblio", pizarra:"pizarra", cal:"cal", juego:"juego", scouting:"scouting", stats:"stats", film:"film", desarrollo:"desarrollo", tryout:"tryout", iq:"iq", academy:"academy", ai:"ai", equipos:"equipos-roster" };
+var VIEW_TO_NAV = { inicio:"inicio", plan:"plan", biblio:"biblio", pizarra:"pizarra", cal:"cal", juego:"juego", scouting:"scouting", stats:"stats", informe:"informe", film:"film", desarrollo:"desarrollo", tryout:"tryout", iq:"iq", academy:"academy", ai:"ai", equipos:"equipos-roster" };
 function setActiveNav(navId){
   currentNav = navId;
   document.querySelectorAll(".side-item").forEach(function(b){
@@ -2732,6 +2778,7 @@ function showView(name, navId){
   if(name === "juego") renderPlan();
   if(name === "scouting") renderScouting();
   if(name === "stats") renderStats();
+  if(name === "informe") renderPGR();
   if(name === "film") renderFilm();
   if(name === "desarrollo") renderDev();
   if(name === "tryout") renderTryout();
@@ -2759,6 +2806,7 @@ function navigate(navId){
   }, 60); return; }
   if(navId === "scouting"){ scoutOpenId = null; showView("scouting","scouting"); return; }
   if(navId === "stats"){ statsOpenId = null; shotSel = "team"; showView("stats","stats"); return; }
+  if(navId === "informe"){ pgrOpenId = null; showView("informe","informe"); return; }
   if(navId === "film"){ filmOpenId = null; filmMode = "list"; showView("film","film"); return; }
   if(navId === "desarrollo"){ showView("desarrollo","desarrollo"); return; }
   if(navId === "tryout"){ tryoutOpenId = null; showView("tryout","tryout"); return; }
@@ -6669,6 +6717,577 @@ document.getElementById("statsRoot").addEventListener("submit", function(e){
     if(box) box.innerHTML = lineupsHTML(g2);
     toast("Quinteto registrado");
   }
+});
+
+/* ================= Post Game Report =================
+   Un informe por partido del Stats Center (state.postReports, migración
+   aditiva sobre el mismo guardado local). El análisis ofensivo y defensivo
+   se calcula EN VIVO de los números del partido (líneas, cuartos, mini-tabla
+   del rival y Shot Chart): si un dato no está registrado, el informe lo dice
+   en vez de inventarlo. Objetivos: se siembran del Game Plan que corresponde
+   al partido (misma fecha o mismo rival) y el coach puede añadir los suyos;
+   cada uno se marca cumplido / no cumplido. Fortalezas y deficiencias: la
+   plataforma sugiere candidatas desde los números y el coach confirma,
+   edita, descarta o añade las suyas. Las deficiencias confirmadas se pueden
+   transferir al Planificador como bloques de práctica con ejercicios de la
+   Drill Library relacionados; el informe guarda qué se transfirió y cuándo. */
+if(!Array.isArray(state.postReports)) state.postReports = [];
+function normPGRItem(it, isWeak){
+  if(!it || typeof it !== "object") it = {};
+  if(typeof it.id !== "string" || !it.id) it.id = uid("pi");
+  if(typeof it.text !== "string") it.text = "";
+  if(typeof it.key !== "string") it.key = "";
+  if(!Array.isArray(it.cats)) it.cats = [];
+  if(!Array.isArray(it.kw)) it.kw = [];
+  if(isWeak){
+    if(typeof it.transferredAt !== "string") it.transferredAt = "";
+    if(!Array.isArray(it.blocks)) it.blocks = [];
+  }
+  return it;
+}
+function normPGR(r){
+  if(!r || typeof r !== "object") r = {};
+  if(typeof r.gameId !== "string") r.gameId = "";
+  if(typeof r.teamId !== "string") r.teamId = "";
+  if(!Array.isArray(r.goals)) r.goals = [];
+  r.goals.forEach(function(gl){
+    if(!gl || typeof gl !== "object") gl = {};
+    if(typeof gl.id !== "string" || !gl.id) gl.id = uid("pg");
+    if(typeof gl.text !== "string") gl.text = "";
+    if(gl.done !== true && gl.done !== false) gl.done = null;
+    gl.fromPlan = !!gl.fromPlan;
+  });
+  r.goals = r.goals.filter(function(gl){ return gl && typeof gl === "object"; });
+  if(!Array.isArray(r.strengths)) r.strengths = [];
+  r.strengths = r.strengths.map(function(it){ return normPGRItem(it, false); });
+  if(!Array.isArray(r.weaknesses)) r.weaknesses = [];
+  r.weaknesses = r.weaknesses.map(function(it){ return normPGRItem(it, true); });
+  if(!Array.isArray(r.dismissed)) r.dismissed = [];
+  r.dismissed = r.dismissed.filter(function(k){ return typeof k === "string"; });
+  if(typeof r.notes !== "string") r.notes = "";
+  return r;
+}
+state.postReports.forEach(normPGR);
+function findReport(gameId){ return state.postReports.find(function(r){ return r.gameId === gameId; }) || null; }
+
+/* El Game Plan que corresponde a este partido: misma fecha o mismo rival. */
+function pgrPlanMatchesGame(g){
+  var p = state.plan; if(!p || !g) return false;
+  if(p.fecha && g.date && p.fecha === g.date) return true;
+  var a = scoutNormName(p.rival), b = scoutNormName(g.rival);
+  if(a && b && (a === b || (a.length >= 4 && b.indexOf(a) >= 0) || (b.length >= 4 && a.indexOf(b) >= 0))) return true;
+  return false;
+}
+function pgrPlanGoalTexts(){
+  var p = state.plan, out = [];
+  if(!p) return out;
+  if(p.enfoque && p.enfoque.trim()) out.push(p.enfoque.trim());
+  if(p.defAdj && p.defAdj.scheme && p.defAdj.scheme.trim()) out.push("Aplicar el esquema defensivo: " + p.defAdj.scheme.trim());
+  return out;
+}
+function pgrSeedGoals(rep, g){
+  if(!pgrPlanMatchesGame(g)) return 0;
+  var have = {};
+  rep.goals.forEach(function(gl){ have[iqNorm(gl.text)] = true; });
+  var added = 0;
+  pgrPlanGoalTexts().forEach(function(t){
+    var k = iqNorm(t);
+    if(!k || have[k]) return;
+    rep.goals.push({ id: uid("pg"), text: t, done: null, fromPlan: true });
+    have[k] = true; added++;
+  });
+  return added;
+}
+function pgrGetReport(g, create){
+  var rep = findReport(g.id);
+  if(!rep && create){
+    rep = normPGR({ id: uid("pgr"), gameId: g.id, teamId: g.teamId || "", goals: [], strengths: [], weaknesses: [], dismissed: [], notes: "" });
+    pgrSeedGoals(rep, g);
+    state.postReports.push(rep);
+    save();
+  }
+  return rep;
+}
+function pgrHasLines(g){
+  return Object.keys(g.lines || {}).some(function(pid){
+    var L = g.lines[pid];
+    return STAT_FIELDS.some(function(k){ return n0(L[k]) > 0; });
+  });
+}
+function pgrZoneStats(g){
+  var zones = SHOT_ZONES.map(function(z){
+    var zs = (g.shots || []).filter(function(s){ return shotZone(s.x, s.y) === z.k; });
+    var made = zs.filter(function(s){ return s.made; }).length;
+    return { k: z.k, n: z.n, att: zs.length, made: made, pct: zs.length ? made / zs.length * 100 : null };
+  });
+  var best = null, worst = null;
+  zones.forEach(function(z){
+    if(z.att >= 4 && z.pct !== null){
+      if(!best || z.pct > best.pct) best = z;
+      if(!worst || z.pct < worst.pct) worst = z;
+    }
+  });
+  if(best && worst && best.k === worst.k) worst = null;
+  return { zones: zones, best: best, worst: worst };
+}
+/* Análisis automático: conclusiones en texto, solo desde datos registrados. */
+function pgrAnalysis(g){
+  var tt = teamTotals(g);
+  var our = gameOurPts(g), opp = gameOppPts(g);
+  var poss = possEst(tt.fga, tt.fta, tt.orb, tt.tov);
+  var oposs = possEst(g.opp.fga, g.opp.fta, g.opp.orb, g.opp.tov);
+  var hasLines = pgrHasLines(g);
+  var hasOpp = OPP_FIELDS.some(function(k){ return n0(g.opp[k]) > 0; });
+  var off = [], def = [];
+  if(hasLines){
+    if(poss > 0) off.push("Eficiencia ofensiva: <b>" + fmtRating(our, poss) + " puntos por cada 100 posesiones</b> (" + (Math.round(poss * 10) / 10) + " posesiones estimadas).");
+    if(tt.fga > 0) off.push("Tiro de campo: <b>" + fmtPct(tt.fgm, tt.fga) + "</b> (" + tt.fgm + " de " + tt.fga + ")"
+      + (tt.tpa > 0 ? " · Triples: <b>" + fmtPct(tt.tpm, tt.tpa) + "</b> (" + tt.tpm + " de " + tt.tpa + ")" : "")
+      + (tt.fta > 0 ? " · Tiros libres: <b>" + fmtPct(tt.ftm, tt.fta) + "</b> (" + tt.ftm + " de " + tt.fta + ")." : "."));
+    off.push("Asistencias: <b>" + tt.ast + "</b> · Pérdidas: <b>" + tt.tov + "</b>"
+      + (tt.tov > 0 ? " — razón asistencias/pérdidas de " + (Math.round(tt.ast / tt.tov * 100) / 100) + "." : " — sin pérdidas registradas."));
+    if(n0(g.trans) > 0) off.push("Puntos en transición: <b>" + n0(g.trans) + "</b>" + (our > 0 ? " — el " + Math.round(n0(g.trans) / our * 100) + "% de la anotación del equipo." : "."));
+    else off.push("No hay puntos en transición registrados en este partido.");
+    off.push("Rebotes ofensivos: <b>" + tt.orb + "</b> — las segundas oportunidades que el equipo se generó.");
+  }
+  if((g.shots || []).length){
+    var zb = pgrZoneStats(g);
+    if(zb.best) off.push("Mejor zona del Shot Chart: <b>" + esc(zb.best.n) + "</b>, " + fmtPct(zb.best.made, zb.best.att) + " (" + zb.best.made + " de " + zb.best.att + ").");
+    if(zb.worst) off.push("Zona más fría del Shot Chart: <b>" + esc(zb.worst.n) + "</b>, " + fmtPct(zb.worst.made, zb.worst.att) + " (" + zb.worst.made + " de " + zb.worst.att + ").");
+    if(!zb.best) off.push("Hay " + g.shots.length + " tiros en el Shot Chart, pero ninguna zona llega a 4 intentos: la comparación por zonas todavía no es fiable.");
+  } else {
+    off.push("Sin mapa de tiros registrado: no se pueden comparar las zonas del Shot Chart de este partido.");
+  }
+  if(!hasLines && !(g.shots || []).length) off.push("Todavía no hay líneas individuales registradas en el Stats Center para este partido: el análisis ofensivo aparecerá en cuanto las llenes.");
+  if(hasOpp && oposs > 0) def.push("Eficiencia defensiva: permitiste <b>" + fmtRating(opp, oposs) + " puntos por cada 100 posesiones</b> del rival (" + (Math.round(oposs * 10) / 10) + " posesiones estimadas).");
+  if(sumQ(g.qThem) > 0){
+    def.push("Puntos permitidos por cuarto: " + g.qThem.map(function(v, i){ return "Q" + (i + 1) + " <b>" + n0(v) + "</b>"; }).join(" · ") + ".");
+    var wi = 0, bi = 0;
+    g.qThem.forEach(function(v, i){ if(n0(v) > n0(g.qThem[wi])) wi = i; if(n0(v) < n0(g.qThem[bi])) bi = i; });
+    if(n0(g.qThem[wi]) !== n0(g.qThem[bi])) def.push("El cuarto donde más te anotaron fue el <b>" + (wi + 1) + ".º</b> (" + n0(g.qThem[wi]) + " puntos); el más sólido defensivamente, el <b>" + (bi + 1) + ".º</b> (" + n0(g.qThem[bi]) + ").");
+  } else {
+    def.push("No registraste los puntos por cuarto del rival: no se puede señalar el cuarto defensivo más débil de este partido.");
+  }
+  if(hasOpp){
+    if(g.opp.fga > 0) def.push("Tiro del rival: <b>" + fmtPct(g.opp.fgm, g.opp.fga) + "</b> de campo (" + g.opp.fgm + " de " + g.opp.fga + ")" + (g.opp.tpa > 0 ? " · <b>" + fmtPct(g.opp.tpm, g.opp.tpa) + "</b> en triples." : "."));
+    def.push("Rebotes ofensivos permitidos: <b>" + n0(g.opp.orb) + "</b> — las segundas oportunidades que concediste.");
+  } else {
+    def.push("La mini-tabla del rival está vacía: sin sus tiros y rebotes no se puede calcular la eficiencia defensiva de este partido.");
+  }
+  if(hasLines) def.push("Rebotes defensivos del equipo: <b>" + tt.drb + "</b> · Robos: <b>" + tt.stl + "</b> · Bloqueos: <b>" + tt.blk + "</b> · Faltas del equipo: <b>" + tt.pf + "</b>.");
+  var pace = "";
+  if(poss > 0 && oposs > 0){
+    var avgP = (poss + oposs) / 2;
+    pace = "Ritmo del partido: unas <b>" + Math.round(avgP) + " posesiones estimadas por equipo</b> — un ritmo " + (avgP >= 72 ? "alto: muchas posesiones, juego de ida y vuelta." : (avgP >= 60 ? "medio: el ritmo habitual de un partido controlado." : "bajo: posesiones largas y juego más pausado.")) ;
+  }
+  return { off: off, def: def, pace: pace, hasLines: hasLines, tt: tt, poss: poss, oposs: oposs };
+}
+/* Candidatas a fortaleza / deficiencia desde los números del partido. Cada
+   deficiencia trae las categorías y palabras clave para buscar sus
+   ejercicios en la Drill Library al transferirla al Planificador. */
+function pgrSuggestions(g){
+  var A = pgrAnalysis(g), tt = A.tt;
+  var S = [], W = [];
+  var r1 = function(v){ return Math.round(v * 10) / 10; };
+  if(A.hasLines && A.poss > 0){
+    var offR = r1(gameOurPts(g) / A.poss * 100);
+    if(offR >= 102) S.push({ key:"offr", text:"Eficiencia ofensiva: " + offR + " puntos por cada 100 posesiones" });
+    if(offR <= 88) W.push({ key:"offr", text:"Eficiencia ofensiva baja: " + offR + " puntos por cada 100 posesiones", cats:["ofensiva"], kw:["conceptos","espacio","pase"] });
+  }
+  if(A.oposs > 0){
+    var defR = r1(gameOppPts(g) / A.oposs * 100);
+    if(defR <= 95) S.push({ key:"defr", text:"Eficiencia defensiva: solo " + defR + " puntos permitidos por cada 100 posesiones" });
+    if(defR >= 105) W.push({ key:"defr", text:"Eficiencia defensiva: " + defR + " puntos permitidos por cada 100 posesiones", cats:["defensiva"], kw:["ayuda","rotacion","comunicacion"] });
+  }
+  if(A.hasLines){
+    if(tt.tov >= 18) W.push({ key:"tov", text:"Pérdidas: " + tt.tov + " en el partido", cats:["ofensiva","presion"], kw:["manejo","pase","presion","salir"] });
+    else if(tt.tov > 0 && tt.tov <= 10) S.push({ key:"tov", text:"Cuidado del balón: solo " + tt.tov + " pérdidas" });
+    if(tt.fta >= 8){
+      var ftp = tt.ftm / tt.fta * 100;
+      if(ftp < 60) W.push({ key:"ft", text:"Tiros libres: " + fmtPct(tt.ftm, tt.fta) + " (" + tt.ftm + " de " + tt.fta + ")", cats:["tiro"], kw:["libre","rutina"] });
+      else if(ftp >= 75) S.push({ key:"ft", text:"Tiros libres: " + fmtPct(tt.ftm, tt.fta) + " (" + tt.ftm + " de " + tt.fta + ")" });
+    }
+    if(tt.fga >= 20){
+      var fgp = tt.fgm / tt.fga * 100;
+      if(fgp >= 46) S.push({ key:"fg", text:"Efectividad de campo: " + fmtPct(tt.fgm, tt.fga) });
+      else if(fgp <= 34) W.push({ key:"fg", text:"Efectividad de campo: " + fmtPct(tt.fgm, tt.fga), cats:["tiro"], kw:["tiro","mecanica"] });
+    }
+    if(tt.orb >= 12) S.push({ key:"orb", text:"Rebote ofensivo: " + tt.orb + " capturados" });
+    if(tt.ast >= 16) S.push({ key:"ast", text:"Circulación del balón: " + tt.ast + " asistencias" });
+    if(tt.stl + tt.blk >= 12) S.push({ key:"act", text:"Actividad defensiva: " + tt.stl + " robos y " + tt.blk + " bloqueos" });
+    var tr = n0(g.trans), ourP = gameOurPts(g);
+    if(tr > 0 && ourP > 0 && tr / ourP >= 0.18) S.push({ key:"trans", text:"Puntos en transición: " + tr + " (" + Math.round(tr / ourP * 100) + "% de la anotación)" });
+  }
+  if(sumQ(g.qThem) > 0){
+    var avgQ = sumQ(g.qThem) / 4, wqi = 0, bqi = 0;
+    g.qThem.forEach(function(v, i){ if(n0(v) > n0(g.qThem[wqi])) wqi = i; if(n0(v) < n0(g.qThem[bqi])) bqi = i; });
+    if(n0(g.qThem[wqi]) >= avgQ * 1.4 && n0(g.qThem[wqi]) >= 16)
+      W.push({ key:"q" + wqi, text:"Defensa del " + (wqi + 1) + ".º cuarto: " + n0(g.qThem[wqi]) + " puntos permitidos", cats:["defensiva"], kw:["ayuda","rotacion","intensidad"] });
+    if(bqi !== wqi && n0(g.qThem[bqi]) <= avgQ * 0.65 && avgQ >= 12)
+      S.push({ key:"q" + bqi, text:"Defensa del " + (bqi + 1) + ".º cuarto: solo " + n0(g.qThem[bqi]) + " puntos permitidos" });
+  }
+  var zb2 = pgrZoneStats(g);
+  if(zb2.best && zb2.best.pct >= 50) S.push({ key:"zone-" + zb2.best.k, text:"Tiro desde " + zb2.best.n.toLowerCase() + ": " + fmtPct(zb2.best.made, zb2.best.att) });
+  if(zb2.worst && zb2.worst.pct <= 35) W.push({ key:"zone-" + zb2.worst.k, text:"Tiro desde " + zb2.worst.n.toLowerCase() + ": " + fmtPct(zb2.worst.made, zb2.worst.att),
+    cats:["tiro"], kw: zb2.worst.k === "pintura" ? ["pintura","bandeja","finaliz"] : (zb2.worst.k === "media" ? ["media","pull","tiro"] : ["triple","esquina","tiro"]) });
+  if(n0(g.opp.orb) >= 12) W.push({ key:"drb", text:"Rebote defensivo: permitiste " + n0(g.opp.orb) + " rebotes ofensivos al rival", cats:["defensiva"], kw:["rebote","box","sellar"] });
+  else if(n0(g.opp.orb) > 0 && n0(g.opp.orb) <= 6 && A.oposs > 0) S.push({ key:"drb", text:"Rebote defensivo: solo " + n0(g.opp.orb) + " rebotes ofensivos permitidos" });
+  if(g.opp.fga >= 20){
+    var ofgp = g.opp.fgm / g.opp.fga * 100;
+    if(ofgp <= 36) S.push({ key:"ofg", text:"Defensa del tiro rival: lo dejaste en " + fmtPct(g.opp.fgm, g.opp.fga) + " de campo" });
+    else if(ofgp >= 50) W.push({ key:"ofg", text:"El rival tiró " + fmtPct(g.opp.fgm, g.opp.fga) + " de campo", cats:["defensiva"], kw:["ayuda","rotacion","pintura"] });
+  }
+  return { s: S, w: W };
+}
+
+/* ---------- Render ---------- */
+var pgrOpenId = null;
+function renderPGR(){
+  var root = document.getElementById("pgrRoot");
+  if(!root) return;
+  var g = pgrOpenId ? findGame(pgrOpenId) : null;
+  if(!g){ pgrOpenId = null; pgrRenderList(root); return; }
+  var rep = pgrGetReport(g, true);
+  pgrRenderDetail(root, g, rep);
+}
+function pgrRenderList(root){
+  var team = statsTeam();
+  var games = statsGames().slice().sort(function(a, b){
+    return (b.date || "") < (a.date || "") ? -1 : ((b.date || "") > (a.date || "") ? 1 : 0);
+  });
+  if(!games.length){
+    root.innerHTML = '<div class="empty">Todavía no hay partidos registrados' + (team ? " de «" + esc(team.name) + "»" : "")
+      + ' en el Stats Center, así que no hay informes que crear: el Post Game Report se alimenta de los números de cada partido.'
+      + '<div style="margin-top:.7rem;"><button class="btn acc" type="button" data-pgr="goto-stats-list">Ir al Stats Center</button></div></div>';
+    return;
+  }
+  var cards = games.map(function(g){
+    var rep = findReport(g.id);
+    var pend = rep ? rep.weaknesses.filter(function(w){ return !w.transferredAt; }).length : 0;
+    var status = rep
+      ? '<span class="chip" style="color:var(--good);border-color:var(--good);">Informe creado</span>'
+        + (rep.goals.length ? '<span class="chip">' + rep.goals.filter(function(x){ return x.done === true; }).length + "/" + rep.goals.length + " objetivos cumplidos</span>" : "")
+        + (pend ? '<span class="chip">' + pend + (pend === 1 ? " deficiencia" : " deficiencias") + " sin transferir</span>" : "")
+      : '<span class="chip">Sin informe</span>';
+    return '<div class="st-game"><div class="sg-main"><div class="sg-name">vs ' + esc(g.rival || "Rival sin nombre") + '</div>'
+      + '<div class="sg-meta">' + (g.date ? esc(fmtDate(g.date)) : "Fecha por definir") + '</div>'
+      + '<div style="display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.45rem;">' + status + '</div></div>'
+      + '<span class="st-score">' + gameOurPts(g) + ' <small>–</small> ' + gameOppPts(g) + '</span>'
+      + resultChip(g)
+      + '<button class="btn acc" type="button" data-pgr="open" data-id="' + g.id + '">' + (rep ? "Abrir informe" : "Crear informe") + '</button></div>';
+  }).join("");
+  root.innerHTML = '<p style="color:var(--muted);margin:0 0 1rem;">Un informe por partido del equipo activo. El análisis se calcula de los números que registraste en el Stats Center; si corriges un número allá, el análisis de aquí se actualiza solo.</p>' + cards;
+}
+function pgrSugHTML(list, kind){
+  if(!list.length) return "";
+  return '<p style="color:var(--muted);font-size:.92rem;margin:.9rem 0 .5rem;">Sugerencias de la plataforma desde los números de este partido — confírmalas para guardarlas en el informe o descártalas:</p>'
+    + list.map(function(s){
+        return '<div class="pgr-sug"><div class="stext">' + esc(s.text) + '<span>Sugerida por el análisis automático</span></div>'
+          + '<button class="btn sm acc" type="button" data-pgr="sug-add" data-kind="' + kind + '" data-key="' + esc(s.key) + '">Confirmar</button>'
+          + '<button class="btn sm ghost" type="button" data-pgr="sug-dismiss" data-key="' + esc(s.key) + '">Descartar</button></div>';
+      }).join("");
+}
+function pgrItemHTML(it, kind, g){
+  var ops = '<div class="iops">'
+    + '<button class="ibtn" type="button" data-pgr="item-edit" data-kind="' + kind + '" data-id="' + it.id + '" aria-label="Editar el texto">' + IC.edit + '</button>'
+    + '<button class="ibtn" type="button" data-pgr="item-del" data-kind="' + kind + '" data-id="' + it.id + '" aria-label="Quitar del informe">' + IC.trash + '</button></div>';
+  if(kind === "w"){
+    if(it.transferredAt){
+      return '<div class="pgr-item transferred"><div class="itext">' + esc(it.text)
+        + '<span class="isrc">En el Planificador como: ' + esc((it.blocks || []).join(" · ") || "bloque de práctica") + '</span></div>'
+        + '<span class="chip tr-done">Transferida · ' + esc(fmtDate(it.transferredAt)) + '</span>' + ops + '</div>';
+    }
+    return '<div class="pgr-item"><div class="itext">' + esc(it.text)
+      + '<span class="isrc">' + (it.key ? "Confirmada desde la sugerencia automática" : "Añadida por el coach") + '</span></div>'
+      + '<button class="btn sm" type="button" data-pgr="transfer-one" data-id="' + it.id + '">Transferir al Planificador</button>' + ops + '</div>';
+  }
+  return '<div class="pgr-item"><div class="itext">' + esc(it.text)
+    + '<span class="isrc">' + (it.key ? "Confirmada desde la sugerencia automática" : "Añadida por el coach") + '</span></div>' + ops + '</div>';
+}
+function pgrRenderDetail(root, g, rep){
+  var team = statsTeam(), TL = team ? teamLang(team) : RAMAS.mixta;
+  var A = pgrAnalysis(g);
+  var tt = A.tt;
+  var our = gameOurPts(g), opp = gameOppPts(g);
+  var tiles = '<div class="st-tiles">'
+    + '<div class="st-tile"><b>' + our + '–' + opp + '</b><span>Marcador final</span></div>'
+    + '<div class="st-tile"><b>' + (A.poss > 0 ? fmtRating(our, A.poss) : "—") + '</b><span>Ef. ofensiva / 100 pos.</span></div>'
+    + '<div class="st-tile"><b>' + (A.oposs > 0 ? fmtRating(opp, A.oposs) : "—") + '</b><span>Ef. defensiva / 100 pos.</span></div>'
+    + '<div class="st-tile"><b>' + fmtPct(tt.fgm, tt.fga) + '</b><span>FG% equipo</span></div>'
+    + '<div class="st-tile"><b>' + tt.tov + '</b><span>Pérdidas</span></div>'
+    + '</div>';
+  var bullets = function(arr){
+    return arr.length ? '<ul class="pgr-list">' + arr.map(function(t){ return '<li>' + t + '</li>'; }).join("") + '</ul>'
+      : '<p style="color:var(--muted);margin:0;">Sin conclusiones disponibles con los datos registrados.</p>';
+  };
+  /* Objetivos */
+  var doneN = rep.goals.filter(function(x){ return x.done === true; }).length;
+  var goalsHTML = rep.goals.length ? rep.goals.map(function(gl){
+    return '<div class="pgr-goal"><div class="gtext">' + esc(gl.text)
+      + '<span class="gsrc">' + (gl.fromPlan ? "Del Game Plan de este partido" : "Añadido en el informe") + '</span></div>'
+      + '<div class="pgr-mark" role="group" aria-label="Marcar cumplimiento del objetivo">'
+      + '<button type="button" class="mk-yes" data-pgr="goal-done" data-id="' + gl.id + '" data-v="1" aria-pressed="' + (gl.done === true ? "true" : "false") + '">Cumplido</button>'
+      + '<button type="button" class="mk-no" data-pgr="goal-done" data-id="' + gl.id + '" data-v="0" aria-pressed="' + (gl.done === false ? "true" : "false") + '">No cumplido</button></div>'
+      + '<button class="ibtn" type="button" data-pgr="goal-del" data-id="' + gl.id + '" aria-label="Quitar este objetivo">' + IC.trash + '</button></div>';
+  }).join("") : '<div class="empty">Sin objetivos registrados para este partido. Añade el primero abajo' + (pgrPlanMatchesGame(g) ? " o impórtalos del Game Plan." : ".") + '</div>';
+  /* Sugerencias pendientes (ni confirmadas ni descartadas) */
+  var sug = pgrSuggestions(g);
+  var used = {};
+  rep.strengths.concat(rep.weaknesses).forEach(function(it){ if(it.key) used[it.key] = true; });
+  rep.dismissed.forEach(function(k){ used[k] = true; });
+  var sugS = sug.s.filter(function(s){ return !used[s.key]; });
+  var sugW = sug.w.filter(function(s){ return !used[s.key]; });
+  var pendW = rep.weaknesses.filter(function(w){ return !w.transferredAt; });
+
+  root.innerHTML =
+      '<button class="btn" type="button" data-pgr="back"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg> Volver a los informes</button>'
+    + '<div class="card" style="margin-top:.8rem;"><div class="scout-head">'
+    + '<div class="sc-title"><h3 style="font-size:1.9rem;">vs ' + esc(g.rival || "Rival sin nombre") + '</h3>'
+    + '<p style="color:var(--muted);margin:.25rem 0 0;">' + (g.date ? esc(fmtDate(g.date)) : "Fecha por definir") + (team ? " · " + esc(team.name) : "") + '</p></div>'
+    + '<span class="st-score">' + our + ' <small>–</small> ' + opp + '</span>'
+    + resultChip(g)
+    + '<button class="btn" type="button" data-pgr="goto-stats">Abrir en Stats Center</button>'
+    + '<button class="btn acc" type="button" data-pgr="export"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7"/></svg> Exportar informe (PDF)</button>'
+    + '</div>' + tiles
+    + '<p class="hint" style="margin-bottom:0;">Todo el análisis de abajo sale de los números de este partido en el Stats Center. Si corriges un número allá, vuelve aquí y el análisis ya estará actualizado.</p></div>'
+
+    + '<div class="st-sec"><h3>Análisis automático del partido</h3><p>Eficiencia, zonas del Shot Chart, pérdidas, puntos permitidos por cuarto, rebotes y ritmo — cada conclusión, en texto claro y solo desde datos registrados.</p>'
+    + '<div class="pgr-cols">'
+    + '<div class="pgr-acard"><h4 class="off">Análisis ofensivo</h4>' + bullets(A.off) + '</div>'
+    + '<div class="pgr-acard"><h4 class="def">Análisis defensivo</h4>' + bullets(A.def) + '</div>'
+    + '</div>'
+    + (A.pace ? '<div class="card pgr-pace"><p style="margin:0;">' + A.pace + '</p></div>' : '')
+    + '</div>'
+
+    + '<div class="st-sec"><h3>Cumplimiento de objetivos</h3><p>Los objetivos del partido'
+    + (rep.goals.some(function(x){ return x.fromPlan; }) ? " — incluidos los que trajiste del Game Plan —" : "")
+    + ' con su marca de cumplido o no cumplido.' + (rep.goals.length ? " Van <b>" + doneN + " de " + rep.goals.length + "</b> cumplidos." : "") + '</p>'
+    + goalsHTML
+    + (pgrPlanMatchesGame(g) ? '<div style="margin:.4rem 0 .2rem;"><button class="btn sm" type="button" data-pgr="import-goals">Importar objetivos del Game Plan</button></div>' : "")
+    + '<form class="pgr-addform" data-pgrform="goal"><input id="pgrGoalText" maxlength="200" placeholder="Añadir un objetivo del partido…" aria-label="Texto del objetivo" /><button class="btn" type="submit">' + IC.plus + ' Añadir objetivo</button></form>'
+    + '</div>'
+
+    + '<div class="st-sec"><h3>Fortalezas</h3><p>Lo que el equipo hizo bien en este partido, confirmado por ti. Queda guardado con el informe.</p>'
+    + (rep.strengths.length ? rep.strengths.map(function(it){ return pgrItemHTML(it, "s", g); }).join("") : '<div class="empty">Sin fortalezas confirmadas todavía. Confirma una sugerencia o añade la tuya.</div>')
+    + pgrSugHTML(sugS, "s")
+    + '<form class="pgr-addform" data-pgrform="strength"><input id="pgrStrText" maxlength="200" placeholder="Añadir una fortaleza…" aria-label="Texto de la fortaleza" /><button class="btn" type="submit">' + IC.plus + ' Añadir fortaleza</button></form>'
+    + '</div>'
+
+    + '<div class="st-sec"><h3>Deficiencias — áreas de mejora</h3><p>Lo que hay que corregir. Cada deficiencia confirmada se puede convertir en bloques de práctica del Planificador con ejercicios de la Drill Library relacionados.</p>'
+    + (rep.weaknesses.length ? rep.weaknesses.map(function(it){ return pgrItemHTML(it, "w", g); }).join("") : '<div class="empty">Sin deficiencias confirmadas todavía. Confirma una sugerencia o añade la tuya.</div>')
+    + pgrSugHTML(sugW, "w")
+    + '<form class="pgr-addform" data-pgrform="weakness"><input id="pgrWeakText" maxlength="200" placeholder="Añadir una deficiencia…" aria-label="Texto de la deficiencia" /><button class="btn" type="submit">' + IC.plus + ' Añadir deficiencia</button></form>'
+    + '<div class="pgr-transferbar"><div class="tb-txt">Transferir al Planificador'
+    + '<span>' + (pendW.length
+        ? pendW.length + (pendW.length === 1 ? " deficiencia confirmada espera" : " deficiencias confirmadas esperan") + " convertirse en bloques de práctica, con ejercicios de tu Drill Library listos para la próxima práctica."
+        : (rep.weaknesses.length ? "Todas las deficiencias confirmadas ya están en el Planificador." : "Confirma al menos una deficiencia para poder transferirla."))
+    + '</span></div>'
+    + '<button class="btn acc" type="button" data-pgr="transfer-all"' + (pendW.length ? "" : " disabled") + '>Transferir ' + (pendW.length > 1 ? "todas" : "la pendiente") + '</button>'
+    + '<button class="btn" type="button" data-pgr="goto-plan">Ir al Planificador</button></div>'
+    + '</div>'
+
+    + '<div class="st-sec"><h3>Conclusión del coach</h3><p>Tu lectura del partido, en tus palabras. Se guarda con el informe y sale en el PDF.</p>'
+    + '<div class="card"><label for="pgrNotes">Conclusión y próximos pasos</label>'
+    + '<textarea id="pgrNotes" data-pgr-notes="1" maxlength="1200" rows="4" placeholder="Ej. El plan funcionó hasta el tercer cuarto; la semana que viene el énfasis es el rebote defensivo…">' + esc(rep.notes) + '</textarea></div></div>';
+}
+
+/* ---------- Transferir deficiencias al Planificador ---------- */
+function pgrTransferOne(rep, g, w){
+  var drills = aiFindDrills(w.cats && w.cats.length ? w.cats : ["defensiva"], w.kw || [], 2);
+  var names = [];
+  if(drills.length){
+    drills.forEach(function(p){
+      var nb = drillCopy(p.x, uid("b"));
+      nb.desc = (nb.desc ? nb.desc + " · " : "") + "Área de mejora del Post Game Report vs " + (g.rival || "el rival") + ": " + w.text;
+      state.blocks.push(nb);
+      names.push(nb.name);
+    });
+  } else {
+    var nb2 = normBlock({ id: uid("b"), name: String(w.text || "Área de mejora").slice(0, 60),
+      cat: (w.cats && w.cats[0]) || "defensiva", lvl: "Intermedio", min: 10,
+      desc: "Bloque creado desde el Post Game Report vs " + (g.rival || "el rival") + " para trabajar esta deficiencia. Complétalo con el ejercicio que elijas de la Drill Library.",
+      objetivo: w.text || "", materiales: "", playId: "", video: "", jugMin: "", jugMax: "", progresiones: "", puntos: "", pasos: "", baseId: "" });
+    state.blocks.push(nb2);
+    names.push(nb2.name);
+  }
+  w.transferredAt = todayStr();
+  w.blocks = names;
+  return names;
+}
+
+/* ---------- PDF ---------- */
+function pgrStrip(html){ return String(html || "").replace(/<[^>]+>/g, ""); }
+function buildPGRSheet(g, rep){
+  var team = statsTeam();
+  var A = pgrAnalysis(g);
+  var our = gameOurPts(g), opp = gameOppPts(g);
+  var res = gameResult(g);
+  var resTxt = res === "W" ? "Victoria" : res === "L" ? "Derrota" : res === "T" ? "Empate" : "Sin marcador";
+  var bullets = function(arr){
+    return arr.length ? arr.map(function(t){ return '<p>• ' + esc(pgrStrip(t)) + '</p>'; }).join("") : '<p class="none">Sin datos suficientes registrados en el Stats Center.</p>';
+  };
+  var goalsHTML = rep.goals.length
+    ? '<table><thead><tr><th>Objetivo</th><th>Origen</th><th>Estado</th></tr></thead><tbody>'
+      + rep.goals.map(function(gl){
+          return '<tr><td>' + esc(gl.text) + '</td><td>' + (gl.fromPlan ? "Game Plan" : "Informe") + '</td><td><b>'
+            + (gl.done === true ? "✓ Cumplido" : gl.done === false ? "✗ No cumplido" : "Sin evaluar") + '</b></td></tr>';
+        }).join("") + '</tbody></table>'
+    : '<p class="none">Sin objetivos registrados para este partido.</p>';
+  var listOrNone = function(items, emptyTxt, withTransfer){
+    if(!items.length) return '<p class="none">' + esc(emptyTxt) + '</p>';
+    return items.map(function(it){
+      var extra = "";
+      if(withTransfer) extra = it.transferredAt
+        ? ' <i>(Transferida al Planificador el ' + esc(fmtDate(it.transferredAt)) + (it.blocks && it.blocks.length ? " — bloques: " + esc(it.blocks.join(", ")) : "") + ')</i>'
+        : ' <i>(Sin transferir al Planificador)</i>';
+      return '<p>• ' + esc(it.text) + extra + '</p>';
+    }).join("");
+  };
+  return '<div class="psheet"><div class="ps-head"><span class="ps-brand">Side<em>line</em></span><span class="ps-sub">Post Game Report · Evaluación post-partido</span></div>'
+    + '<h2>vs ' + esc(g.rival || "Rival sin nombre") + ' — ' + our + ' a ' + opp + ' (' + resTxt + ')</h2>'
+    + '<div class="ps-meta">' + (team ? esc(team.name) + " · " : "") + (g.date ? esc(fmtDate(g.date)) : "Fecha por definir")
+    + ' · Ef. ofensiva ' + (A.poss > 0 ? fmtRating(our, A.poss) : "—") + ' / 100 pos. · Ef. defensiva ' + (A.oposs > 0 ? fmtRating(opp, A.oposs) : "—") + ' / 100 pos. · FG% ' + fmtPct(A.tt.fgm, A.tt.fga) + ' · Pérdidas ' + A.tt.tov + '</div>'
+    + '<div class="ps-sec"><h3>Análisis ofensivo</h3>' + bullets(A.off) + '</div>'
+    + '<div class="ps-sec"><h3>Análisis defensivo</h3>' + bullets(A.def) + '</div>'
+    + (A.pace ? '<div class="ps-sec"><h3>Ritmo</h3><p>' + esc(pgrStrip(A.pace)) + '</p></div>' : '')
+    + '<div class="ps-sec"><h3>Cumplimiento de objetivos</h3>' + goalsHTML + '</div>'
+    + '<div class="ps-sec"><h3>Fortalezas</h3>' + listOrNone(rep.strengths, "Sin fortalezas confirmadas.", false) + '</div>'
+    + '<div class="ps-sec"><h3>Deficiencias — áreas de mejora</h3>' + listOrNone(rep.weaknesses, "Sin deficiencias confirmadas.", true) + '</div>'
+    + (rep.notes ? '<div class="ps-sec"><h3>Conclusión del coach</h3><p>' + esc(rep.notes) + '</p></div>' : '')
+    + '<div class="ps-foot">Sideline — Post Game Report. Informe interno del cuerpo técnico, generado desde las estadísticas registradas del partido.</div></div>';
+}
+function exportPGRPDF(g, rep){
+  var psHTML = buildPGRSheet(g, rep);
+  document.getElementById("printSheet").innerHTML = psHTML;
+  showDialog({ title: "Exportar Post Game Report (PDF)",
+    bodyHTML: '<p class="dlgtext">Este es el informe completo del partido contra <b>' + esc(g.rival || "el rival") + '</b>: análisis ofensivo y defensivo, cumplimiento de objetivos, fortalezas, deficiencias y su estado de transferencia al Planificador.</p>'
+      + '<p class="dlgtext">Para guardarlo: abre esta página en tu navegador y usa <b>Imprimir → Guardar como PDF</b>; la página imprime únicamente esta hoja, con la identidad de Sideline.</p>'
+      + '<div class="psheet ps-preview" id="psPgrPreview"></div>',
+    buttons: [ { label: "Listo", cls: "acc" } ],
+    onOpen: function(){
+      var pv = document.getElementById("psPgrPreview");
+      if(pv) pv.innerHTML = psHTML.replace('class="psheet"', 'class="psheet-in"');
+    }
+  });
+}
+
+/* ---------- Eventos del Post Game Report ---------- */
+function pgrCurrent(){
+  var g = pgrOpenId ? findGame(pgrOpenId) : null;
+  if(!g) return null;
+  return { g: g, rep: pgrGetReport(g, true) };
+}
+document.getElementById("pgrRoot").addEventListener("click", function(e){
+  var b = e.target.closest("[data-pgr]"); if(!b) return;
+  var act = b.getAttribute("data-pgr");
+  if(act === "goto-stats-list"){ navigate("stats"); return; }
+  if(act === "open"){ pgrOpenId = b.getAttribute("data-id"); renderPGR(); window.scrollTo({ top: 0 }); return; }
+  if(act === "back"){ pgrOpenId = null; renderPGR(); window.scrollTo({ top: 0 }); return; }
+  var cur = pgrCurrent(); if(!cur) return;
+  var g = cur.g, rep = cur.rep;
+  if(act === "goto-stats"){ openStatsGame(g.id); return; }
+  if(act === "goto-plan"){ navigate("plan"); return; }
+  if(act === "export"){ exportPGRPDF(g, rep); return; }
+  if(act === "import-goals"){
+    var n = pgrSeedGoals(rep, g);
+    save(); renderPGR();
+    toast(n ? n + (n === 1 ? " objetivo importado" : " objetivos importados") + " del Game Plan" : "Los objetivos del Game Plan ya están en el informe");
+    return;
+  }
+  if(act === "goal-done"){
+    var gl = rep.goals.find(function(x){ return x.id === b.getAttribute("data-id"); }); if(!gl) return;
+    var v = b.getAttribute("data-v") === "1";
+    gl.done = (gl.done === v) ? null : v;
+    save(); renderPGR();
+    return;
+  }
+  if(act === "goal-del"){
+    rep.goals = rep.goals.filter(function(x){ return x.id !== b.getAttribute("data-id"); });
+    save(); renderPGR(); toast("Objetivo eliminado del informe");
+    return;
+  }
+  if(act === "sug-add" || act === "sug-dismiss"){
+    var key = b.getAttribute("data-key");
+    if(act === "sug-dismiss"){
+      if(rep.dismissed.indexOf(key) < 0) rep.dismissed.push(key);
+      save(); renderPGR(); return;
+    }
+    var kind = b.getAttribute("data-kind");
+    var sug = pgrSuggestions(g);
+    var src = (kind === "s" ? sug.s : sug.w).find(function(s){ return s.key === key; });
+    if(!src) return;
+    var item = normPGRItem({ id: uid("pi"), text: src.text, key: src.key, cats: src.cats || [], kw: src.kw || [] }, kind === "w");
+    if(kind === "s") rep.strengths.push(item); else rep.weaknesses.push(item);
+    save(); renderPGR();
+    toast(kind === "s" ? "Fortaleza confirmada y guardada" : "Deficiencia confirmada y guardada");
+    return;
+  }
+  if(act === "item-del"){
+    var kind2 = b.getAttribute("data-kind"), id2 = b.getAttribute("data-id");
+    if(kind2 === "s") rep.strengths = rep.strengths.filter(function(x){ return x.id !== id2; });
+    else rep.weaknesses = rep.weaknesses.filter(function(x){ return x.id !== id2; });
+    save(); renderPGR(); toast("Elemento eliminado del informe");
+    return;
+  }
+  if(act === "item-edit"){
+    var kind3 = b.getAttribute("data-kind"), id3 = b.getAttribute("data-id");
+    var it3 = (kind3 === "s" ? rep.strengths : rep.weaknesses).find(function(x){ return x.id === id3; });
+    if(!it3) return;
+    showDialog({ title: kind3 === "s" ? "Editar fortaleza" : "Editar deficiencia",
+      bodyHTML: '<div class="dlgform"><div><label for="pgrEditTxt">Texto</label><textarea id="pgrEditTxt" maxlength="240" rows="3">' + esc(it3.text) + '</textarea></div></div>',
+      buttons: [ { label: "Cancelar" }, { label: "Guardar", cls: "acc", onClick: function(){
+        var v = document.getElementById("pgrEditTxt").value.trim();
+        if(!v){ toast("El texto no puede quedar vacío"); return false; }
+        it3.text = v; save(); renderPGR(); toast("Texto actualizado");
+      } } ]
+    });
+    return;
+  }
+  if(act === "transfer-one"){
+    var w1 = rep.weaknesses.find(function(x){ return x.id === b.getAttribute("data-id"); });
+    if(!w1 || w1.transferredAt) return;
+    var names1 = pgrTransferOne(rep, g, w1);
+    save(); renderPGR();
+    toast("«" + w1.text.slice(0, 40) + "» → " + names1.length + (names1.length === 1 ? " bloque" : " bloques") + " en el Planificador");
+    return;
+  }
+  if(act === "transfer-all"){
+    var pend = rep.weaknesses.filter(function(x){ return !x.transferredAt; });
+    if(!pend.length) return;
+    var total = 0;
+    pend.forEach(function(w){ total += pgrTransferOne(rep, g, w).length; });
+    save(); renderPGR();
+    toast(pend.length + (pend.length === 1 ? " deficiencia transferida" : " deficiencias transferidas") + ": " + total + (total === 1 ? " bloque nuevo" : " bloques nuevos") + " en el Planificador");
+    return;
+  }
+});
+document.getElementById("pgrRoot").addEventListener("submit", function(e){
+  var f = e.target.closest("[data-pgrform]"); if(!f) return;
+  e.preventDefault();
+  var cur = pgrCurrent(); if(!cur) return;
+  var rep = cur.rep;
+  var kind = f.getAttribute("data-pgrform");
+  if(kind === "goal"){
+    var t1 = document.getElementById("pgrGoalText").value.trim();
+    if(!t1){ toast("Escribe el objetivo"); return; }
+    rep.goals.push({ id: uid("pg"), text: t1, done: null, fromPlan: false });
+  } else if(kind === "strength"){
+    var t2 = document.getElementById("pgrStrText").value.trim();
+    if(!t2){ toast("Escribe la fortaleza"); return; }
+    rep.strengths.push(normPGRItem({ id: uid("pi"), text: t2, key: "", cats: [], kw: [] }, false));
+  } else if(kind === "weakness"){
+    var t3 = document.getElementById("pgrWeakText").value.trim();
+    if(!t3){ toast("Escribe la deficiencia"); return; }
+    rep.weaknesses.push(normPGRItem({ id: uid("pi"), text: t3, key: "", cats: ["defensiva"], kw: [] }, true));
+  }
+  save(); renderPGR();
+  toast("Guardado en el informe");
+});
+document.getElementById("pgrRoot").addEventListener("change", function(e){
+  if(!e.target.getAttribute("data-pgr-notes")) return;
+  var cur = pgrCurrent(); if(!cur) return;
+  cur.rep.notes = e.target.value;
+  save();
 });
 
 /* ================= Player Development (Desarrollo individual) =================
