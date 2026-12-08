@@ -7526,7 +7526,9 @@ var IQ_CATS = [
   { key:"cor", n:"Cortinas", c:"#f472b6" },
   { key:"swi", n:"Cambios defensivos", c:"#fbbf24" },
   { key:"sof", n:"Sistemas ofensivos", c:"#ff6b1a" },
-  { key:"sde", n:"Sistemas defensivos", c:"#a78bfa" }
+  { key:"sde", n:"Sistemas defensivos", c:"#a78bfa" },
+  { key:"pre", n:"Presiones", c:"#f43f5e" },
+  { key:"saq", n:"Saques especiales", c:"#2dd4bf" }
 ];
 function iqCat(key){ return IQ_CATS.find(function(c){ return c.key === key; }) || IQ_CATS[0]; }
 
@@ -7836,6 +7838,244 @@ var IQ_CONCEPTS = [
       S({"1":[30,76],"2":[18,23],"3":[121,71],"X1":[56,73],"X2":[39,59],"X3":[75,51],"X4":[109,53],"X5":[75,25]},"1"),
       S({"1":[30,76],"2":[18,23],"3":[121,71],"X1":[51,62],"X2":[25,29],"X3":[71,43],"X4":[107,51],"X5":[31,21]},"2",[A("pass",29,73,19,27), A("cut",37,57,27,32), A("cut",74,27,34,22)]),
       S({"1":[30,76],"2":[16,21],"3":[121,71],"X1":[50,60],"X2":[23,27],"X3":[72,41],"X4":[106,50],"X5":[29,19]},"2")
+    ] } },
+{ id:"switchall", cat:"swi", name:"Switch Everything",
+  short:"Cambiar en todas las cortinas, con y sin balón: cada defensor se queda con el jugador que le llega y nadie persigue a su marca original a través de la cancha.",
+  def:"Esquema defensivo en el que se cambia (switch) en TODAS las acciones de cortina: pick and roll, cortinas fuera del balón, mano a mano y cruces. Nadie lucha por pasar la cortina ni recupera a su marca original: el defensor más cercano se queda con el jugador que recibe. El objetivo es anular la ventaja que la cortina busca crear, mantener siempre un cuerpo frente al balón y obligar al ataque a ganar en el 1 contra 1 o en el desajuste (mismatch).",
+  purpose:"Eliminar las ventajas del pick and roll y de las cortinas sin balón sin ayudas ni rotaciones: la defensa nunca queda en desventaja numérica momentánea y el ataque debe crear desde el aislamiento.",
+  pros:["Anula la ventaja automática de la cortina: no hay tiros tras cortina ni continuaciones libres.","Sin rotaciones largas: cada defensor queda emparejado y la pintura protegida.","Simplifica la comunicación: la regla es una sola, cambiar siempre."],
+  cons:["Crea desajustes: el grande queda con el armador y el pequeño con el grande en el poste.","El rebote ofensivo rival castiga cuando el grande defensor sale al perímetro.","Exige personal versátil: cinco defensores capaces de marcar dentro y fuera."],
+  drills:[
+    { n:"Cambiar todo 4 contra 4 en shell", d:"La ofensiva encadena cortinas con y sin balón; la defensa cambia en todas sin excepción. El entrenador congela cada vez que alguien persiga a su marca original o dude en el cambio.", lib:["cambio","switch","shell"] },
+    { n:"Sobrevivir al mismatch 2 contra 2", d:"Tras el cambio, el pequeño defiende el poste (cuerpo por delante, ayuda del grande simulada) y el grande contiene la penetración del armador con distancia y manos abajo. Series cortas por parejas.", lib:["cambio","mismatch","poste"] }
+  ],
+  kw:"switch everything cambiar todo cortinas mismatch desajuste cambios",
+  diagram:{ tokens:[T("1","1","off"),T("5","5","off"),T("2","2","off"),T("X1","X1","def"),T("X5","X5","def"),T("X2","X2","def")],
+    steps:[
+      S({"1":[75,100],"5":[58,80],"2":[126,80],"X1":[75,91],"X5":[60,70],"X2":[118,74]},"1"),
+      S({"1":[97,73],"5":[71,36],"2":[126,80],"X1":[74,47],"X5":[90,78],"X2":[118,74]},"1",[A("dribble",78,97,94,76), A("cut",60,76,69,40), A("cut",62,68,72,50), A("cut",76,89,92,80)]),
+      S({"1":[100,70],"5":[72,29],"2":[126,80],"X1":[70,36],"X5":[93,74],"X2":[118,74]},"5",[A("pass",99,71,74,33)])
+    ] } },
+{ id:"zona23", cat:"sde", name:"Zona 2-3",
+  short:"Dos defensores arriba y tres en la línea de fondo: protege la pintura y el aro, invita al tiro exterior y se mueve como un solo bloque con el balón.",
+  def:"La defensa zonal clásica: dos defensores en la parte alta (a la altura de la línea de tiros libres extendida) y tres en la línea baja (las dos esquinas y el centro bajo el aro). La zona no marca jugadores sino espacios: se desplaza entera hacia el lado del balón, cierra la pintura y el poste, y concede el tiro exterior lejano como el menor de los males. Los cinco se mueven al pase, no al drible.",
+  purpose:"Proteger la pintura y el aro con tres cuerpos, cerrar el poste y el rebote, y obligar al rival a ganar desde el perímetro contra cierres en carrera.",
+  pros:["La pintura queda sellada: poste y penetraciones encuentran tres defensores.","Protege de las faltas a los grandes y a jugadores cargados.","Cambia el ritmo y obliga al rival a ejecutar contra un esquema distinto."],
+  cons:["El tiro de tres, sobre todo desde las esquinas y contra el lado débil, la castiga.","Nadie tiene marca fija para el rebote: el rebote ofensivo rival es su punto débil.","Los huecos entre los dos de arriba y los tres de abajo (el poste alto) son vulnerables."],
+  drills:[
+    { n:"La zona se mueve al pase 5 contra 5 guiado", d:"La ofensiva solo puede pasar (sin drible) de lado a lado y al poste alto: la zona debe llegar entera con cada pase, con manos activas. Se congela si un defensor se queda en el lado contrario al balón.", lib:["zona","23","shell"] },
+    { n:"Cerrar la esquina y volver", d:"Pase del ala a la esquina: el defensor bajo de ese lado cierra en equilibrio y el central cubre el aro; al pase de vuelta, todos recuperan su espacio. Series rápidas por ambos lados.", lib:["zona","esquina","cierre"] }
+  ],
+  kw:"zona 2-3 zone pintura poste linea de fondo defensa zonal",
+  diagram:{ tokens:[T("1","1","off"),T("2","2","off"),T("3","3","off"),T("X1","X1","def"),T("X2","X2","def"),T("X3","X3","def"),T("X4","X4","def"),T("X5","X5","def")],
+    steps:[
+      S({"1":[75,102],"2":[27,68],"3":[123,68],"X1":[62,79],"X2":[88,79],"X3":[38,42],"X4":[112,42],"X5":[75,30]},"1"),
+      S({"1":[75,102],"2":[27,68],"3":[123,68],"X1":[50,72],"X2":[80,75],"X3":[33,50],"X4":[105,45],"X5":[66,31]},"2",[A("pass",73,99,30,71), A("cut",60,77,52,73), A("cut",40,44,35,48)]),
+      S({"1":[75,102],"2":[27,68],"3":[123,68],"X1":[70,75],"X2":[100,72],"X3":[45,45],"X4":[117,50],"X5":[84,31]},"3",[A("pass",29,69,121,69), A("cut",82,77,98,73), A("cut",110,44,115,48)])
+    ] } },
+{ id:"zona32", cat:"sde", name:"Zona 3-2",
+  short:"Tres defensores arriba y dos protegiendo el aro: presión sobre el perímetro y los tiradores, a cambio de una pintura con menos cuerpos.",
+  def:"Defensa zonal con tres defensores en la línea alta (el centro y las dos alas) y dos en la línea baja (poste y poste). Al revés que la 2-3, la 3-2 nace para defender el perímetro: los tres de arriba persiguen el balón, niegan el pase cómodo entre alas y cierran sobre los tiradores, mientras los dos de abajo protegen el aro, el poste y las esquinas repartiéndose toda la línea de fondo.",
+  purpose:"Quitar el tiro de tres y la comodidad del perímetro contra equipos tiradores, sin renunciar del todo a la protección del aro con los dos defensores bajos.",
+  pros:["Tres cierres altos contra el perímetro: complica el tiro de tres y el pase ala a ala.","El defensor central de arriba protege el poste alto, el hueco clásico de la 2-3.","Ideal como cambio de esquema contra equipos que viven del triple."],
+  cons:["Solo dos defensores abajo: el poste bajo y el rebote defensivo sufren.","Las esquinas quedan lejos de los cierres cuando el balón rota rápido.","Contra un grande dominante interior, la 3-2 concede demasiado."],
+  drills:[
+    { n:"Tres arriba, balón presionado 5 contra 5 guiado", d:"La ofensiva mueve el balón por el perímetro sin penetrar: los tres defensores altos deben llegar a cada recepción con la mano en la línea de tiro y los dos bajos hablan las esquinas. Deflecciones como puntos.", lib:["zona","32","perimetro"] },
+    { n:"Dos abajo contra el mundo", d:"Los dos defensores bajos practican repartirse poste, esquina y corte por línea de fondo contra tres atacantes sin balón arriba. Comunicación constante: «aro mío», «esquina mía».", lib:["zona","rebote","comunicacion"] }
+  ],
+  kw:"zona 3-2 zone perimetro tiradores tres arriba defensa zonal",
+  diagram:{ tokens:[T("1","1","off"),T("3","3","off"),T("4","4","off"),T("X1","X1","def"),T("X2","X2","def"),T("X3","X3","def"),T("X4","X4","def"),T("X5","X5","def")],
+    steps:[
+      S({"1":[75,103],"3":[124,62],"4":[75,54],"X1":[75,86],"X2":[45,74],"X3":[105,74],"X4":[52,30],"X5":[98,30]},"1"),
+      S({"1":[75,103],"3":[124,62],"4":[75,54],"X1":[90,81],"X2":[54,70],"X3":[113,64],"X4":[60,32],"X5":[105,37]},"3",[A("pass",76,100,121,65), A("cut",76,84,88,82), A("cut",107,72,111,66)]),
+      S({"1":[75,103],"3":[124,62],"4":[75,50],"X1":[80,60],"X2":[56,66],"X3":[110,60],"X4":[63,34],"X5":[93,44]},"4",[A("pass",122,63,78,53), A("cut",92,79,82,62), A("cut",103,39,95,42)])
+    ] } },
+{ id:"floppy", cat:"sof", name:"Floppy",
+  short:"El tirador parte bajo el aro y elige lado: de un lado le espera una cortina simple y del otro una doble (staggered); sale a recibir al ala para tirar o atacar el cierre.",
+  def:"Acción clásica para tiradores: el tirador comienza debajo del aro y los demás forman dos salidas posibles —una cortina simple a un lado y una cortina doble escalonada (staggered) al otro—. El tirador lee a su defensor y elige la salida: si le persiguen, sale por la doble; si le cortan el camino, vuelve por la simple. Recibe en el ala, de frente y en movimiento, con tiro, rizo (curl) o ataque del cierre según la reacción defensiva.",
+  purpose:"Liberar al mejor tirador con ventaja y en ritmo, obligando a su defensor a perseguirlo entre cortinas y a la defensa a decidir cómo lo defiende posesión tras posesión.",
+  pros:["El tirador elige: la defensa no puede preparar las dos salidas a la vez.","Recibe en movimiento y de frente: tiro en ritmo o ataque del cierre.","La misma acción se repite con lecturas distintas; es difícil de scoutear en vivo."],
+  cons:["Si el defensor se anticipa y niega la recepción, la acción se atasca bajo el aro.","Depende de cortinas sólidas y del timing del pasador arriba.","Con el cambio defensivo (switch) en las cortinas, el tirador recibe sin ventaja."],
+  drills:[
+    { n:"Floppy: elige tu salida 3 contra 0 / 3 contra 1", d:"El tirador practica las dos salidas (simple y doble) con el defensor variando su persecución: por detrás, por encima o cambiando. Debe nombrar su lectura al recibir. Series de 8 recepciones por lado.", lib:["floppy","cortina","tirador"] },
+    { n:"Floppy con continuación", d:"Se añade la segunda lectura: si el defensor pasa por encima de la doble, el tirador hace el rizo al aro; si se hunde, se abre a la esquina tras la simple. El segundo bloqueador sella si hay cambio.", lib:["floppy","lectura","curl"] }
+  ],
+  kw:"floppy tirador cortina doble staggered salida ala set play",
+  diagram:{ tokens:[T("1","1","off"),T("2","2","off"),T("5","5","off"),T("3","3","off"),T("4","4","off"),T("X2","X2","def")],
+    steps:[
+      S({"1":[75,104],"2":[75,21],"5":[57,33],"3":[94,31],"4":[105,43],"X2":[69,27]},"1"),
+      S({"1":[75,104],"2":[99,54],"5":[57,33],"3":[94,33],"4":[104,45],"X2":[85,39]},"1",[A("cut",76,24,96,51), A("screen",95,32,95,34), A("screen",104,44,103,46)]),
+      S({"1":[75,104],"2":[119,65],"5":[57,33],"3":[94,33],"4":[104,45],"X2":[104,55]},"2",[A("pass",75,100,116,68), A("cut",101,56,116,63)])
+    ] } },
+{ id:"zoom", cat:"sof", name:"Zoom Action",
+  short:"Cadena de dos acciones: el tirador sale de una cortina baja (pin down) y enlaza directo con un mano a mano (handoff) del grande, atacando cuesta abajo.",
+  def:"Acción encadenada muy usada en el baloncesto moderno: un jugador del ala o la esquina sale de una cortina vertical (pin down) y, sin detenerse, recibe el mano a mano (dribble handoff) del grande situado en el codo o arriba. Al salir del handoff ataca cuesta abajo con ventaja: puede tirar, penetrar o devolver al grande que continúa o se abre. La defensa debe defender dos acciones seguidas sin poder reorganizarse.",
+  purpose:"Poner al tirador o penetrador en movimiento continuo contra una defensa que ya viene persiguiendo: la ventaja nace de encadenar la cortina y el handoff sin pausa.",
+  pros:["Dos acciones en una: la defensa no recupera el equilibrio entre la cortina y el handoff.","El receptor ataca cuesta abajo, con el defensor en la cadera.","El grande queda con lecturas tras el handoff: continuar, abrirse o repicar."],
+  cons:["Si el defensor pasa la cortina por encima y se anticipa, puede robar el handoff.","El timing es exigente: cortina, recepción y entrega deben ser un solo movimiento.","La defensa que cambia (switch) el handoff corta la cadena."],
+  drills:[
+    { n:"Zoom 3 contra 0 en cadena", d:"Solo la mecánica: pase del ala al grande, cortina baja, salida del tirador y handoff en movimiento. Se repite por ambos lados hasta que la entrega se haga sin mirar y sin detenerse.", lib:["zoom","handoff","cortina"] },
+    { n:"Zoom contra cada defensa del handoff", d:"El entrenador varía la defensa del handoff (perseguir, pasar por debajo o cambiar) y el receptor debe ejecutar la lectura: tirar, atacar cuesta abajo o devolver al grande. Acierto de lectura o se repite.", lib:["zoom","handoff","lectura"] }
+  ],
+  kw:"zoom action handoff mano a mano pin down cadena dho",
+  diagram:{ tokens:[T("1","1","off"),T("2","2","off"),T("4","4","off"),T("5","5","off"),T("X2","X2","def")],
+    steps:[
+      S({"1":[33,80],"2":[17,24],"4":[37,45],"5":[71,59],"X2":[23,31]},"1"),
+      S({"1":[33,80],"2":[50,53],"4":[37,47],"5":[71,59],"X2":[42,47]},"5",[A("pass",34,77,68,61), A("cut",19,27,47,50), A("screen",37,46,37,48)]),
+      S({"1":[33,80],"2":[89,51],"4":[37,47],"5":[64,43],"X2":[63,55]},"2",[A("dribble",53,54,85,52), A("cut",69,57,66,46)])
+    ] } },
+{ id:"ghost", cat:"sof", name:"Ghost Screen",
+  short:"Cortina fantasma: el bloqueador corre como si fuera a poner el pick and roll, pero nunca llega — se escapa (slip) hacia el perímetro antes del contacto y queda abierto.",
+  def:"Falsa cortina al balón: el jugador corre hacia el manejador como si fuera a poner un pick and roll, pero justo antes del contacto cambia de dirección y se escapa —normalmente abriéndose (pop) hacia el ala o la esquina—. La defensa, que ya se preparó para defender el pick and roll (el grande rival salió a mostrarse o a contener), queda fuera de posición: el fantasma recibe abierto y el manejador ataca el espacio que la preparación defensiva dejó.",
+  purpose:"Castigar la preparación defensiva del pick and roll: si el grande rival sale a defender una cortina que nunca llega, su marca queda libre y el balón ataca una defensa descolocada.",
+  pros:["Desarma la cobertura antes de que exista: el defensor del fantasma queda en tierra de nadie.","Genera tiros abiertos para grandes o alas que tiran desde fuera.","Es el contraataque perfecto contra coberturas agresivas (hedge y blitz)."],
+  cons:["Si la defensa no reacciona a la finta, no se crea ninguna ventaja.","El fantasma debe ser amenaza real de tiro; si no, su defensor lo ignora.","Mal ejecutada, parece un pick and roll roto: exige timing y disimulo."],
+  drills:[
+    { n:"Ghost contra la muestra 3 contra 3", d:"El defensor del grande alterna entre salir a la muestra y quedarse: el bloqueador lee —si sale, ghost y apertura; si se queda, cortina real y continuación—. El manejador verbaliza la lectura.", lib:["ghost","pick","lectura"] },
+    { n:"Timing del fantasma 2 contra 0", d:"El bloqueador practica vender la cortina: sprint, bajar el centro de gravedad como si fuera a chocar y escapar en el último paso. El entrenador marca el instante exacto del escape con un silbato.", lib:["ghost","cortina","timing"] }
+  ],
+  kw:"ghost screen cortina fantasma slip falsa pick and roll pop",
+  diagram:{ tokens:[T("1","1","off"),T("4","4","off"),T("X1","X1","def"),T("X4","X4","def")],
+    steps:[
+      S({"1":[75,102],"4":[38,58],"X1":[75,93],"X4":[45,65]},"1"),
+      S({"1":[88,84],"4":[63,82],"X1":[83,88],"X4":[67,79]},"1",[A("cut",41,61,60,80), A("dribble",76,99,86,87)]),
+      S({"1":[95,79],"4":[31,67],"X1":[90,83],"X4":[55,74]},"4",[A("cut",61,80,34,69), A("pass",93,80,35,69)])
+    ] } },
+{ id:"diamond", cat:"pre", name:"Diamond Press 1-2-1-1",
+  short:"Presión zonal en diamante: uno sobre el balón, dos en la segunda línea, uno en el centro y uno de seguridad atrás; atrapa en las bandas tras el primer pase o el drible.",
+  def:"Presión de cancha completa en forma de diamante (1-2-1-1): un defensor presiona el saque o al receptor, dos ocupan la segunda línea a la altura de los laterales, uno protege el centro y el último actúa de seguridad bajo el aro propio. No busca la trampa inmediata: deja recibir, fuerza el drible hacia la banda y atrapa cerca de la línea de medio campo o de la banda, con el centro sellando el pase de escape por el medio.",
+  purpose:"Acelerar al rival y provocar pérdidas sin desarmarse: el diamante protege el centro y el aro mientras convierte las bandas en zonas de trampa.",
+  pros:["Estructura protegida: siempre hay un seguridad atrás y el centro sellado.","Las trampas llegan con la banda y la línea de medio campo como defensores extra.","Se puede caer desde ella a la defensa de media cancha sin desorden."],
+  cons:["El pase rápido por el centro, antes de la trampa, la rompe entera.","Exige sprint de recuperación: tras la trampa rota, los cinco deben reorganizarse.","Contra armadores seguros y equipos que pasan bien, desgasta mucho para lo que produce."],
+  drills:[
+    { n:"Trampa de banda en el diamante 5 contra 5 guiado", d:"El ataque saca y sube el balón; la defensa deja recibir, fuerza a la banda y atrapa a la señal del entrenador. El defensor central practica sellar el pase al medio sin abandonar su zona.", lib:["presion","trampa","diamond"] },
+    { n:"Romper el diamante (ataque)", d:"El ataque practica la salida: receptor en el centro, flash del grande al medio y pase por encima de la trampa. Enseña la presión desde las dos lecturas y afina los tiempos de la trampa.", lib:["presion","salida","pase"] }
+  ],
+  kw:"diamond press 1-2-1-1 presion cancha completa trampa banda rombo",
+  diagram:{ tokens:[T("1","1","off"),T("2","2","off"),T("3","3","off"),T("X1","X1","def"),T("X2","X2","def"),T("X3","X3","def"),T("X4","X4","def"),T("X5","X5","def")],
+    steps:[
+      S({"1":[75,116],"2":[27,96],"3":[123,96],"X1":[75,107],"X2":[46,84],"X3":[104,84],"X4":[75,60],"X5":[75,27]},"1"),
+      S({"1":[107,93],"2":[27,96],"3":[123,96],"X1":[100,89],"X2":[70,73],"X3":[113,81],"X4":[90,55],"X5":[75,27]},"1",[A("dribble",78,113,104,96), A("cut",106,82,111,83), A("cut",48,82,68,75)]),
+      S({"1":[109,91],"2":[58,78],"3":[123,96],"X1":[102,86],"X2":[64,72],"X3":[114,79],"X4":[92,53],"X5":[77,29]},"2",[A("pass",107,92,61,80), A("cut",29,94,55,80)])
+    ] } },
+{ id:"press221", cat:"pre", name:"Presión 2-2-1",
+  short:"Dos arriba, dos en el medio y uno atrás: presión zonal paciente que deja subir el balón, lo encierra en la banda y cae a zona si la rompen.",
+  def:"Presión zonal de cancha completa con estructura 2-2-1: dos defensores en la primera línea, dos en la línea media y uno de seguridad. Es la presión «de desgaste»: no atrapa en el saque, sino que acompaña al balón, lo empuja hacia la banda y forma la trampa cuando el manejador cruza el medio campo o se detiene cerca de la línea lateral. Si el ataque la rompe, los cinco caen ordenados a la zona de media cancha.",
+  purpose:"Presionar sin apostar la casa: desgastar al armador rival, comerle segundos al reloj de posesión y provocar la trampa de banda, manteniendo siempre la estructura para caer a la zona.",
+  pros:["Equilibrio: presiona y a la vez protege; la transición a la zona es natural.","Come reloj: el rival llega a su ofensiva con pocos segundos.","La trampa nace de la estructura, no de la improvisación: es repetible."],
+  cons:["Menos agresiva que el diamante: genera menos pérdidas directas.","El pase diagonal rápido de banda a banda la descoloca.","Los dos de la primera línea sufren contra armadores que atacan el hueco entre ambos."],
+  drills:[
+    { n:"Acompañar y atrapar 5 contra 5", d:"El ataque sube el balón contra la 2-2-1: los dos de arriba lo empujan a la banda sin ser superados y la trampa se forma al cruzar el medio campo. Puntos por cada trampa que fuerce pase hacia atrás.", lib:["presion","221","trampa"] },
+    { n:"Caer a la zona tras la rotura", d:"A la señal del entrenador, el ataque «rompe» la presión con un pase largo: los cinco defensores sprintan a sus espacios de zona 2-3 en media cancha. Se cronometra que nadie llegue tarde a su zona.", lib:["presion","zona","transicion"] }
+  ],
+  kw:"presion 2-2-1 zone press cancha completa trampa banda desgaste",
+  diagram:{ tokens:[T("1","1","off"),T("2","2","off"),T("4","4","off"),T("X1","X1","def"),T("X2","X2","def"),T("X3","X3","def"),T("X4","X4","def"),T("X5","X5","def")],
+    steps:[
+      S({"1":[75,118],"2":[28,94],"4":[122,94],"X1":[58,105],"X2":[92,105],"X3":[47,71],"X4":[103,71],"X5":[75,29]},"1"),
+      S({"1":[111,89],"2":[28,94],"4":[122,94],"X1":[80,81],"X2":[104,85],"X3":[61,59],"X4":[114,69],"X5":[78,31]},"1",[A("dribble",78,115,108,92), A("cut",93,103,102,87), A("cut",105,69,112,71)]),
+      S({"1":[113,87],"2":[28,94],"4":[120,58],"X1":[84,79],"X2":[106,83],"X3":[64,57],"X4":[116,67],"X5":[96,41]},"4",[A("pass",111,88,119,61), A("cut",76,30,94,39)])
+    ] } },
+{ id:"runjump", cat:"pre", name:"Run and Jump",
+  short:"Presión individual con salto sorpresa: el defensor del balón lo empuja a la banda y un compañero corre a saltarle encima (jump) para atraparlo; el resto rota detrás.",
+  def:"Sistema de presión hombre a hombre de cancha completa: el defensor del balón lo fuerza hacia la banda con el cuerpo. Cuando el manejador va lanzado por la línea lateral, el defensor más cercano abandona su marca y corre a saltar sobre el balón (run and jump), formando una trampa improvisada con el primer defensor. Los demás rotan hacia el balón cubriendo a los receptores que quedan, y el defensor que salta recupera si el pase sale.",
+  purpose:"Convertir la presión individual en pérdidas: el salto sorpresa castiga al manejador que sube confiado por la banda y desordena la subida del rival.",
+  pros:["El salto es sorpresa: no hay estructura que scoutear, nace de la lectura.","Combina presión individual sólida con momentos de trampa agresiva.","Cada defensor decide: desarrolla lectura y comunicación en cancha completa."],
+  cons:["Si el salto llega tarde, hay un atacante libre y ventaja numérica atrás.","Exige rotaciones perfectas de los tres defensores restantes.","Contra manejadores que levantan la vista y pasan antes, el salto se castiga."],
+  drills:[
+    { n:"El salto en la banda 3 contra 3", d:"El manejador sube por la banda forzado por su defensor; el defensor del ala decide el momento del salto a la voz interna del grupo. Si el pase sale, el que saltó recupera a su marca en sprint.", lib:["presion","runandjump","trampa"] },
+    { n:"Rotar detrás del salto 5 contra 5", d:"Presión individual completa con un salto por posesión como máximo: los tres defensores restantes practican repartirse a los cuatro receptores. El entrenador premia la rotación correcta, no solo el robo.", lib:["presion","rotacion","salto"] }
+  ],
+  kw:"run and jump presion individual salto trampa banda cancha completa",
+  diagram:{ tokens:[T("1","1","off"),T("2","2","off"),T("3","3","off"),T("X1","X1","def"),T("X2","X2","def"),T("X3","X3","def")],
+    steps:[
+      S({"1":[42,112],"2":[110,96],"3":[121,46],"X1":[49,104],"X2":[102,90],"X3":[111,55]},"1"),
+      S({"1":[30,76],"2":[110,96],"3":[121,46],"X1":[37,81],"X2":[41,66],"X3":[104,86]},"1",[A("dribble",41,109,31,79), A("cut",99,88,44,68), A("cut",109,57,106,83)]),
+      S({"1":[29,73],"2":[110,93],"3":[121,46],"X1":[36,78],"X2":[39,63],"X3":[106,88]},"2",[A("pass",30,74,107,91)])
+    ] } },
+{ id:"pressfc", cat:"pre", name:"Presión individual cancha completa",
+  short:"Hombre a hombre desde el saque: el defensor se pega al manejador, lo obliga a cambiar de dirección varias veces y lo empuja a la banda sin cometer faltas.",
+  def:"Defensa individual de cancha completa (full-court man-to-man): cada defensor recoge a su marca desde el saque de fondo. El defensor del balón se coloca entre el balón y el centro, lo obliga a subir por una banda y lo fuerza a cambiar de dirección (turn) varias veces antes del medio campo, sin usar las manos. Los defensores sin balón se colocan en negación parcial, listos para ayudar si su compañero es superado.",
+  purpose:"Desgastar al armador rival desde el primer segundo: comerle reloj, sacarlo de su ritmo y de sus posiciones, y llegar a la media cancha con la ofensiva rival ya desorganizada.",
+  pros:["No concede ni un metro cómodo: el rival empieza su ataque tarde y lejos.","Desgasta física y mentalmente al manejador rival durante todo el partido.","Es la base de todo lo demás: sin cambios de esquema, solo intensidad y técnica."],
+  cons:["Si el primer defensor es superado limpio, la ventaja rival es enorme en cancha abierta.","Acumula faltas si se defiende con las manos en vez de con los pies.","Exige una condición física y una banca profunda para sostenerla 40 minutos."],
+  drills:[
+    { n:"Zigzag de cancha completa 1 contra 1", d:"El defensor fuerza al manejador a cambiar de dirección en cada cono de la subida, sin manos y sin ser superado. El manejador puntúa si cruza el medio campo sin cambios; el defensor, por cada cambio forzado.", lib:["presion","individual","zigzag"] },
+    { n:"Superado y recuperación 2 contra 2", d:"El manejador parte con medio paso de ventaja sobre su defensor: el defensor sin balón amaga la ayuda y recupera, y el superado sprinta a ponerse delante de nuevo. Trabaja el plan B de la presión.", lib:["presion","ayuda","recuperacion"] }
+  ],
+  kw:"presion individual cancha completa full court man to man desgaste turn",
+  diagram:{ tokens:[T("1","1","off"),T("2","2","off"),T("X1","X1","def"),T("X2","X2","def")],
+    steps:[
+      S({"1":[58,124],"2":[118,88],"X1":[62,116],"X2":[110,82]},"1"),
+      S({"1":[99,96],"2":[118,88],"X1":[93,103],"X2":[110,82]},"1",[A("dribble",60,121,96,99)]),
+      S({"1":[119,68],"2":[118,88],"X1":[112,75],"X2":[110,82]},"1",[A("dribble",100,93,117,71)])
+    ] } },
+{ id:"boxset", cat:"saq", name:"Box Set (saque bajo el canasto)",
+  short:"Saque de fondo (BLOB) desde una caja de cuatro alrededor de la pintura: cortinas dentro de la caja liberan al cortador al aro y al tirador a la esquina.",
+  def:"Formación base de saque bajo el canasto (baseline out of bounds, BLOB): cuatro atacantes forman una caja (box) alrededor de la pintura —dos en los postes bajos y dos en los codos— y el sacador se coloca bajo el aro. Al iniciar, los de la caja se cortinan entre sí: un cortador sale al aro, otro se abre a la esquina y los bloqueadores sellan o se abren como segunda y tercera opción. Es una formación, no una jugada única: de la misma caja nacen muchas variantes.",
+  purpose:"Anotar o asegurar la posesión en el saque de fondo con lecturas múltiples desde una sola formación que la defensa no puede preparar por completo.",
+  pros:["Cuatro opciones desde la misma salida: aro, esquina, codo y seguridad arriba.","Las cortinas dentro de la caja son cortas y difíciles de defender sin cambiar.","Sirve igual para buscar el tiro que para simplemente entrar el balón con seguridad."],
+  cons:["La defensa que cambia todo (switch) dentro de la caja anula las cortinas.","El sacador tiene 5 segundos: si las primeras lecturas no salen, hay que tener salida de seguridad.","Cerca del aro propio, una pérdida en el saque es canasta segura del rival."],
+  drills:[
+    { n:"La caja: tres salidas 5 contra 0", d:"Desde la caja se encadenan las salidas base: cortador al aro, tirador a la esquina y bloqueador que sella dentro. Cada jugador aprende su movimiento en las tres antes de añadir defensa.", lib:["saque","blob","box"] },
+    { n:"Box contra cambio total", d:"La defensa cambia en todas las cortinas de la caja: el ataque practica el contraataque del cambio —sellar al pequeño dentro y abrirse contra el grande—. El sacador debe nombrar la opción antes de pasar.", lib:["saque","blob","lectura"] }
+  ],
+  kw:"box set blob saque bajo el canasto baseline out of bounds caja fondo",
+  diagram:{ tokens:[T("3","3","off"),T("1","1","off"),T("2","2","off"),T("4","4","off"),T("5","5","off"),T("X1","X1","def"),T("X2","X2","def"),T("X4","X4","def"),T("X5","X5","def")],
+    steps:[
+      S({"3":[88,7],"1":[61,29],"2":[89,29],"4":[61,46],"5":[89,46],"X1":[56,33],"X2":[94,33],"X4":[56,49],"X5":[94,49]},"3"),
+      S({"3":[88,7],"1":[68,40],"2":[78,18],"4":[133,23],"5":[81,37],"X1":[63,37],"X2":[84,24],"X4":[120,28],"X5":[86,42]},"3",[A("screen",62,31,66,38), A("cut",88,31,79,20), A("cut",62,44,129,25), A("cut",88,44,82,39)]),
+      S({"3":[88,7],"1":[68,40],"2":[76,15],"4":[133,23],"5":[81,37],"X1":[63,37],"X2":[81,20],"X4":[124,27],"X5":[86,42]},"2",[A("pass",87,9,77,17)])
+    ] } },
+{ id:"stack", cat:"saq", name:"Line / Stack (saque lateral)",
+  short:"Saque lateral (SLOB) con los cuatro atacantes en línea (stack) frente al sacador: salen en cadena, uno tras otro, y la defensa no sabe quién es la primera opción.",
+  def:"Formación de saque lateral (sideline out of bounds, SLOB): los cuatro atacantes se colocan en una línea vertical (stack o line) cerca de la banda, hombro con hombro, frente al sacador. Al iniciar la acción, cada jugador sale en una dirección distinta y en cadena —el primero corta al aro, el segundo se abre arriba, el tercero a la esquina— usando el cuerpo del compañero de detrás como cortina natural. La línea esconde quién es la opción principal hasta el último momento.",
+  purpose:"Entrar el balón con ventaja desde el lateral y convertir el saque en una acción de anotación, ocultando la primera opción dentro de la línea hasta que arranca.",
+  pros:["La defensa no puede anticipar: los cuatro salen a la vez en direcciones distintas.","La propia línea actúa como cortina: no hace falta montar nada más.","Funciona para asegurar la posesión o para buscar tiro, según la salida que se premie."],
+  cons:["Si la defensa presiona al sacador y niega la primera salida, la cadena se desordena.","Los cuatro juntos ocupan poco espacio: una zona sobre el saque la complica.","Exige orden absoluto: si dos salen al mismo espacio, la acción muere."],
+  drills:[
+    { n:"La línea en cadena 5 contra 0", d:"Se practican las salidas en orden: aro, arriba, esquina y seguridad. Cada jugador repite la línea completa cambiando de posición en el stack hasta dominar las cuatro salidas.", lib:["saque","slob","stack"] },
+    { n:"Stack contra presión al sacador", d:"Un defensor presiona el saque y otro niega la primera salida: el sacador practica el pase bombeado a la segunda opción y la salida de seguridad hacia atrás. Máximo 4 segundos por saque.", lib:["saque","slob","presion"] }
+  ],
+  kw:"line stack slob saque lateral sideline out of bounds linea cadena",
+  diagram:{ tokens:[T("1","1","off"),T("2","2","off"),T("3","3","off"),T("4","4","off"),T("5","5","off"),T("X2","X2","def"),T("X3","X3","def")],
+    steps:[
+      S({"1":[144,72],"2":[106,56],"3":[106,64],"4":[106,72],"5":[106,80],"X2":[99,56],"X3":[99,72]},"1"),
+      S({"1":[144,72],"2":[82,30],"3":[78,94],"4":[133,25],"5":[100,74],"X2":[92,42],"X3":[88,84]},"1",[A("cut",104,57,84,33), A("cut",105,65,81,91), A("cut",105,73,130,28), A("screen",105,79,102,76)]),
+      S({"1":[144,72],"2":[79,26],"3":[78,94],"4":[133,25],"5":[100,74],"X2":[87,34],"X3":[88,84]},"2",[A("pass",141,71,82,29)])
+    ] } },
+{ id:"elevator", cat:"saq", name:"Elevator Doors",
+  short:"«Las puertas del ascensor»: dos bloqueadores juntos en el codo; el tirador pasa corriendo entre ellos y se cierran tras él, dejando a su defensor atrapado fuera.",
+  def:"Acción para liberar a un tirador: dos compañeros se colocan lado a lado cerca del codo o de la línea de tres, dejando un hueco entre ellos. El tirador, que parte desde debajo del aro o de la esquina, sprinta y pasa justo por ese hueco; en cuanto cruza, los dos bloqueadores se juntan («cierran las puertas») y su defensor, que viene persiguiéndolo, choca con la pared formada. El tirador recibe arriba, solo, para el tiro.",
+  purpose:"Crear un tiro completamente abierto para el mejor tirador: no es una cortina que se pelea, es una puerta que se cierra y deja al defensor fuera de la jugada.",
+  pros:["De las acciones que más espacio regalan al tirador: el defensor queda eliminado, no solo retrasado.","Funciona como saque especial (SLOB/BLOB) y como acción de media cancha.","Si el defensor pasa por fuera para evitar las puertas, el tirador riza al aro."],
+  cons:["Si las puertas se cierran tarde, el defensor pasa con el tirador; si se cierran pronto, hay falta en movimiento.","Necesita dos bloqueadores disciplinados y un tirador que pase rozando los hombros.","La defensa que cambia con un tercer defensor arriba puede esperarlo a la salida."],
+  drills:[
+    { n:"Puertas sin defensa 3 contra 0", d:"El tirador practica el sprint y el paso justo entre los dos bloqueadores rozando los hombros; los bloqueadores cierran al oír su último paso. Series de 10 recepciones con tiro desde arriba.", lib:["elevator","cortina","tirador"] },
+    { n:"Puertas con persecución real", d:"El defensor persigue al tirador desde atrás con consigna variable (por dentro o por fuera): el tirador lee —tiro arriba si la puerta cierra, rizo al aro si el defensor se abre—. Se puntúa la lectura.", lib:["elevator","lectura","tiro"] }
+  ],
+  kw:"elevator doors puertas ascensor tirador cortina saque especial set play",
+  diagram:{ tokens:[T("1","1","off"),T("2","2","off"),T("4","4","off"),T("5","5","off"),T("X2","X2","def")],
+    steps:[
+      S({"1":[75,105],"2":[75,20],"4":[66,52],"5":[84,52],"X2":[68,26]},"1"),
+      S({"1":[75,105],"2":[75,45],"4":[70,51],"5":[80,51],"X2":[73,33]},"1",[A("cut",75,23,75,42), A("cut",67,52,69,51), A("cut",83,52,81,51)]),
+      S({"1":[75,105],"2":[75,74],"4":[71,50],"5":[79,50],"X2":[74,40]},"2",[A("pass",75,101,75,78), A("cut",75,48,75,70)])
+    ] } },
+{ id:"hammer", cat:"saq", name:"Hammer",
+  short:"Penetración por la línea de fondo y pase cruzado al tirador de la esquina contraria, liberado por una cortina trasera (hammer screen) del grande del lado débil.",
+  def:"Acción clásica de los San Antonio Spurs: el manejador penetra por la línea de fondo de un lado mientras, en el lado débil, el grande pone una cortina por la espalda (hammer screen) al defensor del tirador de la esquina. El tirador se queda o se desliza a la esquina libre y recibe el pase cruzado por debajo del aro, con su defensor eliminado por la cortina trasera. El pase es largo y exigente, pero el tiro es de los más abiertos que existen.",
+  purpose:"Fabricar el tiro de esquina —el triple más eficiente— castigando la ayuda del lado débil: cuanto más ayuda la defensa en la penetración, más solo queda el tirador tras la cortina martillo.",
+  pros:["Genera el tiro de tres de esquina con el defensor eliminado por la espalda.","Castiga directamente la ayuda del lado débil y la defensa hundida.","El penetrador tiene lecturas: terminar él, el grande que sella o el tirador de esquina."],
+  cons:["El pase cruzado por la línea de fondo es de los más arriesgados: un error es pérdida segura.","Exige un penetrador que llegue a la línea de fondo sin perder el drible.","Si el defensor del tirador huele la cortina y la pasa por encima, el tiro no nace."],
+  drills:[
+    { n:"Hammer 4 contra 0: el pase", d:"Penetración por la línea de fondo y pase cruzado a la esquina con la cortina trasera puesta. El penetrador practica el pase con la mano exterior, por debajo del aro y sin saltar sin destino.", lib:["hammer","esquina","pase"] },
+    { n:"Hammer con ayuda real 4 contra 4", d:"La defensa del lado débil elige entre hundirse en la penetración o quedarse con el tirador: el grande ajusta la cortina y el penetrador premia la esquina o termina él. Lectura antes que velocidad.", lib:["hammer","lectura","cortina"] }
+  ],
+  kw:"hammer martillo esquina cortina trasera back screen spurs saque penetracion fondo",
+  diagram:{ tokens:[T("1","1","off"),T("2","2","off"),T("5","5","off"),T("3","3","off"),T("X2","X2","def"),T("X5","X5","def")],
+    steps:[
+      S({"1":[112,62],"2":[21,23],"5":[42,42],"3":[75,101],"X2":[28,30],"X5":[49,48]},"1"),
+      S({"1":[129,27],"2":[18,20],"5":[35,33],"3":[75,101],"X2":[30,33],"X5":[44,40]},"1",[A("dribble",114,59,127,30), A("screen",40,40,37,35), A("cut",23,25,19,21)]),
+      S({"1":[131,25],"2":[17,19],"5":[35,33],"3":[75,101],"X2":[31,31],"X5":[44,40]},"2",[A("pass",129,26,20,20)])
     ] } }
 ];
 
