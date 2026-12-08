@@ -1206,6 +1206,72 @@
       .lv-line b{ color:var(--txt); }
       .lv-line .lv-lname{ font-weight:700; color:var(--txt); min-width:150px; }
       @media (max-width:640px){ .lv-pad{ grid-template-columns:repeat(2,1fr); } .lv-opp{ grid-template-columns:repeat(2,1fr); } .lv-score .lv-pts{ font-size:2.3rem; } }
+
+      /* ---------- Season Planner ---------- */
+      .sp-bar{ display:flex; flex-wrap:wrap; gap:.6rem; align-items:flex-end; margin-bottom:1rem; }
+      .sp-bar .sp-sel{ min-width:min(280px,100%); }
+      .sp-bar label{ margin-bottom:.3rem; }
+      .sp-note{ color:var(--faint); font-size:.88rem; margin:.4rem 0 0; }
+      .sp-sum{ display:grid; gap:1rem; margin-bottom:1.2rem; }
+      @media (min-width:860px){ .sp-sum{ grid-template-columns:1.5fr 1fr 1fr 1fr; align-items:stretch; } }
+      .sp-stat{ background:var(--panel); border:1px solid var(--line); border-radius:var(--r-lg); padding:.9rem 1rem; }
+      .sp-stat .sp-big{ font-family:"Barlow Condensed",sans-serif; font-size:2.2rem; font-weight:700; line-height:1; }
+      .sp-stat .sp-lbl{ color:var(--muted); font-size:.85rem; font-weight:600; margin-top:.25rem; }
+      .sp-stat .sp-sub{ color:var(--faint); font-size:.82rem; margin-top:.15rem; }
+      .sp-prog{ height:10px; border-radius:99px; background:var(--bg2); border:1px solid var(--line); overflow:hidden; margin-top:.55rem; }
+      .sp-prog div{ height:100%; border-radius:99px; background:var(--acc-grad); transition:width .3s ease; }
+      .sp-tl-wrap{ margin-bottom:1.2rem; }
+      .sp-tl{ position:relative; height:64px; background:var(--panel); border:1px solid var(--line); border-radius:var(--r-lg); overflow:hidden; }
+      .sp-tl-seg{ position:absolute; top:0; bottom:0; border-left:1px solid rgba(3,10,12,.55); padding:.45rem .55rem; overflow:hidden; }
+      .sp-tl-seg b{ display:block; font-size:.8rem; line-height:1.15; color:#04141a; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+      .sp-tl-seg span{ display:block; font-size:.7rem; font-weight:700; color:rgba(4,20,26,.75); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+      .sp-tl-today{ position:absolute; top:0; bottom:0; width:2px; background:#fff; box-shadow:0 0 0 1px rgba(0,0,0,.45); z-index:2; }
+      .sp-tl-today::after{ content:"hoy"; position:absolute; top:2px; left:4px; font-size:.62rem; font-weight:800; letter-spacing:.08em; color:#fff; text-shadow:0 1px 3px rgba(0,0,0,.8); text-transform:uppercase; }
+      .sp-tl-scale{ display:flex; justify-content:space-between; color:var(--faint); font-size:.78rem; font-weight:600; margin-top:.35rem; }
+      .sp-meso{ background:var(--panel); border:1px solid var(--line); border-radius:var(--r-lg); margin-bottom:1rem; overflow:hidden; }
+      .sp-meso-head{ display:flex; gap:.8rem; align-items:flex-start; padding:.95rem 1rem; flex-wrap:wrap; }
+      .sp-meso-bar{ width:6px; align-self:stretch; border-radius:4px; flex:none; }
+      .sp-meso-main{ flex:1; min-width:min(300px,100%); }
+      .sp-meso-name{ font-family:"Barlow Condensed",sans-serif; font-size:1.55rem; font-weight:700; line-height:1.05; text-transform:uppercase; letter-spacing:.03em; }
+      .sp-meso-meta{ color:var(--muted); font-size:.9rem; margin-top:.2rem; display:flex; flex-wrap:wrap; gap:.35rem .8rem; }
+      .sp-meso-goal{ color:var(--txt); font-size:.95rem; margin-top:.45rem; }
+      .sp-meso-goal span{ color:var(--faint); font-weight:700; font-size:.75rem; letter-spacing:.08em; text-transform:uppercase; display:block; }
+      .sp-comp{ text-align:right; flex:none; }
+      .sp-comp .sp-big{ font-family:"Barlow Condensed",sans-serif; font-size:2rem; font-weight:700; line-height:1; }
+      .sp-comp .sp-lbl{ color:var(--faint); font-size:.75rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; }
+      .sp-meso-actions{ display:flex; gap:.45rem; flex-wrap:wrap; padding:0 1rem .9rem; }
+      .sp-meso-body{ border-top:1px solid var(--line); padding:.9rem 1rem 1rem; }
+      .sp-sec-t{ font-size:.78rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--faint); margin:.2rem 0 .55rem; }
+      .sp-goals{ display:grid; gap:.45rem; margin-bottom:.6rem; }
+      .sp-goal{ display:flex; gap:.5rem; align-items:center; background:var(--panel2); border:1px solid var(--line); border-radius:var(--r-md); padding:.45rem .55rem .45rem .8rem; }
+      .sp-goal .sp-gt{ flex:1; min-width:0; font-size:.95rem; }
+      .sp-goal.done .sp-gt{ color:var(--muted); }
+      .sp-status{ display:inline-flex; align-items:center; gap:.4rem; border:1px solid var(--line2); background:var(--panel3); color:var(--txt); border-radius:99px; padding:.35rem .7rem; font-weight:700; font-size:.8rem; min-height:2.5rem; white-space:nowrap; }
+      .sp-status .dot{ width:.55rem; height:.55rem; border-radius:50%; background:var(--c,#888); flex:none; }
+      .sp-addgoal{ display:flex; gap:.5rem; flex-wrap:wrap; }
+      .sp-addgoal input{ flex:1; min-width:min(240px,100%); }
+      .sp-micros{ display:grid; gap:.7rem; margin-top:.4rem; }
+      @media (min-width:900px){ .sp-micros{ grid-template-columns:1fr 1fr; } }
+      .sp-micro{ background:var(--panel2); border:1px solid var(--line); border-radius:var(--r-md); padding:.8rem .85rem; }
+      .sp-micro.now{ border-color:var(--acc-deep); box-shadow:0 0 0 1px var(--acc-deep); }
+      .sp-micro-head{ display:flex; gap:.6rem; align-items:baseline; flex-wrap:wrap; }
+      .sp-micro-title{ font-weight:700; font-size:1rem; }
+      .sp-micro-range{ color:var(--muted); font-size:.87rem; }
+      .sp-micro-comp{ margin-left:auto; font-family:"Barlow Condensed",sans-serif; font-size:1.35rem; font-weight:700; }
+      .sp-planrow{ display:flex; gap:.7rem; flex-wrap:wrap; margin:.65rem 0 .2rem; }
+      .sp-planrow .sp-pf{ flex:1; min-width:130px; }
+      .sp-planrow input{ width:100%; text-align:center; font-weight:700; }
+      .sp-lb{ display:grid; grid-template-columns:64px 1fr auto; gap:.55rem; align-items:center; margin-top:.5rem; font-size:.87rem; }
+      .sp-lb .sp-lb-l{ color:var(--muted); font-weight:600; }
+      .sp-lb .sp-lb-n{ color:var(--muted); font-variant-numeric:tabular-nums; white-space:nowrap; }
+      .sp-lb .sp-lb-n b{ color:var(--txt); }
+      .sp-lb-t{ height:12px; border-radius:99px; background:var(--bg2); border:1px solid var(--line); overflow:hidden; }
+      .sp-lb-f{ height:100%; border-radius:99px; transition:width .3s ease; }
+      .sp-micro .sp-goals{ margin-top:.7rem; }
+      .sp-micro-actions{ display:flex; gap:.5rem; flex-wrap:wrap; margin-top:.75rem; }
+      .sp-form{ display:grid; gap:.75rem; }
+      @media (min-width:640px){ .sp-form .sp-two{ display:grid; grid-template-columns:1fr 1fr; gap:.75rem; } }
+      @media (prefers-reduced-motion: reduce){ .sp-prog div, .sp-lb-f{ transition:none; } }
     </style>
   <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -1250,6 +1316,10 @@
         <button class="side-item" type="button" data-nav="cal">
           <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
           <span>Calendario</span>
+        </button>
+        <button class="side-item" type="button" data-nav="season">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4.5h12.5L15 8.5l2.5 4H5"/></svg>
+          <span>Season Planner</span>
         </button>
         <div class="side-group">Coaching Tools</div>
         <button class="side-item" type="button" data-nav="plan">
@@ -1636,6 +1706,15 @@
             </form>
           </div>
         </div>
+      </section>
+
+      <!-- ============ SEASON PLANNER ============ -->
+      <section class="view" id="view-season">
+        <div class="viewhead">
+          <h2>Season Planner</h2>
+          <p>La temporada dibujada en ciclos: el macrociclo completo, los mesociclos por bloques y los microciclos semanales, con objetivos, carga planificada frente a la real y cumplimiento — conectado con tu Calendario y tu Planificador de prácticas.</p>
+        </div>
+        <div id="spRoot"></div>
       </section>
 
       <!-- ============ PLAN DE JUEGO ============ -->
@@ -2914,7 +2993,7 @@ function deleteMyPlay(id){
 
 /* ================= Navegación (menú lateral) ================= */
 var currentNav = "inicio";
-var VIEW_TO_NAV = { inicio:"inicio", plan:"plan", biblio:"biblio", pizarra:"pizarra", cal:"cal", juego:"juego", scouting:"scouting", envivo:"envivo", stats:"stats", informe:"informe", film:"film", desarrollo:"desarrollo", tryout:"tryout", iq:"iq", academy:"academy", ai:"ai", equipos:"equipos-roster" };
+var VIEW_TO_NAV = { inicio:"inicio", plan:"plan", biblio:"biblio", pizarra:"pizarra", cal:"cal", season:"season", juego:"juego", scouting:"scouting", envivo:"envivo", stats:"stats", informe:"informe", film:"film", desarrollo:"desarrollo", tryout:"tryout", iq:"iq", academy:"academy", ai:"ai", equipos:"equipos-roster" };
 function setActiveNav(navId){
   currentNav = navId;
   document.querySelectorAll(".side-item").forEach(function(b){
@@ -2948,6 +3027,7 @@ function showView(name, navId){
   if(name === "stats") renderStats();
   if(name === "informe") renderPGR();
   if(name === "film") renderFilm();
+  if(name === "season") renderSeasonPlanner();
   if(name === "desarrollo") renderDev();
   if(name === "tryout") renderTryout();
   if(name === "iq") renderIQ();
@@ -2964,6 +3044,7 @@ function navigate(navId){
   if(navId === "equipos-roster"){ tmTab = "roster"; showView("equipos","equipos-roster"); return; }
   if(navId === "equipos-asist"){ tmTab = "asist"; showView("equipos","equipos-asist"); return; }
   if(navId === "cal"){ showView("cal","cal"); return; }
+  if(navId === "season"){ showView("season","season"); return; }
   if(navId === "plan"){ showView("plan","plan"); return; }
   if(navId === "pizarra"){ showView("pizarra","pizarra"); return; }
   if(navId === "biblio"){ showView("biblio","biblio"); return; }
@@ -5769,6 +5850,13 @@ function runFinish(){
   document.getElementById("runSumTime").textContent = fmtClock(run.elapsed);
   document.getElementById("runSumBlocks").textContent =
     "Bloques completados: " + run.completed + " de " + state.blocks.length;
+  /* Season Planner: la ejecución queda registrada (fecha y minutos reales)
+     para alimentar la carga real del microciclo de esa semana. */
+  try{
+    if(!Array.isArray(state.practiceRuns)) state.practiceRuns = [];
+    state.practiceRuns.push({ id:uid("pr"), date:todayStr(), mins:Math.max(1, Math.round(run.elapsed / 60)), blocks:run.completed, total:state.blocks.length });
+    save();
+  }catch(e){}
 }
 function startRun(){
   if(!state.blocks.length){ toast("Añade bloques antes de iniciar la práctica"); return; }
@@ -13288,6 +13376,402 @@ document.addEventListener("visibilitychange", function(){
     }
   });
 })();
+/* ================= Season Planner =================
+   Planificación de temporada en ciclos sobre las temporadas del Calendario.
+   Macrociclo = la temporada; mesociclos = bloques que crea el coach;
+   microciclos = semanas lunes–domingo generadas solas dentro de cada bloque.
+   Migración aditiva: state.seasonPlan y state.practiceRuns nacen vacíos y no
+   tocan ningún dato previo. La carga real se lee de las prácticas del
+   Calendario y de las prácticas ejecutadas en el Planificador (runFinish
+   registra fecha y minutos reales en state.practiceRuns). */
+var SP_FOCUSES = [
+  { k:"pre",  label:"Pretemporada", c:"#38bdf8" },
+  { k:"con",  label:"Construcción", c:"#a78bfa" },
+  { k:"com",  label:"Competición",  c:"#03fafb" },
+  { k:"pico", label:"Pico",         c:"#fb923c" },
+  { k:"tra",  label:"Transición",   c:"#34d399" },
+  { k:"otro", label:"Otro",         c:"#fbbf24" }
+];
+var SP_GSTATUS = {
+  prog:{ label:"En proceso",   c:"#fbbf24" },
+  ok:{   label:"Cumplido",     c:"#2ee6a8" },
+  no:{   label:"No cumplido",  c:"#fb7185" }
+};
+var SP_GNEXT = { prog:"ok", ok:"no", no:"prog" };
+if(!state.seasonPlan || typeof state.seasonPlan !== "object") state.seasonPlan = { seasonId:"", mesos:[], micros:{} };
+if(!Array.isArray(state.seasonPlan.mesos)) state.seasonPlan.mesos = [];
+if(!state.seasonPlan.micros || typeof state.seasonPlan.micros !== "object") state.seasonPlan.micros = {};
+if(typeof state.seasonPlan.seasonId !== "string") state.seasonPlan.seasonId = "";
+if(!Array.isArray(state.practiceRuns)) state.practiceRuns = [];
+function spNormGoal(g){
+  if(typeof g.id !== "string" || !g.id) g.id = uid("sg");
+  if(typeof g.text !== "string") g.text = "";
+  if(!SP_GSTATUS[g.status]) g.status = "prog";
+  return g;
+}
+function spNormMeso(m){
+  if(typeof m.id !== "string" || !m.id) m.id = uid("sm");
+  if(typeof m.seasonId !== "string") m.seasonId = "";
+  if(typeof m.name !== "string") m.name = "";
+  if(!SP_FOCUSES.some(function(f){ return f.k === m.focus; })) m.focus = "otro";
+  if(typeof m.from !== "string") m.from = "";
+  if(typeof m.to !== "string") m.to = "";
+  if(typeof m.goal !== "string") m.goal = "";
+  if(!Array.isArray(m.goals)) m.goals = [];
+  m.goals.forEach(spNormGoal);
+  return m;
+}
+state.seasonPlan.mesos.forEach(spNormMeso);
+var spOpenMesos = {};
+function spFocus(k){ return SP_FOCUSES.find(function(f){ return f.k === k; }) || SP_FOCUSES[SP_FOCUSES.length - 1]; }
+function spSeason(){
+  if(!state.seasons.length) return null;
+  var s = findSeason(state.seasonPlan.seasonId);
+  if(!s){ s = state.seasons[0]; state.seasonPlan.seasonId = s.id; }
+  return s;
+}
+function spMesosOf(seasonId){
+  return state.seasonPlan.mesos.filter(function(m){ return m.seasonId === seasonId && m.from && m.to && m.from <= m.to; })
+    .slice().sort(function(a, b){ return a.from < b.from ? -1 : (a.from > b.from ? 1 : 0); });
+}
+function spMondayOf(ds){ return addDays(ds, -weekdayIdx(ds)); }
+function spWeeksOf(meso){
+  var out = [], mon = spMondayOf(meso.from);
+  while(mon <= meso.to){ out.push(mon); mon = addDays(mon, 7); }
+  return out;
+}
+function spMicroRec(mon){
+  var r = state.seasonPlan.micros[mon];
+  if(!r || typeof r !== "object"){ r = { sessions:0, minutes:0, goals:[] }; state.seasonPlan.micros[mon] = r; }
+  if(!(r.sessions >= 0)) r.sessions = 0;
+  if(!(r.minutes >= 0)) r.minutes = 0;
+  if(!Array.isArray(r.goals)) r.goals = [];
+  r.goals.forEach(spNormGoal);
+  return r;
+}
+function spRealLoad(mon, seasonId){
+  var sun = addDays(mon, 6);
+  var std = (state.duracion >= 5 && state.duracion <= 300) ? state.duracion : 90;
+  var calDays = {}, sessions = 0, minutes = 0;
+  state.events.forEach(function(e){
+    if(e.type !== "practica" || e.date < mon || e.date > sun) return;
+    if(seasonId && e.seasonId && e.seasonId !== seasonId) return;
+    calDays[e.date] = (calDays[e.date] || 0) + 1;
+  });
+  var runByDay = {};
+  (state.practiceRuns || []).forEach(function(r){
+    if(!r.date || r.date < mon || r.date > sun) return;
+    if(!runByDay[r.date]) runByDay[r.date] = { n:0, mins:0 };
+    runByDay[r.date].n++; runByDay[r.date].mins += (+r.mins || 0);
+  });
+  Object.keys(calDays).forEach(function(d){
+    var n = calDays[d], rb = runByDay[d];
+    sessions += n;
+    if(rb){ minutes += rb.mins + Math.max(0, n - rb.n) * std; delete runByDay[d]; }
+    else minutes += n * std;
+  });
+  Object.keys(runByDay).forEach(function(d){ sessions += runByDay[d].n; minutes += runByDay[d].mins; });
+  return { sessions:sessions, minutes:minutes };
+}
+function spRatio(real, plan){ return plan > 0 ? Math.min(100, Math.round(real / plan * 100)) : null; }
+function spAvg(parts){ var v = parts.filter(function(x){ return x !== null; }); return v.length ? Math.round(v.reduce(function(a, b){ return a + b; }, 0) / v.length) : null; }
+function spMicroStats(mon, seasonId){
+  var rec = spMicroRec(mon), real = spRealLoad(mon, seasonId);
+  var gOk = rec.goals.filter(function(g){ return g.status === "ok"; }).length;
+  var comp = spAvg([ spRatio(real.sessions, rec.sessions), spRatio(real.minutes, rec.minutes),
+    rec.goals.length ? Math.round(gOk / rec.goals.length * 100) : null ]);
+  return { rec:rec, real:real, comp:comp, gTot:rec.goals.length, gOk:gOk };
+}
+function spMesoStats(meso){
+  var weeks = spWeeksOf(meso), t = { planS:0, realS:0, planM:0, realM:0, gTot:0, gOk:0 };
+  weeks.forEach(function(mon){
+    var st = spMicroStats(mon, meso.seasonId);
+    t.planS += st.rec.sessions; t.realS += st.real.sessions;
+    t.planM += st.rec.minutes; t.realM += st.real.minutes;
+    t.gTot += st.gTot; t.gOk += st.gOk;
+  });
+  meso.goals.forEach(function(g){ t.gTot++; if(g.status === "ok") t.gOk++; });
+  t.comp = spAvg([ spRatio(t.realS, t.planS), spRatio(t.realM, t.planM), t.gTot ? Math.round(t.gOk / t.gTot * 100) : null ]);
+  return t;
+}
+function spCompColor(p){ return p === null ? "var(--faint)" : (p >= 80 ? "var(--good)" : (p >= 50 ? "#fbbf24" : "var(--bad)")); }
+function spFmtShort(ds){
+  if(!ds) return "";
+  var p = ds.split("-");
+  return (+p[2]) + " " + MONTHS[+p[1] - 1].slice(0, 3);
+}
+function spRangeLbl(mon){
+  var sun = addDays(mon, 6), p1 = mon.split("-"), p2 = sun.split("-");
+  if(p1[1] === p2[1]) return (+p1[2]) + " – " + (+p2[2]) + " de " + MONTHS[+p1[1] - 1];
+  return spFmtShort(mon) + " – " + spFmtShort(sun);
+}
+function spGoalRow(scope, key, g){
+  var st = SP_GSTATUS[g.status] || SP_GSTATUS.prog;
+  var enc = scope + "|" + key + "|" + g.id;
+  return '<div class="sp-goal' + (g.status === "ok" ? " done" : "") + '"><span class="sp-gt">' + esc(g.text) + '</span>'
+    + '<button class="sp-status" type="button" data-sp-cycle="' + enc + '" style="--c:' + st.c + '" title="Toca para cambiar el estado"><span class="dot" style="background:' + st.c + '"></span>' + st.label + '</button>'
+    + '<button class="ibtn" type="button" data-sp-goaldel="' + enc + '" aria-label="Eliminar objetivo">' + IC.trash + '</button></div>';
+}
+function spFindGoal(scope, key, gid){
+  var list = scope === "s" ? ((findMeso(key) || {}).goals || []) : spMicroRec(key).goals;
+  return list.find(function(g){ return g.id === gid; }) || null;
+}
+function findMeso(id){ return state.seasonPlan.mesos.find(function(m){ return m.id === id; }) || null; }
+function spLoadBar(label, real, plan, color){
+  var pct = plan > 0 ? Math.min(100, Math.round(real / plan * 100)) : (real > 0 ? 100 : 0);
+  var fill = real >= plan && plan > 0 ? "var(--good)" : color;
+  return '<div class="sp-lb"><span class="sp-lb-l">' + label + '</span>'
+    + '<div class="sp-lb-t"><div class="sp-lb-f" style="width:' + pct + '%;background:' + fill + '"></div></div>'
+    + '<span class="sp-lb-n">Real <b>' + real + '</b> · Plan ' + (plan > 0 ? plan : "—") + '</span></div>';
+}
+function spMicroHTML(meso, mon, idx){
+  var st = spMicroStats(mon, meso.seasonId), rec = st.rec;
+  var isNow = mon <= todayStr() && todayStr() <= addDays(mon, 6);
+  var h = '<div class="sp-micro' + (isNow ? " now" : "") + '">'
+    + '<div class="sp-micro-head"><span class="sp-micro-title">Semana ' + (idx + 1) + '</span>'
+    + '<span class="sp-micro-range">' + spRangeLbl(mon) + '</span>'
+    + (isNow ? '<span class="chip" style="--c:#03fafb"><span class="dot"></span>Esta semana</span>' : "")
+    + '<span class="sp-micro-comp" style="color:' + spCompColor(st.comp) + '">' + (st.comp === null ? "—" : st.comp + "%") + '</span></div>'
+    + '<div class="sp-planrow">'
+    + '<div class="sp-pf"><label for="spS' + mon + '">Sesiones planificadas</label><input id="spS' + mon + '" type="number" min="0" max="14" step="1" value="' + (rec.sessions || "") + '" placeholder="0" data-sp-plan="sess|' + mon + '" /></div>'
+    + '<div class="sp-pf"><label for="spM' + mon + '">Minutos planificados</label><input id="spM' + mon + '" type="number" min="0" max="3000" step="15" value="' + (rec.minutes || "") + '" placeholder="0" data-sp-plan="mins|' + mon + '" /></div>'
+    + '</div>'
+    + spLoadBar("Sesiones", st.real.sessions, rec.sessions, "#03fafb")
+    + spLoadBar("Minutos", st.real.minutes, rec.minutes, "#38bdf8");
+  if(rec.goals.length){
+    h += '<div class="sp-goals">' + rec.goals.map(function(g){ return spGoalRow("m", mon, g); }).join("") + '</div>';
+  }
+  h += '<div class="sp-addgoal"><input type="text" maxlength="120" placeholder="Objetivo de la semana…" aria-label="Nuevo objetivo semanal" data-sp-goalin="' + mon + '" />'
+    + '<button class="btn" type="button" data-sp-goaladd="' + mon + '">Añadir objetivo</button></div>'
+    + '<div class="sp-micro-actions">'
+    + '<button class="btn" type="button" data-sp-cal="' + mon + '">Ver en el Calendario</button>'
+    + '<button class="btn acc" type="button" data-sp-practice="' + mon + '|' + meso.id + '">Crear práctica de esta semana</button>'
+    + '</div></div>';
+  return h;
+}
+function spMesoHTML(meso){
+  var f = spFocus(meso.focus), t = spMesoStats(meso), weeks = spWeeksOf(meso);
+  var open = !!spOpenMesos[meso.id];
+  var h = '<article class="sp-meso"><div class="sp-meso-head">'
+    + '<span class="sp-meso-bar" style="background:' + f.c + '"></span>'
+    + '<div class="sp-meso-main"><div class="sp-meso-name">' + esc(meso.name || "Mesociclo") + '</div>'
+    + '<div class="sp-meso-meta"><span class="chip" style="--c:' + f.c + '"><span class="dot"></span>' + f.label + '</span>'
+    + '<span>' + fmtDate(meso.from) + ' — ' + fmtDate(meso.to) + '</span>'
+    + '<span>' + weeks.length + (weeks.length === 1 ? " microciclo" : " microciclos") + '</span>'
+    + '<span>Sesiones ' + t.realS + ' de ' + t.planS + ' · Minutos ' + t.realM + ' de ' + t.planM + '</span>'
+    + '<span>Objetivos ' + t.gOk + ' de ' + t.gTot + ' cumplidos</span></div>'
+    + (meso.goal ? '<p class="sp-meso-goal"><span>Objetivo del bloque</span>' + esc(meso.goal) + '</p>' : "")
+    + '</div>'
+    + '<div class="sp-comp"><div class="sp-big" style="color:' + spCompColor(t.comp) + '">' + (t.comp === null ? "—" : t.comp + "%") + '</div><div class="sp-lbl">Cumplimiento</div></div>'
+    + '</div>'
+    + '<div class="sp-meso-actions">'
+    + '<button class="btn" type="button" data-sp-toggle="' + meso.id + '">' + (open ? "Ocultar microciclos" : "Ver microciclos (" + weeks.length + ")") + '</button>'
+    + '<button class="btn" type="button" data-sp-mesoedit="' + meso.id + '">Editar mesociclo</button>'
+    + '<button class="btn danger" type="button" data-sp-mesodel="' + meso.id + '">Eliminar</button>'
+    + '</div>';
+  if(open){
+    h += '<div class="sp-meso-body"><h4 class="sp-sec-t">Objetivos del mesociclo</h4>';
+    if(meso.goals.length) h += '<div class="sp-goals">' + meso.goals.map(function(g){ return spGoalRow("s", meso.id, g); }).join("") + '</div>';
+    else h += '<p class="sp-note" style="margin:0 0 .6rem;">Sin objetivos registrados para este bloque.</p>';
+    h += '<div class="sp-addgoal"><input type="text" maxlength="120" placeholder="Objetivo del bloque…" aria-label="Nuevo objetivo del mesociclo" data-sp-goalin-meso="' + meso.id + '" />'
+      + '<button class="btn" type="button" data-sp-goaladd-meso="' + meso.id + '">Añadir objetivo</button></div>'
+      + '<h4 class="sp-sec-t" style="margin-top:1.1rem;">Microciclos — semanas de lunes a domingo</h4>'
+      + '<div class="sp-micros">' + weeks.map(function(mon, i){ return spMicroHTML(meso, mon, i); }).join("") + '</div>'
+      + '</div>';
+  }
+  return h + '</article>';
+}
+function renderSeasonPlanner(){
+  var root = document.getElementById("spRoot");
+  if(!root) return;
+  if(!state.seasons.length){
+    root.innerHTML = '<div class="card"><h3 style="font-size:1.4rem;margin-bottom:.4rem;">Primero crea una temporada</h3>'
+      + '<p style="color:var(--muted);margin:0 0 .9rem;">El Season Planner trabaja sobre las temporadas de tu Calendario: el macrociclo es la temporada completa. Crea la primera en el Calendario y vuelve aquí para dividirla en mesociclos.</p>'
+      + '<button class="btn acc" type="button" data-sp-gocal="1">Ir al Calendario</button></div>';
+    return;
+  }
+  var season = spSeason();
+  var mesos = spMesosOf(season.id);
+  var tot = { planS:0, realS:0, planM:0, realM:0, gTot:0, gOk:0 };
+  mesos.forEach(function(m){
+    var t = spMesoStats(m);
+    tot.planS += t.planS; tot.realS += t.realS; tot.planM += t.planM; tot.realM += t.realM; tot.gTot += t.gTot; tot.gOk += t.gOk;
+  });
+  var comp = spAvg([ spRatio(tot.realS, tot.planS), spRatio(tot.realM, tot.planM), tot.gTot ? Math.round(tot.gOk / tot.gTot * 100) : null ]);
+  var h = '<div class="sp-bar"><div class="sp-sel"><label for="spSeasonSel">Temporada (macrociclo)</label>'
+    + '<select id="spSeasonSel">' + state.seasons.map(function(s){ return '<option value="' + s.id + '"' + (s.id === season.id ? " selected" : "") + '>' + esc(s.name) + '</option>'; }).join("") + '</select></div>'
+    + '<button class="btn acc" type="button" id="spNewMesoBtn">Nuevo mesociclo</button>'
+    + '<button class="btn" type="button" data-sp-gocal="1">Abrir Calendario</button></div>';
+  /* Resumen de temporada */
+  h += '<div class="sp-sum">'
+    + '<div class="sp-stat"><div class="sp-big" style="color:' + spCompColor(comp) + '">' + (comp === null ? "—" : comp + "%") + '</div><div class="sp-lbl">Cumplimiento de la temporada</div>'
+    + '<div class="sp-prog"><div style="width:' + (comp || 0) + '%"></div></div>'
+    + '<div class="sp-sub">' + esc(season.name) + (season.from && season.to ? " · " + spFmtShort(season.from) + " — " + spFmtShort(season.to) : "") + '</div></div>'
+    + '<div class="sp-stat"><div class="sp-big">' + tot.realS + '<span style="color:var(--faint);font-size:1.3rem;"> / ' + tot.planS + '</span></div><div class="sp-lbl">Sesiones realizadas / planificadas</div><div class="sp-sub">' + mesos.length + (mesos.length === 1 ? " mesociclo" : " mesociclos") + ' en el macrociclo</div></div>'
+    + '<div class="sp-stat"><div class="sp-big">' + tot.realM + '<span style="color:var(--faint);font-size:1.3rem;"> / ' + tot.planM + '</span></div><div class="sp-lbl">Minutos reales / planificados</div><div class="sp-sub">Carga total de entrenamiento</div></div>'
+    + '<div class="sp-stat"><div class="sp-big">' + tot.gOk + '<span style="color:var(--faint);font-size:1.3rem;"> / ' + tot.gTot + '</span></div><div class="sp-lbl">Objetivos cumplidos</div><div class="sp-sub">De bloques y semanas combinados</div></div>'
+    + '</div>';
+  /* Línea de tiempo del macrociclo */
+  var rangeFrom = season.from || (mesos.length ? mesos[0].from : "");
+  var rangeTo = season.to || (mesos.length ? mesos[mesos.length - 1].to : "");
+  if(rangeFrom && rangeTo && rangeFrom <= rangeTo){
+    var totalDays = Math.round((new Date(rangeTo) - new Date(rangeFrom)) / 86400000) + 1;
+    var segs = mesos.map(function(m){
+      var c = spFocus(m.focus);
+      var start = Math.max(0, Math.round((new Date(m.from) - new Date(rangeFrom)) / 86400000));
+      var end = Math.min(totalDays, Math.round((new Date(m.to) - new Date(rangeFrom)) / 86400000) + 1);
+      if(end <= start) return "";
+      return '<div class="sp-tl-seg" style="left:' + (start / totalDays * 100) + '%;width:' + ((end - start) / totalDays * 100) + '%;background:' + c.c + '"><b>' + esc(m.name || c.label) + '</b><span>' + spFmtShort(m.from) + " – " + spFmtShort(m.to) + '</span></div>';
+    }).join("");
+    var today = todayStr(), todayMark = "";
+    if(today >= rangeFrom && today <= rangeTo){
+      var td = Math.round((new Date(today) - new Date(rangeFrom)) / 86400000);
+      todayMark = '<div class="sp-tl-today" style="left:calc(' + (td / totalDays * 100) + '% - 1px)"></div>';
+    }
+    h += '<div class="sp-tl-wrap"><div class="sp-tl">' + segs + todayMark + '</div>'
+      + '<div class="sp-tl-scale"><span>' + fmtDate(rangeFrom) + '</span><span>Macrociclo — ' + esc(season.name) + '</span><span>' + fmtDate(rangeTo) + '</span></div></div>';
+  }
+  if(!mesos.length){
+    h += '<div class="card"><h3 style="font-size:1.4rem;margin-bottom:.4rem;">Divide la temporada en mesociclos</h3>'
+      + '<p style="color:var(--muted);margin:0 0 .9rem;">Crea el primer bloque (Pretemporada, Construcción, Competición, Pico, Transición…): defines sus fechas y su objetivo, y el Season Planner lo divide solo en microciclos semanales con su carga y sus objetivos.</p>'
+      + '<button class="btn acc" type="button" id="spNewMesoBtn2">Crear el primer mesociclo</button></div>';
+  } else {
+    h += mesos.map(spMesoHTML).join("");
+  }
+  h += '<p class="sp-note">La carga real se calcula sola: cuentan las prácticas del Calendario en cada semana (a la duración estándar de tu Planificador, ' + ((state.duracion >= 5 && state.duracion <= 300) ? state.duracion : 90) + ' min) y las prácticas que ejecutas en el Planificador, con su tiempo real registrado al terminar. Toca el estado de un objetivo para cambiarlo: En proceso → Cumplido → No cumplido.</p>';
+  root.innerHTML = h;
+  var nb = document.getElementById("spNewMesoBtn");
+  if(nb) nb.addEventListener("click", function(){ spMesoDialog(null); });
+  var nb2 = document.getElementById("spNewMesoBtn2");
+  if(nb2) nb2.addEventListener("click", function(){ spMesoDialog(null); });
+}
+function spMesoDialog(meso){
+  var season = spSeason(); if(!season) return;
+  var isNew = !meso;
+  var m = meso || { name:"", focus:"con", from:season.from || "", to:season.to || "", goal:"" };
+  showDialog({ title: isNew ? "Nuevo mesociclo" : "Editar mesociclo", wide:true,
+    bodyHTML: '<div class="sp-form">'
+      + '<div><label for="spMName">Nombre del bloque</label><input id="spMName" maxlength="60" placeholder="Ej. Bloque de construcción 1" value="' + esc(m.name) + '" style="width:100%;" /></div>'
+      + '<div class="sp-two"><div><label for="spMFocus">Enfoque principal</label><select id="spMFocus" style="width:100%;">'
+      + SP_FOCUSES.map(function(f){ return '<option value="' + f.k + '"' + (f.k === m.focus ? " selected" : "") + '>' + f.label + '</option>'; }).join("") + '</select></div>'
+      + '<div><label for="spMGoal">Objetivo del bloque</label><input id="spMGoal" maxlength="160" placeholder="Ej. Instalar la defensa de zona 2-3" value="' + esc(m.goal) + '" style="width:100%;" /></div></div>'
+      + '<div class="sp-two"><div><label for="spMFrom">Fecha de inicio</label><input id="spMFrom" type="date" value="' + esc(m.from) + '" style="width:100%;" /></div>'
+      + '<div><label for="spMTo">Fecha de fin</label><input id="spMTo" type="date" value="' + esc(m.to) + '" style="width:100%;" /></div></div>'
+      + '<p class="dlgtext">El bloque se divide automáticamente en microciclos de lunes a domingo.</p></div>',
+    buttons:[ { label:"Cancelar" }, { label: isNew ? "Crear mesociclo" : "Guardar cambios", cls:"acc", onClick:function(){
+      var name = document.getElementById("spMName").value.trim();
+      var from = document.getElementById("spMFrom").value, to = document.getElementById("spMTo").value;
+      if(!name){ toast("Escribe el nombre del mesociclo"); return false; }
+      if(!from || !to){ toast("Elige las fechas de inicio y fin"); return false; }
+      if(from > to){ toast("La fecha de inicio debe ser antes que la de fin"); return false; }
+      if(isNew){
+        var nm = spNormMeso({ id:uid("sm"), seasonId:season.id, name:name, focus:document.getElementById("spMFocus").value,
+          from:from, to:to, goal:document.getElementById("spMGoal").value.trim(), goals:[] });
+        state.seasonPlan.mesos.push(nm);
+        spOpenMesos[nm.id] = true;
+        toast("Mesociclo creado — dividido en " + spWeeksOf(nm).length + " microciclos");
+      } else {
+        meso.name = name; meso.focus = document.getElementById("spMFocus").value;
+        meso.from = from; meso.to = to; meso.goal = document.getElementById("spMGoal").value.trim();
+        toast("Mesociclo actualizado");
+      }
+      save(); renderSeasonPlanner();
+    } } ] });
+}
+function spGoCalendar(mon){
+  var p = mon.split("-");
+  calCursor = { y:+p[0], m:+p[1] - 1 };
+  calSel = mon;
+  var s = spSeason(); if(s) calSeasonFilter = s.id;
+  navigate("cal");
+  renderCalendar();
+  toast("Calendario en la semana del " + spFmtShort(mon));
+}
+function spPracticeDialog(mon, mesoId){
+  var season = spSeason(); if(!season) return;
+  var meso = findMeso(mesoId);
+  showDialog({ title:"Crear práctica de la semana",
+    bodyHTML: '<div class="sp-form">'
+      + '<div><label for="spPDate">Día de la práctica</label><input id="spPDate" type="date" min="' + mon + '" max="' + addDays(mon, 6) + '" value="' + mon + '" style="width:100%;" /></div>'
+      + '<div><label for="spPTitle">Título</label><input id="spPTitle" maxlength="60" value="Práctica' + (meso ? " — " + esc(meso.name) : "") + '" style="width:100%;" /></div>'
+      + '<p class="dlgtext">Se añade al Calendario en la temporada «' + esc(season.name) + '» y contará automáticamente en la carga real de este microciclo. Luego la armas en el Planificador.</p></div>',
+    buttons:[ { label:"Cancelar" }, { label:"Crear y abrir Planificador", cls:"acc", onClick:function(){
+      var d = document.getElementById("spPDate").value || mon;
+      var t = document.getElementById("spPTitle").value.trim() || "Práctica";
+      state.events.push(normEvent({ id:uid("e"), date:d, type:"practica", title:t, time:"", seasonId:season.id }));
+      save();
+      toast("Práctica añadida al Calendario — ahora ármala en el Planificador");
+      navigate("plan");
+    } } ] });
+}
+document.getElementById("spRoot").addEventListener("change", function(e){
+  var sel = e.target.closest("#spSeasonSel");
+  if(sel){ state.seasonPlan.seasonId = sel.value; save(); renderSeasonPlanner(); return; }
+  var inp = e.target.closest("[data-sp-plan]");
+  if(inp){
+    var parts = inp.getAttribute("data-sp-plan").split("|");
+    var rec = spMicroRec(parts[1]);
+    var v = Math.max(0, Math.round(+inp.value || 0));
+    if(parts[0] === "sess") rec.sessions = Math.min(14, v); else rec.minutes = Math.min(3000, v);
+    save(); renderSeasonPlanner();
+  }
+});
+document.getElementById("spRoot").addEventListener("click", function(e){
+  var gc = e.target.closest("[data-sp-gocal]");
+  if(gc){ navigate("cal"); return; }
+  var tg = e.target.closest("[data-sp-toggle]");
+  if(tg){ var id = tg.getAttribute("data-sp-toggle"); spOpenMesos[id] = !spOpenMesos[id]; renderSeasonPlanner(); return; }
+  var ed = e.target.closest("[data-sp-mesoedit]");
+  if(ed){ spMesoDialog(findMeso(ed.getAttribute("data-sp-mesoedit"))); return; }
+  var dl = e.target.closest("[data-sp-mesodel]");
+  if(dl){
+    var m = findMeso(dl.getAttribute("data-sp-mesodel")); if(!m) return;
+    confirmDlg("Eliminar mesociclo", "«" + m.name + "» se eliminará del Season Planner. Las prácticas del Calendario no se tocan.", "Eliminar", function(){
+      state.seasonPlan.mesos = state.seasonPlan.mesos.filter(function(x){ return x.id !== m.id; });
+      save(); renderSeasonPlanner(); toast("Mesociclo eliminado");
+    });
+    return;
+  }
+  var cy = e.target.closest("[data-sp-cycle]");
+  if(cy){
+    var p = cy.getAttribute("data-sp-cycle").split("|");
+    var g = spFindGoal(p[0], p[1], p[2]);
+    if(g){ g.status = SP_GNEXT[g.status] || "prog"; save(); renderSeasonPlanner(); }
+    return;
+  }
+  var gd = e.target.closest("[data-sp-goaldel]");
+  if(gd){
+    var p2 = gd.getAttribute("data-sp-goaldel").split("|");
+    if(p2[0] === "s"){ var mm = findMeso(p2[1]); if(mm) mm.goals = mm.goals.filter(function(x){ return x.id !== p2[2]; }); }
+    else { var rr = spMicroRec(p2[1]); rr.goals = rr.goals.filter(function(x){ return x.id !== p2[2]; }); }
+    save(); renderSeasonPlanner(); return;
+  }
+  var ga = e.target.closest("[data-sp-goaladd]");
+  if(ga){
+    var mon = ga.getAttribute("data-sp-goaladd");
+    var inp2 = document.querySelector('[data-sp-goalin="' + mon + '"]');
+    var txt = inp2 ? inp2.value.trim() : "";
+    if(!txt){ toast("Escribe el objetivo de la semana"); return; }
+    spMicroRec(mon).goals.push(spNormGoal({ text:txt, status:"prog" }));
+    save(); renderSeasonPlanner(); toast("Objetivo semanal añadido"); return;
+  }
+  var gm = e.target.closest("[data-sp-goaladd-meso]");
+  if(gm){
+    var mid = gm.getAttribute("data-sp-goaladd-meso");
+    var inp3 = document.querySelector('[data-sp-goalin-meso="' + mid + '"]');
+    var txt3 = inp3 ? inp3.value.trim() : "";
+    var mm2 = findMeso(mid);
+    if(!mm2) return;
+    if(!txt3){ toast("Escribe el objetivo del bloque"); return; }
+    mm2.goals.push(spNormGoal({ text:txt3, status:"prog" }));
+    save(); renderSeasonPlanner(); toast("Objetivo del mesociclo añadido"); return;
+  }
+  var cal = e.target.closest("[data-sp-cal]");
+  if(cal){ spGoCalendar(cal.getAttribute("data-sp-cal")); return; }
+  var pr = e.target.closest("[data-sp-practice]");
+  if(pr){ var pp = pr.getAttribute("data-sp-practice").split("|"); spPracticeDialog(pp[0], pp[1]); return; }
+});
+
 /* ================= Inicio ================= */
 document.getElementById("libCat").innerHTML = '<option value="todas">Todas las categorías</option>' + Object.keys(CATS).map(function(k){ return '<option value="'+k+'">'+CATS[k].n+'</option>'; }).join("");
 document.getElementById("libDiff").innerHTML = '<option value="todas">Todas las dificultades</option>' + LEVELS.map(function(l){ return '<option>'+l+'</option>'; }).join("");
