@@ -1405,6 +1405,22 @@
       .dl-err:first-of-type{ border-top:none; padding-top:.1rem; }
       .dl-err .dl-ename{ font-weight:700; }
       .dl-err p{ margin:.2rem 0 .45rem; }
+
+      /* ---------- Offensive Lab ---------- */
+      .ol-reads{ display:grid; gap:.85rem; margin-top:.4rem; }
+      .ol-read{ border-top:1px solid var(--line); padding-top:.7rem; }
+      .ol-read:first-child{ border-top:none; padding-top:0; }
+      .ol-if{ display:inline-block; font-weight:700; color:var(--acc2); font-size:.98rem; margin-bottom:.2rem; }
+      .ol-read p{ margin:0; color:var(--muted); font-size:.95rem; }
+      .ol-prog{ display:grid; gap:.7rem; margin-top:.4rem; }
+      .ol-prow{ display:flex; gap:.75rem; align-items:flex-start; }
+      .ol-pbadge{ flex:none; width:2.6rem; height:2.6rem; border-radius:50%; background:var(--bg2); border:1.5px solid #ff6b1a; color:#ffb38a; display:grid; place-items:center; font-family:"Barlow Condensed",sans-serif; font-weight:700; font-size:1rem; }
+      .ol-prow p{ margin:0; color:var(--muted); font-size:.95rem; }
+      .ol-prow .ol-pname{ color:var(--txt); font-weight:700; }
+      .ol-solitem{ border-top:1px solid var(--line); padding:.7rem 0 .2rem; }
+      .ol-solitem:first-of-type{ border-top:none; padding-top:.1rem; }
+      .ol-solitem .ol-sname{ font-weight:700; font-size:1rem; }
+      .ol-solitem p{ margin:.2rem 0 .5rem; }
     </style>
   <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -1529,6 +1545,10 @@
         <button class="side-item" type="button" data-nav="deflab">
           <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 2.8v5.4c0 4.6-3 7.6-7 9.3-4-1.7-7-4.7-7-9.3V5.8z"/><path d="M9 11.5l2.2 2.2L15.5 9.5"/></svg>
           <span>Defensive Lab</span>
+        </button>
+        <button class="side-item" type="button" data-nav="offlab">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 2.6 2.8 15.4 0 18M12 3c-2.8 2.6-2.8 15.4 0 18"/></svg>
+          <span>Offensive Lab</span>
         </button>
         <button class="side-item" type="button" data-nav="ai">
           <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="10" y="10" width="4" height="4"/><path d="M9 6V3M15 6V3M9 21v-3M15 21v-3M6 9H3M6 15H3M21 9h-3M21 15h-3"/></svg>
@@ -1993,6 +2013,15 @@
           <p>El laboratorio defensivo: la capa profunda de los conceptos que viven en el Basketball IQ Center. Cada sistema trae su diagrama animado, la responsabilidad de cada defensor (X1–X5) sobre la acción principal, sus ventajas, por dónde lo ataca un buen rival, los errores más comunes al enseñarlo con su corrección, y los ejercicios de tu Drill Library para trabajarlo. Busca por nombre o palabra clave, o filtra por grupo.</p>
         </div>
         <div id="dlRoot"></div>
+      </section>
+
+      <!-- ============ OFFENSIVE LAB ============ -->
+      <section class="view" id="view-offlab">
+        <div class="viewhead">
+          <h2>Offensive Lab</h2>
+          <p>El laboratorio ofensivo: la capa profunda de los sistemas que viven en el Basketball IQ Center. Cada sistema trae su diagrama animado, las lecturas defensivas (qué hace el sistema según cómo defienda el rival: por encima o por debajo, ayuda, cambio), las opciones secundarias cuando la primera se niega, sus ventajas, sus vulnerabilidades, la progresión para enseñarlo paso a paso y los ejercicios de tu Drill Library para trabajarlo. Al final, la tabla de soluciones: qué jugar contra cada defensa rival.</p>
+        </div>
+        <div id="olRoot"></div>
       </section>
       <!-- ============ COACHING ACADEMY ============ -->
       <section class="view" id="view-academy">
@@ -3341,7 +3370,7 @@ function deleteMyPlay(id){
 
 /* ================= Navegación (menú lateral) ================= */
 var currentNav = "inicio";
-var VIEW_TO_NAV = { inicio:"inicio", plan:"plan", biblio:"biblio", pizarra:"pizarra", cal:"cal", season:"season", juego:"juego", scouting:"scouting", especiales:"especiales", envivo:"envivo", stats:"stats", lineups:"lineups", informe:"informe", film:"film", desarrollo:"desarrollo", tryout:"tryout", iq:"iq", deflab:"deflab", academy:"academy", ai:"ai", equipos:"equipos-roster" };
+var VIEW_TO_NAV = { inicio:"inicio", plan:"plan", biblio:"biblio", pizarra:"pizarra", cal:"cal", season:"season", juego:"juego", scouting:"scouting", especiales:"especiales", envivo:"envivo", stats:"stats", lineups:"lineups", informe:"informe", film:"film", desarrollo:"desarrollo", tryout:"tryout", iq:"iq", deflab:"deflab", offlab:"offlab", academy:"academy", ai:"ai", equipos:"equipos-roster" };
 function setActiveNav(navId){
   currentNav = navId;
   document.querySelectorAll(".side-item").forEach(function(b){
@@ -3366,7 +3395,7 @@ function showView(name, navId){
   if(name === "equipos" && !navId && ["equipos-mis","equipos-roster","equipos-asist"].indexOf(currentNav) >= 0) nid = currentNav;
   setActiveNav(nid);
   document.querySelectorAll("section.view").forEach(function(s){ s.classList.toggle("on", s.id==="view-"+name); });
-  if(name !== "biblio" && name !== "juego" && name !== "iq" && name !== "especiales" && name !== "deflab") killAnimators();
+  if(name !== "biblio" && name !== "juego" && name !== "iq" && name !== "especiales" && name !== "deflab" && name !== "offlab") killAnimators();
   if(name === "inicio") renderDashboard();
   if(name === "biblio") renderLibrary();
   if(name === "juego") renderPlan();
@@ -3382,6 +3411,7 @@ function showView(name, navId){
   if(name === "tryout") renderTryout();
   if(name === "iq") renderIQ();
   if(name === "deflab") renderDefLab();
+  if(name === "offlab") renderOffLab();
   if(name === "academy") renderAcademy();
   if(name === "ai") renderAI();
   if(name === "pizarra") renderBoard();
@@ -3415,6 +3445,7 @@ function navigate(navId){
   if(navId === "tryout"){ tryoutOpenId = null; showView("tryout","tryout"); return; }
   if(navId === "iq"){ iqOpenId = null; iqMode = "home"; showView("iq","iq"); return; }
   if(navId === "deflab"){ dlOpenId = null; showView("deflab","deflab"); return; }
+  if(navId === "offlab"){ olOpenId = null; olSolId = null; showView("offlab","offlab"); return; }
   if(navId === "academy"){ acCourseId = null; acLessonId = null; acMode = "home"; acQuiz = null; showView("academy","academy"); return; }
   if(navId === "ai"){ aiTool = "home"; showView("ai","ai"); return; }
   if(navId === "lib"){ setActiveNav("lib"); closeSidebar(); openLibrary(); return; }
@@ -12802,6 +12833,673 @@ document.getElementById("view-deflab").addEventListener("click", function(e){
   if(act === "filter"){ dlGroupF = b.getAttribute("data-g") || "all"; dlOpenId = null; renderDefLab(); return; }
   if(act === "play" || act === "replay") return;
   var sys = dlOpenId ? dlFind(dlOpenId) : null;
+  if(act === "iq" && sys && sys.iqId){
+    iqOpenId = sys.iqId; iqMode = "home"; iqQuiz = null;
+    showView("iq", "iq");
+    return;
+  }
+  if(act === "open-drill"){
+    var entO = (typeof aiPoolFind === "function") ? aiPoolFind(b.getAttribute("data-exid")) : null;
+    if(entO) openHowTo(entO.x);
+    return;
+  }
+  if(act === "add-drill"){
+    var entA = (typeof aiPoolFind === "function") ? aiPoolFind(b.getAttribute("data-exid")) : null;
+    if(!entA) return;
+    addBlockToPractice(drillCopy(entA.x, uid("b")));
+    return;
+  }
+});
+
+
+/* ================= Offensive Lab =================
+   La capa profunda de los sistemas ofensivos del Basketball IQ Center,
+   espejo del Defensive Lab: cada sistema reutiliza el diagrama animado de
+   su ficha del IQ Center (iqFind) y enlaza a ella, y añade lo que la
+   enciclopedia no baja a detalle — las LECTURAS DEFENSIVAS (qué hace el
+   sistema según cómo defienda el rival: por encima o por debajo de la
+   cortina, si ayuda, si cambia), las OPCIONES SECUNDARIAS cuando la
+   primera opción se niega, las vulnerabilidades, la PROGRESIÓN DE
+   ENSEÑANZA (sin defensa → defensa guiada → 5 contra 5) y los ejercicios
+   específicos buscados en la Drill Library real con iqLibMatch. Cierra el
+   módulo la tabla de SOLUCIONES CONTRA DEFENSAS, que cruza cada defensa
+   rival con los sistemas y conceptos recomendados de la plataforma. La
+   ofensiva contra zona no tiene ficha propia en el IQ Center — vive
+   atacando a la Zona 2-3 — así que trae su propio diagrama y enlaza a esa
+   ficha como concepto base. Cada sistema puede guardarse como jugada en
+   el Playbook (state.plays, marcada con olId) igual que en Special
+   Situations. Contenido fijo; la navegación vive en memoria (olOpenId,
+   olSolId, olQuery, olGroupF). */
+var OL_GROUPS = [
+  { key:"mov", n:"Ofensiva de movimiento", c:"#ff6b1a" },
+  { key:"sets", n:"Sets y salidas de tirador", c:"#38bdf8" },
+  { key:"pnr", n:"Acciones con cortina al balón", c:"#f472b6" },
+  { key:"zona", n:"Contra zona", c:"#34d399" }
+];
+function olGroup(key){ return OL_GROUPS.find(function(g){ return g.key === key; }) || OL_GROUPS[0]; }
+
+var OL_SYSTEMS = [
+{ id:"ol-motion", grp:"mov", iqId:"motion", name:"Motion Offense",
+  tag:"Sistema de principios, no de jugadas: spacing, pasar y cortar, y una lectura para cada respuesta defensiva",
+  short:"Cinco jugadoras que leen lo mismo: si niegan, backdoor; si pasan por debajo, tiro; si ayudan, corta el ayudado.",
+  intro:["El Motion no se memoriza, se entiende: no hay jugadas cerradas sino principios que los cinco aplican en cada posesión — spacing en las posiciones de referencia, pasar y actuar (cortar, cortinar o recolocarse) y leer la respuesta de la defensa para castigarla con su contra natural. En el diagrama se ve la cadena base: el pase al ala dispara el corte del pasador al aro y la recolocación de los demás; el balón sigue y cada acción nace de la anterior. Su fuerza es que no se puede scoutear una jugada que no existe; su exigencia, que las cinco lean la misma foto al mismo tiempo."],
+  reads:[
+    { k:"niegan el pase al ala — el defensor se pone de frente, con la mano en la línea de pase", t:"Lectura del receptor: finta un paso hacia el balón y corta backdoor por la espalda de su defensor. El pasador lo lee por la cadera del defensor — si está alta y abierta al balón, el pase va picado hacia la esquina del aro, nunca flotado. Es la primera lectura del sistema y la que castiga toda sobrepresión." },
+    { k:"pasan por debajo (under) de la cortina alejada del balón", t:"Lectura del tirador que salía de la cortina: se abre (fade) alejándose del bloqueador y recibe con los pies ya orientados para tirar. El bloqueador, al ver a los dos defensores del mismo lado, se abre corto como segunda opción. Por debajo = tiro: la regla se grita en práctica hasta que sale sola." },
+    { k:"persiguen por encima (over) la cortina alejada, pegados al tirador", t:"El tirador enrosca (curl) hacia el aro usando la cortina hombro a hombro: recibe en carrera camino a la canasta. Si el defensor del bloqueador sale a frenar el curl, el bloqueador se abre (pop) al pase de vuelta: curl y pop son la misma lectura vista por los dos jugadores." },
+    { k:"cambian (switch) en la cortina sin balón", t:"El bloqueador detiene su apertura y sella al defensor pequeño dentro de la pintura, de espaldas al aro, pidiendo el balón con la mano alta. El tirador sigue su corte hasta la esquina para no arrastrar a su defensor al sello. Mismatch dentro = balón dentro, sin dudar." },
+    { k:"la ayuda sale de una compañera sobre la penetración", t:"La jugadora ayudada corta a la espalda de su defensor en el instante en que este gira la cabeza hacia el balón: el penetrador no busca su tiro sino ese corte. Regla de oro del Motion: al que ayudan, corta; el sistema anota con la jugadora que la defensa decidió abandonar." },
+    { k:"el defensor del balón se hunde y concede el tiro tras el corte del pasador", t:"El cortador no desaparece: sale por el lado débil a cortinar al siguiente receptor (el corte se convierte en cortina), y la cadena sigue. En el Motion nadie termina su acción en la esquina mirando: cada llegada alimenta la siguiente acción." }
+  ],
+  secondary:[
+    { n:"La segunda cara", w:"Cuando la primera acción no creó ventaja", d:"El balón se invierte en dos pases como máximo y se corre el mismo principio del otro lado: pin down, corte o entrada al poste. El Motion no se reinicia desde cero; cambia de lado y sigue leyendo. La mayoría de las ventajas llegan en la segunda o tercera acción, cuando la defensa ya rotó una vez." },
+    { n:"Split cuts sobre el poste", w:"Cuando el balón entra al poste alto o bajo", d:"Las dos jugadoras más cercanas al pasador cortan en tijera sobre él — una al aro y otra abriéndose — y el poste decide: su tiro, el corte al aro o la salida. Es la opción B estructurada del sistema cuando el perímetro no libera a nadie." },
+    { n:"Mano a mano de emergencia", w:"Con el reloj de tiro bajo (6 o menos)", d:"El balón busca al mejor penetrador en un dribble hand-off en velocidad con el grande más cercano, atacando cuesta abajo sin más lectura que terminar o doblar a la esquina. El sistema ordenado se suspende: queda una acción directa con spacing de emergencia." }
+  ],
+  vuln:[
+    "Sin lectura compartida se degrada a pases laterales sin ventaja: mover el balón por moverlo, hasta que el reloj obliga a un tiro forzado.",
+    "Los cortes constantes congestionan la pintura si el spacing se rompe: dos cortadoras en el mismo espacio se defienden solas.",
+    "Contra cambios en todo (switch everything), las cortinas sin balón dejan de crear ventaja si el equipo no castiga el mismatch sellando dentro.",
+    "Exige fundamentos de pase bajo presión: contra defensas que niegan y empujan, cada pase flojo es una pérdida y un contraataque."
+  ],
+  prog:[
+    { n:"Sin defensa — 5 contra 0 por principios", d:"Solo tres reglas al principio: ocupar las posiciones, pasar y cortar, y nadie se queda quieto tras pasar. El entrenador congela la acción cada vez que una jugadora mira la jugada en vez de actuar. Series cortas por ambos lados." },
+    { n:"Defensa guiada — el entrenador nombra la lectura", d:"Se añaden defensores que hacen lo que dice la tarjeta del entrenador («niega», «por debajo», «persigue») sin improvisar. El ataque debe nombrar la lectura en voz alta antes de ejecutarla: primero se lee con la boca, después con los pies." },
+    { n:"Defensa viva con restricción — 4 contra 4 / 5 contra 5", d:"La defensa ya juega de verdad, pero la canasta solo vale si nace de una lectura del sistema: backdoor tras negación, tiro tras under, curl tras persecución o corte del ayudado. La restricción obliga a buscar la lectura en vez del talento individual." },
+    { n:"5 contra 5 libre con puntuación de lectura", d:"Juego normal con punto extra para el equipo que anota tras la lectura correcta, aunque el tiro venga de otra jugadora. Se premia la decisión, no solo el acierto: así el sistema sobrevive a los días de mala puntería." }
+  ],
+  drills:[
+    { n:"Pasar y cortar 5 contra 0 con lecturas", d:"La cadena base del Motion sin defensa: pase al ala, corte del pasador, recolocación. El entrenador canta la lectura («niega», «por debajo») y el receptor ejecuta la contra antes de recibir el siguiente pase.", lib:["ofensiva","conceptos"] },
+    { n:"Lee la cortina 3 contra 3", d:"Pin down en el ala con tres lecturas vivas: under (tiro del que sale), over (curl) y switch (sello del bloqueador). La pareja defensiva elige sin avisar; el ataque puntúa solo si la lectura es la correcta.", lib:["pantalla","corte"] }
+  ] },
+{ id:"ol-princeton", grp:"mov", iqId:"princeton", name:"Princeton",
+  tag:"El centro en el poste alto como eje · paciencia, spacing y el backdoor como castigo a la sobrepresión",
+  short:"Todo pasa por el 5 en el codo: si niegan al ala, backdoor; si dan espacio, recibe y juega; si suben al 5, se ataca su espalda.",
+  intro:["La Princeton de Pete Carril es el sistema de la paciencia armada: el balón entra al centro en el poste alto — el eje — y desde su lectura nacen los cortes backdoor, los mano a mano y los tiros que fabrica la repetición. En el diagrama se ve su acción madre: el pase del base al 5 y el corte backdoor del ala cuyo defensor niega el pase. La defensa vive un dilema sin salida limpia: si se acerca a negar, le cortan la espalda; si se aleja, concede el tiro o la penetración con espacio. Es el sistema que iguala el talento: gana el equipo que mejor pasa, corta y decide, no el que más salta."],
+  reads:[
+    { k:"niegan al ala — su defensor de frente, negando el pase (la lectura del diagrama)", t:"Corte backdoor inmediato: el ala finta hacia el balón y corta por la espalda de su defensor hacia el aro. El 5 lo busca con el pase picado en el momento en que el defensor gira la cabeza. Es la lectura que define al sistema: en Princeton, negar el pase es abrir la puerta de atrás." },
+    { k:"el defensor del ala juega flojo y concede la recepción", t:"El ala recibe, encara y lee al 5: si el 5 baja a ponerle la cortina tras pasar (la serie Chin), corta sobre ella; si el 5 se abre, el ala ataca el espacio que la defensa concedió. Conceder la recepción no es gratis: el sistema ataca también por la puerta principal." },
+    { k:"presionan alto al 5 y le niegan la recepción en el poste alto", t:"El 5 no pelea el puesto: corta backdoor él mismo hacia el aro o arrastra a su defensor lejos y el balón entra por el otro lado — el sistema es simétrico y el otro codo hace de eje. Negar al eje mueve el eje, no lo elimina." },
+    { k:"el defensor del 5 se hunde y le concede el tiro del codo", t:"El 5 tira sin dudar o ataca el closeout con un drible: un centro que anota de media distancia obliga a su defensor a salir, y al salir se abren todos los backdoors de los demás. El tiro del 5 es la llave que mantiene honesta a la defensa entera." },
+    { k:"cambian en el mano a mano que sale del poste alto", t:"El grande que entregó sella al defensor pequeño en su continuación y pide el balón dentro; el manejador, si su nuevo defensor es el grande rival, lo ataca en velocidad hacia el lado contrario del sello. El cambio convierte a Princeton en un buscador de mismatches con paciencia." },
+    { k:"sobredefienden el backdoor — el defensor se abre de espaldas al balón, esperando el corte", t:"El cortador aborta el backdoor y sale de nuevo hacia el balón por delante de su defensor (el corte se convierte en salida): recibe arriba y el sistema sigue con el mano a mano o la inversión. Toda sobredefensa de una lectura es la apertura de su contra." }
+  ],
+  secondary:[
+    { n:"Serie Chin", w:"Cuando el backdoor del ala no sale", d:"El ala que cortó sigue su camino a la esquina contraria sin detenerse, el balón vuelve al 5 y nace el mano a mano con el ala del otro lado, que ataca cuesta abajo. La posesión no muere con la primera lectura negada: cambia de protagonista." },
+    { n:"Corte UCLA", w:"Como entrada alternativa al mismo sistema", d:"El base pasa al ala y corta al poste bajo sobre la cortina del 5 en el codo; si no recibe, sigue a la esquina y el balón se invierte al 5, que ya quedó en el eje. Sirve para variar la entrada sin cambiar el sistema ni la foto." },
+    { n:"El 5 como tráiler en transición", w:"Cuando la defensa llega desordenada", d:"El 5 se detiene en el codo en la llegada y recibe el primer pase: desde ahí, con la defensa aún girándose, los backdoors y los cortes nacen un segundo antes de lo habitual. Princeton también corre, a su manera: llega pronto a su foto." }
+  ],
+  vuln:[
+    "Posesiones largas por diseño: con el marcador en contra y el reloj corriendo, el sistema no sabe acelerar sin romperse.",
+    "Sin un 5 que pase, decida y tire del codo, el eje se cae: todo el sistema depende de ese puesto más que ningún otro.",
+    "Las defensas que se hunden y conceden el perímetro lo asfixian si el equipo no castiga con tiro exterior: sin amenaza de fuera, no hay espaldas que cortar.",
+    "Muchos pases contra presión agresiva: si los fundamentos de pase son flojos, la paciencia se paga con pérdidas en el perímetro."
+  ],
+  prog:[
+    { n:"Sin defensa — la foto y el pase al eje (5 contra 0)", d:"Entrada del balón al 5 en el codo y el corte del ala sin defensor, por ambos lados, hasta que el timing salga sin mirar: el pase del 5 al cortador va cuando el defensor imaginario gira la cabeza." },
+    { n:"Defensa guiada — 3 contra 2 sobre el ala", d:"El defensor del ala alterna negar (backdoor) y conceder (recibe y juega la serie Chin) según la tarjeta del entrenador. El 5 aprende a leer la cadera del defensor antes de decidir el pase." },
+    { n:"Defensa viva con restricción — 5 contra 5 a posesiones de calidad", d:"Se juega con una regla: la posesión debe tocar al 5 en el poste alto al menos una vez. Se cuenta la calidad, no solo la canasta: tiro abierto tras 4 o más pases vale como éxito en la hoja del entrenador." },
+    { n:"5 contra 5 libre con reloj largo", d:"Juego normal, pero el staff registra cuántas ventajas nacieron del backdoor, del tiro del 5 y del mano a mano. Si una familia desaparece del registro, la defensa la está regalando y no la estamos cobrando: se corrige en la siguiente práctica." }
+  ],
+  drills:[
+    { n:"El 5 decide 3 contra 3", d:"El centro recibe en el codo y lee: backdoor del ala si niegan, mano a mano si conceden, su tiro si se hunden. Series de 8 posesiones cambiando el lado; el 5 nombra su lectura en voz alta al pasar.", lib:["poste","pase"] },
+    { n:"Backdoor a la señal 2 contra 2", d:"El defensor niega a la señal del entrenador y el receptor corta backdoor; el pasador practica el pase picado a la esquina del aro. Cuando el defensor deja de negar, el receptor recibe y encara: las dos caras de la misma lectura.", lib:["corte","pase"] }
+  ] },
+{ id:"ol-horns", grp:"sets", iqId:"horns", name:"Horns",
+  tag:"Dos grandes en los codos y tiradores en las esquinas: un árbol de lecturas desde una sola foto",
+  short:"El manejador elige lado y cobertura: P&R con un grande, y el otro grande es la válvula que castiga cada ayuda.",
+  intro:["Horns es una formación, no una jugada: el manejador arriba, los dos grandes en los codos — los cuernos — y los tiradores en las esquinas. Desde esa foto, el manejador elige el lado del pick and roll y la defensa elige su cobertura; el sistema es el árbol de respuestas a esa elección. En el diagrama se ve la lectura central: el P&R con el grande de un codo, su continuación al aro y el pase cuando la defensa se cierra. La clave que la enciclopedia no baja a detalle: el grande que no participa no es un espectador — es la válvula que recibe cuando la cobertura se compromete, y su sola presencia en el otro codo impide que la defensa cargue el lado del balón."],
+  reads:[
+    { k:"el grande defensor hace drop — retrocede a proteger la pintura", t:"El manejador ataca el espacio con dos dribles y lee el punto medio: si el drop no sube, pull-up en el codo; si sube tarde, sigue al aro. El grande que cortina rueda fuerte y vertical para obligar al defensor de la esquina a etiquetarlo: ese tag es el que libera el triple de la esquina." },
+    { k:"el grande defensor sale en hedge / show sobre el manejador", t:"El manejador protege el balón, retrocede un drible para crear el ángulo y busca al grande que rueda corto tras la muestra. Si la rotación cierra el roll, la válvula es el otro grande, libre en su codo: el pase cruzado al segundo cuerno es la lectura que el hedge no puede defender." },
+    { k:"hacen blitz — dos defensores saltan sobre el manejador", t:"Nunca recoger el drible dentro de la trampa: el pase sale temprano al grande del roll corto, que recibe en un 4 contra 3 reducido y decide como armador (terminar, esquina o el otro grande). El blitz contra Horns castiga al equipo que duda, no al que pasa pronto." },
+    { k:"cambian (switch) en el pick and roll", t:"El grande sella al defensor pequeño en su continuación y el balón entra al mismatch dentro, con el otro grande cortando desde el codo débil si su defensor ayuda. Si el cambio deja al grande rival sobre el manejador, este lo ataca en espacio tras un paso atrás: Horns convierte cada cambio en una elección de venenos." },
+    { k:"el defensor del balón pasa por debajo (under) de la cortina", t:"El manejador se detiene detrás del grande y tira el triple, o pide la recolocación (re-screen): el grande gira el ángulo y pone la segunda cortina hacia el otro lado, con el manejador atacando sobre la marcha. Under repetido = tiro o re-screen, nunca forzar la penetración contra la pintura cargada." },
+    { k:"el defensor de la esquina etiqueta (tag) al grande que rueda", t:"El pase va a esa esquina en el instante del tag: el tirador recibe contra un defensor que vuelve en carrera — tiro o ataque del closeout. El manejador no mira al rodador en esta lectura: mira la cadera del defensor de la esquina, que es quien decide el pase." }
+  ],
+  secondary:[
+    { n:"Horns Flare", w:"Cuando la defensa carga el lado del P&R", d:"El grande que no participó pone una cortina flare — de espaldas al balón — al tirador de la esquina contraria, que se abre al ala débil para el triple. La defensa que mira el P&R pierde al tirador que se aleja: es la opción B clásica del set." },
+    { n:"Inversión al segundo codo", w:"Cuando el primer lado se niega o se lee mal", d:"El balón vuelve arriba y entra al otro grande en su codo, que decide entre el mano a mano con el ala de su lado, su propio tiro de media distancia o el pase al corte de la esquina. Horns se juega dos veces por posesión si hace falta: un cuerno y después el otro." },
+    { n:"Horns Twist", w:"Contra defensas que ya conocen tu lado favorito", d:"Doble cortina consecutiva: el primer grande finta o toca y sigue, y el segundo pone la cortina real en la dirección contraria. El manejador vende el primer lado con los ojos y ataca el segundo. Es el contraataque del set contra el scouting." }
+  ],
+  vuln:[
+    "Los dos grandes arriba dejan la pintura vacía al inicio: si el tiro sale rápido y falla, el rebote ofensivo nace en desventaja.",
+    "Si el manejador elige siempre el mismo lado, el set se vuelve predecible y la defensa prepara la cobertura con el scouting.",
+    "Contra cambios en todo, el set solo rinde si los grandes castigan el mismatch dentro; sin ese castigo, el cambio lo neutraliza gratis.",
+    "Las esquinas estáticas se duermen: si los tiradores no amenazan con el corte, sus defensores ayudan sobre el roll sin pagar ningún precio."
+  ],
+  prog:[
+    { n:"Sin defensa — la foto y la elección de lado (5 contra 0)", d:"El manejador aprende a llamar el lado con la mirada y el primer paso, sin telegrafiarlo. Se corre el P&R a ambos lados y el grande válvula practica quedarse abierto en su codo, no seguir al balón con los ojos." },
+    { n:"Defensa guiada — 2 contra 2 más la válvula", d:"Se añade el otro grande como receptor fijo. La pareja defensiva ejecuta la cobertura que dice la tarjeta (drop, hedge, switch) y el manejador debe nombrar su lectura antes de atacar: el pase correcto a la válvula vale tanto como la canasta." },
+    { n:"Defensa viva con restricción — 5 contra 5 con esquinas", d:"Se añaden los tiradores y el tag de la esquina. Restricción: cada posesión debe terminar en una de las tres familias — roll, válvula o esquina — para que el árbol completo se ejercite antes de liberarlo." },
+    { n:"5 contra 5 libre con las variantes", d:"Juego normal incorporando Horns Flare y Twist una de cada tres llamadas. El staff anota qué cobertura rival apareció más y qué lectura la castigó: ese registro es el plan de partido contra ese rival." }
+  ],
+  drills:[
+    { n:"Horns 2 contra 2 con válvula", d:"P&R desde el codo con el segundo grande esperando en el otro: la cobertura cambia cada serie (drop, hedge, switch) y el manejador decide entre roll, pull-up y válvula. El pase a la válvula puntúa doble.", lib:["pick","roll"] },
+    { n:"Lee la cobertura 3 contra 3", d:"Se suma el defensor de la esquina que etiqueta al rodador: el manejador lee el tag y premia a la esquina. La defensa anuncia su cobertura solo al entrenador; el ataque la descubre jugando.", lib:["pick","pantalla"] }
+  ] },
+{ id:"ol-floppy", grp:"sets", iqId:"floppy", name:"Floppy",
+  tag:"El tirador bajo el aro elige su salida: cortina sencilla a un lado, doble al otro — la defensa no puede preparar las dos",
+  short:"Una doble posibilidad bajo el canasto: el tirador vende un lado y sale por el otro, y cada defensa de su salida tiene su contra.",
+  intro:["Floppy es el set del tirador que elige: parte bajo el aro, con una cortina sencilla en un poste bajo y una doble en el otro, y decide su salida en el último paso según cómo se coloque su defensor. En el diagrama elige la salida larga: cruza bajo el aro y sale por el lado de la cortina que lo libera al ala, recibiendo de frente y en movimiento. La defensa no puede preparar las dos salidas a la vez, y cada forma de pelear la elegida — perseguir, atajar, cambiar, negar — abre una contra distinta. Floppy no libera a un tirador por sorpresa: lo libera por dilema."],
+  reads:[
+    { k:"persiguen al tirador por encima de la cortina, pegados a su espalda", t:"Salida recta y recepción de frente: el tirador sale hombro a hombro con el bloqueador, recibe en el ala con los pies orientados y tira o ataca el closeout en el primer paso. Si el perseguidor llega con impulso, el amago y la penetración por la línea de fondo castigan su velocidad." },
+    { k:"atajan por debajo — el defensor corta camino y espera al tirador al otro lado de la cortina", t:"El tirador cambia de planes en el último paso: o se abre (fade) hacia la esquina de su mismo lado, dejando al defensor dentro de la pintura, o aborta esa salida y usa la cortina del otro lado. El Floppy castiga al atajo porque la segunda salida siempre existe." },
+    { k:"hacen top-lock — el defensor se pone entre el tirador y la cortina, negándole la salida", t:"Corte backdoor directo al aro: quien niega la cortina regala su espalda, y el tirador lo cobra con el corte más corto del baloncesto. El bloqueador de ese lado, al ver el top-lock, se abre arriba como válvula para el pase de seguridad." },
+    { k:"cambian (switch) en la cortina de la salida", t:"El bloqueador sella al defensor que cambió — normalmente más pequeño — dentro de la pintura y pide el balón; el tirador no se detiene a mirar: sigue a la esquina para estirar la ayuda. Cambio en la cortina de un tirador = balón al bloqueador sellado." },
+    { k:"el defensor del pasador presiona y retrasa el pase", t:"El tirador alarga su salida un paso más hacia arriba (sale casi al codo extendido) para crear el ángulo, y el otro bloqueador se abre como segunda recepción. Si el pase no llega a tiempo, el set no se fuerza: el balón se invierte y el tirador cruza de nuevo — Floppy se puede correr dos veces en la misma posesión." }
+  ],
+  secondary:[
+    { n:"La segunda cara", w:"Cuando la primera salida no libera al tirador", d:"El tirador sigue corriendo: cruza bajo el aro y usa la cortina del lado contrario, que era la otra mitad del set. La defensa que celebró la primera parada tiene que pelear la segunda con las piernas ya gastadas. Es la opción B incorporada en el diseño, no una improvisación." },
+    { n:"El bloqueador se abre", w:"Cuando el defensor del bloqueador se queda con el tirador", d:"Tras poner la cortina, el grande se abre al codo o al poste corto: recibe el pase de vuelta del base y decide entre su tiro, el poste o el pase al tirador que siguió a la esquina. Cada cortina de Floppy produce dos receptores, no uno." },
+    { n:"Entrada directa al poste", w:"Contra defensas que sobrejuegan las salidas del tirador", d:"Si los dos defensores de las salidas saltan fuera, el balón entra directo al grande que selló tras su cortina. Es la lectura de castigo: el set existe para el tirador, pero la defensa paga por creerlo demasiado." }
+  ],
+  vuln:[
+    "Es un set para una jugadora: si el rival decide negarla con top-lock y ayuda dedicada, las demás deben cobrar las contras o el set se apaga.",
+    "La acción tarda en desarrollarse: consume buena parte del reloj de tiro y es mala elección con posesiones cortas o tras rebote ofensivo con 14 segundos si el equipo no llega ordenado.",
+    "Si la tiradora elige siempre el mismo lado, el scouting la espera ahí y el dilema desaparece.",
+    "El pase llega con el tirador en movimiento lateral: si el timing entre salida y pase falla medio segundo, la recepción es incómoda o es pérdida."
+  ],
+  prog:[
+    { n:"Sin defensa — las dos salidas y la venta", d:"La tiradora practica vender el lado contrario con dos pasos decididos antes de salir, usar la cortina hombro a hombro y recibir de frente. Se alternan la salida sencilla y la doble hasta que la elección no se note en la salida de los pies." },
+    { n:"Defensa guiada — 3 contra 1 sobre la salida", d:"Un solo defensor que alterna perseguir (salida recta), atajar (fade o cambio de lado) y top-lock (backdoor) según la tarjeta. La tiradora nombra la defensa en el momento de elegir: la elección es la habilidad, no el tiro." },
+    { n:"Defensa viva con restricción — 5 contra 5 al tirador", d:"La posesión debe tocar a la tiradora saliendo de una cortina al menos una vez. Los bloqueadores aprenden su segunda lectura: sellar en el cambio y abrirse cuando su defensor se queda con la tiradora." },
+    { n:"5 contra 5 libre como set de llamada", d:"Floppy se instala como la llamada tras tiempo muerto y tras canasta recibida para la tiradora designada. El staff registra qué defensa la jugó cada rival: ese dato decide si el set abre el partido o se guarda para el cierre." }
+  ],
+  drills:[
+    { n:"Salidas del tirador 3 contra 1", d:"La tiradora sale de la cortina sencilla o la doble contra un defensor que varía su defensa en cada serie: perseguir, atajar o top-lock. Solo puntúa la canasta que nace de la lectura correcta.", lib:["pantalla","tirador"] },
+    { n:"Floppy continuo 5 contra 0", d:"Las dos salidas encadenadas sin defensa: si la primera no libera, la tiradora cruza y sale por la otra. Se busca el ritmo de la acción completa antes de añadir oposición.", lib:["pantalla","corte"] }
+  ] },
+{ id:"ol-spain", grp:"pnr", iqId:"spain", name:"Spain Pick and Roll",
+  tag:"Al P&R de siempre se le añade una cortina trasera sobre el defensor del grande: dos dilemas a la vez",
+  short:"Si el grande defensor retrocede, la trasera lo caza; si sale, rueda el grande; y la de la trasera queda libre arriba.",
+  intro:["El Spain P&R nace de una observación cruel: en el pick and roll normal, el defensor del grande tiene que retroceder o salir sin que nadie lo moleste. El Spain le pone un problema en la espalda: mientras el grande rueda, un tercer atacante — normalmente el tirador del lado — llega por detrás y cortina al defensor del rodador. En el diagrama se ven las tres capas: el manejador usa la cortina, el 5 rueda cazado por la trasera sobre su defensor, y la jugadora de la trasera se abre arriba para recibir el pase y tirar. Cada defensa del P&R tradicional tiene aquí una segunda pregunta que responder al mismo tiempo."],
+  reads:[
+    { k:"el defensor del grande hace drop — retrocede hacia la pintura", t:"Es la víctima perfecta de la trasera: al retroceder de espaldas, choca con la cortina que no vio, y el grande rueda libre al aro para el pase picado o el lob del manejador. Contra drop, el Spain no es una opción: es la respuesta directa, y el manejador lo sabe antes de usar la cortina." },
+    { k:"el defensor del grande sale en hedge / show", t:"La trasera llega tarde a un defensor que ya salió — y no importa: el grande rueda al espacio vacío que el show dejó en la pintura, y la jugadora de la trasera se convierte en salida de seguridad arriba. El manejador ataca antes, sin esperar la trasera: contra el show, el Spain se juega rápido." },
+    { k:"el defensor de la trasera sigue a su jugadora y pelea por pasar la cortina", t:"La de la trasera, tras ponerla, se abre (pop) hacia arriba: su defensor quedó un paso detrás peleando la cortina, y ella recibe de frente para el triple — es el tiro final del diagrama y el más anotado del Spain en el baloncesto real." },
+    { k:"el defensor de la trasera se queda dentro y toma al grande que rueda (cambio en la trasera)", t:"Mismo cobro por otra vía: si su defensor abandona a la de la trasera para frenar el roll, ella sale libre arriba igual. La trasera crea un 2 contra 1 sobre su propio defensor: o deja rodar al grande o deja tirar a la suya, y las dos respuestas se cobran con el mismo pase de vuelta." },
+    { k:"cambian (switch) en el pick and roll principal", t:"El manejador ataca al grande rival en espacio y la trasera se cancela sola: su jugadora se recoloca como tiradora estacionaria en el ala. Si el cambio deja al pequeño sobre el grande que rueda, el balón entra al sello antes de que llegue la ayuda — la trasera ya cumplió abriendo el carril del pase." },
+    { k:"hacen blitz sobre el manejador", t:"El balón sale temprano de la trampa y la jugadora de la trasera es la receptora natural arriba, en el 4 contra 3: recibe de frente, con la defensa girada, y decide entre su tiro y el grande que siguió rodando. Contra el blitz, la trasera deja de ser cortina y pasa a ser válvula." }
+  ],
+  secondary:[
+    { n:"El pop de la trasera como primera opción", w:"Cuando el scouting rival ya espera el roll", d:"Se invierte el orden de lectura: el manejador vende el pase al rodador con los ojos y devuelve el balón a la de la trasera, que se abrió tras ponerla. Contra equipos que preparan el Spain cargando la pintura, el tiro de arriba es la opción A disfrazada de B." },
+    { n:"La trasera se convierte en corte", w:"Cuando niegan la salida arriba a la de la trasera", d:"Tras poner la cortina, en vez de abrirse corta ella misma al aro por la espalda de su defensor, que la esperaba fuera. El manejador la busca con el pase por encima del rodador: dos cortes al aro en la misma acción, en carriles distintos." },
+    { n:"Rechazo de la cortina", w:"Cuando el defensor del balón sobrejuega el lado del P&R", d:"El manejador rechaza la cortina y ataca el lado contrario; el grande, en vez de rodar, se abre al codo de ese lado y la acción se convierte en un P&R simple con spacing de Spain. El rechazo castiga al defensor que se anticipa al diagrama conocido." }
+  ],
+  vuln:[
+    "El timing es el sistema: la trasera debe llegar justo cuando el grande rueda; medio segundo tarde es cortina ilegal o no es nada.",
+    "La falta en ataque es su riesgo permanente: una cortina trasera puesta en movimiento o sobre un defensor que no puede verla es la falta que los árbitros buscan en esta acción.",
+    "Si la jugadora de la trasera no es una amenaza real de tiro, su defensor ayuda al roll sin costo y el dilema desaparece.",
+    "Contra defensas que cambian también la trasera con disciplina, todo se reduce a los mismatches resultantes: hay que saber cobrarlos o el set pierde su ventaja."
+  ],
+  prog:[
+    { n:"Sin defensa — 3 contra 0, el momento exacto", d:"Manejador, grande y trasera sin oposición. La única consigna: la trasera se planta cuando el grande pasa la línea de tiros libres rodando. Se repite caminando, luego a velocidad, hasta que el momento salga sin señal del entrenador." },
+    { n:"Defensa guiada — 3 contra 3 por coberturas", d:"La defensa ejecuta la cobertura de la tarjeta: drop (rueda el grande), hedge (ataque rápido del manejador), quedarse con el roll (pop de la trasera). El ataque nombra la cobertura en voz alta al segundo pase." },
+    { n:"Defensa viva con restricción — 5 contra 5 con esquinas", d:"Se añaden los tiradores de esquina y el tag del lado débil. Restricción de seguridad: la trasera solo vale si está plantada y con el pecho orientado; toda cortina en movimiento detiene la serie, para construir el hábito legal desde el primer día." },
+    { n:"5 contra 5 libre como llamada especial", d:"El Spain se instala como llamada tras tiempo muerto y en posesiones de media cancha contra equipos de drop. El staff registra contra qué cobertura rindió más: ese dato decide cuándo se gasta en el partido." }
+  ],
+  drills:[
+    { n:"Spain 3 contra 3 — el timing de la trasera", d:"La acción completa contra sus tres defensores, con la cobertura anunciada por el entrenador cada serie. La trasera puntúa si llega plantada en el momento del roll; el grande, si rueda vertical tras el contacto.", lib:["pick","roll"] },
+    { n:"El pop tras la trasera", d:"La jugadora de la trasera practica su apertura tras ponerla: recibir de frente arriba y tirar, o atacar el closeout si su defensor llega en carrera. Series desde ambos lados del P&R.", lib:["pantalla","tirador"] }
+  ] },
+{ id:"ol-zoom", grp:"pnr", iqId:"zoom", name:"Zoom Action",
+  tag:"Pin down y mano a mano encadenados: la receptora ataca cuesta abajo antes de que la defensa recupere el equilibrio",
+  short:"Dos acciones en una respiración: sale de la cortina, recibe el handoff en carrera y baja al aro con su defensor en la cadera.",
+  intro:["El Zoom encadena dos acciones que por separado la defensa sabe resolver: la receptora sale de una pin down en la esquina o el ala y, sin detenerse, toma el mano a mano (handoff) del grande en el codo para atacar cuesta abajo. En el diagrama se ve la cadena completa: el pase del base al grande, la salida de la receptora sobre la cortina baja y el handoff que la lanza hacia el aro. La defensa pelea la primera acción y llega tarde a la segunda: ese medio paso de retraso, multiplicado por la velocidad de la receptora, es toda la ventaja del sistema."],
+  reads:[
+    { k:"persiguen a la receptora por detrás (chase) en la pin down y el handoff", t:"Ataca cuesta abajo sin dudar: su defensor viene en la cadera, el grande que entregó rueda detrás como segunda amenaza y el carril es suyo hasta que aparezca la primera ayuda real. En el Zoom, dudar un paso devuelve la ventaja: la lectura se hace antes de recibir, no después." },
+    { k:"pasan por debajo (under) de la pin down o del handoff", t:"La receptora se detiene detrás del grande que entrega — que actúa de pantalla viva — y tira el triple o el tiro largo de dos. El under concede exactamente ese tiro en los dos eslabones de la cadena: si lo conceden en cualquiera, se cobra en ese." },
+    { k:"el defensor del grande sale alto a frenar el handoff", t:"El grande que entrega se escapa (slip) hacia el aro tras la entrega fingida, o rueda inmediatamente tras entregar de verdad: su defensor salió a un handoff que ya terminó. El pase de vuelta de la receptora al grande es la lectura: cuesta abajo también se mira hacia atrás." },
+    { k:"cambian (switch) en el handoff", t:"El grande sella al defensor pequeño en su continuación y la receptora le entra el balón, o ataca ella misma al grande rival que le quedó, en velocidad y hacia su mano débil. Como en todo el Lab: el cambio no se protesta, se cobra en el mismatch." },
+    { k:"la ayuda del lado débil frena la penetración cuesta abajo", t:"El pase a la esquina o al ala contraria es la lectura final: la receptora baja la cabeza solo hasta la primera ayuda; desde ahí juega con el pase. El Zoom genera el tiro de esquina más limpio del sistema porque la ayuda llega desde el lado contrario a la cadena." }
+  ],
+  secondary:[
+    { n:"El handoff fingido (keeper)", w:"Cuando el defensor de la receptora ataja por debajo y el del grande se duerme", d:"El grande finta la entrega y ataca él mismo hacia el aro por el lado contrario: los dos defensores miraron a la receptora y el balón nunca cambió de manos. Es la opción B más simple y la que mantiene honesta a la defensa del grande." },
+    { n:"La segunda cara", w:"Cuando niegan el handoff o la receptora llega marcada", d:"El balón vuelve al base y la misma cadena se corre del otro lado con el otro grande y la otra receptora. El Zoom es simétrico: negarlo una vez cuesta piernas; negarlo dos veces en la misma posesión cuesta la posesión." },
+    { n:"La pin down se abre", w:"Cuando el defensor de la cortina baja se hunde con la receptora", d:"La jugadora de la pin down, tras ponerla, se abre al poste corto o al codo: recibe el pase del grande y decide entre su tiro corto y el pase a la receptora que siguió a la esquina. La cortina también produce receptora." }
+  ],
+  vuln:[
+    "Dos acciones encadenadas son dos timings que pueden fallar: si la pin down no crea separación, el handoff nace muerto y la receptora recibe marcada y de espaldas.",
+    "La receptora recibe corriendo hacia la banda o la media cancha: si no gira la cadera y ataca en el primer paso, la ventaja se enfría y queda un 1 contra 1 tardío.",
+    "Contra cambios disciplinados en las dos acciones, el sistema depende por completo de cobrar los mismatches resultantes.",
+    "El grande que entrega debe pasar con una mano bajo presión y en movimiento: si ese fundamento es flojo, el handoff es la pérdida más frecuente del set."
+  ],
+  prog:[
+    { n:"Sin defensa — la cadena 3 contra 0", d:"Pin down y handoff en continuidad, caminando primero y a velocidad después: la receptora ataca en el primer paso tras la entrega y el grande rueda detrás. Se trabaja por ambos lados hasta que la cadena suene a una sola acción." },
+    { n:"Defensa guiada — 3 contra 2 con tarjetas", d:"El defensor de la receptora alterna perseguir (cuesta abajo) y pasar por debajo (tiro); el del grande alterna quedarse y salir (slip o roll). La receptora nombra su lectura al recibir el handoff." },
+    { n:"Defensa viva con restricción — 4 contra 4 con esquina débil", d:"Se añade la ayuda del lado débil y su castigo: la esquina. La posesión puntúa doble si termina en la esquina tras la ayuda, para fijar la lectura final de la cadena." },
+    { n:"5 contra 5 libre como set de entrada", d:"El Zoom se instala como llamada de entrada (tras canasta recibida y ATO). El staff anota si la ventaja nació de la pin down, del handoff o del keeper: la familia que no aparece es la que la defensa está regalando sin que la cobremos." }
+  ],
+  drills:[
+    { n:"Zoom 3 contra 2 — cuesta abajo", d:"La cadena completa contra el defensor de la receptora y el del grande: terminar al aro, tirar tras el under o devolver al grande que rueda. La receptora decide en el primer paso, sin segundo drible de lectura.", lib:["handoff","pantalla"] },
+    { n:"Handoff y lectura 2 contra 2", d:"Solo el mano a mano con sus cuatro salidas: cuesta abajo, tiro tras el under, slip del grande y keeper. Series cortas a máxima velocidad por ambos codos.", lib:["handoff","pick"] }
+  ] },
+{ id:"ol-ghost", grp:"pnr", iqId:"ghost", name:"Ghost Screen",
+  tag:"La cortina que no llega: el bloqueador finta y se abre, y la cobertura se desarma antes de existir",
+  short:"El defensor del fantasma sale a defender una cortina que ya no está: su jugadora recibe abierta y el manejador gana el espacio.",
+  intro:["El Ghost Screen es la cortina fantasma: el bloqueador corre hacia el manejador como si fuera a poner el pick and roll de siempre y, un paso antes del contacto, se escapa — se abre al perímetro o corta — dejando a su defensor defendiendo una acción que nunca ocurrió. En el diagrama, el defensor del fantasma sale a mostrarse sobre el balón y el balón le llega al fantasma, ya abierto y solo. Es el contraataque natural contra las coberturas agresivas (hedge y blitz) y contra los cambios: castiga al defensor que reacciona por costumbre, y su amenaza es lo que mantiene honestas a todas las demás cortinas reales del equipo."],
+  reads:[
+    { k:"el defensor del fantasma sale en hedge / show sobre el balón", t:"Es el cobro del diagrama: el fantasma ya se abrió, su defensor quedó junto al manejador y el pase del manejador llega al fantasma de frente y solo — tiro, o ataque del closeout si la ayuda rota. Contra el show, el Ghost no necesita ni que el manejador ataque: el pase es la jugada." },
+    { k:"el defensor del fantasma se queda con su jugadora y no sale", t:"No hay ventaja de la finta, y no pasa nada: el manejador ataca su 1 contra 1 con el espacio que la amenaza del fantasma creó, porque el defensor del balón no recibió la ayuda que esperaba. El Ghost también gana cuando «no funciona»: gana el espacio." },
+    { k:"cambian (switch) anticipando la cortina", t:"El cambio deja al defensor del balón sobre el fantasma que se abre y al grande rival sobre el manejador: el manejador lo ataca en espacio tras la finta, y el fantasma, marcado por el pequeño, corta o sella según su ventaja. El switch contra el Ghost cambia contra una cortina que no existe y paga el mismatch igual." },
+    { k:"el defensor del balón pasa por debajo (under) esperando la finta", t:"El manejador se detiene y tira tras la llegada del fantasma, o el fantasma pone esta vez la cortina de verdad y rueda: el under que anticipa el fantasma muere contra la cortina real. Ghost y cortina verdadera son la misma llamada con dos finales." },
+    { k:"la ayuda del lado débil sale al fantasma que se abrió", t:"El pase sigue un eslabón más: la esquina o el ala que la ayuda abandonó. El fantasma crea la primera ventaja; el equipo cobra con el pase extra, no forzando el tiro del fantasma contra la rotación." }
+  ],
+  secondary:[
+    { n:"La cortina de verdad", w:"Cuando el rival deja de respetar la finta", d:"El fantasma pone la cortina real y rueda: la defensa que ya no sale ni cambia contra él ha regalado el P&R de siempre. El Ghost vive de la alternancia: tres fintas hacen creíble la cuarta, que es de verdad." },
+    { n:"El corte del fantasma (ghost cut)", w:"Cuando su defensor salta fuera tras la finta", d:"En vez de abrirse al perímetro, el fantasma corta al aro por la espalda de su defensor, que salió hacia el balón. El manejador lo busca con el pase por encima: la finta abre las dos direcciones y el defensor solo puede cerrar una." },
+    { n:"El fantasma bloquea la siguiente acción", w:"Cuando recibe arriba sin ventaja clara", d:"La jugadora que recibió tras la finta pone ella la cortina real en la siguiente acción, sin devolver el balón ni detener la posesión: el Ghost se convierte en el primer eslabón de la cadena, no en una jugada aislada." }
+  ],
+  vuln:[
+    "Si el equipo abusa de la finta, la defensa deja de reaccionar y el Ghost es solo una jugadora corriendo fuera de la jugada: su valor es la amenaza, y la amenaza se gasta.",
+    "Exige un fantasma que tire de verdad desde fuera: sin esa amenaza, su defensor ayuda sobre el balón sin pagar ningún precio.",
+    "Una finta mal espaciada arrastra a los dos defensores hacia el balón y cierra el carril del manejador: el fantasma debe abrirse alejándose, no cruzando la ruta de ataque.",
+    "No genera ventaja interior por sí mismo: es una acción de perímetro, y los días de mal tiro exterior lo dejan sin cobro."
+  ],
+  prog:[
+    { n:"Sin defensa — la llegada y la finta (2 contra 0)", d:"El fantasma practica llegar como si fuera a cortinar de verdad — misma velocidad, mismo ángulo — y escaparse un paso antes del contacto. Si la finta se nota en la llegada, no engaña a nadie: se corrige caminando." },
+    { n:"Defensa guiada — 2 contra 2 con dos respuestas", d:"El defensor del fantasma alterna salir (pase al fantasma abierto) y quedarse (ataque del manejador) según la tarjeta. El manejador nombra la respuesta antes de pasar o atacar." },
+    { n:"Defensa viva con restricción — 4 contra 4 con ayuda débil", d:"Se añade la ayuda que sale al fantasma y el pase extra a la esquina. Restricción de alternancia: el equipo debe poner una cortina real por cada dos fantasmas, para construir el hábito que hace creíble la finta." },
+    { n:"5 contra 5 libre como contra automática", d:"El Ghost se instala como la respuesta del staff al ver hedge o blitz rival: la llamada llega desde el banco en cuanto se detecta la cobertura. El registro de partido anota cuántas veces la finta cobró y cuántas la defensa dejó de reaccionar." }
+  ],
+  drills:[
+    { n:"Ghost 2 contra 2 — lee al defensor del fantasma", d:"El manejador decide entre pasar al fantasma abierto o atacar su espacio según la reacción del defensor del bloqueador. Series por ambos lados y con los dos grandes del equipo como fantasmas.", lib:["pick","pantalla"] },
+    { n:"Finta o de verdad 3 contra 3", d:"El bloqueador elige sin avisar: fantasma o cortina real con roll. La defensa debe defender las dos con la misma llegada; el ataque puntúa la ventaja creada, no solo la canasta.", lib:["pick","roll"] }
+  ] },
+{ id:"ol-zona", grp:"zona", iqId:"zona23", name:"Ofensiva contra zona",
+  tag:"Principios contra la 2-3 y la 1-3-1: sobrecargar un lado, atacar los huecos y vivir en el poste alto",
+  short:"La zona se defiende sola si le pasas el balón de lado a lado: se rompe entrando a sus huecos — poste alto, esquina y poste corto.",
+  intro:["Contra la zona no se corre una jugada: se aplican tres principios hasta que la zona elija qué regalar. Primero, sobrecargar (overload): tres atacantes contra los dos defensores de un lado fabrican superioridad sin necesitar ventaja individual. Segundo, atacar los huecos: el balón entra a los espacios entre defensores — el poste alto entre las dos líneas es el mayor — en vez de rodear la zona por fuera. Tercero, el poste alto como eje: quien recibe en el codo parte la zona en dos y decide entre su tiro, el grande que sella y la esquina. En el diagrama se ve la secuencia: la sobrecarga de un lado, la entrada al poste alto y el pase interior cuando el centro de la zona sube a él."],
+  reads:[
+    { k:"los dos defensores de arriba salen juntos al balón en el perímetro", t:"El pase entra al poste alto, al hueco que los dos acaban de dejar entre las líneas. Es la lectura madre contra la 2-3: cada vez que arriba salen dos, el balón va dentro, no al otro lado. El receptor del poste alto ya giró la cadera antes de recibir: recibe viendo el aro." },
+    { k:"el centro de la zona (X5) sube al poste alto que recibió", t:"El pase va abajo, al grande que selló detrás de X5 o al cortador que cruza por la línea de fondo: si el centro sube, el aro queda con un solo defensor bajo, y ese defensor tiene dos atacantes. El poste alto no fuerza su tiro contra X5: su recepción ya creó la ventaja, el pase la cobra." },
+    { k:"el centro de la zona no sube y concede el tiro del poste alto", t:"El poste alto tira su tiro del codo sin dudar, o ataca con un drible al hueco lateral y obliga entonces sí a la subida. Un poste alto que no tira permite a la zona entera quedarse en casa: su tiro es el impuesto que mantiene honesta a la línea baja." },
+    { k:"el balón llega a la esquina y el defensor bajo cierra en carrera", t:"El tirador de esquina ataca el closeout por la línea de fondo — el cierre de la zona llega siempre en diagonal y descontrolado — o devuelve el balón arriba contra la zona ya desplazada. La esquina no es el destino del balón: es la palanca que mueve a los cinco defensores." },
+    { k:"la zona desliza entera hacia la sobrecarga", t:"El pase skip cruza al lado débil por encima de la zona, que llega corriendo y tarde: el tirador débil recibe contra un cierre largo de dos defensores. La sobrecarga no busca anotar en su lado: busca que el otro lado quede 2 contra 1." },
+    { k:"es una 1-3-1 y no una 2-3", t:"Cambian los huecos, no los principios: el balón ataca las esquinas y el poste corto detrás de la línea de fondo, porque el defensor único de abajo (el corredor) no puede cerrar las dos esquinas. El pase esquina → poste corto, a su espalda, es el tiro más libre contra la 1-3-1; y el poste alto sigue partiendo la línea de tres." }
+  ],
+  secondary:[
+    { n:"El poste corto (short corner)", w:"Cuando la línea baja se cierra sobre el poste alto", d:"El grande se coloca detrás de la zona, entre la esquina y el poste bajo, fuera de la vista de los defensores bajos. Recibe a un pase del aro y decide en un segundo: su tiro corto, el pase al otro grande que sella o la devolución a la esquina. Contra la 1-3-1 es la opción principal, no la secundaria." },
+    { n:"Penetrar el hueco (gap attack)", w:"Cuando la zona concede el espacio entre dos defensores del perímetro", d:"El manejador ataca con el drible el hueco entre dos defensores de arriba y pasa en el instante en que los dos le cierran: drive & kick contra zona. No busca su canasta: busca que dos defensores defiendan a uno y el pase salga al que quedó libre." },
+    { n:"El rebote ofensivo por diseño", w:"Como plan B permanente contra cualquier zona", d:"Sin marcas fijas, la zona bloquea espacios y no cuerpos: dos atacantes se colocan en los huecos de rebote (poste corto y lado débil) antes del tiro. Contra la zona, la segunda oportunidad no es suerte: es una posición que se ocupa por sistema." }
+  ],
+  pros:[
+    "El poste alto parte la zona en dos: desde el codo, una sola jugadora ve el aro, el grande y las dos esquinas.",
+    "La sobrecarga fabrica superioridad local (3 contra 2) sin necesitar que nadie gane su 1 contra 1.",
+    "Atacar los huecos obliga a dos defensores a decidir sobre la misma atacante: siempre queda una libre.",
+    "El poste corto recibe a la espalda de la zona, a un pase del aro y fuera de la vista de la línea baja."
+  ],
+  vuln:[
+    "Si el equipo no tira con solvencia desde fuera, la zona se hunde un paso más y ni el poste alto recibe cómodo: el perímetro es la llave de todo lo demás.",
+    "El poste alto exige una decisora: si quien recibe ahí solo mira al aro, la zona sobrevive a su recepción y la ventaja muere en sus manos.",
+    "Los pases lentos o telegrafiados son inútiles: la zona se mueve con el pase, y si el balón tarda, cada recepción llega con su defensor encima.",
+    "Las posesiones largas contra zona pueden apagar el ritmo de un equipo que vive del contraataque: hay que saber cuándo atacar la zona antes de que se forme."
+  ],
+  prog:[
+    { n:"Sin defensa — la foto contra la 2-3 (5 contra 0)", d:"Sobrecarga de un lado, poste alto ocupado y poste corto detrás: el balón se mueve en cinco pases sin drible entrando al poste alto dos veces por serie. Se dibuja la foto antes de jugarla: cada jugadora debe poder decir qué hueco ocupa y por qué." },
+    { n:"Defensa guiada — 5 contra 3 por líneas", d:"Primero defiende solo la línea baja (el ataque siente el poste alto libre); después solo la de arriba (el ataque siente la esquina y el poste corto). Cada línea se ataca por separado antes de enfrentar la zona completa." },
+    { n:"Defensa viva con restricción — 5 contra 5 zona pasiva que desliza al pase", d:"La zona se mueve pero no roba ni contesta fuerte. Restricción: la canasta solo vale si el balón tocó el poste alto, la esquina o el poste corto en la posesión. El ataque aprende a entrar a los huecos antes de tirar." },
+    { n:"5 contra 5 libre alternando 2-3 y 1-3-1 sin avisar", d:"La defensa cambia de zona entre posesiones sin anunciarlo: el ataque debe nombrar la zona en la primera pasada («¡dos-tres!» / «¡uno-tres-uno!») y ajustar los huecos. El reconocimiento es la última habilidad del sistema." }
+  ],
+  drills:[
+    { n:"Poste alto decide 4 contra 3", d:"El receptor del poste alto lee la subida del centro: su tiro, el pase abajo al grande o la esquina. La defensa varía la respuesta sin avisar; el poste alto nombra su lectura al pasar.", lib:["poste","zona"] },
+    { n:"Sobrecarga y skip 5 contra 5", d:"Tres atacantes sobrecargan un lado y el balón cruza al débil tras dos pases como máximo en el lado fuerte. La zona puntúa si llega entera; el ataque, si el tirador débil recibe sin defensor a menos de dos metros.", lib:["zona","pase"] }
+  ],
+  diagram:{ tokens:[T("1","1","off"),T("2","2","off"),T("3","3","off"),T("4","4","off"),T("5","5","off"),T("X1","X1","def"),T("X2","X2","def"),T("X3","X3","def"),T("X4","X4","def"),T("X5","X5","def")],
+    steps:[
+      S({"1":[75,104],"2":[27,66],"3":[128,60],"4":[95,56],"5":[118,25],"X1":[63,80],"X2":[88,80],"X3":[38,42],"X4":[110,44],"X5":[76,31]},"1"),
+      S({"1":[70,100],"2":[27,66],"3":[130,40],"4":[93,54],"5":[104,22],"X1":[60,78],"X2":[84,72],"X3":[38,42],"X4":[106,40],"X5":[84,38]},"4",[A("pass",73,101,92,57), A("cut",118,27,106,23), A("cut",128,58,130,42)]),
+      S({"1":[70,100],"2":[27,66],"3":[132,24],"4":[90,50],"5":[96,18],"X1":[60,78],"X2":[84,72],"X3":[38,42],"X4":[102,30],"X5":[88,34]},"5",[A("pass",91,52,99,21), A("cut",104,22,97,18)])
+    ] } }
+];
+
+/* ============ Soluciones contra defensas ============
+   La tabla de partido del Lab: cada defensa rival con lo que busca, y los
+   sistemas del Lab y conceptos del IQ Center recomendados contra ella,
+   cada uno enlazado a su ficha. target: { t:"lab", id } o { t:"iq", id }. */
+var OL_SOLUTIONS = [
+{ id:"sol-individual", def:"Individual agresiva", iqId:null,
+  desc:"Niega los pases, presiona el balón y pelea cada cortina por encima: quiere sacarte de tus acciones y obligarte a jugar 1 contra 1 lejos del aro. Se le gana castigando su agresividad: cada negación abre una espalda y cada ayuda suya llega demasiado decidida.",
+  items:[
+    { t:"lab", id:"ol-princeton", why:"Su sobrepresión es el alimento del backdoor: negar al ala es abrirle la puerta de atrás, y el 5 en el poste alto castiga la presión con paciencia." },
+    { t:"lab", id:"ol-motion", why:"Cortes constantes contra defensores que miran el balón: al que ayuda, le cortan; al que niega, backdoor. El Motion convierte su agresividad en rotaciones tardías." },
+    { t:"lab", id:"ol-ghost", why:"Sus defensores reaccionan por costumbre a cada llegada de cortina: el fantasma cobra esa costumbre con el pase al bloqueador abierto." },
+    { t:"iq", id:"pindown", why:"Liberar al tirador sin balón obliga a su defensor a pelear cortinas todo el partido: la presión al balón no defiende lo que pasa lejos de él." }
+  ] },
+{ id:"sol-zona23", def:"Zona 2-3", iqId:"zona23",
+  desc:"Sella la pintura con tres cuerpos abajo, protege a sus grandes de las faltas y te concede el perímetro apostando a que falles y a que no rebotes. Se le gana entrando a sus huecos antes de que se acomode, no rodeándola con pases laterales.",
+  items:[
+    { t:"lab", id:"ol-zona", why:"El sistema completo contra ella: sobrecarga de un lado, poste alto como eje, poste corto a su espalda y el rebote ofensivo por diseño." },
+    { t:"iq", id:"hammer", why:"La cortina Hammer libera al tirador de la esquina débil tras la penetración: el tiro que la 2-3 peor defiende, fabricado en vez de esperado." },
+    { t:"iq", id:"zona23", why:"Su ficha base: cómo se mueve la 2-3 con cada pase y dónde quedan sus huecos, para reconocerla y nombrarla en la primera pasada." }
+  ] },
+{ id:"sol-zona131", def:"Zona 1-3-1", iqId:"zona131",
+  desc:"Tres defensores en la línea media para complicar el pase al poste alto, trampas en las esquinas y un solo defensor corriendo la línea de fondo de esquina a esquina. Se le gana por abajo: las esquinas y el poste corto son suyos si el balón llega rápido.",
+  items:[
+    { t:"lab", id:"ol-zona", why:"Los principios son los mismos cambiando los huecos: esquina y poste corto contra el corredor único, y el poste alto partiendo la línea de tres." },
+    { t:"iq", id:"zona131", why:"Su ficha base: dónde nacen sus trampas de esquina y cómo se desplaza el corredor de la línea de fondo, para atacarlo antes de que llegue." },
+    { t:"iq", id:"hammer", why:"La penetración por el centro y la cortina al tirador débil castigan su línea de tres cuando se cierra sobre el balón." }
+  ] },
+{ id:"sol-boxone", def:"Box & One contra tu estrella", iqId:"boxone",
+  desc:"Un defensor persigue a tu mejor anotadora sin balón todo el partido y los otros cuatro forman una caja zonal que protege el aro. Se le gana de dos maneras: liberándola con cortinas que su perseguidor no pueda pelear solo, y cobrando el 4 contra 4 que la caja concede a las demás.",
+  items:[
+    { t:"lab", id:"ol-floppy", why:"La doble salida bajo el aro obliga a su perseguidor a pelear dos cortinas seguidas eligiendo lado: es el set diseñado para liberar a UNA tiradora marcada." },
+    { t:"iq", id:"elevator", why:"Las puertas del ascensor (Elevator Doors): dos bloqueadores se cierran tras el paso de tu estrella y su perseguidor queda fuera de la jugada." },
+    { t:"lab", id:"ol-motion", why:"Si la caja se cierra sobre ella, el Motion cobra el 4 contra 4: cortes y lecturas de las demás contra una defensa que ya gastó a su mejor defensor." },
+    { t:"iq", id:"boxone", why:"Su ficha base: cómo se coloca la caja y qué espacios deja en los codos y las esquinas, para poner ahí a tus segundas anotadoras." }
+  ] },
+{ id:"sol-presion", def:"Presión cancha completa", iqId:"pressfc",
+  desc:"Presiona desde el saque para comerte el reloj, acelerar tus decisiones y robar en la primera línea: no busca defender tu ofensiva, busca que nunca llegues a ella. Se le gana con estructura de salida y castigando su agresividad con la canasta fácil: dos veces castigada, la presión se repliega sola.",
+  items:[
+    { t:"iq", id:"press221", why:"La 2-2-1 es la presión más común en estas categorías: su ficha explica dónde nace la trampa y qué pase la rompe — el del medio, nunca el de la banda." },
+    { t:"iq", id:"pressfc", why:"Contra la presión individual: cómo se ataca al defensor que presiona al balón y por qué el primer pase debe ser hacia adelante, no hacia atrás." },
+    { t:"iq", id:"runjump", why:"El Run & Jump cambia de marca en carrera: reconocerlo evita la trampa en la banda que busca al saltar sobre el manejador." },
+    { t:"lab", id:"ol-ghost", why:"Ya en media cancha, el fantasma castiga a los equipos que mantienen la agresividad en las cortinas tras sobrevivir a su presión: su hedge decidido es tu pase al bloqueador abierto." }
+  ] },
+{ id:"sol-switch", def:"Cambios en todo (switch everything)", iqId:"switchall",
+  desc:"Cambia cada cortina para anular la ventaja automática del pick and roll: no hay tiros tras cortina ni continuaciones libres, pero cada cambio fabrica un mismatch que la defensa acepta como precio. Se le gana cobrando ese precio en cada posesión: el grande contra el pequeño dentro, el manejador contra el grande fuera.",
+  items:[
+    { t:"lab", id:"ol-ghost", why:"Cambian contra una cortina que no existe: el cambio se produce igual, el mismatch queda igual, y tu bloqueador está abierto en vez de rodando marcado." },
+    { t:"lab", id:"ol-horns", why:"Dos grandes en los codos multiplican los cambios y los sellos: cada switch deja un grande contra un pequeño a un pase del aro, con el otro grande castigando la ayuda." },
+    { t:"lab", id:"ol-spain", why:"La trasera añade un segundo cambio que coordinar: si cambian también ahí, la de la trasera queda libre arriba; si no, rueda el grande sobre el pequeño." },
+    { t:"iq", id:"switchall", why:"Su ficha base: qué concede el cambio total y cómo se ataca el mismatch resultante, dentro y fuera." }
+  ] }
+];
+function olSolFind(id){ return OL_SOLUTIONS.find(function(s){ return s.id === id; }) || null; }
+
+var olOpenId = null, olSolId = null, olQuery = "", olGroupF = "all";
+function olFind(id){ return OL_SYSTEMS.find(function(s){ return s.id === id; }) || null; }
+function olNorm(s){ return (typeof iqNorm === "function") ? iqNorm(s) : String(s || "").toLowerCase(); }
+function olMatches(s){
+  if(olGroupF !== "all" && s.grp !== olGroupF) return false;
+  if(!olQuery) return true;
+  var q = olNorm(olQuery);
+  var readsTxt = s.reads.map(function(r){ return r.k + " " + r.t; }).join(" ");
+  var hay = olNorm(s.name + " " + olGroup(s.grp).n + " " + s.tag + " " + s.short + " " + readsTxt + " " + s.vuln.join(" "));
+  return q.split(/\s+/).every(function(w){ return !w || hay.indexOf(w) >= 0; });
+}
+function olPros(s){
+  if(s.pros) return s.pros;
+  var c = s.iqId ? iqFind(s.iqId) : null;
+  return (c && c.pros) ? c.pros : [];
+}
+function olDiagram(s){
+  if(s.diagram) return s.diagram;
+  var c = s.iqId ? iqFind(s.iqId) : null;
+  return c ? c.diagram : null;
+}
+
+/* ---------- Integración con el Playbook (como en Special Situations) ---------- */
+function olPlayFor(sys){ return state.plays.find(function(p){ return p.olId === sys.id; }) || null; }
+function olEnsurePlay(sys, folderId){
+  var pl = olPlayFor(sys);
+  if(pl){ if(folderId !== undefined) pl.folderId = folderId; return pl; }
+  var d = olDiagram(sys);
+  pl = { id:uid("p"), name:sys.name, cat:"ofensiva", lvl:"Intermedio",
+    desc:sys.tag + " — " + sys.short,
+    tokens:JSON.parse(JSON.stringify(d.tokens)), steps:JSON.parse(JSON.stringify(d.steps)),
+    court:d.court || "half", fav:false, tags:["Offensive Lab", olGroup(sys.grp).n],
+    folderId:folderId || "", olId:sys.id };
+  normPlay(pl);
+  state.plays.push(pl);
+  return pl;
+}
+function olSaveToPlaybook(sys){
+  var existing = olPlayFor(sys);
+  var folderOpts = '<option value="">Sin carpeta</option>'
+    + state.folders.map(function(f){ return '<option value="' + f.id + '"' + (existing && existing.folderId === f.id ? " selected" : "") + '>' + esc(f.name) + '</option>'; }).join("")
+    + '<option value="__new">+ Nueva carpeta…</option>';
+  showDialog({
+    title:"Guardar en el Playbook",
+    bodyHTML:'<div class="dlgform">'
+      + '<p class="dlgtext" style="margin:0;">«' + esc(sys.name) + '»'
+      + (existing ? ' ya está en tu Playbook como jugada tuya' : ' se guardará como jugada tuya, con su diagrama animado') + '. Elige la carpeta donde quieres ' + (existing ? 'dejarla' : 'guardarla') + '.</p>'
+      + '<div><label for="olFolder">Carpeta / playbook</label><select id="olFolder">' + folderOpts + '</select></div>'
+      + '<div id="olNewWrap" hidden><label for="olNewFolder">Nombre de la carpeta nueva</label><input id="olNewFolder" maxlength="50" placeholder="Ej. Sistemas ofensivos" /></div>'
+      + '</div>',
+    buttons:[ { label:"Cancelar" }, { label: existing ? "Mover de carpeta" : "Guardar jugada", cls:"acc", onClick:function(){
+      var fid = document.getElementById("olFolder").value;
+      if(fid === "__new"){
+        var nn = document.getElementById("olNewFolder").value.trim();
+        if(!nn){ toast("Escribe el nombre de la carpeta nueva"); return false; }
+        var nf = { id:uid("pb"), name:nn };
+        state.folders.push(nf);
+        fid = nf.id;
+      }
+      var pl = olEnsurePlay(sys, fid);
+      save(); refreshPlaySelects();
+      if(document.getElementById("view-biblio").classList.contains("on")) renderLibrary();
+      renderOffLab();
+      toast("«" + pl.name + "» en tu Playbook" + (fid && folderName(fid) ? " · carpeta «" + folderName(fid) + "»" : ""));
+    } } ],
+    onOpen:function(){
+      var sel = document.getElementById("olFolder");
+      sel.addEventListener("change", function(){
+        document.getElementById("olNewWrap").hidden = this.value !== "__new";
+      });
+    }
+  });
+}
+
+var OL_ICONS = {
+  back: SS_ICONS.back,
+  go: SS_ICONS.go,
+  book: SS_ICONS.book,
+  alt: SS_ICONS.alt,
+  flag: SS_ICONS.flag,
+  search: IQ_ICONS.search,
+  check: IQ_ICONS.check,
+  x: IQ_ICONS.x,
+  target: IQ_ICONS.target,
+  plus: IQ_ICONS.plus,
+  eye:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5 12 5s9.5 7 9.5 7-3.5 7-9.5 7-9.5-7-9.5-7Z"/><circle cx="12" cy="12" r="3"/></svg>',
+  warn:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 2.8 20h18.4z"/><path d="M12 10v4.2"/><circle cx="12" cy="17.2" r=".7" fill="currentColor"/></svg>',
+  steps:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4v-4H4zM10 20h4v-8h-4zM16 20h4V8h-4z"/></svg>',
+  compass:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg>'
+};
+
+function renderOffLab(){
+  var root = document.getElementById("olRoot");
+  if(!root) return;
+  killAnimators();
+  var sol = olSolId ? olSolFind(olSolId) : null;
+  if(sol){ olRenderSolution(root, sol); return; }
+  var sys = olOpenId ? olFind(olOpenId) : null;
+  if(sys){ olRenderDetail(root, sys); return; }
+  var html = '<div class="iq-topbar">'
+    + '<div class="iq-search">' + OL_ICONS.search + '<input type="search" id="olSearch" placeholder="Buscar sistema… (ej. horns, backdoor, zona, fantasma, cambios)" value="' + esc(olQuery) + '" aria-label="Buscar sistemas ofensivos" /></div>'
+    + '</div>'
+    + '<div class="dl-filters" role="group" aria-label="Filtrar por grupo">'
+    + '<button class="dl-fchip' + (olGroupF === "all" ? " on" : "") + '" type="button" data-ol="filter" data-g="all">Todos</button>'
+    + OL_GROUPS.map(function(g){
+        return '<button class="dl-fchip' + (olGroupF === g.key ? " on" : "") + '" type="button" data-ol="filter" data-g="' + g.key + '"><span class="dot" style="background:' + g.c + '"></span>' + esc(g.n) + '</button>';
+      }).join("")
+    + '</div>';
+  var anyVisible = false;
+  OL_GROUPS.forEach(function(g){
+    if(olGroupF !== "all" && olGroupF !== g.key) return;
+    var list = OL_SYSTEMS.filter(function(s){ return s.grp === g.key && olMatches(s); });
+    if(!list.length) return;
+    anyVisible = true;
+    html += '<div class="ss-cathead"><span class="dot" style="--c:' + g.c + ';background:' + g.c + '"></span><h3>' + esc(g.n) + '</h3><span class="ss-count">' + list.length + (list.length === 1 ? ' sistema' : ' sistemas') + '</span></div><div class="ss-grid">';
+    list.forEach(function(s){
+      var saved = !!olPlayFor(s);
+      html += '<button class="ss-card" type="button" data-ol="open" data-id="' + s.id + '">'
+        + '<span class="ss-cname">' + esc(s.name) + '</span>'
+        + '<span class="ss-cctx">' + esc(s.tag) + '</span>'
+        + '<p class="ss-cshort">' + esc(s.short) + '</p>'
+        + '<span class="ss-cgo">Ver sistema: lecturas, opciones secundarias y progresión ' + OL_ICONS.go + '</span>'
+        + (saved ? '<span style="display:flex;gap:.4rem;flex-wrap:wrap;"><span class="chip"><span class="dot" style="background:var(--good)"></span>En tu Playbook</span></span>' : '')
+        + '</button>';
+    });
+    html += '</div>';
+  });
+  if(!anyVisible){
+    html += '<div class="empty">Ningún sistema coincide con «' + esc(olQuery) + '»' + (olGroupF !== "all" ? ' en el grupo «' + esc(olGroup(olGroupF).n) + '»' : '') + '. Prueba con el nombre en inglés (Horns, Floppy, Spain, Ghost…) o una palabra clave como «backdoor», «zona» o «cambios».</div>';
+  }
+  html += '<div class="ss-cathead"><span class="dot" style="--c:#f43f5e;background:#f43f5e"></span><h3>Soluciones contra defensas</h3><span class="ss-count">' + OL_SOLUTIONS.length + ' defensas rivales</span></div>'
+    + '<p class="hint" style="margin:-.4rem 0 1rem;">La tabla de partido del Lab: busca la defensa que te está jugando el rival y entra a los sistemas y conceptos recomendados contra ella, cada uno enlazado a su ficha.</p>'
+    + '<div class="ss-grid">';
+  OL_SOLUTIONS.forEach(function(sol2){
+    html += '<button class="ss-card" type="button" data-ol="sol-open" data-id="' + sol2.id + '">'
+      + '<span class="ss-cname">' + esc(sol2.def) + '</span>'
+      + '<p class="ss-cshort">' + esc(sol2.desc) + '</p>'
+      + '<span class="ss-cgo">' + OL_ICONS.compass + ' Ver ' + sol2.items.length + ' soluciones recomendadas ' + OL_ICONS.go + '</span>'
+      + '</button>';
+  });
+  html += '</div>';
+  root.innerHTML = html;
+  var sEl = document.getElementById("olSearch");
+  if(sEl){
+    sEl.addEventListener("input", function(){
+      olQuery = this.value;
+      var pos = this.selectionStart;
+      renderOffLab();
+      var s2 = document.getElementById("olSearch");
+      if(s2){ s2.focus(); try{ s2.setSelectionRange(pos, pos); }catch(e){} }
+    });
+  }
+}
+
+function olRenderDetail(root, sys){
+  var g = olGroup(sys.grp);
+  var c = sys.iqId ? iqFind(sys.iqId) : null;
+  var d = olDiagram(sys);
+  var saved = olPlayFor(sys);
+  var playLike = d ? { tokens:d.tokens, steps:d.steps, court:d.court || "half" } : null;
+  var multi = playLike && playLike.steps.length > 1;
+  var html = '<button class="btn ghost" type="button" data-ol="back">' + OL_ICONS.back + ' Volver al Offensive Lab</button>'
+    + '<div class="ss-head"><h3>' + esc(sys.name) + '</h3>'
+    + '<span class="chip" style="--c:' + g.c + '"><span class="dot"></span>' + esc(g.n) + '</span></div>'
+    + '<div class="ss-ctxrow"><span class="chip">' + esc(sys.tag) + '</span></div>';
+  if(playLike){
+    html += '<div class="card ss-diag-card"><div class="boardwrap"><svg preserveAspectRatio="xMidYMid meet" aria-label="Diagrama animado de ' + esc(sys.name) + '"></svg></div>'
+      + (multi
+        ? '<div class="pctrl"><button class="playbtn" type="button" data-ol="play" aria-label="Reproducir animación">' + IC.play + '</button>'
+          + '<span class="stepind"></span><span class="stepdots"></span><span class="sp"></span>'
+          + '<button class="ibtn" type="button" data-ol="replay" aria-label="Repetir animación">' + IC.replay + '</button></div>'
+        : '<div class="pctrl"><span class="stepind">Formación del sistema</span></div>')
+      + '<p class="ss-diag-cap">Diagrama animado con el mismo motor de la Pizarra táctica' + (c && !sys.diagram ? ' — es el diagrama de su ficha del Basketball IQ Center, profundizado aquí abajo lectura por lectura' : '') + ': reproduce para ver la acción principal paso a paso. Las lecturas defensivas se refieren a este diagrama.</p></div>';
+  }
+  html += '<div class="ss-cols">'
+    + '<div class="card ss-sec ss-wide"><h3>' + OL_ICONS.book + ' La idea central</h3>'
+    + sys.intro.map(function(p){ return '<p>' + esc(p) + '</p>'; }).join("") + '</div>'
+    + '<div class="card ss-sec ss-wide"><h3>' + OL_ICONS.eye + ' Lecturas defensivas</h3>'
+    + '<p>Qué lee cada jugadora y qué hace el sistema según cómo defienda el rival. La lectura se decide antes de recibir o de usar la cortina, no después:</p>'
+    + '<div class="ol-reads">'
+    + sys.reads.map(function(r){
+        return '<div class="ol-read"><span class="ol-if">Si ' + esc(r.k) + '</span><p>' + esc(r.t) + '</p></div>';
+      }).join("")
+    + '</div></div>'
+    + '<div class="card ss-sec ss-wide"><h3>' + OL_ICONS.alt + ' Opciones secundarias</h3>'
+    + '<p>La opción B y el contraataque del sistema cuando la defensa niega la primera opción:</p>'
+    + sys.secondary.map(function(a){
+        return '<div class="ss-alt"><div class="ss-altname">' + esc(a.n) + '</div>'
+          + '<div class="ss-altwhen">' + esc(a.w) + '</div><p>' + esc(a.d) + '</p></div>';
+      }).join("") + '</div>'
+    + '<div class="card ss-sec"><h3><span style="color:var(--good)">' + OL_ICONS.check + '</span> Ventajas</h3><ul class="iq-list good">'
+    + olPros(sys).map(function(p){ return '<li>' + OL_ICONS.check + '<span>' + esc(p) + '</span></li>'; }).join("") + '</ul></div>'
+    + '<div class="card ss-sec"><h3>' + OL_ICONS.warn + ' Vulnerabilidades</h3>'
+    + '<p>Por dónde lo ataca una buena defensa — lo que el scouting contrario ya sabe de ti cuando lo juegas:</p>'
+    + '<ul class="iq-list bad">'
+    + sys.vuln.map(function(p){ return '<li>' + OL_ICONS.x + '<span>' + esc(p) + '</span></li>'; }).join("") + '</ul></div>'
+    + '<div class="card ss-sec ss-wide"><h3>' + OL_ICONS.steps + ' Progresión de enseñanza</h3>'
+    + '<p>Cómo se enseña el sistema por pasos: primero la foto sin defensa, después la lectura contra defensa guiada y al final el 5 contra 5 con la lectura como protagonista.</p>'
+    + '<div class="ol-prog">'
+    + sys.prog.map(function(p, i){
+        return '<div class="ol-prow"><span class="ol-pbadge">' + (i + 1) + '</span>'
+          + '<p><span class="ol-pname">' + esc(p.n) + '.</span> ' + esc(p.d) + '</p></div>';
+      }).join("")
+    + '</div></div>'
+    + '<div class="card ss-sec ss-wide"><h3>' + OL_ICONS.plus + ' Ejercicios específicos para enseñarlo</h3>'
+    + '<p>Ejercicios buscados en tu Drill Library real — tu biblioteca, el catálogo base y tus plantillas —. Si el ejercicio existe, ábrelo desde aquí o añádelo directo a la práctica actual del Planificador.</p>';
+  sys.drills.forEach(function(dr){
+    var m = (typeof iqLibMatch === "function") ? iqLibMatch(dr) : null;
+    html += '<div class="ss-drill"><div class="ss-dname">' + esc(dr.n) + '</div><p>' + esc(dr.d) + '</p>';
+    if(m){
+      html += '<span class="chip"><span class="dot" style="background:var(--good)"></span>'
+        + (m.src === "Tu biblioteca" ? 'En tu Drill Library' : 'En la Drill Library · ' + esc(m.src)) + ': ' + esc(m.x.name) + '</span>'
+        + '<div class="ss-drillbtns">'
+        + '<button class="btn sm" type="button" data-ol="open-drill" data-exid="' + esc(m.x.id) + '">Ver ejercicio</button>'
+        + '<button class="btn sm acc" type="button" data-ol="add-drill" data-exid="' + esc(m.x.id) + '">Añadir a la práctica actual</button>'
+        + '</div>';
+    }
+    html += '</div>';
+  });
+  html += '</div></div>'
+    + '<div class="ss-actions">'
+    + '<button class="btn acc" type="button" data-ol="toplaybook">' + IC.save + (saved ? ' Guardada en el Playbook — cambiar carpeta' : ' Guardar en el Playbook') + '</button>'
+    + (c ? '<button class="btn" type="button" data-ol="iq">' + OL_ICONS.target + ' Ver la ficha base en el IQ Center: ' + esc(c.name) + '</button>' : '')
+    + '</div>';
+  if(c){
+    html += '<p class="hint">El Offensive Lab es la capa profunda de esa ficha: la enciclopedia define el concepto; aquí se trabaja cómo se lee, cómo se contraataca y cómo se enseña.</p>';
+  }
+  root.innerHTML = html;
+  var svg = root.querySelector(".ss-diag-card svg");
+  if(svg && multi){
+    var anim = new PlayAnimator(svg, playLike, {
+      btn: root.querySelector('[data-ol="play"]'),
+      label: root.querySelector(".stepind"),
+      dots: root.querySelector(".stepdots"),
+      replay: root.querySelector('[data-ol="replay"]')
+    });
+    registerAnimator(anim);
+    root.querySelector('[data-ol="play"]').addEventListener("click", function(){ anim.play(); });
+    root.querySelector('[data-ol="replay"]').addEventListener("click", function(){ anim.replay(); });
+  } else if(svg){
+    mountStaticBoard(svg, playLike);
+  }
+}
+
+function olRenderSolution(root, sol){
+  var html = '<button class="btn ghost" type="button" data-ol="back">' + OL_ICONS.back + ' Volver al Offensive Lab</button>'
+    + '<div class="ss-head"><h3>Contra: ' + esc(sol.def) + '</h3>'
+    + '<span class="chip" style="--c:#f43f5e"><span class="dot"></span>Soluciones contra defensas</span></div>'
+    + '<div class="ss-cols">'
+    + '<div class="card ss-sec ss-wide"><h3>' + OL_ICONS.eye + ' Qué busca esa defensa</h3><p>' + esc(sol.desc) + '</p></div>'
+    + '<div class="card ss-sec ss-wide"><h3>' + OL_ICONS.compass + ' Recomendado contra ella</h3>'
+    + '<p>Sistemas del Offensive Lab y conceptos del Basketball IQ Center que la castigan, cada uno enlazado a su ficha:</p>';
+  sol.items.forEach(function(it){
+    if(it.t === "lab"){
+      var s = olFind(it.id);
+      if(!s) return;
+      html += '<div class="ol-solitem"><div class="ol-sname">' + esc(s.name) + ' <span class="chip"><span class="dot" style="background:#ff6b1a"></span>Offensive Lab</span></div>'
+        + '<p>' + esc(it.why) + '</p>'
+        + '<button class="btn sm acc" type="button" data-ol="sol-lab" data-id="' + s.id + '">Ver sistema en el Offensive Lab</button></div>';
+    } else {
+      var c = iqFind(it.id);
+      if(!c) return;
+      html += '<div class="ol-solitem"><div class="ol-sname">' + esc(c.name) + ' <span class="chip"><span class="dot" style="background:var(--acc)"></span>Basketball IQ Center</span></div>'
+        + '<p>' + esc(it.why) + '</p>'
+        + '<button class="btn sm" type="button" data-ol="sol-iq" data-id="' + c.id + '">Ver la ficha en el IQ Center</button></div>';
+    }
+  });
+  html += '</div></div>';
+  if(sol.iqId && iqFind(sol.iqId)){
+    html += '<div class="ss-actions"><button class="btn" type="button" data-ol="sol-iq" data-id="' + sol.iqId + '">' + OL_ICONS.target + ' Conoce la defensa en el IQ Center: ' + esc(iqFind(sol.iqId).name) + '</button></div>'
+      + '<p class="hint">Atacar bien una defensa empieza por conocerla: su ficha del IQ Center muestra cómo se coloca y por dónde concede.</p>';
+  }
+  root.innerHTML = html;
+}
+
+document.getElementById("view-offlab").addEventListener("click", function(e){
+  var b = e.target.closest("[data-ol]");
+  if(!b) return;
+  var act = b.getAttribute("data-ol");
+  if(act === "open"){ olOpenId = b.getAttribute("data-id"); olSolId = null; renderOffLab(); window.scrollTo({ top:0 }); return; }
+  if(act === "back"){ olOpenId = null; olSolId = null; renderOffLab(); window.scrollTo({ top:0 }); return; }
+  if(act === "filter"){ olGroupF = b.getAttribute("data-g") || "all"; olOpenId = null; olSolId = null; renderOffLab(); return; }
+  if(act === "sol-open"){ olSolId = b.getAttribute("data-id"); olOpenId = null; renderOffLab(); window.scrollTo({ top:0 }); return; }
+  if(act === "sol-lab"){ olOpenId = b.getAttribute("data-id"); olSolId = null; renderOffLab(); window.scrollTo({ top:0 }); return; }
+  if(act === "sol-iq"){
+    iqOpenId = b.getAttribute("data-id"); iqMode = "home"; iqQuiz = null;
+    showView("iq", "iq");
+    return;
+  }
+  if(act === "play" || act === "replay") return;
+  var sys = olOpenId ? olFind(olOpenId) : null;
+  if(act === "toplaybook" && sys){ olSaveToPlaybook(sys); return; }
   if(act === "iq" && sys && sys.iqId){
     iqOpenId = sys.iqId; iqMode = "home"; iqQuiz = null;
     showView("iq", "iq");
