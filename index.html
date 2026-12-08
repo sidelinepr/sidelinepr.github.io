@@ -118,7 +118,7 @@
       }
       .block .ops .ibtn{ width:2.2rem; height:2.2rem; min-height:2.2rem; }
       .addform{ display:grid; gap:.7rem; margin-top:1rem; }
-      @media (min-width:900px){ .addform{ grid-template-columns:2fr 1.7fr 1fr 1fr .7fr auto; align-items:end; } .addform .btn{ height:2.6rem; } }
+      @media (min-width:900px){ .addform{ grid-template-columns:2fr 1.7fr 1fr 1fr .7fr; align-items:end; } .addform .btn{ height:2.6rem; grid-column:1/-1; } }
 
       /* ---------- Biblioteca ---------- */
       .filters{ display:flex; gap:.5rem; flex-wrap:wrap; margin-bottom:1rem; align-items:center; }
@@ -325,6 +325,74 @@
       .dlg-btns{ display:flex; gap:.5rem; justify-content:flex-end; margin-top:1rem; flex-wrap:wrap; }
       .dlglist{ margin-top:.4rem; }
 
+      /* ---------- Bloques: objetivo, materiales y diagrama ---------- */
+      .bextra{ margin-top:.45rem; display:grid; gap:.25rem; }
+      .bextra .bline{ font-size:.9rem; color:var(--muted); }
+      .bextra .bline b{ color:var(--txt); font-weight:700; }
+      .bdiagram{ margin-top:.55rem; max-width:230px; border:1px solid var(--line); border-radius:10px; overflow:hidden; }
+      .bdiagram svg{ display:block; width:100%; height:auto; }
+      .bdiagram .bdcap{ font-size:.74rem; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:var(--muted); background:var(--panel2); padding:.3rem .5rem; }
+
+      /* ---------- Modo de ejecución en cancha ---------- */
+      .runov{ position:fixed; inset:0; z-index:200; background:var(--bg); overflow:auto; padding:1rem 1rem max(1.2rem, env(safe-area-inset-bottom)); }
+      .runov[hidden]{ display:none; }
+      .runov [hidden]{ display:none !important; }
+      .run-in{ max-width:900px; margin:0 auto; display:flex; flex-direction:column; gap:1rem; min-height:100%; }
+      .run-top{ display:flex; align-items:center; gap:.7rem; flex-wrap:wrap; }
+      .run-top .rpos{ font-weight:700; color:var(--muted); letter-spacing:.04em; }
+      .run-top .sp{ flex:1; }
+      .run-cat{ align-self:flex-start; }
+      .run-name{ font-family:"Barlow Condensed",sans-serif; font-size:clamp(2.4rem,7vw,4.2rem); font-weight:700; line-height:1; text-transform:uppercase; letter-spacing:.02em; }
+      .run-desc{ color:var(--muted); font-size:1.1rem; margin:0; }
+      .run-meta{ display:grid; gap:.4rem; }
+      .run-meta .bline{ font-size:1.05rem; color:var(--muted); }
+      .run-meta .bline b{ color:var(--txt); }
+      .run-clock{ font-family:"Barlow Condensed",sans-serif; font-size:clamp(5.2rem,22vw,11rem); font-weight:700; line-height:.95; text-align:center; color:var(--acc); font-variant-numeric:tabular-nums; }
+      .run-clock.low{ color:var(--bad); }
+      .run-barwrap label{ margin-bottom:.35rem; }
+      .run-bar{ height:16px; border-radius:99px; background:var(--bg2); border:1px solid var(--line); overflow:hidden; }
+      .run-bar i{ display:block; height:100%; background:var(--acc-grad); border-radius:99px; transition:width .3s linear; }
+      .run-bar.total i{ background:var(--good); }
+      .run-next{ font-size:1.05rem; color:var(--muted); text-align:center; }
+      .run-next b{ color:var(--txt); }
+      .run-diagram{ max-width:430px; margin:0 auto; width:100%; border:1px solid var(--line); border-radius:12px; overflow:hidden; }
+      .run-diagram svg{ display:block; width:100%; height:auto; }
+      .run-ctrls{ display:grid; grid-template-columns:1fr 1.6fr 1fr; gap:.6rem; margin-top:auto; }
+      .run-ctrls .btn{ min-height:4.2rem; font-size:1.1rem; border-radius:var(--r-md); }
+      .run-ctrls2{ display:grid; grid-template-columns:1fr 1fr; gap:.6rem; }
+      .run-ctrls2 .btn{ min-height:3.6rem; font-size:1.02rem; border-radius:var(--r-md); }
+      .run-sum{ text-align:center; display:flex; flex-direction:column; gap:.8rem; align-items:center; padding-top:2rem; }
+      .run-sum h3{ font-size:2.6rem; font-weight:700; }
+      .run-sum .big{ font-family:"Barlow Condensed",sans-serif; font-size:3.4rem; font-weight:700; color:var(--acc); line-height:1; }
+      .run-sum p{ color:var(--muted); font-size:1.05rem; margin:0; }
+
+      /* ---------- Hoja de impresión (Exportar PDF) ---------- */
+      #printSheet{ display:none; }
+      .psheet{ color:#111; background:#fff; font-family:"Barlow",sans-serif; }
+      .psheet .ps-head{ border-bottom:4px solid #00b2bc; padding-bottom:10px; margin-bottom:14px; display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; }
+      .psheet .ps-brand{ font-family:"Barlow Condensed",sans-serif; font-size:34px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:#0b2b2e; }
+      .psheet .ps-brand em{ font-style:normal; color:#00a0a8; }
+      .psheet .ps-sub{ color:#555; font-size:13px; }
+      .psheet h2{ font-size:22px; color:#111; margin:0 0 4px; text-transform:none; letter-spacing:0; font-family:"Barlow",sans-serif; font-weight:700; }
+      .psheet .ps-meta{ color:#444; font-size:13px; margin-bottom:12px; }
+      .psheet table{ width:100%; border-collapse:collapse; font-size:12.5px; }
+      .psheet th{ text-align:left; border-bottom:2px solid #0b2b2e; padding:5px 6px; font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:#0b2b2e; }
+      .psheet td{ border-bottom:1px solid #ddd; padding:5px 6px; vertical-align:top; }
+      .psheet .ps-cat{ font-weight:700; white-space:nowrap; }
+      .psheet .ps-diagrams{ margin-top:16px; }
+      .psheet .ps-diagrams h3{ font-size:16px; margin:0 0 8px; color:#111; text-transform:none; letter-spacing:0; font-family:"Barlow",sans-serif; }
+      .psheet .ps-diag{ display:inline-block; width:47%; margin:0 2% 12px 0; vertical-align:top; }
+      .psheet .ps-diag .cap{ font-size:12px; font-weight:700; margin-bottom:4px; }
+      .psheet .ps-diag svg{ width:100%; height:auto; border:1px solid #ccc; }
+      .psheet .ps-foot{ margin-top:14px; color:#777; font-size:11px; border-top:1px solid #ddd; padding-top:8px; }
+      .ps-preview{ border-radius:10px; overflow:auto; max-height:52vh; padding:1rem; margin-top:.6rem; }
+      @media print{
+        body{ background:#fff !important; }
+        body *{ visibility:hidden; }
+        #printSheet, #printSheet *{ visibility:visible; }
+        #printSheet{ display:block !important; position:absolute; inset:0; padding:10mm; background:#fff; }
+      }
+
       .toast{ position:fixed; left:50%; bottom:1.2rem; transform:translateX(-50%) translateY(20px); background:var(--panel3); color:var(--txt); border:1px solid var(--acc); border-radius:99px; padding:.6rem 1.1rem; font-weight:600; opacity:0; pointer-events:none; transition:all .25s ease; z-index:99; max-width:92vw; text-align:center; }
       .toast.on{ opacity:1; transform:translateX(-50%) translateY(0); }
       footer{ max-width:1180px; margin:0 auto; padding:0 1rem 2rem; color:var(--faint); font-size:.85rem; display:flex; gap:.5rem; align-items:center; }
@@ -392,6 +460,18 @@
           <p>Arma la sesión por bloques. Ajusta la duración total de la práctica y los minutos de cada bloque; el total se actualiza al momento.</p>
         </div>
         <div class="plan-actions">
+          <button class="btn acc" type="button" id="startRunBtn">
+            <svg class="ic" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M8 5.5v13l11-6.5z"/></svg>
+            Iniciar práctica
+          </button>
+          <button class="btn" type="button" id="dupPracticeBtn">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            Duplicar práctica
+          </button>
+          <button class="btn" type="button" id="exportPdfBtn">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7"/></svg>
+            Exportar PDF
+          </button>
           <button class="btn acc" type="button" id="newPracticeBtn">
             <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
             Nueva práctica
@@ -454,6 +534,18 @@
           <div>
             <label for="nbMin">Minutos</label>
             <input id="nbMin" type="number" min="1" max="120" value="10" required />
+          </div>
+          <div>
+            <label for="nbObj">Objetivo del bloque (opcional)</label>
+            <input id="nbObj" maxlength="140" placeholder="Ej. Que el equipo comunique cada pantalla" />
+          </div>
+          <div>
+            <label for="nbMat">Materiales (opcional)</label>
+            <input id="nbMat" maxlength="120" placeholder="Ej. 8 conos, 6 balones" />
+          </div>
+          <div>
+            <label for="nbPlay">Diagrama — jugada enlazada (opcional)</label>
+            <select id="nbPlay"></select>
           </div>
           <button class="btn acc" type="submit">
             <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
@@ -671,6 +763,53 @@
       </div>
     </div>
 
+    <!-- ============ MODO DE EJECUCIÓN EN CANCHA ============ -->
+    <div class="runov" id="runOverlay" hidden>
+      <div class="run-in" id="runMain">
+        <div class="run-top">
+          <span class="rpos" id="runPos"></span>
+          <span class="sp"></span>
+          <span class="chip" id="runState">En curso</span>
+        </div>
+        <span class="chip run-cat" id="runCat"></span>
+        <div class="run-name" id="runName"></div>
+        <p class="run-desc" id="runDesc"></p>
+        <div class="run-meta" id="runMeta"></div>
+        <div class="run-diagram" id="runDiagram" hidden></div>
+        <div class="run-clock" id="runClock">0:00</div>
+        <div class="run-barwrap">
+          <label>Bloque actual</label>
+          <div class="run-bar"><i id="runBarBlock" style="width:0%"></i></div>
+        </div>
+        <div class="run-barwrap">
+          <label>Práctica completa</label>
+          <div class="run-bar total"><i id="runBarTotal" style="width:0%"></i></div>
+        </div>
+        <div class="run-next" id="runNext"></div>
+        <div class="run-ctrls">
+          <button class="btn" type="button" id="runPrev">Anterior</button>
+          <button class="btn acc" type="button" id="runPause">Pausar</button>
+          <button class="btn" type="button" id="runNextBtn">Siguiente</button>
+        </div>
+        <div class="run-ctrls2">
+          <button class="btn" type="button" id="runPlus">+1 min a este bloque</button>
+          <button class="btn danger" type="button" id="runEnd">Terminar práctica</button>
+        </div>
+      </div>
+      <div class="run-in run-sum" id="runSummary" hidden>
+        <h3>Práctica terminada</h3>
+        <div>
+          <div class="big" id="runSumTime">0:00</div>
+          <p>Duración real total</p>
+        </div>
+        <p id="runSumBlocks"></p>
+        <button class="btn acc" type="button" id="runClose" style="min-height:3.6rem;padding:.6rem 2rem;font-size:1.05rem;">Volver al Planificador</button>
+      </div>
+    </div>
+
+    <!-- ============ HOJA DE IMPRESIÓN ============ -->
+    <div id="printSheet" aria-hidden="true"></div>
+
     <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -824,6 +963,39 @@ state.teams.forEach(function(t){
   if(!t.att || typeof t.att !== "object") t.att = {};
   if(!Array.isArray(t.games)) t.games = [];
 });
+/* Campos nuevos por bloque: objetivo, materiales y jugada enlazada (diagrama).
+   Migración aditiva: los bloques ya guardados reciben los campos vacíos. */
+function normBlock(b){
+  if(typeof b.objetivo !== "string") b.objetivo = "";
+  if(typeof b.materiales !== "string") b.materiales = "";
+  if(typeof b.playId !== "string") b.playId = "";
+  if(typeof b.desc !== "string") b.desc = "";
+  return b;
+}
+state.blocks.forEach(normBlock);
+state.myBlocks.forEach(normBlock);
+state.templates.forEach(function(t){ (t.blocks || []).forEach(normBlock); });
+function findPlay(id){ return state.plays.find(function(p){ return p.id === id; }) || null; }
+function playOptions(sel){
+  return '<option value="">Sin diagrama</option>' + state.plays.map(function(p){
+    return '<option value="'+p.id+'"'+(p.id === sel ? " selected" : "")+'>'+esc(p.name)+'</option>';
+  }).join("");
+}
+function refreshPlaySelects(){
+  var nb = document.getElementById("nbPlay");
+  if(nb){ var v = nb.value; nb.innerHTML = playOptions(v); if(findPlay(v)) nb.value = v; }
+}
+/* Mini-pizarra estática (paso 1) para bloques, ejecución e impresión */
+var staticSeq = 0;
+function mountStaticBoard(svg, play){
+  if(!svg || !play) return;
+  var uidp = "st" + (++staticSeq);
+  svg.innerHTML = courtMarkup(uidp);
+  var al = el("g", {}, svg);
+  (play.steps[0].arrows || []).forEach(function(a){ drawArrow(al, a, uidp); });
+  var built = buildTokens(svg, play.tokens, 6.4);
+  placeTokens(built, play.steps[0].pos, play.steps[0].ball, 6.4);
+}
 var DEFAULT_PLAY_IDS = {};
 DEFAULT_PLAYS.forEach(function(p){ DEFAULT_PLAY_IDS[p.id] = true; });
 function isMinePlay(p){ return !DEFAULT_PLAY_IDS[p.id]; }
@@ -850,6 +1022,8 @@ var IC = {
   plus:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
   check:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></svg>',
   save:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4.2L6 21z"/></svg>',
+  copy:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
+  target:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>',
   edit:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>',
   lib:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V6a2 2 0 0 1 2-2h13v13H6a2 2 0 0 0-2 2Zm0 0a2 2 0 0 0 2 2h13"/></svg>',
   move:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M3 12h18M12 3l-2.5 2.5M12 3l2.5 2.5M12 21l-2.5-2.5M12 21l2.5-2.5M3 12l2.5-2.5M3 12l2.5 2.5M21 12l-2.5-2.5M21 12l-2.5 2.5"/></svg>',
@@ -1090,6 +1264,8 @@ function deleteMyPlay(id){
     state.plays = state.plays.filter(function(p){ return p.id !== id; });
     state.plan.plays = state.plan.plays.filter(function(x){ return x !== id; });
     save();
+    refreshPlaySelects();
+    if(document.getElementById("view-plan").classList.contains("on")) renderPlanner();
     if(document.getElementById("view-biblio").classList.contains("on")) renderLibrary();
     if(document.getElementById("view-juego").classList.contains("on")) renderPlan();
     renderLibraryPanel();
@@ -1283,11 +1459,18 @@ function renderPlanner(){
   var di = document.getElementById("durInput");
   if(di && document.activeElement !== di) di.value = dur;
   list.innerHTML = state.blocks.map(function(b, i){
+    var play = b.playId ? findPlay(b.playId) : null;
     return '<div class="block" style="--c:'+(CATS[b.cat]?CATS[b.cat].c:"#888")+'">'
       + '<div class="bar"></div>'
       + '<div class="main">'
       +   '<input class="bname" data-f="name" data-i="'+i+'" value="'+esc(b.name)+'" maxlength="60" aria-label="Nombre del bloque" />'
       +   (b.desc ? '<p class="bdesc">'+esc(b.desc)+'</p>' : '')
+      +   ((b.objetivo || b.materiales)
+          ? '<div class="bextra">'
+            + (b.objetivo ? '<span class="bline"><b>Objetivo:</b> '+esc(b.objetivo)+'</span>' : '')
+            + (b.materiales ? '<span class="bline"><b>Materiales:</b> '+esc(b.materiales)+'</span>' : '')
+            + '</div>' : '')
+      +   (play ? '<div class="bdiagram"><svg viewBox="0 0 150 140" preserveAspectRatio="xMidYMid meet" data-diagram="'+play.id+'" aria-label="Diagrama de '+esc(play.name)+'"></svg><div class="bdcap">Diagrama · '+esc(play.name)+'</div></div>' : '')
       +   '<div class="meta">'
       +     '<select data-f="cat" data-i="'+i+'" aria-label="Categoría">'+catOptions(b.cat)+'</select>'
       +     '<select data-f="lvl" data-i="'+i+'" aria-label="Nivel">'+lvlOptions(b.lvl)+'</select>'
@@ -1301,21 +1484,27 @@ function renderPlanner(){
       + '<div class="ops">'
       +   '<button class="ibtn" type="button" data-act="up" data-i="'+i+'" aria-label="Subir bloque" '+(i===0?"disabled":"")+'>'+IC.up+'</button>'
       +   '<button class="ibtn" type="button" data-act="down" data-i="'+i+'" aria-label="Bajar bloque" '+(i===state.blocks.length-1?"disabled":"")+'>'+IC.down+'</button>'
+      +   '<button class="ibtn" type="button" data-act="edit" data-i="'+i+'" aria-label="Editar objetivo, materiales y diagrama" title="Objetivo, materiales y diagrama">'+IC.edit+'</button>'
       +   '<button class="ibtn" type="button" data-act="save" data-i="'+i+'" aria-label="Guardar en mi biblioteca" title="Guardar en mi biblioteca">'+IC.save+'</button>'
       +   '<button class="ibtn" type="button" data-act="del" data-i="'+i+'" aria-label="Eliminar bloque">'+IC.trash+'</button>'
       + '</div></div>';
   }).join("");
+  list.querySelectorAll("svg[data-diagram]").forEach(function(svg){
+    mountStaticBoard(svg, findPlay(svg.getAttribute("data-diagram")));
+  });
 }
 document.getElementById("blockList").addEventListener("click", function(e){
   var btn = e.target.closest("[data-act]"); if(!btn || btn.disabled) return;
   var i = +btn.getAttribute("data-i"), act = btn.getAttribute("data-act"), arr = state.blocks;
   if(act==="inc") arr[i].min = Math.min(120, (+arr[i].min||0) + 5);
   if(act==="dec") arr[i].min = Math.max(5, (+arr[i].min||0) - 5);
+  if(act==="edit"){ editBlockDetails(i); return; }
   if(act==="save"){
     var b = arr[i];
-    var dup = state.myBlocks.some(function(x){ return x.name===b.name && x.cat===b.cat && (+x.min||0)===(+b.min||0); });
+    var dup = state.myBlocks.some(function(x){ return x.name===b.cat && x.cat===b.cat && (+x.min||0)===(+b.min||0); });
     if(dup){ toast("«" + b.name + "» ya está en tu biblioteca"); return; }
-    state.myBlocks.push({ id:uid("x"), name:b.name, cat:b.cat, lvl:b.lvl, min:+b.min||10, desc:b.desc||"" });
+    state.myBlocks.push({ id:uid("x"), name:b.name, cat:b.cat, lvl:b.lvl, min:+b.min||10, desc:b.desc||"",
+      objetivo:b.objetivo||"", materiales:b.materiales||"", playId:b.playId||"" });
     save(); toast("«" + b.name + "» guardado en Mi biblioteca"); return;
   }
   if(act==="del"){ arr.splice(i,1); toast("Bloque eliminado"); }
@@ -1331,14 +1520,40 @@ document.getElementById("blockList").addEventListener("change", function(e){
   if(f==="lvl") state.blocks[i].lvl = e.target.value;
   save(); renderPlanner();
 });
+/* Editar objetivo, materiales y diagrama enlazado de un bloque */
+function editBlockDetails(i){
+  var b = state.blocks[i]; if(!b) return;
+  showDialog({
+    title:"Detalles del bloque",
+    bodyHTML:'<div class="dlgform">'
+      + '<p class="dlgtext" style="margin:0;">«'+esc(b.name)+'»</p>'
+      + '<div><label for="ebObj">Objetivo del bloque</label><textarea id="ebObj" maxlength="200" placeholder="Qué se busca lograr en este bloque">'+esc(b.objetivo||"")+'</textarea></div>'
+      + '<div><label for="ebMat">Materiales necesarios</label><input id="ebMat" maxlength="140" placeholder="Ej. 8 conos, 6 balones, pecheras" value="'+esc(b.materiales||"")+'" /></div>'
+      + '<div><label for="ebPlay">Diagrama — jugada enlazada</label><select id="ebPlay">'+playOptions(b.playId||"")+'</select>'
+      + '<p class="hint" style="margin:.35rem 0 0;">Si el bloque enlaza una jugada de la biblioteca, su mini-pizarra se muestra en el bloque, en el modo de ejecución y en el PDF.</p></div>'
+      + '</div>',
+    buttons:[ { label:"Cancelar" }, { label:"Guardar detalles", cls:"acc", onClick:function(){
+      b.objetivo = document.getElementById("ebObj").value.trim();
+      b.materiales = document.getElementById("ebMat").value.trim();
+      b.playId = document.getElementById("ebPlay").value || "";
+      save(); renderPlanner(); toast("Detalles del bloque guardados");
+    } } ]
+  });
+}
 document.getElementById("addBlockForm").addEventListener("submit", function(e){
   e.preventDefault();
   var name = document.getElementById("nbName").value.trim(); if(!name) return;
   state.blocks.push({ id:uid("b"), name:name, cat:document.getElementById("nbCat").value,
     lvl:document.getElementById("nbLvl").value, min:Math.max(1, +document.getElementById("nbMin").value || 10),
-    desc:document.getElementById("nbDesc").value.trim() });
+    desc:document.getElementById("nbDesc").value.trim(),
+    objetivo:document.getElementById("nbObj").value.trim(),
+    materiales:document.getElementById("nbMat").value.trim(),
+    playId:document.getElementById("nbPlay").value || "" });
   document.getElementById("nbName").value = "";
   document.getElementById("nbDesc").value = "";
+  document.getElementById("nbObj").value = "";
+  document.getElementById("nbMat").value = "";
+  document.getElementById("nbPlay").value = "";
   save(); renderPlanner(); toast("Bloque añadido a la práctica");
 });
 
@@ -1586,6 +1801,7 @@ document.getElementById("savePlayForm").addEventListener("submit", function(e){
   state.plays.push(play);
   if(state.plan.plays.indexOf(play.id) < 0){ /* no se añade sola al plan */ }
   save();
+  refreshPlaySelects();
   document.getElementById("spName").value = "";
   toast("«" + name + "» guardada en Mi biblioteca");
 });
@@ -1837,6 +2053,7 @@ function renderLibraryPanel(){
         + '<div class="libmeta"><span>'+t.blocks.length+(t.blocks.length===1 ? " bloque" : " bloques")+'</span><span>·</span><span>'+mins+' min en bloques</span><span>·</span><span>Práctica de '+(t.duracion||90)+' min</span></div>'
         + '</div>'
         + '<button class="btn" type="button" data-use-tpl="'+t.id+'">Usar plantilla</button>'
+        + '<button class="btn" type="button" data-dup-tpl="'+t.id+'">'+IC.copy+' Duplicar</button>'
         + '<button class="ibtn" type="button" data-del-tpl="'+t.id+'" aria-label="Eliminar plantilla">'+IC.trash+'</button></div>';
     }).join("") : '<div class="empty">No tienes plantillas guardadas. Arma una práctica y toca «Guardar práctica como plantilla» en el Planificador.</div>';
   }
@@ -1848,11 +2065,20 @@ function addBlockToPractice(nb){
   toast("«" + nb.name + "» añadido a la práctica");
 }
 document.getElementById("libList").addEventListener("click", function(e){
-  var b = e.target.closest("[data-add-ex],[data-del-ex],[data-open-play],[data-add-play],[data-del-play],[data-use-tpl],[data-del-tpl]");
+  var b = e.target.closest("[data-add-ex],[data-del-ex],[data-open-play],[data-add-play],[data-del-play],[data-use-tpl],[data-del-tpl],[data-dup-tpl]");
   if(!b) return;
   if(b.hasAttribute("data-add-ex")){
     var x = state.myBlocks.find(function(v){ return v.id === b.getAttribute("data-add-ex"); });
-    if(x) addBlockToPractice({ id:uid("b"), name:x.name, cat:x.cat, lvl:x.lvl || "Intermedio", min:+x.min || 10, desc:x.desc || "" });
+    if(x) addBlockToPractice({ id:uid("b"), name:x.name, cat:x.cat, lvl:x.lvl || "Intermedio", min:+x.min || 10, desc:x.desc || "",
+      objetivo:x.objetivo || "", materiales:x.materiales || "", playId:x.playId || "" });
+  }
+  if(b.hasAttribute("data-dup-tpl")){
+    var td = state.templates.find(function(v){ return v.id === b.getAttribute("data-dup-tpl"); });
+    if(td){
+      state.templates.push({ id:uid("t"), name:td.name + " (copia)", duracion:td.duracion || 90,
+        blocks:JSON.parse(JSON.stringify(td.blocks)) });
+      save(); renderLibraryPanel(); toast("Plantilla duplicada: «" + td.name + " (copia)»");
+    }
   }
   if(b.hasAttribute("data-del-ex")){
     var xid = b.getAttribute("data-del-ex");
@@ -1868,7 +2094,8 @@ document.getElementById("libList").addEventListener("click", function(e){
   }
   if(b.hasAttribute("data-add-play")){
     var p = state.plays.find(function(v){ return v.id === b.getAttribute("data-add-play"); });
-    if(p) addBlockToPractice({ id:uid("b"), name:p.name, cat:p.cat, lvl:p.lvl, min:+p.min || 10, desc:p.desc || "" });
+    if(p) addBlockToPractice({ id:uid("b"), name:p.name, cat:p.cat, lvl:p.lvl, min:+p.min || 10, desc:p.desc || "",
+      objetivo:"", materiales:"", playId:p.id });
   }
   if(b.hasAttribute("data-del-play")) deleteMyPlay(b.getAttribute("data-del-play"));
   if(b.hasAttribute("data-use-tpl")){
@@ -1915,7 +2142,8 @@ function loadTemplate(id){
   var t = state.templates.find(function(v){ return v.id === id; });
   if(!t) return;
   state.blocks = t.blocks.map(function(b){
-    return { id:uid("b"), name:b.name, cat:b.cat, lvl:b.lvl || "Intermedio", min:+b.min || 10, desc:b.desc || "" };
+    return { id:uid("b"), name:b.name, cat:b.cat, lvl:b.lvl || "Intermedio", min:+b.min || 10, desc:b.desc || "",
+      objetivo:b.objetivo || "", materiales:b.materiales || "", playId:b.playId || "" };
   });
   state.duracion = (t.duracion >= 5 && t.duracion <= 300) ? t.duracion : 90;
   state.practiceSig = currentSig();
@@ -1958,6 +2186,253 @@ document.getElementById("saveTemplateBtn").addEventListener("click", function(){
     } } ],
     onOpen:function(){ var i = document.getElementById("tplName"); if(i) i.focus(); }
   });
+});
+
+/* ================= Duplicar práctica ================= */
+document.getElementById("dupPracticeBtn").addEventListener("click", function(){
+  if(!state.blocks.length){ toast("Añade bloques antes de duplicar la práctica"); return; }
+  showDialog({ title:"Duplicar práctica",
+    bodyHTML:'<label for="dupName">Nombre de la copia (se guarda como plantilla en Mi biblioteca)</label>'
+      + '<input id="dupName" maxlength="60" value="Copia de la práctica" style="width:100%;" />'
+      + '<p class="dlgtext" style="margin-top:.6rem;">Se copian los '+state.blocks.length+' bloques — con objetivo, materiales y diagramas — y la duración de '+(state.duracion||90)+' min.</p>',
+    buttons:[ { label:"Cancelar" }, { label:"Duplicar práctica", cls:"acc", onClick:function(){
+      var n = document.getElementById("dupName").value.trim();
+      if(!n){ toast("Escribe un nombre para la copia"); return false; }
+      state.templates.push({ id:uid("t"), name:n, duracion:state.duracion || 90, blocks:JSON.parse(JSON.stringify(state.blocks)) });
+      save();
+      toast("Práctica duplicada como plantilla «" + n + "»");
+    } } ],
+    onOpen:function(){ var i = document.getElementById("dupName"); if(i){ i.focus(); i.select(); } }
+  });
+});
+
+/* ================= Exportación PDF (vista de impresión) ================= */
+function fmtOffset(mins){
+  var h = Math.floor(mins/60), m = mins % 60;
+  return h + ":" + String(m).padStart(2,"0");
+}
+function buildPrintSheet(){
+  var total = state.blocks.reduce(function(s,b){ return s + (+b.min||0); }, 0);
+  var dur = state.duracion || 90;
+  var acc = 0;
+  var rows = state.blocks.map(function(b, i){
+    var start = acc; acc += (+b.min||0);
+    var c = CATS[b.cat] || { n:b.cat, c:"#888" };
+    return '<tr><td>'+(i+1)+'</td><td>'+fmtOffset(start)+'</td><td>'+(+b.min||0)+' min</td>'
+      + '<td><b>'+esc(b.name)+'</b>'+(b.desc ? '<br><span style="color:#555;">'+esc(b.desc)+'</span>' : '')+'</td>'
+      + '<td class="ps-cat" style="color:'+c.c+';">'+esc(c.n)+'</td>'
+      + '<td>'+esc(b.objetivo||"—")+'</td><td>'+esc(b.materiales||"—")+'</td></tr>';
+  }).join("");
+  var diags = state.blocks.filter(function(b){ return b.playId && findPlay(b.playId); });
+  var diagHTML = diags.length
+    ? '<div class="ps-diagrams"><h3>Diagramas de los bloques</h3>' + diags.map(function(b){
+        var p = findPlay(b.playId);
+        return '<div class="ps-diag"><div class="cap">'+esc(b.name)+' — '+esc(p.name)+'</div>'
+          + '<svg viewBox="0 0 150 140" preserveAspectRatio="xMidYMid meet" data-psdiag="'+p.id+'"></svg></div>';
+      }).join("") + '</div>'
+    : "";
+  var psHTML =
+      '<div class="psheet"><div class="ps-head"><span class="ps-brand">Side<em>line</em></span><span class="ps-sub">Plataforma para coaches de baloncesto</span></div>'
+    + '<h2>Plan de práctica</h2>'
+    + '<div class="ps-meta">'+esc(fmtDate(todayStr()))+' · Duración de la práctica: '+dur+' min · Bloques: '+state.blocks.length+' ('+total+' min en bloques)</div>'
+    + '<table><thead><tr><th>#</th><th>Hora</th><th>Duración</th><th>Bloque</th><th>Categoría</th><th>Objetivo</th><th>Materiales</th></tr></thead><tbody>'
+    + rows + '</tbody></table>'
+    + diagHTML
+    + '<div class="ps-foot">Sideline — Planificador de práctica. La hora indica el minuto acumulado desde el inicio de la sesión.</div></div>';
+  document.getElementById("printSheet").innerHTML = psHTML;
+  document.querySelectorAll("#printSheet svg[data-psdiag]").forEach(function(svg){
+    mountStaticBoard(svg, findPlay(svg.getAttribute("data-psdiag")));
+  });
+  return psHTML;
+}
+document.getElementById("exportPdfBtn").addEventListener("click", function(){
+  if(!state.blocks.length){ toast("Añade bloques antes de exportar la práctica"); return; }
+  var psHTML = buildPrintSheet();
+  showDialog({ title:"Exportar práctica a PDF",
+    bodyHTML:'<p class="dlgtext">Esta es la hoja de la práctica, lista para guardar como PDF: bloques con su hora acumulada, minutos, categoría, objetivo, materiales y los diagramas enlazados.</p>'
+      + '<p class="dlgtext">Para guardarla: abre esta página en tu navegador y usa <b>Imprimir → Guardar como PDF</b>; la página imprime únicamente esta hoja, con la identidad de Sideline.</p>'
+      + '<div class="psheet ps-preview" id="psPreview"></div>',
+    buttons:[ { label:"Listo", cls:"acc" } ],
+    onOpen:function(){
+      var pv = document.getElementById("psPreview");
+      if(pv){
+        pv.innerHTML = psHTML.replace('class="psheet"', 'class="psheet-in"');
+        pv.querySelectorAll("svg[data-psdiag]").forEach(function(svg){
+          mountStaticBoard(svg, findPlay(svg.getAttribute("data-psdiag")));
+        });
+      }
+    }
+  });
+});
+
+/* ================= Modo de ejecución en cancha ================= */
+var run = null;
+var audioCtx = null;
+var wakeLock = null;
+function fmtClock(sec){
+  sec = Math.max(0, Math.ceil(sec));
+  return Math.floor(sec/60) + ":" + String(sec % 60).padStart(2,"0");
+}
+function runBeep(){
+  try{
+    if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if(audioCtx.state === "suspended") audioCtx.resume();
+    var t0 = audioCtx.currentTime;
+    [0, 0.24].forEach(function(off){
+      var o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.type = "sine"; o.frequency.value = 880;
+      g.gain.setValueAtTime(0.0001, t0 + off);
+      g.gain.exponentialRampToValueAtTime(0.22, t0 + off + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + off + 0.18);
+      o.connect(g); g.connect(audioCtx.destination);
+      o.start(t0 + off); o.stop(t0 + off + 0.2);
+    });
+  }catch(e){}
+}
+function runVibrate(){ try{ if(navigator.vibrate) navigator.vibrate([180, 80, 180]); }catch(e){} }
+function requestWake(){
+  try{
+    if(navigator.wakeLock) navigator.wakeLock.request("screen").then(function(w){ wakeLock = w; }).catch(function(){});
+  }catch(e){}
+}
+function releaseWake(){ try{ if(wakeLock){ wakeLock.release(); wakeLock = null; } }catch(e){} }
+document.addEventListener("visibilitychange", function(){
+  if(!document.hidden && run && !run.finished) requestWake();
+});
+
+function runRender(){
+  if(!run) return;
+  var b = state.blocks[run.idx]; if(!b) return;
+  var c = CATS[b.cat] || { n:b.cat, c:"#888" };
+  document.getElementById("runPos").textContent = "Bloque " + (run.idx + 1) + " de " + state.blocks.length;
+  document.getElementById("runState").textContent = run.paused ? "En pausa" : "En curso";
+  var catEl = document.getElementById("runCat");
+  catEl.innerHTML = '<span class="dot"></span>' + esc(c.n);
+  catEl.style.setProperty("--c", c.c);
+  document.getElementById("runName").textContent = b.name;
+  var descEl = document.getElementById("runDesc");
+  descEl.textContent = b.desc || "";
+  descEl.style.display = b.desc ? "" : "none";
+  document.getElementById("runMeta").innerHTML =
+      (b.objetivo ? '<span class="bline"><b>Objetivo:</b> '+esc(b.objetivo)+'</span>' : '')
+    + (b.materiales ? '<span class="bline"><b>Materiales:</b> '+esc(b.materiales)+'</span>' : '');
+  var dg = document.getElementById("runDiagram");
+  var play = b.playId ? findPlay(b.playId) : null;
+  if(play){
+    dg.hidden = false;
+    dg.innerHTML = '<svg viewBox="0 0 150 140" preserveAspectRatio="xMidYMid meet" aria-label="Diagrama de '+esc(play.name)+'"></svg>';
+    mountStaticBoard(dg.querySelector("svg"), play);
+  } else { dg.hidden = true; dg.innerHTML = ""; }
+  var clock = document.getElementById("runClock");
+  clock.textContent = fmtClock(run.remain);
+  clock.classList.toggle("low", run.remain <= 10 && run.remain > 0);
+  var bPct = run.blockTotal > 0 ? Math.min(100, Math.max(0, (run.blockTotal - run.remain) / run.blockTotal * 100)) : 0;
+  document.getElementById("runBarBlock").style.width = bPct + "%";
+  var tPct = run.totalPlanned > 0 ? Math.min(100, run.elapsed / run.totalPlanned * 100) : 0;
+  document.getElementById("runBarTotal").style.width = tPct + "%";
+  var next = state.blocks[run.idx + 1];
+  document.getElementById("runNext").innerHTML = next
+    ? 'Siguiente: <b>'+esc(next.name)+'</b> · '+(+next.min||0)+' min'
+    : 'Este es el último bloque de la práctica';
+  document.getElementById("runPause").textContent = run.paused ? "Reanudar" : "Pausar";
+  document.getElementById("runPrev").disabled = false;
+}
+function runLoadBlock(idx){
+  run.idx = idx;
+  var b = state.blocks[idx];
+  run.blockTotal = Math.max(1, (+b.min || 10)) * 60;
+  run.remain = run.blockTotal;
+  runRender();
+}
+function runAdvance(natural){
+  if(!run) return;
+  if(natural || true) run.completed = Math.max(run.completed, run.idx + 1);
+  if(run.idx >= state.blocks.length - 1){ runFinish(); return; }
+  runLoadBlock(run.idx + 1);
+}
+function runTick(){
+  if(!run || run.paused || run.finished) return;
+  var now = Date.now();
+  var dt = (now - run.last) / 1000;
+  run.last = now;
+  run.remain -= dt;
+  run.elapsed += dt;
+  if(run.remain <= 0){
+    runBeep(); runVibrate();
+    runAdvance(true);
+    return;
+  }
+  runRender();
+}
+function runFinish(){
+  if(!run) return;
+  run.finished = true;
+  if(run.timer){ clearInterval(run.timer); run.timer = null; }
+  releaseWake();
+  document.getElementById("runMain").hidden = true;
+  var sum = document.getElementById("runSummary");
+  sum.hidden = false;
+  document.getElementById("runSumTime").textContent = fmtClock(run.elapsed);
+  document.getElementById("runSumBlocks").textContent =
+    "Bloques completados: " + run.completed + " de " + state.blocks.length;
+}
+function startRun(){
+  if(!state.blocks.length){ toast("Añade bloques antes de iniciar la práctica"); return; }
+  runBeepPrep();
+  var totalPlanned = state.blocks.reduce(function(s,b){ return s + Math.max(1, (+b.min||10)) * 60; }, 0);
+  run = { idx:0, remain:0, blockTotal:0, elapsed:0, completed:0, paused:false, finished:false,
+          totalPlanned:totalPlanned, last:Date.now(), timer:null };
+  document.getElementById("runSummary").hidden = true;
+  document.getElementById("runMain").hidden = false;
+  document.getElementById("runOverlay").hidden = false;
+  requestWake();
+  runLoadBlock(0);
+  run.last = Date.now();
+  run.timer = setInterval(runTick, 250);
+  window.scrollTo({ top:0 });
+}
+function runBeepPrep(){
+  /* Prepara el contexto de audio con el toque del coach (iOS lo exige) */
+  try{
+    if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if(audioCtx.state === "suspended") audioCtx.resume();
+  }catch(e){}
+}
+function endRunEarly(){
+  if(!run) return;
+  runFinish();
+}
+document.getElementById("startRunBtn").addEventListener("click", startRun);
+document.getElementById("runPause").addEventListener("click", function(){
+  if(!run || run.finished) return;
+  run.paused = !run.paused;
+  run.last = Date.now();
+  if(!run.paused) requestWake();
+  runRender();
+});
+document.getElementById("runNextBtn").addEventListener("click", function(){
+  if(!run || run.finished) return;
+  run.last = Date.now();
+  runAdvance(false);
+});
+document.getElementById("runPrev").addEventListener("click", function(){
+  if(!run || run.finished) return;
+  run.last = Date.now();
+  if(run.idx > 0){ run.completed = Math.min(run.completed, run.idx - 1 + 1); runLoadBlock(run.idx - 1); }
+  else runLoadBlock(0);
+});
+document.getElementById("runPlus").addEventListener("click", function(){
+  if(!run || run.finished) return;
+  run.remain += 60;
+  run.blockTotal += 60;
+  run.totalPlanned += 60;
+  runRender();
+  toast("+1 min añadido a este bloque");
+});
+document.getElementById("runEnd").addEventListener("click", endRunEarly);
+document.getElementById("runClose").addEventListener("click", function(){
+  document.getElementById("runOverlay").hidden = true;
+  run = null;
 });
 
 /* ================= Team Manager ================= */
@@ -2423,6 +2898,7 @@ document.getElementById("nbCat").innerHTML = catOptions("ofensiva");
 document.getElementById("nbLvl").innerHTML = lvlOptions("Intermedio");
 document.getElementById("spCat").innerHTML = catOptions("ofensiva");
 document.getElementById("spLvl").innerHTML = lvlOptions("Intermedio");
+refreshPlaySelects();
 renderToolbar();
 renderDashboard();
 renderPlanner();
