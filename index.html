@@ -662,6 +662,35 @@
       .bdiagram{ margin-top:.55rem; max-width:230px; border:1px solid var(--line); border-radius:10px; overflow:hidden; }
       .bdiagram svg{ display:block; width:100%; height:auto; }
       .bdiagram .bdcap{ font-size:.74rem; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:var(--muted); background:var(--panel2); padding:.3rem .5rem; }
+      button.bdiagram{ display:block; width:100%; padding:0; background:var(--panel); color:var(--txt); text-align:left; cursor:pointer; font:inherit; }
+      button.bdiagram:hover{ border-color:var(--acc); }
+      .howbtn{ margin-top:.55rem; }
+
+      /* ---------- Ficha «Cómo se hace» ---------- */
+      #howModal{ z-index:260; }
+      .modal-panel.how{ max-width:680px; }
+      .how-chips{ display:flex; gap:.4rem; flex-wrap:wrap; margin-bottom:.9rem; }
+      .how-viz{ border:1px solid var(--line); border-radius:12px; overflow:hidden; margin-bottom:.4rem; }
+      .how-viz .boardwrap svg{ display:block; width:100%; height:auto; }
+      .how-vizcap{ font-size:.78rem; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:var(--muted); margin:0 0 .6rem; }
+      .how-note{ border:1px dashed var(--line2); border-radius:var(--r-md); padding:.8rem .9rem; color:var(--muted); font-size:.94rem; margin-bottom:.4rem; }
+      .how-sec{ margin-top:1.15rem; }
+      .how-sec > h4{ font-family:"Barlow Condensed",sans-serif; font-size:1.3rem; font-weight:700; letter-spacing:.04em; text-transform:uppercase; margin:0 0 .45rem; line-height:1.05; }
+      .how-sec p{ color:var(--muted); margin:0; font-size:.96rem; }
+      .how-steps{ margin:0; padding-left:1.35rem; color:var(--muted); }
+      .how-steps li{ margin:.4rem 0; font-size:.97rem; }
+      .how-steps li::marker{ color:var(--acc); font-weight:700; }
+      .how-list{ margin:0; padding-left:1.15rem; color:var(--muted); }
+      .how-list li{ margin:.25rem 0; font-size:.96rem; }
+      .run-diagram{ cursor:pointer; }
+      .run-diagram .bdcap{ font-size:.78rem; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:var(--muted); background:var(--panel2); padding:.4rem .6rem; }
+
+      /* ---------- Miniaturas del AI Assistant ---------- */
+      .ai-vizthumb{ display:block; width:108px; flex:none; align-self:flex-start; border:1px solid var(--line); border-radius:10px; overflow:hidden; padding:0; background:var(--panel2); cursor:pointer; font:inherit; color:var(--muted); }
+      .ai-vizthumb:hover{ border-color:var(--acc); }
+      .ai-vizthumb svg{ display:block; width:100%; height:auto; }
+      .ai-vizthumb .bdcap{ font-size:.66rem; font-weight:700; letter-spacing:.04em; text-transform:uppercase; padding:.28rem .4rem; text-align:left; }
+      @media (max-width:560px){ .ai-vizthumb{ width:88px; } }
 
       /* ---------- Modo de ejecución en cancha ---------- */
       .runov{ position:fixed; inset:0; z-index:200; background:var(--bg); overflow:auto; padding:1rem 1rem max(1.2rem, env(safe-area-inset-bottom)); }
@@ -1571,6 +1600,20 @@
       </div>
     </div>
 
+    <!-- ============ FICHA «CÓMO SE HACE» ============ -->
+    <div class="modal" id="howModal" hidden>
+      <div class="modal-back" data-howclose="1"></div>
+      <div class="modal-panel how" role="dialog" aria-modal="true" aria-labelledby="howTitle">
+        <div class="modal-head">
+          <h3 id="howTitle">Cómo se hace</h3>
+          <button class="ibtn" type="button" data-howclose="1" aria-label="Cerrar la explicación">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+        </div>
+        <div id="howBody"></div>
+      </div>
+    </div>
+
     <!-- ============ MODO DE EJECUCIÓN EN CANCHA ============ -->
     <div class="runov" id="runOverlay" hidden>
       <div class="run-in" id="runMain">
@@ -1594,6 +1637,10 @@
           <div class="run-bar total"><i id="runBarTotal" style="width:0%"></i></div>
         </div>
         <div class="run-next" id="runNext"></div>
+        <button class="btn" type="button" id="runHow" style="min-height:3.4rem;font-size:1.02rem;">
+          <svg class="ic" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M8 5.5v13l11-6.5z"/></svg>
+          Cómo se hace — explicación y diagrama
+        </button>
         <div class="run-ctrls">
           <button class="btn" type="button" id="runPrev">Anterior</button>
           <button class="btn acc" type="button" id="runPause">Pausar</button>
@@ -1705,15 +1752,126 @@ var DEFAULT_PLAYS = [
 ];
 
 var DEFAULT_BLOCKS = [
-  { id:"b1", name:"Calentamiento dinámico y movilidad", cat:"calentamiento", lvl:"Principiante", min:10 },
-  { id:"b2", name:"Manejo de balón y tiro en movimiento", cat:"tiro", lvl:"Intermedio", min:10 },
-  { id:"b3", name:"5 contra 0 — ofensiva por conceptos", cat:"ofensiva", lvl:"Intermedio", min:15 },
-  { id:"b4", name:"Defensa de ayuda y rotaciones", cat:"defensiva", lvl:"Avanzado", min:15 },
-  { id:"b5", name:"Transición 3 contra 2 / 2 contra 1", cat:"transicion", lvl:"Intermedio", min:10 },
-  { id:"b6", name:"Presión toda la cancha 2-2-1", cat:"presion", lvl:"Avanzado", min:10 },
-  { id:"b7", name:"Saques: lateral y bajo el canasto", cat:"saque-lateral", lvl:"Intermedio", min:10 },
-  { id:"b8", name:"Cierre: tiros libres y enfriamiento", cat:"cierre", lvl:"Principiante", min:10 }
+  { id:"b1", name:"Calentamiento dinámico y movilidad", cat:"calentamiento", lvl:"Principiante", min:10,
+    desc:"Activación general en movimiento para entrar en calor antes del trabajo intenso.",
+    pasos:"1. Todo el grupo en dos filas sobre la línea de fondo, con espacio para correr. 2. Idas y vueltas por la cancha: trote suave, rodillas arriba, talones atrás, desplazamientos laterales y zancadas con rotación de tronco. 3. En el círculo central: movilidad de cadera, hombro y tobillo, unos 30 segundos por zona. 4. Se termina con 4 aceleraciones cortas al 80% hasta media cancha.",
+    objetivo:"Subir la temperatura corporal y preparar articulaciones y músculos para el trabajo intenso, reduciendo el riesgo de lesión.",
+    materiales:"Ninguno (opcional: 4 conos para marcar las filas)", jugMin:6, jugMax:20,
+    puntos:"Intensidad progresiva: nunca empezar al máximo\nPostura alta y zancada activa, sin arrastrar los pies\nRespiración controlada desde la primera vuelta",
+    progresiones:"Con las semanas se añaden gestos técnicos al calentamiento: salidas en drible, cambios de dirección y cierres defensivos a baja velocidad." },
+  { id:"b2", name:"Manejo de balón y tiro en movimiento", cat:"tiro", lvl:"Intermedio", min:10,
+    desc:"Manejo con cambio de mano y tiro tras recibir en movimiento, en rotación continua.",
+    pasos:"1. Dos filas en el codo: una con balón y otra sin balón. 2. Quien tiene el balón sale en drible hacia el cono, hace un cambio de mano y pasa a la compañera que corta hacia el balón. 3. La receptora recibe en movimiento, se cuadra en un tiempo y tira desde media distancia. 4. Rotación continua: quien pasa va a la fila del tiro y quien tira recoge su propio rebote.",
+    objetivo:"Conectar el manejo de balón con el tiro real de partido: recibir en movimiento, cuadrarse y tirar en equilibrio.",
+    materiales:"4 balones, 2 conos", jugMin:4, jugMax:12,
+    puntos:"Recibir con los pies ya orientados al aro\nParada en un tiempo, sin pasos extra\nEl cambio de mano se hace bajo y rápido, pegado al cono",
+    progresiones:"1) Tiro tras recepción parada. 2) Un bote y pull-up. 3) La pasadora cierra como defensora y la tiradora lee: tiro o penetración." },
+  { id:"b3", name:"5 contra 0 — ofensiva por conceptos", cat:"ofensiva", lvl:"Intermedio", min:15,
+    desc:"Las cinco recorren el sistema ofensivo sin defensa, hasta automatizarlo.",
+    pasos:"1. Las cinco en la formación base del sistema (por ejemplo 1-3-1), sin defensa. 2. Se corre la secuencia del concepto: pase, corte y reubicación, caminando primero el recorrido completo. 3. Se repite a velocidad de partido, cambiando el lado de inicio. 4. Cada repetición termina en tiro: nadie se queda mirando tras pasar.",
+    objetivo:"Automatizar los movimientos del sistema ofensivo — espacios, cortes y reubicaciones — antes de poner defensa.",
+    materiales:"1 balón", jugMin:5, jugMax:10,
+    puntos:"Tras pasar, siempre hay un siguiente movimiento: cortar o reubicar\nLos espacios se respetan: dos jugadoras nunca ocupan el mismo carril\nEl balón no se detiene más de un segundo en cada mano",
+    progresiones:"1) Caminando, sin tiro. 2) A velocidad, con tiro. 3) Se añaden dos defensoras pasivas y luego defensa viva." },
+  { id:"b4", name:"Defensa de ayuda y rotaciones", cat:"defensiva", lvl:"Avanzado", min:15,
+    desc:"Las cinco defensoras se mueven juntas: ajuste en cada pase, ayuda y rotación encadenada.",
+    pasos:"1. Cinco defensoras en sus posiciones contra cinco atacantes, con el balón arriba. 2. El balón se mueve por el perímetro con pases: en cada pase, cada defensora ajusta su posición (balón, ayuda o negación). 3. A la señal, la atacante del balón penetra: la ayuda llega del lado débil y las demás rotan a la siguiente marca. 4. La posesión se juega viva hasta el tiro y se cierra con el rebote defensivo.",
+    objetivo:"Que las cinco se muevan como una sola: ayuda a tiempo, rotaciones encadenadas y cierre de la posesión con el rebote.",
+    materiales:"1 balón", jugMin:10, jugMax:12,
+    puntos:"Ver balón y marca a la vez: nunca de espaldas al balón\nLa primera ayuda llega del lado débil bajo (low man)\nTras rotar, cada una busca una marca nueva y la comunica en voz alta",
+    progresiones:"1) Solo pases, sin penetración. 2) Penetración anunciada por un lado. 3) Penetración libre y posesión viva, con puntuación para la defensa." },
+  { id:"b5", name:"Transición 3 contra 2 / 2 contra 1", cat:"transicion", lvl:"Intermedio", min:10,
+    desc:"Oleadas continuas de transición: atacar antes de que la defensa se plante.",
+    pasos:"1. Tres atacantes salen desde media cancha contra dos defensoras. 2. La armadora ataca por el medio y las alas llenan los carriles pegadas a las bandas. 3. Al terminar la posesión, las dos defensoras salen al ataque y una atacante se queda defendiendo: se forma el 2 contra 1 de vuelta. 4. Oleadas continuas, sin detener el ejercicio.",
+    objetivo:"Atacar antes de que la defensa se plante: carriles abiertos, pase adelantado y decisión en menos de cuatro segundos.",
+    materiales:"2 balones, cancha completa si está disponible", jugMin:7, jugMax:12,
+    puntos:"El pase adelantado viaja más rápido que el drible\nLa armadora decide antes de llegar a la línea de tiros libres\nLa última del carril decide: bandeja, tiro abierto o frenar y jugar",
+    progresiones:"1) Solo ida, sin vuelta. 2) Ida y vuelta continua. 3) Se suma una tercera defensora que recupera desde atrás." },
+  { id:"b6", name:"Presión toda la cancha 2-2-1", cat:"presion", lvl:"Avanzado", min:10,
+    desc:"Presión 2-2-1 con trampa contra la banda y el centro siempre protegido.",
+    pasos:"1. Formación 2-2-1: dos arriba, dos en el medio y la última protegiendo el aro. 2. Se deja recibir el saque y subir unos metros: la trampa se cierra contra la banda entre la primera y la segunda línea. 3. La jugadora del medio lee el pase de salida: si lo roba, se ataca el aro; si el balón sale, todas recuperan a sus marcas. 4. Se repite cambiando el lado de la trampa.",
+    objetivo:"Robar tiempo y balones con la presión: trampa dura contra la banda y el centro de la cancha siempre protegido.",
+    materiales:"1 balón, cancha completa", jugMin:10, jugMax:12,
+    puntos:"La trampa se cierra con dos cuerpos y las manos activas\nNunca se regala el centro: un pase al medio rompe la presión\nTras el primer pase, sprint de recuperación a las marcas",
+    progresiones:"1) El ataque camina la salida. 2) Salida libre, sin drible tras la trampa. 3) En vivo, con puntuación por robo o por forzar los 8 segundos." },
+  { id:"b7", name:"Saques: lateral y bajo el canasto", cat:"saque-lateral", lvl:"Intermedio", min:10,
+    desc:"Los dos saques especiales del equipo, caminados primero y ejecutados después.",
+    pasos:"1. Se monta el saque lateral: la grande pone la pantalla para liberar a la tiradora en la esquina. 2. Se camina la primera opción y también la segunda (la armadora arriba), sin defensa. 3. Se pasa al saque bajo el canasto en formación de caja: el poste cruza la pantalla y el 2 corta directo al aro. 4. Cada saque se ejecuta tres veces por lado antes de cambiar.",
+    objetivo:"Ejecutar los saques especiales con precisión: pantallas a tiempo, cortes decididos y el pase en el momento exacto.",
+    materiales:"1 balón", jugMin:5, jugMax:10,
+    puntos:"La pantalla se planta quieta: quien la usa pasa rozándola\nQuien saca mira primero la opción principal, pero ya conoce la segunda\nCinco segundos: el saque no espera a que la defensa se acomode",
+    progresiones:"1) Sin defensa, caminando. 2) Defensa pasiva que persigue. 3) En vivo, con conteo de 5 segundos y tiro obligatorio." },
+  { id:"b8", name:"Cierre: tiros libres y enfriamiento", cat:"cierre", lvl:"Principiante", min:10,
+    desc:"Tiros libres por parejas con rutina de partido y vuelta a la calma en círculo.",
+    pasos:"1. Por parejas en cada aro: series de dos tiros libres con la rutina completa de partido. 2. Entre series, caminata de recuperación y respiración guiada. 3. Estiramiento en círculo: gemelos, cuádriceps, cadera y espalda, unos 30 segundos por zona. 4. Se cierra con el resumen del coach: lo trabajado hoy y el enfoque de la próxima sesión.",
+    objetivo:"Bajar las pulsaciones de forma progresiva y cerrar la práctica con tiros libres bajo la rutina de partido.",
+    materiales:"1 balón por pareja", jugMin:2, jugMax:12,
+    puntos:"La misma rutina en cada tiro libre: botes, respiración, mirada\nEl estiramiento se hace sin rebotes y sin forzar el rango\nRespirar por la nariz y soltar lento en cada estiramiento",
+    progresiones:"Con el tiempo, las series de libres se tiran tras un sprint corto, para simular la fatiga del cierre de partido." }
 ];
+
+/* Diagramas ilustrativos del catálogo base: el montaje inicial de cada
+   ejercicio con su primer movimiento. No son jugadas del coach ni se guardan
+   en state.plays: son la ilustración de cómo se monta el ejercicio, para que
+   todo bloque del catálogo base tenga su visual en la ficha «Cómo se hace». */
+var BASE_VISUALS = {
+  "b1": { id:"viz-b1", name:"Calentamiento dinámico — montaje", court:"half",
+    tokens:[T("1","1","off"),T("2","2","off"),T("3","3","off"),T("4","4","off"),T("5","5","off")],
+    steps:[
+      S({"1":[25,122],"2":[50,122],"3":[75,122],"4":[100,122],"5":[125,122]}, null),
+      S({"1":[25,72],"2":[50,66],"3":[75,72],"4":[100,66],"5":[125,72]}, null,
+        [A("cut",25,118,25,76), A("cut",50,118,50,70), A("cut",75,118,75,76), A("cut",100,118,100,70), A("cut",125,118,125,76)])
+    ]},
+  "b2": { id:"viz-b2", name:"Manejo y tiro en movimiento — montaje", court:"half",
+    tokens:[T("1","1","off"),T("2","2","off"),T("3","3","off"),T("4","4","off")],
+    steps:[
+      S({"1":[50,60],"2":[100,95],"3":[50,102],"4":[118,100]}, "1"),
+      S({"1":[62,52],"2":[88,58],"3":[50,88],"4":[118,92]}, "2",
+        [A("dribble",52,62,60,54), A("cut",98,92,90,62), A("pass",64,54,85,57)])
+    ]},
+  "b3": { id:"viz-b3", name:"5 contra 0 — montaje inicial", court:"half",
+    tokens:[T("1","1","off"),T("2","2","off"),T("3","3","off"),T("4","4","off"),T("5","5","off")],
+    steps:[
+      S({"1":[75,105],"2":[25,72],"3":[75,60],"4":[125,72],"5":[75,30]}, "1"),
+      S({"1":[75,105],"2":[25,72],"3":[98,44],"4":[125,72],"5":[75,30]}, "2",
+        [A("pass",72,101,29,76), A("cut",75,57,95,46)])
+    ]},
+  "b4": { id:"viz-b4", name:"Ayuda y rotación — montaje inicial", court:"half",
+    tokens:[T("X1","X1","def"),T("X2","X2","def"),T("X3","X3","def"),T("X4","X4","def"),T("X5","X5","def"),T("R1","R1","opp"),T("R2","R2","opp")],
+    steps:[
+      S({"R1":[28,80],"R2":[135,25],"X2":[35,72],"X1":[70,95],"X3":[122,64],"X4":[60,38],"X5":[92,38]}, "R1"),
+      S({"R1":[48,72],"R2":[135,25],"X2":[52,63],"X1":[66,88],"X3":[120,60],"X4":[58,48],"X5":[84,33]}, "R1",
+        [A("dribble",31,79,45,73), A("cut",37,70,50,64), A("cut",61,40,59,46), A("cut",91,37,85,34)])
+    ]},
+  "b5": { id:"viz-b5", name:"Transición 3 contra 2 — salida", court:"half",
+    tokens:[T("1","1","off"),T("2","2","off"),T("3","3","off"),T("X1","X1","def"),T("X2","X2","def")],
+    steps:[
+      S({"1":[75,128],"2":[28,124],"3":[122,124],"X1":[60,52],"X2":[90,52]}, "1"),
+      S({"1":[75,88],"2":[18,58],"3":[132,58],"X1":[62,58],"X2":[88,58]}, "1",
+        [A("dribble",75,124,75,92), A("cut",29,120,19,62), A("cut",121,120,131,62)])
+    ]},
+  "b6": { id:"viz-b6", name:"Presión 2-2-1 — formación y trampa", court:"half",
+    tokens:[T("X1","X1","def"),T("X2","X2","def"),T("X3","X3","def"),T("X4","X4","def"),T("X5","X5","def"),T("R1","R1","opp")],
+    steps:[
+      S({"R1":[75,132],"X1":[58,105],"X2":[92,105],"X3":[45,70],"X4":[105,70],"X5":[75,35]}, "R1"),
+      S({"R1":[40,110],"X1":[48,112],"X2":[70,85],"X3":[38,92],"X4":[100,60],"X5":[75,35]}, "R1",
+        [A("dribble",72,130,44,112), A("cut",57,103,49,110), A("cut",46,73,39,89), A("cut",91,103,72,87)])
+    ]},
+  "b7": { id:"viz-b7", name:"Saque lateral — montaje inicial", court:"half",
+    tokens:[T("S","S","off"),T("1","1","off"),T("2","2","off"),T("3","3","off"),T("4","4","off"),T("5","5","off")],
+    steps:[
+      S({"S":[146,75],"1":[110,60],"2":[95,45],"3":[60,30],"4":[45,55],"5":[80,25]}, "S"),
+      S({"S":[146,75],"1":[110,60],"2":[126,19],"3":[82,38],"4":[45,55],"5":[80,25]}, "S",
+        [A("screen",66,32,78,36), A("cut",93,43,123,21)])
+    ]},
+  "b8": { id:"viz-b8", name:"Tiros libres — formación en la pintura", court:"half",
+    tokens:[T("1","1","off"),T("2","2","off"),T("3","3","off"),T("X1","X1","def"),T("X2","X2","def")],
+    steps:[
+      S({"1":[75,60],"2":[56,44],"3":[94,44],"X1":[56,30],"X2":[94,30]}, "1"),
+      S({"1":[75,60],"2":[64,26],"3":[86,26],"X1":[62,20],"X2":[88,20]}, "1",
+        [A("cut",57,41,63,29), A("cut",93,41,87,29), A("cut",57,32,61,22), A("cut",93,32,89,22)])
+    ]}
+};
 
 var DEFAULT_EVENTS = [
   { id:"e1", date:"2026-12-08", type:"practica", title:"Práctica — enfoque defensivo", time:"6:30 PM" },
@@ -2085,6 +2243,10 @@ function normBlock(b){
   if(b.jugMax === undefined || b.jugMax === null) b.jugMax = "";
   if(typeof b.progresiones !== "string") b.progresiones = "";
   if(typeof b.puntos !== "string") b.puntos = "";
+  /* Ficha «Cómo se hace»: explicación paso a paso y origen en el catálogo
+     base (para enlazar su diagrama ilustrativo). Migración aditiva. */
+  if(typeof b.pasos !== "string") b.pasos = "";
+  if(typeof b.baseId !== "string") b.baseId = "";
   return b;
 }
 state.blocks.forEach(normBlock);
@@ -2799,7 +2961,7 @@ function renderPlanner(){
   var di = document.getElementById("durInput");
   if(di && document.activeElement !== di) di.value = dur;
   list.innerHTML = state.blocks.map(function(b, i){
-    var play = b.playId ? findPlay(b.playId) : null;
+    var viz = blockVisual(b);
     return '<div class="block" style="--c:'+(CATS[b.cat]?CATS[b.cat].c:"#888")+'">'
       + '<div class="bar"></div>'
       + '<div class="main">'
@@ -2811,7 +2973,7 @@ function renderPlanner(){
             + (b.materiales ? '<span class="bline"><b>Materiales:</b> '+esc(b.materiales)+'</span>' : '')
             + '</div>' : '')
       +   drillExtrasHTML(b)
-      +   (play ? '<div class="bdiagram"><svg viewBox="0 0 150 140" preserveAspectRatio="xMidYMid meet" data-diagram="'+play.id+'" aria-label="Diagrama de '+esc(play.name)+'"></svg><div class="bdcap">Diagrama · '+esc(play.name)+'</div></div>' : '')
+      +   (viz ? '<button class="bdiagram" type="button" data-howbtn="'+i+'" aria-label="Ver cómo se hace: '+esc(b.name)+'"><svg viewBox="0 0 150 140" preserveAspectRatio="xMidYMid meet" data-vizthumb="'+i+'" aria-hidden="true"></svg><div class="bdcap">'+esc(vizCaption(viz))+'</div></button>' : '')
       +   '<div class="meta">'
       +     '<select data-f="cat" data-i="'+i+'" aria-label="Categoría">'+catOptions(b.cat)+'</select>'
       +     '<select data-f="lvl" data-i="'+i+'" aria-label="Nivel">'+lvlOptions(b.lvl)+'</select>'
@@ -2821,6 +2983,7 @@ function renderPlanner(){
       +       '<button class="ibtn" type="button" data-act="inc" data-i="'+i+'" aria-label="Añadir 5 minutos">'+IC.plus+'</button>'
       +     '</div>'
       +   '</div>'
+      +   '<button class="btn sm howbtn" type="button" data-howbtn="'+i+'">'+IC.play+' Cómo se hace</button>'
       + '</div>'
       + '<div class="ops">'
       +   '<button class="ibtn" type="button" data-act="up" data-i="'+i+'" aria-label="Subir bloque" '+(i===0?"disabled":"")+'>'+IC.up+'</button>'
@@ -2830,12 +2993,24 @@ function renderPlanner(){
       +   '<button class="ibtn" type="button" data-act="del" data-i="'+i+'" aria-label="Eliminar bloque">'+IC.trash+'</button>'
       + '</div></div>';
   }).join("");
-  list.querySelectorAll("svg[data-diagram]").forEach(function(svg){
-    mountStaticBoard(svg, findPlay(svg.getAttribute("data-diagram")));
+  list.querySelectorAll("svg[data-vizthumb]").forEach(function(svg){
+    mountVizThumb(svg, state.blocks[+svg.getAttribute("data-vizthumb")]);
   });
 }
 document.getElementById("blockList").addEventListener("click", function(e){
-  var btn = e.target.closest("[data-act]"); if(!btn || btn.disabled) return;
+  var hb = e.target.closest("[data-howbtn]");
+  if(hb){ openHowTo(state.blocks[+hb.getAttribute("data-howbtn")]); return; }
+  var btn = e.target.closest("[data-act]");
+  if(!btn){
+    /* Tocar el bloque (fuera de sus controles) abre su ficha «Cómo se hace» */
+    if(!e.target.closest("input, select, textarea, a")){
+      var blkEl = e.target.closest(".block");
+      var nmEl = blkEl ? blkEl.querySelector("[data-f='name']") : null;
+      if(nmEl) openHowTo(state.blocks[+nmEl.getAttribute("data-i")]);
+    }
+    return;
+  }
+  if(btn.disabled) return;
   var i = +btn.getAttribute("data-i"), act = btn.getAttribute("data-act"), arr = state.blocks;
   if(act==="inc") arr[i].min = Math.min(120, (+arr[i].min||0) + 5);
   if(act==="dec") arr[i].min = Math.max(5, (+arr[i].min||0) - 5);
@@ -4156,13 +4331,17 @@ function confirmDlg(title, text, okLabel, onOk){
 /* ================= Ejercicios enriquecidos y Playbooks ================= */
 /* Copia completa de un ejercicio/bloque con todos sus campos (viaja a la
    práctica, a Mi biblioteca y a las plantillas sin perder datos). */
+var DEFAULT_BLOCK_IDS = {};
+DEFAULT_BLOCKS.forEach(function(x){ DEFAULT_BLOCK_IDS[x.id] = true; });
 function drillCopy(x, newId){
   return { id:newId, name:x.name, cat:x.cat, lvl:x.lvl || "Intermedio", min:+x.min || 10, desc:x.desc || "",
     objetivo:x.objetivo || "", materiales:x.materiales || "", playId:x.playId || "",
     video:x.video || "",
     jugMin:(x.jugMin === "" || x.jugMin == null) ? "" : x.jugMin,
     jugMax:(x.jugMax === "" || x.jugMax == null) ? "" : x.jugMax,
-    progresiones:x.progresiones || "", puntos:x.puntos || "" };
+    progresiones:x.progresiones || "", puntos:x.puntos || "",
+    pasos:x.pasos || "",
+    baseId:x.baseId || (DEFAULT_BLOCK_IDS[x.id] ? x.id : "") };
 }
 function jugStr(x){
   var a = x.jugMin, b = x.jugMax, hasA = a !== "" && a != null, hasB = b !== "" && b != null;
@@ -4235,6 +4414,132 @@ function editDrillDialog(item, onSaved){
     } } ]
   });
 }
+
+/* ================= Ficha «Cómo se hace» =================
+   Al tocar un bloque — en la práctica generada por el AI Assistant, en el
+   Planificador o en el modo de ejecución — se abre su explicación completa:
+   el visual animado en grande, el paso a paso, el objetivo, los puntos de
+   enseñanza, las progresiones, los materiales y el video si lo tiene. */
+/* Ejercicio del catálogo base detrás de un bloque: por su baseId, por su
+   propio id (los bloques iniciales) o por el nombre (copias ya guardadas). */
+function baseDrillFor(b){
+  if(!b) return null;
+  var i;
+  if(b.baseId) for(i = 0; i < DEFAULT_BLOCKS.length; i++) if(DEFAULT_BLOCKS[i].id === b.baseId) return DEFAULT_BLOCKS[i];
+  for(i = 0; i < DEFAULT_BLOCKS.length; i++) if(DEFAULT_BLOCKS[i].id === b.id) return DEFAULT_BLOCKS[i];
+  var n = iqNorm(b.name || "");
+  if(n) for(i = 0; i < DEFAULT_BLOCKS.length; i++) if(iqNorm(DEFAULT_BLOCKS[i].name) === n) return DEFAULT_BLOCKS[i];
+  return null;
+}
+/* Campos efectivos del bloque: lo que el coach escribió manda; lo que falte
+   se completa con la ficha del catálogo base si el ejercicio viene de ahí. */
+function effBlock(b){
+  var base = baseDrillFor(b);
+  if(!base) return b;
+  var o = {}, k;
+  for(k in base) o[k] = base[k];
+  for(k in b){ if(b[k] !== "" && b[k] != null) o[k] = b[k]; }
+  o.id = b.id; o.min = b.min; o.playId = b.playId || ""; o.baseId = b.baseId || base.id;
+  return o;
+}
+/* El visual de un bloque: primero su jugada enlazada en la pizarra; si no
+   tiene y es del catálogo base, su diagrama ilustrativo de montaje. Los
+   ejercicios propios sin jugada enlazada no reciben diagrama inventado. */
+function blockVisual(b){
+  if(!b) return null;
+  if(b.playId){
+    var p = findPlay(b.playId);
+    if(p) return { kind:"play", play:p };
+  }
+  var base = baseDrillFor(b);
+  if(base && BASE_VISUALS[base.id]) return { kind:"ilustrativo", play:BASE_VISUALS[base.id] };
+  return null;
+}
+function vizCaption(viz){
+  return viz.kind === "play" ? "Diagrama · " + viz.play.name : "Diagrama ilustrativo · montaje inicial del ejercicio";
+}
+/* Miniatura estática (paso 1) del visual de un bloque, para listados. */
+function mountVizThumb(svg, block){
+  var viz = blockVisual(block);
+  if(svg && viz) mountStaticBoard(svg, viz.play);
+  return viz;
+}
+function splitSteps(txt){
+  var t = String(txt || "").trim();
+  if(!t) return [];
+  var parts;
+  if(/\n/.test(t)) parts = t.split(/\n+/);
+  else if(/\b1[.)]\s/.test(t) && /\b2[.)]\s/.test(t)) parts = t.split(/\s*(?=\d+[.)]\s)/);
+  else return [t];
+  return parts.map(function(s){ return s.replace(/^\d+[.)]\s*/, "").trim(); }).filter(Boolean);
+}
+var howAnim = null;
+function killHowAnim(){ if(howAnim){ howAnim.destroy(); howAnim = null; } }
+function closeHow(){ killHowAnim(); document.getElementById("howModal").hidden = true; }
+function openHowTo(block){
+  if(!block) return;
+  killHowAnim();
+  var b = effBlock(block);
+  var viz = blockVisual(block);
+  document.getElementById("howTitle").textContent = b.name || "Cómo se hace";
+  var js = jugStr(b);
+  var h = '<div class="how-chips">' + catChip(b.cat) + '<span class="chip lvl">' + esc(b.lvl || "Intermedio") + '</span>'
+    + '<span class="chip">' + (+b.min || 10) + ' min</span>'
+    + (js ? '<span class="chip">' + esc(js) + '</span>' : '') + '</div>';
+  if(viz){
+    var multi = viz.play.steps.length > 1;
+    h += '<div class="how-viz"><div class="boardwrap"><svg id="howSvg" viewBox="0 0 150 140" preserveAspectRatio="xMidYMid meet" aria-label="Diagrama animado de ' + esc(b.name) + '"></svg></div>'
+      + (multi
+        ? '<div class="pctrl"><button class="playbtn" type="button" id="howPlayBtn" aria-label="Reproducir">' + IC.play + '</button>'
+          + '<span class="stepind" id="howStepLbl"></span><span class="stepdots" id="howDots"></span><span class="sp"></span>'
+          + '<button class="ibtn" type="button" id="howReplayBtn" aria-label="Repetir">' + IC.replay + '</button></div>'
+        : '<div class="pctrl"><span class="stepind">Formación inicial del ejercicio</span></div>')
+      + '</div><p class="how-vizcap">' + esc(vizCaption(viz)) + '</p>';
+  } else {
+    h += '<div class="how-note">Este ejercicio no tiene una jugada enlazada en la pizarra, así que su explicación va en texto. Para verlo en la cancha, enlaza una jugada desde «Editar datos del ejercicio».</div>';
+  }
+  var steps = splitSteps(b.pasos || b.desc);
+  h += '<div class="how-sec"><h4>Cómo se hace</h4>';
+  if(steps.length > 1) h += '<ol class="how-steps">' + steps.map(function(s){ return '<li>' + esc(s) + '</li>'; }).join("") + '</ol>';
+  else if(steps.length === 1) h += '<p>' + esc(steps[0]) + '</p>';
+  else h += '<p>Todavía no hay una explicación guardada para este ejercicio. Añádela en su descripción al editarlo y aparecerá aquí paso a paso.</p>';
+  h += '</div>';
+  if(b.objetivo) h += '<div class="how-sec"><h4>Objetivo</h4><p>' + esc(b.objetivo) + '</p></div>';
+  var pts = puntosArr(b.puntos);
+  if(pts.length) h += '<div class="how-sec"><h4>Puntos de enseñanza</h4><ul class="how-list">'
+    + pts.map(function(p){ return '<li>' + esc(p) + '</li>'; }).join("") + '</ul></div>';
+  if(b.progresiones){
+    var prog = splitSteps(b.progresiones);
+    h += '<div class="how-sec"><h4>Progresiones</h4>';
+    if(prog.length > 1) h += '<ol class="how-steps">' + prog.map(function(s){ return '<li>' + esc(s) + '</li>'; }).join("") + '</ol>';
+    else h += '<p>' + esc(b.progresiones) + '</p>';
+    h += '</div>';
+  }
+  if(b.materiales) h += '<div class="how-sec"><h4>Materiales</h4><p>' + esc(b.materiales) + '</p></div>';
+  if(/^https?:\/\//i.test(b.video || "")) h += '<div class="how-sec"><a class="btn" href="' + esc(b.video) + '" target="_blank" rel="noopener noreferrer">' + IC.play + ' Ver video del ejercicio</a></div>';
+  document.getElementById("howBody").innerHTML = h;
+  document.getElementById("howModal").hidden = false;
+  var svg = document.getElementById("howSvg");
+  if(svg && viz){
+    if(viz.play.steps.length > 1){
+      howAnim = new PlayAnimator(svg, viz.play, {
+        btn: document.getElementById("howPlayBtn"),
+        label: document.getElementById("howStepLbl"),
+        dots: document.getElementById("howDots"),
+        replay: document.getElementById("howReplayBtn")
+      });
+      document.getElementById("howPlayBtn").addEventListener("click", function(){ howAnim.play(); });
+      document.getElementById("howReplayBtn").addEventListener("click", function(){ howAnim.replay(); });
+    } else {
+      mountStaticBoard(svg, viz.play);
+    }
+  }
+  var panel = document.querySelector("#howModal .modal-panel");
+  if(panel) panel.scrollTop = 0;
+}
+document.getElementById("howModal").addEventListener("click", function(e){
+  if(e.target.closest("[data-howclose]")) closeHow();
+});
 
 /* ---------- Playbooks: favoritas, etiquetas y carpetas ---------- */
 function parseTags(str){
@@ -4733,11 +5038,11 @@ function runRender(){
       (b.objetivo ? '<span class="bline"><b>Objetivo:</b> '+esc(b.objetivo)+'</span>' : '')
     + (b.materiales ? '<span class="bline"><b>Materiales:</b> '+esc(b.materiales)+'</span>' : '');
   var dg = document.getElementById("runDiagram");
-  var play = b.playId ? findPlay(b.playId) : null;
-  if(play){
+  var viz = blockVisual(b);
+  if(viz){
     dg.hidden = false;
-    dg.innerHTML = '<svg viewBox="0 0 150 140" preserveAspectRatio="xMidYMid meet" aria-label="Diagrama de '+esc(play.name)+'"></svg>';
-    mountStaticBoard(dg.querySelector("svg"), play);
+    dg.innerHTML = '<svg viewBox="0 0 150 140" preserveAspectRatio="xMidYMid meet" aria-label="Diagrama de '+esc(b.name)+'"></svg><div class="bdcap">'+esc(vizCaption(viz))+' · Toca para ver la explicación</div>';
+    mountStaticBoard(dg.querySelector("svg"), viz.play);
   } else { dg.hidden = true; dg.innerHTML = ""; }
   var clock = document.getElementById("runClock");
   clock.textContent = fmtClock(run.remain);
@@ -4819,6 +5124,17 @@ function endRunEarly(){
   runFinish();
 }
 document.getElementById("startRunBtn").addEventListener("click", startRun);
+/* En cancha, «Cómo se hace» pausa el reloj y abre la ficha del bloque actual */
+function runOpenHow(){
+  if(!run || run.finished) return;
+  var b = state.blocks[run.idx]; if(!b) return;
+  run.paused = true;
+  run.last = Date.now();
+  runRender();
+  openHowTo(b);
+}
+document.getElementById("runHow").addEventListener("click", runOpenHow);
+document.getElementById("runDiagram").addEventListener("click", runOpenHow);
 document.getElementById("runPause").addEventListener("click", function(){
   if(!run || run.finished) return;
   run.paused = !run.paused;
@@ -8729,6 +9045,17 @@ function aiRenderPlanTool(root){
     + '<button class="btn acc" type="submit">' + AI_ICONS.plan + ' Generar práctica</button>'
     + '</form></div>'
     + '<div class="ai-out" id="aiPlanOut">' + (aiGenPlan ? aiPlanHTML() : '<div class="empty">Todavía no generaste una práctica con el asistente. Ajusta duración, enfoque y nivel, y toca «Generar práctica».</div>') + '</div>';
+  mountAiPlanThumbs();
+}
+/* Monta las miniaturas de los visuales en la vista previa generada: cada
+   bloque ya trae su enlace (jugada enlazada o diagrama ilustrativo del
+   catálogo base) desde que el generador lo armó. */
+function mountAiPlanThumbs(){
+  if(!aiGenPlan) return;
+  document.querySelectorAll("#aiPlanOut svg[data-aithumb]").forEach(function(svg){
+    var w = aiGenPlan.blocks[+svg.getAttribute("data-aithumb")];
+    if(w) mountVizThumb(svg, w.data);
+  });
 }
 function aiGeneratePlan(total, focus, lvl){
   aiPlanSeed++;
@@ -8804,13 +9131,15 @@ function aiPlanHTML(){
     + (g.blocks.length - g.fromLib > 0 ? ' y ' + (g.blocks.length - g.fromLib) + ' del catálogo base o tus plantillas' : '')
     + '. Puedes cargarla tal cual en el Planificador y ajustarla ahí, o guardarla como plantilla.</p></div>';
   var lastPhase = "";
-  g.blocks.forEach(function(w){
+  g.blocks.forEach(function(w, bi){
     if(w.phase !== lastPhase){ h += '<div class="ai-phase">' + esc(w.phase) + '</div>'; lastPhase = w.phase; }
     var b = w.data;
-    h += '<div class="block"><span class="bar" style="background:' + (CATS[b.cat] ? CATS[b.cat].c : "#888") + '"></span>'
+    var viz = blockVisual(b);
+    h += '<div class="block" data-ai="how" data-idx="' + bi + '" style="cursor:pointer;"><span class="bar" style="background:' + (CATS[b.cat] ? CATS[b.cat].c : "#888") + '"></span>'
+      + (viz ? '<span class="ai-vizthumb"><svg data-aithumb="' + bi + '" viewBox="0 0 150 140" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg><span class="bdcap" style="display:block;">Cómo se hace</span></span>' : '')
       + '<div class="main"><div class="bname">' + esc(b.name) + '</div>'
       + (b.desc ? '<div style="color:var(--muted);font-size:.9rem;">' + esc(b.desc) + '</div>' : '')
-      + '<div class="meta">' + catChip(b.cat) + '<span class="chip lvl">' + esc(b.lvl || "Intermedio") + '</span><span class="ai-src">' + esc(w.src) + '</span></div></div>'
+      + '<div class="meta">' + catChip(b.cat) + '<span class="chip lvl">' + esc(b.lvl || "Intermedio") + '</span><span class="ai-src">' + esc(w.src) + '</span><span class="ai-src" style="color:var(--acc2);">Toca el bloque para ver cómo se hace</span></div></div>'
       + '<div class="stepper"><span class="mins">' + b.min + '<small>min</small></span></div></div>';
   });
   h += '<div class="ai-btnrow">'
@@ -9574,7 +9903,13 @@ if(aiRootEl){
         aiGeneratePlan(aiGenPlan.total, aiGenPlan.focus, aiGenPlan.lvl);
         var out = document.getElementById("aiPlanOut");
         if(out) out.innerHTML = aiPlanHTML();
+        mountAiPlanThumbs();
       }
+      return;
+    }
+    if(act === "how"){
+      var hw = aiGenPlan && aiGenPlan.blocks[+b.getAttribute("data-idx")];
+      if(hw) openHowTo(hw.data);
       return;
     }
     if(act === "def-problem"){ aiDefProblem = b.getAttribute("data-id"); renderAI(); return; }
