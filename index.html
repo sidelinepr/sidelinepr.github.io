@@ -470,6 +470,18 @@
       .lurow .lu-stat span{ font-size:.68rem; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:var(--faint); }
       .lu-form{ display:grid; gap:.6rem; }
       @media (min-width:900px){ .lu-form{ grid-template-columns:repeat(5,1fr) .75fr .75fr auto; align-items:end; } }
+      /* ---------- Lineup Analytics ---------- */
+      .la-sortbar{ display:flex; gap:.5rem; flex-wrap:wrap; align-items:center; margin-bottom:.8rem; }
+      .la-sortbar .lab{ font-size:.78rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--faint); margin-right:.2rem; }
+      .la-sortbar .btn.on{ background:var(--acc-grad); color:var(--ink); border-color:transparent; font-weight:700; }
+      .chip.la-low{ color:#fbbf24; border-color:#8a6414; }
+      .chip.la-real{ color:var(--good); border-color:#14532d; }
+      .chip.la-good{ color:var(--good); border-color:#14532d; }
+      .chip.la-bad{ color:var(--bad); border-color:#7f1d2e; }
+      .lurow .la-sub{ flex-basis:100%; color:var(--muted); font-size:.85rem; font-weight:500; }
+      .lurow .la-send{ margin-left:auto; }
+      .la-thr{ display:flex; gap:.6rem; flex-wrap:wrap; align-items:flex-end; }
+      .la-thr input{ width:6.5rem; text-align:center; font-weight:700; }
       .shot-tools{ display:flex; gap:.6rem; flex-wrap:wrap; align-items:flex-end; margin-bottom:.7rem; }
       .shot-tools .grow{ flex:1 1 200px; }
       .shotcourt{ max-width:520px; margin:0 auto; border:1px solid var(--line); border-radius:12px; overflow:hidden; }
@@ -1468,6 +1480,10 @@
           <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5.5 21v-7M10.5 21V5M15.5 21v-10M20.5 21V8"/></svg>
           <span>Stats Center</span>
         </button>
+        <button class="side-item" type="button" data-nav="lineups">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3.2"/><path d="M2.8 20c.5-3.1 2.6-4.7 5.2-4.7s4.7 1.6 5.2 4.7"/><path d="M15.5 5.3a3.2 3.2 0 0 1 0 5.9M17.8 15.6c1.9.6 3 1.9 3.4 4.4"/></svg>
+          <span>Lineup Analytics</span>
+        </button>
         <button class="side-item" type="button" data-nav="informe">
           <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4.5V3h6v1.5M9 13l2 2 4-4.5"/></svg>
           <span>Post Game Report</span>
@@ -1894,6 +1910,15 @@
           <p>Estadísticas por partido del equipo activo: líneas individuales, colectivas calculadas, eficiencia ofensiva y defensiva, puntos por cuarto, rendimiento de quintetos y mapa de tiros. El resumen de temporada alimenta el récord del Dashboard.</p>
         </div>
         <div id="statsRoot"></div>
+      </section>
+
+      <!-- ============ LINEUP ANALYTICS ============ -->
+      <section class="view" id="view-lineups">
+        <div class="viewhead">
+          <h2>Lineup Analytics</h2>
+          <p>El análisis comparativo de tus quintetos con datos reales: cada combinación que ha jugado junta en el Stats Center o en un partido en vivo, con sus minutos compartidos, su +/−, su eficiencia estimada y — en los tramos registrados en vivo — sus pérdidas y rebotes. Las combinaciones con poca muestra se marcan como insuficientes y no se clasifican.</p>
+        </div>
+        <div id="laRoot"></div>
       </section>
 
       <!-- ============ POST GAME REPORT ============ -->
@@ -3288,7 +3313,7 @@ function deleteMyPlay(id){
 
 /* ================= Navegación (menú lateral) ================= */
 var currentNav = "inicio";
-var VIEW_TO_NAV = { inicio:"inicio", plan:"plan", biblio:"biblio", pizarra:"pizarra", cal:"cal", season:"season", juego:"juego", scouting:"scouting", especiales:"especiales", envivo:"envivo", stats:"stats", informe:"informe", film:"film", desarrollo:"desarrollo", tryout:"tryout", iq:"iq", academy:"academy", ai:"ai", equipos:"equipos-roster" };
+var VIEW_TO_NAV = { inicio:"inicio", plan:"plan", biblio:"biblio", pizarra:"pizarra", cal:"cal", season:"season", juego:"juego", scouting:"scouting", especiales:"especiales", envivo:"envivo", stats:"stats", lineups:"lineups", informe:"informe", film:"film", desarrollo:"desarrollo", tryout:"tryout", iq:"iq", academy:"academy", ai:"ai", equipos:"equipos-roster" };
 function setActiveNav(navId){
   currentNav = navId;
   document.querySelectorAll(".side-item").forEach(function(b){
@@ -3321,6 +3346,7 @@ function showView(name, navId){
   if(name === "especiales") renderSpecial();
   if(name === "envivo") renderLive();
   if(name === "stats") renderStats();
+  if(name === "lineups") renderLineups();
   if(name === "informe") renderPGR();
   if(name === "film") renderFilm();
   if(name === "season") renderSeasonPlanner();
@@ -3353,6 +3379,7 @@ function navigate(navId){
   if(navId === "especiales"){ ssOpenId = null; showView("especiales","especiales"); return; }
   if(navId === "envivo"){ liveOpenId = null; liveMode = "list"; showView("envivo","envivo"); return; }
   if(navId === "stats"){ statsOpenId = null; resetShotUI(null); showView("stats","stats"); return; }
+  if(navId === "lineups"){ showView("lineups","lineups"); return; }
   if(navId === "informe"){ pgrOpenId = null; showView("informe","informe"); return; }
   if(navId === "film"){ filmOpenId = null; filmMode = "list"; showView("film","film"); return; }
   if(navId === "desarrollo"){ showView("desarrollo","desarrollo"); return; }
@@ -4832,6 +4859,16 @@ function gpComboStatsChip(combo, game){
   if(!lu) return "";
   return '<span class="chip luchip">Stats Center: ' + gpFmtMin(n0(lu.min)) + ' min · ' + fmtPM(lu.pm) + '</span>';
 }
+/* Historial real de temporada de la combinación (Lineup Analytics): si ese
+   mismo quinteto ya jugó junto en partidos registrados, muestra sus minutos
+   y su +/− acumulados junto al quinteto planificado. */
+function gpComboHistChip(combo, hist){
+  if(!hist) return "";
+  var key = combo.pids.slice().sort().join(",");
+  var e = hist[key];
+  if(!e || !(e.min > 0)) return "";
+  return '<span class="chip luchip">Historial: ' + gpFmtMin(e.min) + ' min · ' + fmtPM(e.pm) + ' en ' + e.games + (e.games === 1 ? " partido" : " partidos") + '</span>';
+}
 function gpRotQPickerHTML(sg, key){
   var team = gpTeam(); if(!team) return "";
   var uniq = sg.pids.filter(function(pid){ return !!gpPlayer(pid); })
@@ -4854,17 +4891,19 @@ function gpRotQPickerHTML(sg, key){
 function gpRotQCombosHTML(v){
   var TL = activeLang();
   var game = gpLinkedGame();
+  var hist = (typeof laHistoryMap === "function") ? laHistoryMap() : null;
   var h = '<div class="rotq-sub"><h4>Combinaciones de quinteto</h4>'
     + '<p>Cuánto juega junta cada combinación según este plan, ordenadas por minutos. '
     + (game
         ? 'Este partido ya está registrado en el Stats Center (vs ' + esc(game.rival || "rival") + (game.date ? ", " + esc(fmtDate(game.date)) : "") + '): las combinaciones que coinciden con un quinteto real muestran sus minutos juntos y su +/−.'
         : 'Cuando registres este partido en el Stats Center, las combinaciones que coincidan con los quintetos reales mostrarán aquí sus minutos juntos y su +/−.')
+    + ' Si una combinación ya jugó junta en partidos anteriores, también verás su historial real de temporada (Lineup Analytics).'
     + '</p>';
   var combos = v.combos.filter(function(c){ return c.mins > 0; });
   if(!combos.length) return h + '<div class="empty">Todavía no hay combinaciones con minutos: arma los quintetos de los tramos.</div></div>';
   h += combos.slice(0, 8).map(function(c){
     var names = c.pids.map(function(pid){ var pl = gpPlayer(pid); return pl ? esc(numPrefix(pl) + pl.name) : "—"; }).join(" · ");
-    return '<div class="lurow"><span class="lu-names">' + names + gpComboStatsChip(c, game) + '</span>'
+    return '<div class="lurow"><span class="lu-names">' + names + gpComboStatsChip(c, game) + gpComboHistChip(c, hist) + '</span>'
       + '<span class="lu-stat"><b>' + gpFmtMin(c.mins) + '</b><span>Min juntos</span></span>'
       + '<span class="lu-stat"><b>' + c.segs + '</b><span>' + (c.segs === 1 ? "Tramo" : "Tramos") + '</span></span></div>';
   }).join("");
@@ -6839,6 +6878,11 @@ function normGame(g){
     lu.pids = lu.pids.map(function(x){ return String(x || ""); });
     lu.min = Math.max(0, n0(lu.min));
     lu.pm = n0(lu.pm);
+    /* Datos de tramo (aditivo, Lineup Analytics): puntos a favor/en contra,
+       pérdidas y rebotes del equipo mientras ese quinteto estuvo en cancha.
+       Solo existen en los quintetos que llegan del Partido en vivo; los
+       registrados a mano en el Stats Center no los traen y quedan ausentes. */
+    ["pf","pa","tov","orb","drb"].forEach(function(k){ if(lu[k] != null) lu[k] = Math.max(0, n0(lu[k])); });
   });
   if(!Array.isArray(g.shots)) g.shots = [];
   g.shots.forEach(function(s){
@@ -7533,6 +7577,244 @@ document.getElementById("statsRoot").addEventListener("submit", function(e){
     toast("Quinteto registrado");
   }
 });
+
+/* ================= Lineup Analytics =================
+   Análisis comparativo de quintetos con datos REALES: agrega los quintetos
+   registrados en cada partido del Stats Center (state.stats[].lineups, con
+   minutos y +/−) — incluidos los que llegan del Live Game Assistant al
+   cerrar un partido en vivo, que además traen los datos de tramo (puntos a
+   favor/en contra, pérdidas y rebotes del equipo con ese quinteto en
+   cancha). Migración aditiva: state.lineupCfg guarda el umbral de muestra
+   suficiente (10 min por defecto, ajustable). Sin quintetos registrados el
+   módulo lo dice y no inventa nada. */
+if(!state.lineupCfg || typeof state.lineupCfg !== "object") state.lineupCfg = {};
+if(!(state.lineupCfg.minSample >= 1 && state.lineupCfg.minSample <= 240)) state.lineupCfg.minSample = 10;
+var laSort = "min";
+
+function laGamePace(g){
+  var tt = teamTotals(g);
+  var poss = possEst(tt.fga, tt.fta, tt.orb, tt.tov);
+  var mins = 0;
+  Object.keys(g.lines).forEach(function(pid){ mins += n0(g.lines[pid].min); });
+  var gm = mins / 5;
+  if(!(poss > 0) || !(gm > 0)) return 0;
+  return poss / gm;
+}
+function laAggregate(){
+  var team = statsTeam();
+  var games = statsGames();
+  var map = {}, list = [];
+  var gamesWith = 0;
+  var aPoss = 0, aPts = 0, dPoss = 0, dPts = 0;
+  var order = {};
+  if(team) sortedPlayers(team).forEach(function(p, i){ order[p.id] = i; });
+  games.forEach(function(g){
+    var tt = teamTotals(g);
+    var po = possEst(tt.fga, tt.fta, tt.orb, tt.tov);
+    if(po > 0){ aPoss += po; aPts += gameOurPts(g); }
+    var pd = possEst(g.opp.fga, g.opp.fta, g.opp.orb, g.opp.tov);
+    if(pd > 0){ dPoss += pd; dPts += gameOppPts(g); }
+    var pace = laGamePace(g);
+    var seenGame = false;
+    (g.lineups || []).forEach(function(lu){
+      var pids = (lu.pids || []).filter(function(v, i, a){ return v && a.indexOf(v) === i; });
+      if(pids.length !== 5) return;
+      seenGame = true;
+      var key = pids.slice().sort().join(",");
+      var e = map[key];
+      if(!e){
+        e = map[key] = { key:key, pids:pids.slice().sort(function(a, b){
+            return (order[a] != null ? order[a] : 99) - (order[b] != null ? order[b] : 99);
+          }), min:0, pm:0, games:0, gameIds:{}, hasBox:false, pf:0, pa:0, tov:0, orb:0, drb:0, poss:0, possBox:0 };
+        list.push(e);
+      }
+      e.min += n0(lu.min); e.pm += n0(lu.pm);
+      if(!e.gameIds[g.id]){ e.gameIds[g.id] = 1; e.games++; }
+      if(lu.pf != null){
+        e.hasBox = true;
+        e.pf += n0(lu.pf); e.pa += n0(lu.pa); e.tov += n0(lu.tov); e.orb += n0(lu.orb); e.drb += n0(lu.drb);
+        if(pace > 0) e.possBox += pace * n0(lu.min);
+      }
+      if(pace > 0) e.poss += pace * n0(lu.min);
+    });
+    if(seenGame) gamesWith++;
+  });
+  var anchorO = aPoss > 0 ? aPts / aPoss * 100 : null;
+  var anchorD = dPoss > 0 ? dPts / dPoss * 100 : null;
+  var thr = state.lineupCfg.minSample;
+  list.forEach(function(e){
+    e.pmMin = e.min > 0 ? e.pm / e.min : null;
+    e.enough = e.min >= thr;
+    e.ortg = null; e.drtg = null; e.net = null; e.effReal = false;
+    if(e.poss > 0) e.net = e.pm / e.poss * 100;
+    if(e.hasBox && e.possBox > 0){
+      /* Puntos reales del tramo sobre las posesiones estimadas SOLO de los
+         tramos con datos en vivo (no de todos sus minutos). */
+      e.ortg = e.pf / e.possBox * 100; e.drtg = e.pa / e.possBox * 100; e.effReal = true;
+    } else if(e.net != null && anchorO != null && anchorD != null){
+      e.ortg = anchorO + e.net / 2; e.drtg = anchorD - e.net / 2;
+    }
+    e.reb = e.orb + e.drb;
+    e.tov40 = (e.hasBox && e.min > 0) ? e.tov / e.min * 40 : null;
+    e.reb40 = (e.hasBox && e.min > 0) ? e.reb / e.min * 40 : null;
+  });
+  return { list:list, gamesWith:gamesWith, totalGames:games.length, anchorO:anchorO, anchorD:anchorD };
+}
+function laHistoryMap(){
+  var agg = laAggregate(), m = {};
+  agg.list.forEach(function(e){ m[e.key] = e; });
+  return m;
+}
+function laFmt1(v){ return (Math.round(v * 10) / 10).toFixed(1); }
+function laFmtPMMin(v){ if(v == null) return "—"; return (v > 0 ? "+" : "") + (Math.round(v * 100) / 100).toFixed(2); }
+function laNameOf(team, pid){
+  var pl = team ? team.players.find(function(x){ return x.id === pid; }) : null;
+  return pl ? numPrefix(pl) + pl.name : "—";
+}
+function laRowHTML(team, e, thr){
+  var names = e.pids.map(function(pid){ return esc(laNameOf(team, pid)); }).join(" · ");
+  var chips = "";
+  if(!e.enough) chips += ' <span class="chip la-low">Muestra insuficiente</span>';
+  if(e.hasBox) chips += ' <span class="chip la-real">Datos de tramo en vivo</span>';
+  var allInRoster = team && e.pids.every(function(pid){ return team.players.some(function(p){ return p.id === pid; }); });
+  var sub = "";
+  if(e.hasBox){
+    sub = '<div class="la-sub">En sus tramos en vivo: ' + e.pf + ' pts a favor · ' + e.pa + ' en contra'
+      + (e.tov40 != null ? ' · Pérdidas por 40 min: ' + laFmt1(e.tov40) : "")
+      + (e.reb40 != null ? ' · Rebotes por 40 min: ' + laFmt1(e.reb40) : "") + '</div>';
+  } else if(e.ortg != null){
+    sub = '<div class="la-sub">Eficiencia estimada con el ritmo del equipo y el +/− del quinteto: este tramo no se registró en vivo, así que no trae pérdidas ni rebotes propios.</div>';
+  }
+  return '<div class="lurow"><span class="lu-names">' + names + chips + '</span>'
+    + '<span class="lu-stat"><b>' + laFmt1(e.min) + '</b><span>Min juntos</span></span>'
+    + '<span class="lu-stat"><b>' + e.games + '</b><span>' + (e.games === 1 ? "Partido" : "Partidos") + '</span></span>'
+    + '<span class="lu-stat"><b>' + fmtPM(e.pm) + '</b><span>+/−</span></span>'
+    + '<span class="lu-stat"><b>' + laFmtPMMin(e.pmMin) + '</b><span>+/− por min</span></span>'
+    + '<span class="lu-stat"><b>' + (e.ortg != null ? laFmt1(e.ortg) : "—") + '</b><span>Ef. of. est.</span></span>'
+    + '<span class="lu-stat"><b>' + (e.drtg != null ? laFmt1(e.drtg) : "—") + '</b><span>Ef. def. est.</span></span>'
+    + '<span class="lu-stat"><b>' + (e.hasBox ? e.tov : "—") + '</b><span>Pérdidas</span></span>'
+    + '<span class="lu-stat"><b>' + (e.hasBox ? e.reb : "—") + '</b><span>Rebotes</span></span>'
+    + sub
+    + (allInRoster ? '<button class="btn la-send" type="button" data-la-send="' + e.key + '">Enviar como quinteto inicial al Game Plan</button>' : "")
+    + '</div>';
+}
+function laRankRowHTML(team, e, cls, label){
+  return '<div class="lurow"><span class="lu-names"><span class="chip ' + cls + '">' + label + '</span> '
+    + e.pids.map(function(pid){ return esc(laNameOf(team, pid)); }).join(" · ") + '</span>'
+    + '<span class="lu-stat"><b>' + laFmt1(e.min) + '</b><span>Min juntos</span></span>'
+    + '<span class="lu-stat"><b>' + fmtPM(e.pm) + '</b><span>+/−</span></span>'
+    + '<span class="lu-stat"><b>' + laFmtPMMin(e.pmMin) + '</b><span>+/− por min</span></span>'
+    + '<span class="lu-stat"><b>' + (e.net != null ? laFmt1(e.net) : "—") + '</b><span>Ef. neta est.</span></span></div>';
+}
+function renderLineups(){
+  var root = document.getElementById("laRoot");
+  if(!root) return;
+  var team = statsTeam();
+  var TL = team ? teamLang(team) : RAMAS.mixta;
+  if(!team){
+    root.innerHTML = '<div class="empty">Todavía no tienes un equipo activo. Crea uno en Team Manager y registra sus partidos en el Stats Center o en Partido en vivo: los quintetos que jueguen juntos aparecerán aquí.</div>';
+    return;
+  }
+  var agg = laAggregate();
+  var thr = state.lineupCfg.minSample;
+  if(!agg.list.length){
+    root.innerHTML = '<div class="empty">Todavía no hay quintetos registrados en los partidos de ' + esc(team.name) + '. Registra los quintetos de un partido en el Stats Center (sección «Rendimiento de quintetos») o juega un partido con el Live Game Assistant, que los registra solos al hacer sustituciones. Sin quintetos reales no hay análisis que mostrar: aquí no se inventan combinaciones.</div>'
+      + '<div class="la-sortbar" style="margin-top:.8rem;"><button class="btn acc" type="button" data-la-go="stats">Ir al Stats Center</button>'
+      + '<button class="btn" type="button" data-la-go="envivo">Abrir Partido en vivo</button></div>';
+    return;
+  }
+  var enough = agg.list.filter(function(e){ return e.enough; });
+  var notEnough = agg.list.length - enough.length;
+  var h = '<div class="st-tiles">'
+    + '<div class="st-tile"><b>' + agg.list.length + '</b><span>Combinaciones distintas</span></div>'
+    + '<div class="st-tile"><b>' + agg.gamesWith + '</b><span>Partidos con quintetos</span></div>'
+    + '<div class="st-tile"><b>' + enough.length + '</b><span>Con muestra suficiente</span></div>'
+    + '<div class="st-tile"><b>' + notEnough + '</b><span>Muestra insuficiente</span></div>'
+    + '<div class="st-tile"><b>' + thr + ' min</b><span>Umbral de muestra</span></div>'
+    + '</div>';
+  h += '<form class="card" id="laThrForm" style="margin-top:1rem;"><h3 style="margin-bottom:.3rem;">Muestra suficiente</h3>'
+    + '<p style="color:var(--muted);font-size:.92rem;margin:0 0 .7rem;">Una combinación con menos minutos compartidos que el umbral se marca «muestra insuficiente» y no se clasifica como buena ni mala: con tan poco tiempo junto, el +/− engaña. El conteo de arriba usa este mismo umbral.</p>'
+    + '<div class="la-thr"><div><label for="laThr">Umbral (minutos compartidos)</label>'
+    + '<input id="laThr" type="number" min="1" max="240" step="1" inputmode="numeric" value="' + thr + '" /></div>'
+    + '<button class="btn acc" type="submit">Guardar umbral</button></div></form>';
+
+  /* ---------- Las más efectivas / por debajo ---------- */
+  h += '<div class="st-sec"><h3>Las más efectivas</h3>';
+  if(!enough.length){
+    h += '<p>Ninguna combinación alcanza todavía los ' + thr + ' minutos compartidos, así que ninguna se clasifica como efectiva ni como débil. En cuanto un quinteto acumule minutos reales, aparecerá aquí con sus minutos al lado.</p>';
+  } else {
+    var ranked = enough.slice().sort(function(a, b){ return (b.pmMin || 0) - (a.pmMin || 0); });
+    var top = ranked.slice(0, 3);
+    var bottom = ranked.slice(-3).filter(function(e){ return top.indexOf(e) < 0; }).reverse();
+    h += '<p>Ordenadas por +/− por minuto entre las combinaciones con muestra suficiente (≥ ' + thr + ' min). Los minutos van siempre al lado: un +/− sin minutos no dice nada.</p>'
+      + top.map(function(e){ return laRankRowHTML(team, e, "la-good", "Efectiva"); }).join("")
+      + (bottom.length ? '<h4 style="margin:1rem 0 .5rem;">Por debajo</h4>' + bottom.map(function(e){ return laRankRowHTML(team, e, "la-bad", "Por debajo"); }).join("") : "");
+  }
+  h += '</div>';
+
+  /* ---------- Tabla comparativa ---------- */
+  var sorted = agg.list.slice();
+  var byNet = function(a, b){ return (b.net == null ? -9999 : b.net) - (a.net == null ? -9999 : a.net); };
+  if(laSort === "pm") sorted.sort(function(a, b){ return b.pm - a.pm || b.min - a.min; });
+  else if(laSort === "pmmin") sorted.sort(function(a, b){ return (b.pmMin == null ? -9999 : b.pmMin) - (a.pmMin == null ? -9999 : a.pmMin); });
+  else if(laSort === "net") sorted.sort(byNet);
+  else sorted.sort(function(a, b){ return b.min - a.min || b.pm - a.pm; });
+  var sortBtn = function(k, label){ return '<button class="btn' + (laSort === k ? " on" : "") + '" type="button" data-la-sort="' + k + '" aria-pressed="' + (laSort === k ? "true" : "false") + '">' + label + '</button>'; };
+  h += '<div class="st-sec"><h3>Tabla comparativa de quintetos</h3>'
+    + '<p>Todas las combinaciones de ' + esc(team.name) + ' que han jugado juntas, sumando sus tramos en los ' + agg.gamesWith + (agg.gamesWith === 1 ? " partido" : " partidos") + ' con quintetos registrados. La eficiencia es por 100 posesiones estimadas con el ritmo de cada partido; cuando el tramo se registró en vivo, los puntos a favor y en contra son los reales de ese tramo. Pérdidas y rebotes solo existen en los tramos registrados en vivo.</p>'
+    + '<div class="la-sortbar"><span class="lab">Ordenar por</span>'
+    + sortBtn("min", "Minutos") + sortBtn("pm", "+/−") + sortBtn("pmmin", "+/− por min") + sortBtn("net", "Eficiencia neta")
+    + '</div>'
+    + sorted.map(function(e){ return laRowHTML(team, e, thr); }).join("")
+    + '<p class="hint">«Enviar como quinteto inicial al Game Plan» coloca esa combinación como quinteto inicial sugerido de tu próximo partido; en el Rotation Manager, cada quinteto planificado muestra junto a él su historial real de esta tabla.</p>'
+    + '</div>';
+  root.innerHTML = h;
+}
+function laSendStarters(key){
+  var team = statsTeam(); if(!team) return;
+  if(!state.plan || typeof state.plan !== "object" || !state.plan.starters) return;
+  var agg = laAggregate();
+  var e = agg.list.find(function(x){ return x.key === key; });
+  if(!e) return;
+  var byPos = {}, rest = [];
+  e.pids.forEach(function(pid){
+    var pl = team.players.find(function(p){ return p.id === pid; });
+    if(!pl) return;
+    var pos = String(pl.pos || "").split("/")[0].trim().toUpperCase();
+    if(GP_POS.indexOf(pos) >= 0 && !byPos[pos]) byPos[pos] = pid; else rest.push(pid);
+  });
+  GP_POS.forEach(function(pos){ state.plan.starters[pos] = byPos[pos] || ""; });
+  rest.forEach(function(pid){
+    for(var i = 0; i < GP_POS.length; i++){
+      if(!state.plan.starters[GP_POS[i]]){ state.plan.starters[GP_POS[i]] = pid; break; }
+    }
+  });
+  save();
+  toast("Combinación enviada al Game Plan como quinteto inicial sugerido");
+  navigate("juego");
+}
+(function(){
+  var root = document.getElementById("laRoot");
+  if(!root) return;
+  root.addEventListener("click", function(e){
+    var s = e.target.closest("[data-la-sort]");
+    if(s){ laSort = s.getAttribute("data-la-sort"); renderLineups(); return; }
+    var send = e.target.closest("[data-la-send]");
+    if(send){ laSendStarters(send.getAttribute("data-la-send")); return; }
+    var go = e.target.closest("[data-la-go]");
+    if(go){ navigate(go.getAttribute("data-la-go")); return; }
+  });
+  root.addEventListener("submit", function(e){
+    if(e.target.id === "laThrForm"){
+      e.preventDefault();
+      var v = Math.round(n0(document.getElementById("laThr").value));
+      if(!(v >= 1 && v <= 240)){ toast("El umbral debe estar entre 1 y 240 minutos"); return; }
+      state.lineupCfg.minSample = v;
+      save(); renderLineups();
+      toast("Umbral de muestra guardado: " + v + " minutos");
+    }
+  });
+})();
 
 /* ================= Post Game Report =================
    Un informe por partido del Stats Center (state.postReports, migración
@@ -14196,8 +14478,16 @@ function normLiveGame(g){
   if(!g.pmClosed || typeof g.pmClosed !== "object") g.pmClosed = {};
   if(!g.enterDiff || typeof g.enterDiff !== "object") g.enterDiff = {};
   if(!Array.isArray(g.lineups)) g.lineups = [];
+  g.lineups.forEach(function(lu){
+    ["pf","pa","tov","orb","drb"].forEach(function(k){ if(lu[k] != null) lu[k] = Math.max(0, n0(lu[k])); });
+  });
   if(typeof g.curKey !== "string") g.curKey = "";
   g.luEnterDiff = n0(g.luEnterDiff);
+  /* Foto del marcador colectivo al entrar el quinteto actual (aditivo):
+     permite atribuir a cada tramo los puntos, pérdidas y rebotes del equipo
+     mientras estuvo en cancha. null = todavía sin foto (partidos viejos). */
+  if(!g.luSnap || typeof g.luSnap !== "object") g.luSnap = null;
+  else ["us","them","tov","orb","drb"].forEach(function(k){ g.luSnap[k] = Math.max(0, n0(g.luSnap[k])); });
   if(!g.timeouts || typeof g.timeouts !== "object") g.timeouts = { us:[], them:[] };
   if(!Array.isArray(g.timeouts.us)) g.timeouts.us = [];
   if(!Array.isArray(g.timeouts.them)) g.timeouts.them = [];
@@ -14258,6 +14548,13 @@ function lvSettle(g){
   }
   g.clock.segStart = g.clock.running ? Date.now() : null;
 }
+function lvTeamBox(g){
+  var tov = 0, orb = 0, drb = 0;
+  Object.keys(g.lines).forEach(function(pid){
+    var L = g.lines[pid]; tov += n0(L.tov); orb += n0(L.orb); drb += n0(L.drb);
+  });
+  return { us: lvOurPts(g), them: lvThemPts(g), tov: tov, orb: orb, drb: drb };
+}
 function lvCloseStints(g){
   var d = lvDiff(g);
   g.onCourt.forEach(function(pid){
@@ -14267,6 +14564,19 @@ function lvCloseStints(g){
   var lu = g.lineups.find(function(x){ return x.key === g.curKey; });
   if(lu){ lu.pm = n0(lu.pm) + (d - g.luEnterDiff); }
   g.luEnterDiff = d;
+  /* Atribución por tramo (aditivo): lo que el equipo anotó, permitió, perdió
+     y rebotó mientras este quinteto estuvo en cancha, por diferencia contra
+     la foto tomada cuando entró. Sin foto previa solo se toma la foto. */
+  var box = lvTeamBox(g);
+  if(lu && g.luSnap){
+    if(lu.pf == null){ lu.pf = 0; lu.pa = 0; lu.tov = 0; lu.orb = 0; lu.drb = 0; }
+    lu.pf += box.us - g.luSnap.us;
+    lu.pa += box.them - g.luSnap.them;
+    lu.tov += box.tov - g.luSnap.tov;
+    lu.orb += box.orb - g.luSnap.orb;
+    lu.drb += box.drb - g.luSnap.drb;
+  }
+  g.luSnap = box;
 }
 function lvSetLineup(g){
   var key = g.onCourt.slice().sort().join("|");
@@ -14282,7 +14592,7 @@ function lvSnapshot(g){
   return JSON.stringify({ lines:g.lines, opp:g.opp, qUs:g.qUs, qThem:g.qThem, qFoulsUs:g.qFoulsUs,
     qFoulsThem:g.qFoulsThem, qUsX:g.qUsX, qThemX:g.qThemX, timeouts:g.timeouts, onCourt:g.onCourt,
     playSecs:g.playSecs, pmClosed:g.pmClosed, enterDiff:g.enterDiff, lineups:g.lineups, curKey:g.curKey,
-    luEnterDiff:g.luEnterDiff, quarter:g.quarter, clock:{ left:g.clock.left, running:g.clock.running },
+    luEnterDiff:g.luEnterDiff, luSnap:g.luSnap, quarter:g.quarter, clock:{ left:g.clock.left, running:g.clock.running },
     track:g.track, summaries:g.summaries });
 }
 function lvPushUndo(g){
@@ -14295,7 +14605,7 @@ function lvUndo(g){
   if(!s){ toast("No hay acciones para deshacer"); return; }
   var o = JSON.parse(s);
   ["lines","opp","qUs","qThem","qFoulsUs","qFoulsThem","qUsX","qThemX","timeouts","onCourt","playSecs",
-   "pmClosed","enterDiff","lineups","curKey","luEnterDiff","quarter","track","summaries"].forEach(function(k){ g[k] = o[k]; });
+   "pmClosed","enterDiff","lineups","curKey","luEnterDiff","luSnap","quarter","track","summaries"].forEach(function(k){ g[k] = o[k]; });
   g.clock.left = o.clock.left; g.clock.running = o.clock.running;
   g.clock.segStart = g.clock.running ? Date.now() : null;
   lvAlert = null;
@@ -14686,7 +14996,11 @@ function lvFinalize(g){
     if(STAT_FIELDS.some(function(k){ return n0(L[k]) > 0; })) sg.lines[pid] = L;
   });
   g.lineups.forEach(function(lu){
-    if(n0(lu.secs) >= 30) sg.lineups.push({ id:uid("lu"), pids:lu.pids.slice(), min:Math.round(n0(lu.secs) / 6) / 10, pm:Math.round(n0(lu.pm)) });
+    if(n0(lu.secs) >= 30){
+      var rec = { id:uid("lu"), pids:lu.pids.slice(), min:Math.round(n0(lu.secs) / 6) / 10, pm:Math.round(n0(lu.pm)) };
+      if(lu.pf != null){ rec.pf = Math.round(n0(lu.pf)); rec.pa = Math.round(n0(lu.pa)); rec.tov = Math.round(n0(lu.tov)); rec.orb = Math.round(n0(lu.orb)); rec.drb = Math.round(n0(lu.drb)); }
+      sg.lineups.push(rec);
+    }
   });
   normGame(sg);
   state.stats.push(sg);
