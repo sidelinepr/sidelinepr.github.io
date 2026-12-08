@@ -540,6 +540,41 @@
       .pgr-transferbar .tb-txt{ flex:1 1 240px; font-weight:600; }
       .pgr-transferbar .tb-txt span{ display:block; color:var(--muted); font-weight:500; font-size:.9rem; }
 
+      /* ---------- Team Identity ---------- */
+      .id-strip{ border:1px solid var(--acc-deep); background:var(--acc-soft); border-radius:var(--r-lg); padding:.85rem 1rem; margin-bottom:1rem; }
+      .id-strip .ids-head{ display:flex; gap:.6rem; align-items:center; flex-wrap:wrap; margin-bottom:.5rem; }
+      .id-strip .ids-title{ font-family:"Barlow Condensed",sans-serif; font-size:1.3rem; font-weight:700; letter-spacing:.04em; text-transform:uppercase; line-height:1.1; }
+      .id-strip .ids-head .btn{ margin-left:auto; }
+      .id-strip .ids-list{ margin:0; padding-left:1.2rem; color:var(--txt); font-size:.95rem; columns:2; column-gap:2rem; }
+      .id-strip .ids-list li{ margin:.18rem 0; break-inside:avoid; }
+      @media (max-width:700px){ .id-strip .ids-list{ columns:1; } .id-strip .ids-head .btn{ margin-left:0; } }
+      .id-strip.plain{ border-color:var(--line); background:var(--panel); display:flex; gap:.7rem; align-items:center; flex-wrap:wrap; }
+      .id-strip.plain .ids-txt{ flex:1 1 240px; color:var(--muted); font-size:.93rem; }
+      .id-strip.plain .ids-txt b{ color:var(--txt); }
+      .id-sec{ margin-top:1.4rem; }
+      .id-sec > h3{ font-size:1.5rem; font-weight:700; margin-bottom:.3rem; }
+      .id-sec > p{ color:var(--muted); font-size:.92rem; margin:0 0 .8rem; }
+      .id-sysgrid{ display:flex; gap:.45rem; flex-wrap:wrap; margin-top:.6rem; }
+      .id-indrow{ display:flex; gap:.7rem; align-items:center; background:var(--panel); border:1px solid var(--line); border-radius:var(--r-md); padding:.65rem .8rem; margin-bottom:.5rem; flex-wrap:wrap; }
+      .id-indrow .itext{ flex:1 1 220px; font-weight:600; }
+      .id-indrow .isrc{ display:block; color:var(--faint); font-size:.8rem; font-weight:600; margin-top:.15rem; }
+      .id-indrow .iops{ display:flex; gap:.4rem; flex-wrap:wrap; align-items:center; }
+      .chip.id-ok{ color:var(--good); border-color:var(--good); }
+      .chip.id-bad{ color:var(--bad); border-color:var(--bad); }
+      .chip.id-none{ color:#fcd34d; border-color:#b45309; }
+      .id-num{ font-family:"Barlow Condensed",sans-serif; font-size:1.3rem; font-weight:700; color:var(--acc); line-height:1; flex:none; min-width:1.4rem; text-align:center; }
+      .gp-idgrid{ display:grid; gap:.8rem; }
+      @media (min-width:760px){ .gp-idgrid{ grid-template-columns:1fr 1fr; } }
+      .gp-idgrid h4{ font-family:"Barlow Condensed",sans-serif; font-size:1.15rem; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:var(--acc2); margin:0 0 .4rem; }
+      .gp-idgrid ol, .gp-idgrid ul{ margin:0; padding-left:1.2rem; color:var(--txt); font-size:.94rem; }
+      .gp-idgrid li{ margin:.2rem 0; }
+      .ai-idcheck{ display:flex; gap:.6rem; align-items:flex-start; background:var(--panel2); border:1px solid var(--line); border-radius:var(--r-md); padding:.65rem .8rem; margin-top:.7rem; cursor:pointer; }
+      .ai-idcheck input{ width:1.35rem; height:1.35rem; min-height:0; margin-top:.15rem; accent-color:var(--acc-deep); flex:none; }
+      .ai-idcheck .t{ font-weight:700; color:var(--txt); font-size:.95rem; }
+      .ai-idcheck .d{ display:block; color:var(--muted); font-weight:500; font-size:.88rem; margin-top:.15rem; }
+      .ai-idbanner{ border:1px solid var(--acc-deep); background:var(--acc-soft); border-radius:var(--r-md); padding:.65rem .85rem; margin-bottom:.8rem; font-size:.93rem; }
+      .ai-idbanner b{ color:var(--acc2); }
+
       /* ---------- Player Development ---------- */
       .dev-head{ display:flex; gap:1rem; align-items:center; flex-wrap:wrap; }
       .dev-head .dev-sel{ flex:1 1 230px; }
@@ -1572,6 +1607,10 @@
           <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg>
           <span>Asistencia</span>
         </button>
+        <button class="side-item" type="button" data-nav="identidad">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 2.8v5.4c0 4.6-3 7.6-7 9.3-4-1.7-7-4.7-7-9.3V5.8z"/><path d="M12 8v5M9.5 10.5h5"/></svg>
+          <span>Team Identity</span>
+        </button>
         <button class="side-item" type="button" data-nav="cal">
           <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
           <span>Calendario</span>
@@ -1722,6 +1761,7 @@
             Mi biblioteca
           </button>
         </div>
+        <div id="planIdStrip"></div>
         <div class="card totalbar-card">
           <div class="totalrow">
             <span class="totalnum" id="totalNum">0</span>
@@ -2036,6 +2076,7 @@
           </div>
         </div>
         <div id="planScout"></div>
+        <div id="gpIdentity"></div>
         <div id="gpStarters"></div>
         <div id="gpRotation"></div>
         <div id="gpMatchups"></div>
@@ -2188,6 +2229,15 @@
           <p>Análisis de rivales: perfil de cada jugadora con sus tendencias, plan defensivo individual para neutralizarla, matchups completos contra tu roster, tendencias del equipo y jugadas frecuentes. Todo se envía directo al Game Plan y cada informe se exporta en PDF.</p>
         </div>
         <div id="scoutRoot"></div>
+      </section>
+
+      <!-- ============ TEAM IDENTITY ============ -->
+      <section class="view" id="view-identidad">
+        <div class="viewhead">
+          <h2>Team Identity</h2>
+          <p>La identidad deportiva del equipo activo: su filosofía ofensiva y defensiva, los principios no negociables, las reglas tácticas, los objetivos y los indicadores con los que se mide si el equipo juega como dice que juega. Se define por equipo y alimenta el Planificador, el Game Plan y el Post Game Report.</p>
+        </div>
+        <div id="idRoot"></div>
       </section>
 
       <!-- ============ TEAM MANAGER ============ -->
@@ -3111,6 +3161,10 @@ state.teams.forEach(function(t){
   /* Rama del equipo (inclusividad): los equipos ya creados reciben Femenina,
      que es la rama que el coach usa hoy; se puede cambiar al editar el equipo. */
   if(["femenina","masculina","mixta"].indexOf(t.rama) < 0) t.rama = "femenina";
+  /* Team Identity (migración aditiva): cada equipo recibe su identidad
+     vacía si aún no la tiene; lo ya definido no se toca. La normalización
+     completa vive en normIdentity(), junto al módulo Team Identity. */
+  teamIdentity(t);
 });
 /* Carpetas (playbooks) de la biblioteca de jugadas + favoritas y etiquetas.
    Migración aditiva: las jugadas ya guardadas reciben los campos vacíos. */
@@ -3526,7 +3580,7 @@ function deleteMyPlay(id){
 
 /* ================= Navegación (menú lateral) ================= */
 var currentNav = "inicio";
-var VIEW_TO_NAV = { inicio:"inicio", plan:"plan", analytics:"analytics", biblio:"biblio", pizarra:"pizarra", cal:"cal", season:"season", juego:"juego", scouting:"scouting", especiales:"especiales", envivo:"envivo", stats:"stats", lineups:"lineups", informe:"informe", film:"film", desarrollo:"desarrollo", tryout:"tryout", iq:"iq", simulador:"simulador", deflab:"deflab", offlab:"offlab", academy:"academy", ai:"ai", equipos:"equipos-roster" };
+var VIEW_TO_NAV = { inicio:"inicio", plan:"plan", analytics:"analytics", biblio:"biblio", pizarra:"pizarra", cal:"cal", season:"season", juego:"juego", scouting:"scouting", especiales:"especiales", envivo:"envivo", stats:"stats", lineups:"lineups", informe:"informe", film:"film", desarrollo:"desarrollo", tryout:"tryout", iq:"iq", simulador:"simulador", deflab:"deflab", offlab:"offlab", academy:"academy", ai:"ai", identidad:"identidad", equipos:"equipos-roster" };
 function setActiveNav(navId){
   currentNav = navId;
   document.querySelectorAll(".side-item").forEach(function(b){
@@ -3573,6 +3627,7 @@ function showView(name, navId){
   if(name === "offlab") renderOffLab();
   if(name === "academy") renderAcademy();
   if(name === "ai") renderAI();
+  if(name === "identidad") renderIdentity();
   if(name === "pizarra") renderBoard();
   if(name === "equipos") renderTeams();
   closeSidebar();
@@ -3609,6 +3664,7 @@ function navigate(navId){
   if(navId === "offlab"){ olOpenId = null; olSolId = null; showView("offlab","offlab"); return; }
   if(navId === "academy"){ acCourseId = null; acLessonId = null; acMode = "home"; acQuiz = null; showView("academy","academy"); return; }
   if(navId === "ai"){ aiTool = "home"; showView("ai","ai"); return; }
+  if(navId === "identidad"){ showView("identidad","identidad"); return; }
   if(navId === "lib"){ setActiveNav("lib"); closeSidebar(); openLibrary(); return; }
   showView(navId);
 }
@@ -3862,6 +3918,7 @@ var INTENSIDADES = ["Baja","Media","Alta","Competitiva"];
 function intensidadOptions(sel){ return INTENSIDADES.map(function(l){ return '<option'+(l===sel?" selected":"")+'>'+l+'</option>'; }).join(""); }
 
 function renderPlanner(){
+  renderPlanIdStrip();
   var list = document.getElementById("blockList");
   var total = state.blocks.reduce(function(s,b){ return s + (+b.min||0); }, 0);
   var dur = state.duracion || 90;
@@ -4865,6 +4922,7 @@ function renderPlan(){
   document.getElementById("planEmpty").hidden = chosen.length > 0;
   Array.prototype.forEach.call(grid.children, function(card, i){ mountPlayCard(card, chosen[i]); });
   renderPlanScout();
+  renderGPIdentity();
   renderGamePlanSections();
 }
 document.getElementById("planPicker").addEventListener("click", function(e){
@@ -5657,6 +5715,7 @@ function buildGamePlanSheet(){
     + '<div class="ps-sec"><h3>Situaciones especiales</h3>' + sitList + '</div>'
     + sitDiag
     + (planPlayNames.length ? '<div class="ps-sec"><h3>Jugadas del plan</h3><p>' + planPlayNames.map(esc).join(" · ") + '</p></div>' : '')
+    + gpIdentitySheetHTML(team)
     + '<div class="ps-foot">Sideline — Game Plan. Hoja interna del cuerpo técnico para el día del partido.</div></div>';
 }
 function exportGamePlanPDF(){
@@ -8197,6 +8256,10 @@ function normPGR(r){
   if(!Array.isArray(r.dismissed)) r.dismissed = [];
   r.dismissed = r.dismissed.filter(function(k){ return typeof k === "string"; });
   if(typeof r.notes !== "string") r.notes = "";
+  /* Cumplimiento de identidad (aditivo): marcas manuales de los principios
+     del equipo en ESTE partido, por id de principio: true / false. */
+  if(!r.idMarks || typeof r.idMarks !== "object" || Array.isArray(r.idMarks)) r.idMarks = {};
+  Object.keys(r.idMarks).forEach(function(k){ if(r.idMarks[k] !== true && r.idMarks[k] !== false) delete r.idMarks[k]; });
   return r;
 }
 state.postReports.forEach(normPGR);
@@ -8499,6 +8562,8 @@ function pgrRenderDetail(root, g, rep){
     + '<form class="pgr-addform" data-pgrform="goal"><input id="pgrGoalText" maxlength="200" placeholder="Añadir un objetivo del partido…" aria-label="Texto del objetivo" /><button class="btn" type="submit">' + IC.plus + ' Añadir objetivo</button></form>'
     + '</div>'
 
+    + pgrIdentityHTML(g, rep)
+
     + '<div class="st-sec"><h3>Fortalezas</h3><p>Lo que el equipo hizo bien en este partido, confirmado por ti. Queda guardado con el informe.</p>'
     + (rep.strengths.length ? rep.strengths.map(function(it){ return pgrItemHTML(it, "s", g); }).join("") : '<div class="empty">Sin fortalezas confirmadas todavía. Confirma una sugerencia o añade la tuya.</div>')
     + pgrSugHTML(sugS, "s")
@@ -8583,6 +8648,7 @@ function buildPGRSheet(g, rep){
     + '<div class="ps-sec"><h3>Análisis defensivo</h3>' + bullets(A.def) + '</div>'
     + (A.pace ? '<div class="ps-sec"><h3>Ritmo</h3><p>' + esc(pgrStrip(A.pace)) + '</p></div>' : '')
     + '<div class="ps-sec"><h3>Cumplimiento de objetivos</h3>' + goalsHTML + '</div>'
+    + pgrIdentitySheetHTML(g, rep)
     + '<div class="ps-sec"><h3>Fortalezas</h3>' + listOrNone(rep.strengths, "Sin fortalezas confirmadas.", false) + '</div>'
     + '<div class="ps-sec"><h3>Deficiencias — áreas de mejora</h3>' + listOrNone(rep.weaknesses, "Sin deficiencias confirmadas.", true) + '</div>'
     + (rep.notes ? '<div class="ps-sec"><h3>Conclusión del coach</h3><p>' + esc(rep.notes) + '</p></div>' : '')
@@ -8619,6 +8685,14 @@ document.getElementById("pgrRoot").addEventListener("click", function(e){
   var g = cur.g, rep = cur.rep;
   if(act === "goto-stats"){ openStatsGame(g.id); return; }
   if(act === "goto-plan"){ navigate("plan"); return; }
+  if(act === "goto-identity"){ navigate("identidad"); return; }
+  if(act === "id-mark"){
+    var pid = b.getAttribute("data-pid"); if(!pid) return;
+    var mv = b.getAttribute("data-v") === "1";
+    if(rep.idMarks[pid] === mv) delete rep.idMarks[pid]; else rep.idMarks[pid] = mv;
+    save(); renderPGR();
+    return;
+  }
   if(act === "export"){ exportPGRPDF(g, rep); return; }
   if(act === "import-goals"){
     var n = pgrSeedGoals(rep, g);
@@ -15040,6 +15114,7 @@ document.getElementById("filmRoot").addEventListener("change", function(e){
    nuevo en Mi biblioteca o el Game Plan). */
 var aiTool = "home";
 var aiGenPlan = null;
+var aiIdentityFocus = false; /* Team Identity: priorizar la identidad del equipo activo al generar */
 var aiPlanSeed = 0;
 var aiDefProblem = "pnr";
 var aiDrillDraft = null;
@@ -15162,6 +15237,7 @@ function aiRenderPlanTool(root){
     + '<div><label for="aiFocus">Enfoque principal</label><select id="aiFocus">' + catOptions(aiGenPlan ? aiGenPlan.focus : "defensiva") + '</select></div>'
     + '<div><label for="aiLvl">Nivel</label><select id="aiLvl"><option' + (aiGenPlan && aiGenPlan.lvl === "Todos" ? " selected" : "") + '>Todos</option>'
     + LEVELS.map(function(l){ return '<option' + (aiGenPlan && aiGenPlan.lvl === l ? " selected" : "") + '>' + l + '</option>'; }).join("") + '</select></div>'
+    + aiIdentityCheckHTML()
     + '<button class="btn acc" type="submit">' + AI_ICONS.plan + ' Generar práctica</button>'
     + '</form></div>'
     + '<div class="ai-out" id="aiPlanOut">' + (aiGenPlan ? aiPlanHTML() : '<div class="empty">Todavía no generaste una práctica con el asistente. Ajusta duración, enfoque y nivel, y toca «Generar práctica».</div>') + '</div>';
@@ -15244,7 +15320,14 @@ function aiGeneratePlan(total, focus, lvl){
 function aiPlanHTML(){
   var g = aiGenPlan;
   if(!g) return "";
-  var h = '<div class="card"><div class="ai-totalrow"><span class="tnum">' + g.sum + '</span>'
+  var h = "";
+  if(g.idInfo){
+    h += '<div class="ai-idbanner"><b>Enfoque de identidad priorizado — ' + esc(g.idInfo.team) + '.</b> La práctica se generó con enfoque '
+      + esc(CATS[g.idInfo.focus] ? CATS[g.idInfo.focus].n : g.idInfo.focus)
+      + (g.idInfo.principles.length ? ', guiada por los principios no negociables del equipo: ' + g.idInfo.principles.map(function(t){ return '«' + esc(t) + '»'; }).join(" · ") : "")
+      + '.</div>';
+  }
+  h += '<div class="card"><div class="ai-totalrow"><span class="tnum">' + g.sum + '</span>'
     + '<span class="tlbl">minutos generados de ' + g.total + ' pedidos · ' + g.blocks.length + ' bloques</span>'
     + catChip(g.focus) + '<span class="chip lvl">' + esc(g.lvl) + '</span></div>'
     + '<p style="color:var(--muted);margin:0;">' + g.fromLib + (g.fromLib === 1 ? ' ejercicio viene' : ' ejercicios vienen') + ' de tu Drill Library'
@@ -16119,7 +16202,22 @@ if(aiRootEl){
     if(e.target.id === "aiPlanForm"){
       e.preventDefault();
       var total = Math.max(20, Math.min(240, +document.getElementById("aiDur").value || 90));
-      aiGeneratePlan(total, document.getElementById("aiFocus").value, document.getElementById("aiLvl").value);
+      var focusEl = document.getElementById("aiFocus");
+      var idChk = document.getElementById("aiIdFocus");
+      aiIdentityFocus = !!(idChk && idChk.checked);
+      var effFocus = focusEl.value;
+      var idInfo = null;
+      if(aiIdentityFocus){
+        var idTeam = activeTeam();
+        var idId = idTeam ? teamIdentity(idTeam) : null;
+        if(idId && (idId.offSystems.length || idId.defSystems.length || idId.principles.length)){
+          effFocus = idId.offSystems.length ? "ofensiva" : (idId.defSystems.length ? "defensiva" : effFocus);
+          idInfo = { team: idTeam.name, focus: effFocus, principles: idId.principles.map(function(p){ return p.text; }) };
+          focusEl.value = effFocus;
+        }
+      }
+      aiGeneratePlan(total, effFocus, document.getElementById("aiLvl").value);
+      if(aiGenPlan) aiGenPlan.idInfo = idInfo;
       renderAI();
       var out = document.getElementById("aiPlanOut");
       if(out) out.scrollIntoView({ block:"start" });
@@ -18243,6 +18341,646 @@ document.getElementById("view-simulador").addEventListener("click", function(e){
     return;
   }
 });
+
+/* ================= Team Identity =================
+   La identidad deportiva de CADA equipo del Team Manager, guardada en
+   team.identity dentro del mismo guardado local (migración aditiva: los
+   equipos ya creados reciben la identidad vacía y no pierden nada).
+   Contenido editable: filosofía ofensiva (texto + sistemas del Offensive
+   Lab / IQ Center), filosofía defensiva (texto + sistemas del Defensive
+   Lab), principios no negociables y reglas tácticas (listas editables y
+   reordenables), objetivos de identidad (cada uno con su indicador) e
+   indicadores de cumplimiento (qué mide, su meta y — cuando el Stats
+   Center registra ese dato — su valor real por partido y de temporada).
+   Integraciones: franja de principios en el Planificador y prioridad de
+   identidad en el AI Assistant; recordatorio de principios y reglas en
+   el Game Plan (en pantalla y en su PDF); sección de cumplimiento en el
+   Post Game Report (indicadores meta vs valor real del partido y
+   principios con marca manual); y el manual de identidad en PDF. */
+function blankIdentity(){
+  return { offText:"", offSystems:[], defText:"", defSystems:[], principles:[], rules:[], goals:[], indicators:[] };
+}
+function normIdTextList(arr){
+  if(!Array.isArray(arr)) return [];
+  return arr.filter(function(x){ return x && typeof x === "object"; }).map(function(x){
+    if(typeof x.id !== "string" || !x.id) x.id = uid("idp");
+    if(typeof x.text !== "string") x.text = "";
+    return x;
+  });
+}
+function normIdentity(id){
+  if(!id || typeof id !== "object") id = blankIdentity();
+  if(typeof id.offText !== "string") id.offText = "";
+  if(typeof id.defText !== "string") id.defText = "";
+  if(!Array.isArray(id.offSystems)) id.offSystems = [];
+  id.offSystems = id.offSystems.filter(function(x){ return typeof x === "string"; });
+  if(!Array.isArray(id.defSystems)) id.defSystems = [];
+  id.defSystems = id.defSystems.filter(function(x){ return typeof x === "string"; });
+  id.principles = normIdTextList(id.principles);
+  id.rules = normIdTextList(id.rules);
+  if(!Array.isArray(id.goals)) id.goals = [];
+  id.goals = id.goals.filter(function(x){ return x && typeof x === "object"; }).map(function(x){
+    if(typeof x.id !== "string" || !x.id) x.id = uid("idg");
+    if(typeof x.text !== "string") x.text = "";
+    if(typeof x.indicator !== "string") x.indicator = "";
+    return x;
+  });
+  if(!Array.isArray(id.indicators)) id.indicators = [];
+  id.indicators = id.indicators.filter(function(x){ return x && typeof x === "object"; }).map(function(x){
+    if(typeof x.id !== "string" || !x.id) x.id = uid("idi");
+    if(typeof x.name !== "string") x.name = "";
+    if(typeof x.metric !== "string" || !x.metric) x.metric = "manual";
+    if(x.op !== ">=") x.op = "<=";
+    x.target = isNaN(+x.target) ? 0 : +x.target;
+    return x;
+  });
+  return id;
+}
+function teamIdentity(team){
+  if(!team) return null;
+  if(!team.identity || typeof team.identity !== "object") team.identity = blankIdentity();
+  return normIdentity(team.identity);
+}
+function idHasContent(id){
+  return !!(id && (id.offText.trim() || id.defText.trim() || id.offSystems.length || id.defSystems.length
+    || id.principles.length || id.rules.length || id.goals.length || id.indicators.length));
+}
+/* Catálogo de métricas medibles desde el Stats Center. «manual» es la
+   salida honesta: el dato no se registra en ningún partido, así que el
+   indicador se evalúa a mano y la app nunca inventa su valor. */
+var ID_METRICS = [
+  { k:"oppPts",  n:"Puntos permitidos por partido",                 u:"pts" },
+  { k:"defEff",  n:"Eficiencia defensiva (pts permitidos / 100 posesiones)", u:"pts/100 pos." },
+  { k:"oppFG",   n:"% de campo permitido al rival",                 u:"%" },
+  { k:"opp3P",   n:"% de triples permitido al rival",               u:"%" },
+  { k:"oppOrb",  n:"Rebotes ofensivos permitidos por partido",      u:"reb. of." },
+  { k:"oppTov",  n:"Pérdidas del rival por partido",                u:"pérd." },
+  { k:"ourPts",  n:"Puntos anotados por partido",                   u:"pts" },
+  { k:"offEff",  n:"Eficiencia ofensiva (pts / 100 posesiones)",    u:"pts/100 pos." },
+  { k:"ourTrans",n:"Puntos en transición por partido",             u:"pts" },
+  { k:"ourFG",   n:"% de campo del equipo",                         u:"%" },
+  { k:"our3P",   n:"% de triples del equipo",                       u:"%" },
+  { k:"ourFT",   n:"% de tiros libres del equipo",                  u:"%" },
+  { k:"ourAst",  n:"Asistencias por partido",                       u:"ast" },
+  { k:"ourReb",  n:"Rebotes totales por partido",                   u:"reb." },
+  { k:"ourTov",  n:"Pérdidas por partido",                          u:"pérd." },
+  { k:"manual",  n:"Medición manual — el Stats Center no registra este dato", u:"" }
+];
+function idMetricDef(k){ return ID_METRICS.find(function(m){ return m.k === k; }) || ID_METRICS[ID_METRICS.length - 1]; }
+function idMetricOptions(sel){
+  return ID_METRICS.map(function(m){
+    return '<option value="' + m.k + '"' + (m.k === sel ? " selected" : "") + '>' + esc(m.n) + '</option>';
+  }).join("");
+}
+/* Valor real de una métrica en UN partido del Stats Center.
+   Devuelve null cuando el dato no está registrado en ese partido. */
+function idGameMetric(g, k){
+  if(!g || k === "manual") return null;
+  var tt = teamTotals(g);
+  var hasLines = pgrHasLines(g);
+  var hasOpp = OPP_FIELDS.some(function(f){ return n0(g.opp[f]) > 0; });
+  var our = gameOurPts(g), opp = gameOppPts(g);
+  var poss = possEst(tt.fga, tt.fta, tt.orb, tt.tov);
+  var oposs = possEst(g.opp.fga, g.opp.fta, g.opp.orb, g.opp.tov);
+  switch(k){
+    case "oppPts":  return (our === 0 && opp === 0) ? null : opp;
+    case "defEff":  return (hasOpp && oposs > 0) ? opp / oposs * 100 : null;
+    case "oppFG":   return (hasOpp && g.opp.fga > 0) ? g.opp.fgm / g.opp.fga * 100 : null;
+    case "opp3P":   return (hasOpp && g.opp.tpa > 0) ? g.opp.tpm / g.opp.tpa * 100 : null;
+    case "oppOrb":  return hasOpp ? n0(g.opp.orb) : null;
+    case "oppTov":  return hasOpp ? n0(g.opp.tov) : null;
+    case "ourPts":  return (hasLines || sumQ(g.qUs) > 0) ? our : null;
+    case "offEff":  return (hasLines && poss > 0) ? our / poss * 100 : null;
+    case "ourTrans":return (hasLines || n0(g.trans) > 0) ? n0(g.trans) : null;
+    case "ourFG":   return tt.fga > 0 ? tt.fgm / tt.fga * 100 : null;
+    case "our3P":   return tt.tpa > 0 ? tt.tpm / tt.tpa * 100 : null;
+    case "ourFT":   return tt.fta > 0 ? tt.ftm / tt.fta * 100 : null;
+    case "ourAst":  return hasLines ? tt.ast : null;
+    case "ourReb":  return hasLines ? (tt.orb + tt.drb) : null;
+    case "ourTov":  return hasLines ? tt.tov : null;
+  }
+  return null;
+}
+/* Promedio de temporada de una métrica para un equipo: solo promedia los
+   partidos donde el dato sí está registrado, y dice en cuántos. */
+function idSeasonMetric(teamId, k){
+  if(k === "manual") return { avg:null, n:0 };
+  var vals = [];
+  state.stats.forEach(function(g){
+    if(g.teamId !== teamId) return;
+    var v = idGameMetric(g, k);
+    if(v !== null && isFinite(v)) vals.push(v);
+  });
+  if(!vals.length) return { avg:null, n:0 };
+  return { avg: vals.reduce(function(s, v){ return s + v; }, 0) / vals.length, n: vals.length };
+}
+function idFmtVal(v, k){
+  if(v === null || v === undefined || !isFinite(v)) return "—";
+  var m = idMetricDef(k);
+  var r = Math.round(v * 10) / 10;
+  return (r % 1 === 0 ? String(Math.round(r)) : r.toFixed(1)) + (m.u ? " " + m.u : "");
+}
+function idMeets(ind, v){
+  if(v === null || v === undefined || !isFinite(v)) return null;
+  return ind.op === ">=" ? v >= ind.target : v <= ind.target;
+}
+function idStatusChip(ind, v){
+  var ok = idMeets(ind, v);
+  if(ok === null) return '<span class="chip id-none">Sin dato en el Stats Center</span>';
+  return ok ? '<span class="chip id-ok">Cumple la meta</span>' : '<span class="chip id-bad">Fuera de la meta</span>';
+}
+function idOffSysName(sid){
+  var s = (typeof OL_SYSTEMS !== "undefined") ? OL_SYSTEMS.find(function(x){ return x.id === sid; }) : null;
+  if(s) return s.name;
+  var c = iqFind(sid);
+  return c ? c.name : sid;
+}
+function idDefSysName(sid){
+  var s = (typeof DL_SYSTEMS !== "undefined") ? DL_SYSTEMS.find(function(x){ return x.id === sid; }) : null;
+  if(s) return s.name;
+  var c = iqFind(sid);
+  return c ? c.name : sid;
+}
+function idMove(arr, i, dir){
+  var j = i + dir;
+  if(j < 0 || j >= arr.length) return;
+  var t = arr[j]; arr[j] = arr[i]; arr[i] = t;
+}
+
+/* ---------- Vista principal ---------- */
+function idTextRow(item, kind, i, total){
+  return '<div class="pgr-item"><span class="id-num">' + (i + 1) + '</span>'
+    + '<div class="itext">' + esc(item.text) + '</div>'
+    + '<div class="iops">'
+    + '<button class="ibtn" type="button" data-idact="' + kind + '-up" data-i="' + i + '" aria-label="Subir" ' + (i === 0 ? "disabled" : "") + '>' + IC.up + '</button>'
+    + '<button class="ibtn" type="button" data-idact="' + kind + '-down" data-i="' + i + '" aria-label="Bajar" ' + (i === total - 1 ? "disabled" : "") + '>' + IC.down + '</button>'
+    + '<button class="ibtn" type="button" data-idact="' + kind + '-edit" data-i="' + i + '" aria-label="Editar el texto">' + IC.edit + '</button>'
+    + '<button class="ibtn" type="button" data-idact="' + kind + '-del" data-i="' + i + '" aria-label="Quitar de la lista">' + IC.trash + '</button>'
+    + '</div></div>';
+}
+function renderIdentity(){
+  var root = document.getElementById("idRoot");
+  if(!root) return;
+  var team = activeTeam();
+  if(!team){
+    root.innerHTML = '<div class="empty">Todavía no tienes equipos: la identidad se define por equipo. Crea el primero en Team Manager y vuelve aquí para escribir su filosofía, sus principios y sus indicadores.'
+      + '<div style="margin-top:.7rem;"><button class="btn acc" type="button" data-idact="goto-teams">Ir a Team Manager</button></div></div>';
+    return;
+  }
+  var id = teamIdentity(team);
+  var TL = teamLang(team);
+  var teamOpts = state.teams.map(function(t){
+    return '<option value="' + t.id + '"' + (t.id === team.id ? " selected" : "") + '>' + esc(t.name) + (t.cat ? " — " + esc(t.cat) : "") + '</option>';
+  }).join("");
+  var offChips = (typeof OL_SYSTEMS !== "undefined" ? OL_SYSTEMS : []).map(function(s){
+    var on = id.offSystems.indexOf(s.id) >= 0;
+    return '<button class="fchip" type="button" data-idact="offsys" data-sid="' + s.id + '" aria-pressed="' + on + '">' + esc(s.name) + '</button>';
+  }).join("");
+  var defChips = (typeof DL_SYSTEMS !== "undefined" ? DL_SYSTEMS : []).map(function(s){
+    var on = id.defSystems.indexOf(s.id) >= 0;
+    return '<button class="fchip" type="button" data-idact="defsys" data-sid="' + s.id + '" aria-pressed="' + on + '">' + esc(s.name) + '</button>';
+  }).join("");
+  var goalsHTML = id.goals.length ? id.goals.map(function(gl, i){
+    return '<div class="pgr-item"><span class="id-num">' + (i + 1) + '</span>'
+      + '<div class="itext">' + esc(gl.text)
+      + '<span class="isrc">Se mide con: ' + esc(gl.indicator || "sin indicador definido") + '</span></div>'
+      + '<div class="iops">'
+      + '<button class="ibtn" type="button" data-idact="goal-edit" data-i="' + i + '" aria-label="Editar el objetivo">' + IC.edit + '</button>'
+      + '<button class="ibtn" type="button" data-idact="goal-del" data-i="' + i + '" aria-label="Quitar el objetivo">' + IC.trash + '</button>'
+      + '</div></div>';
+  }).join("") : '<div class="empty">Sin objetivos de identidad todavía. Un objetivo dice qué quiere ser este equipo; su indicador dice cómo sabrás que lo está siendo.</div>';
+  var indHTML = id.indicators.length ? id.indicators.map(function(ind, i){
+    var m = idMetricDef(ind.metric);
+    var sea = idSeasonMetric(team.id, ind.metric);
+    return '<div class="id-indrow"><div class="itext">' + esc(ind.name)
+      + '<span class="isrc">Mide: ' + esc(m.n) + ' · Meta: ' + ind.op + ' ' + ind.target + (m.u ? " " + m.u : "") + '</span>'
+      + '<span class="isrc">Promedio de temporada: <b style="color:var(--txt);">' + (sea.avg === null ? "sin dato registrado" : idFmtVal(sea.avg, ind.metric)) + '</b>'
+      + (sea.avg !== null ? ' (en ' + sea.n + (sea.n === 1 ? " partido" : " partidos") + ' con el dato registrado)' : "") + '</span></div>'
+      + idStatusChip(ind, sea.avg)
+      + '<div class="iops">'
+      + '<button class="ibtn" type="button" data-idact="ind-edit" data-i="' + i + '" aria-label="Editar el indicador">' + IC.edit + '</button>'
+      + '<button class="ibtn" type="button" data-idact="ind-del" data-i="' + i + '" aria-label="Quitar el indicador">' + IC.trash + '</button>'
+      + '</div></div>';
+  }).join("") : '<div class="empty">Sin indicadores todavía. Un indicador convierte la filosofía en un número con meta — por ejemplo, «Puntos permitidos en transición por partido ≤ 6» se define como medición manual si el Stats Center no registra ese dato, y los que sí registra se miden solos.</div>';
+
+  root.innerHTML =
+      '<div class="card" style="margin-bottom:1rem;"><div class="scout-head" style="margin-bottom:0;">'
+    + '<div class="sc-title"><label for="idTeamSel">Equipo — cada equipo tiene su propia identidad</label>'
+    + '<select id="idTeamSel" style="min-width:min(320px,80vw);">' + teamOpts + '</select>'
+    + '<p style="color:var(--muted);margin:.4rem 0 0;">' + esc(team.name) + (team.cat ? " · " + esc(team.cat) : "") + " · Rama " + TL.label + ' — todo lo que escribas aquí se guarda solo en este equipo y aparece en su Planificador, su Game Plan y sus Post Game Reports.</p></div>'
+    + '<button class="btn acc" type="button" data-idact="export"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7"/></svg> Manual de identidad (PDF)</button>'
+    + '</div></div>'
+
+    + '<div class="id-sec"><h3>Filosofía ofensiva</h3><p>Cómo quiere atacar este equipo, en tus palabras — y los sistemas del Offensive Lab / IQ Center que representan esa manera de jugar. Toca un sistema para marcarlo o desmarcarlo.</p>'
+    + '<div class="card"><label for="idOffText">La filosofía, en texto</label>'
+    + '<textarea id="idOffText" rows="4" maxlength="1200" placeholder="Ej. Atacamos en los primeros 8 segundos si hay ventaja; si no, Motion con el balón moviéndose de lado a lado y el corte del ayudado como primera lectura…">' + esc(id.offText) + '</textarea>'
+    + '<label style="margin-top:.8rem;">Sistemas que la representan</label><div class="id-sysgrid">' + offChips + '</div></div></div>'
+
+    + '<div class="id-sec"><h3>Filosofía defensiva</h3><p>Cómo quiere defender este equipo — y las coberturas y sistemas del Defensive Lab que la representan.</p>'
+    + '<div class="card"><label for="idDefText">La filosofía, en texto</label>'
+    + '<textarea id="idDefText" rows="4" maxlength="1200" placeholder="Ej. Presión al balón sin regalar el medio, drop como cobertura base del P&R y los cinco cerrando el rebote antes de salir…">' + esc(id.defText) + '</textarea>'
+    + '<label style="margin-top:.8rem;">Sistemas y coberturas que la representan</label><div class="id-sysgrid">' + defChips + '</div></div></div>'
+
+    + '<div class="id-sec"><h3>Principios no negociables</h3><p>Lo que este equipo hace siempre, gane o pierda. Aparecen en la franja del Planificador, como recordatorio en el Game Plan y se marcan cumplidos o no en cada Post Game Report. Reordénalos con las flechas: el orden es el orden de importancia.</p>'
+    + (id.principles.length ? id.principles.map(function(p, i){ return idTextRow(p, "prin", i, id.principles.length); }).join("") : '<div class="empty">Sin principios todavía. Escribe el primero abajo — corto y comprobable en un partido.</div>')
+    + '<form class="pgr-addform" data-idform="prin"><input id="idPrinText" maxlength="200" placeholder="Añadir un principio no negociable…" aria-label="Texto del principio" /><button class="btn" type="submit">' + IC.plus + ' Añadir principio</button></form>'
+    + (!id.principles.length && !id.rules.length ? '<div style="margin-top:.6rem;"><button class="btn sm" type="button" data-idact="examples">Añadir ejemplos de partida</button></div>' : '')
+    + '</div>'
+
+    + '<div class="id-sec"><h3>Reglas tácticas</h3><p>Decisiones ya tomadas antes del partido: qué se hace en cada situación, sin improvisar. Se muestran junto a los principios en el Game Plan.</p>'
+    + (id.rules.length ? id.rules.map(function(p, i){ return idTextRow(p, "rule", i, id.rules.length); }).join("") : '<div class="empty">Sin reglas tácticas todavía. Ej.: «Con ventaja de 10+ no se tira antes de los 14 segundos».</div>')
+    + '<form class="pgr-addform" data-idform="rule"><input id="idRuleText" maxlength="200" placeholder="Añadir una regla táctica…" aria-label="Texto de la regla" /><button class="btn" type="submit">' + IC.plus + ' Añadir regla</button></form>'
+    + '</div>'
+
+    + '<div class="id-sec"><h3>Objetivos de identidad</h3><p>Lo que el equipo quiere llegar a ser, cada objetivo con el indicador que dirá si va por buen camino.</p>'
+    + goalsHTML
+    + '<form class="pgr-addform" data-idform="goal"><input id="idGoalText" maxlength="200" placeholder="Objetivo — Ej. Ser el equipo que menos anota en transición en contra" aria-label="Texto del objetivo" /><input id="idGoalInd" maxlength="140" placeholder="Su indicador — Ej. Pts permitidos en transición / partido" aria-label="Indicador del objetivo" /><button class="btn" type="submit">' + IC.plus + ' Añadir objetivo</button></form>'
+    + '</div>'
+
+    + '<div class="id-sec"><h3>Indicadores de cumplimiento</h3><p>Cada indicador define qué mide y su meta. Cuando el Stats Center registra ese dato, el promedio de temporada y el valor de cada partido se calculan solos; cuando no lo registra, el indicador queda como medición manual y la app lo dice, sin inventar el número.</p>'
+    + indHTML
+    + '<form class="card" data-idform="ind" style="display:grid;gap:.7rem;">'
+    + '<div><label for="idIndName">Nombre del indicador — qué mide</label><input id="idIndName" maxlength="120" placeholder="Ej. Puntos permitidos en transición por partido" /></div>'
+    + '<div><label for="idIndMetric">Dato que lo mide</label><select id="idIndMetric">' + idMetricOptions("oppPts") + '</select></div>'
+    + '<div style="display:grid;grid-template-columns:1fr 1fr;gap:.7rem;"><div><label for="idIndOp">La meta es</label><select id="idIndOp"><option value="<=">≤ (como máximo)</option><option value=">=">≥ (como mínimo)</option></select></div>'
+    + '<div><label for="idIndTarget">Valor de la meta</label><input id="idIndTarget" type="number" step="any" min="0" placeholder="Ej. 6" /></div></div>'
+    + '<button class="btn acc" type="submit">' + IC.plus + ' Añadir indicador</button></form>'
+    + '</div>';
+}
+
+/* ---------- Diálogos de edición ---------- */
+function idEditTextDialog(title, current, cb){
+  showDialog({ title: title,
+    bodyHTML: '<div class="dlgform"><div><label for="idDlgText">Texto</label><input id="idDlgText" maxlength="200" value="' + esc(current) + '" /></div></div>',
+    buttons: [ { label:"Cancelar" }, { label:"Guardar", cls:"acc", onClick: function(){
+      var v = document.getElementById("idDlgText").value.trim();
+      if(!v){ toast("Escribe el texto primero"); return false; }
+      cb(v);
+    } } ],
+    onOpen: function(){ var i = document.getElementById("idDlgText"); if(i){ i.focus(); i.select(); } }
+  });
+}
+function idEditGoalDialog(gl, cb){
+  showDialog({ title: "Editar objetivo de identidad",
+    bodyHTML: '<div class="dlgform"><div><label for="idDlgGoal">Objetivo</label><input id="idDlgGoal" maxlength="200" value="' + esc(gl.text) + '" /></div>'
+      + '<div><label for="idDlgGoalInd">Su indicador</label><input id="idDlgGoalInd" maxlength="140" value="' + esc(gl.indicator) + '" /></div></div>',
+    buttons: [ { label:"Cancelar" }, { label:"Guardar", cls:"acc", onClick: function(){
+      var v = document.getElementById("idDlgGoal").value.trim();
+      if(!v){ toast("Escribe el objetivo primero"); return false; }
+      cb(v, document.getElementById("idDlgGoalInd").value.trim());
+    } } ],
+    onOpen: function(){ var i = document.getElementById("idDlgGoal"); if(i){ i.focus(); i.select(); } }
+  });
+}
+function idEditIndDialog(ind, cb){
+  showDialog({ title: "Editar indicador",
+    bodyHTML: '<div class="dlgform"><div><label for="idDlgIndName">Nombre — qué mide</label><input id="idDlgIndName" maxlength="120" value="' + esc(ind.name) + '" /></div>'
+      + '<div><label for="idDlgIndMetric">Dato que lo mide</label><select id="idDlgIndMetric">' + idMetricOptions(ind.metric) + '</select></div>'
+      + '<div><label for="idDlgIndOp">La meta es</label><select id="idDlgIndOp"><option value="<="' + (ind.op === "<=" ? " selected" : "") + '>≤ (como máximo)</option><option value=">="' + (ind.op === ">=" ? " selected" : "") + '>≥ (como mínimo)</option></select></div>'
+      + '<div><label for="idDlgIndTarget">Valor de la meta</label><input id="idDlgIndTarget" type="number" step="any" min="0" value="' + ind.target + '" /></div></div>',
+    buttons: [ { label:"Cancelar" }, { label:"Guardar", cls:"acc", onClick: function(){
+      var v = document.getElementById("idDlgIndName").value.trim();
+      var t = +document.getElementById("idDlgIndTarget").value;
+      if(!v){ toast("Escribe el nombre del indicador"); return false; }
+      if(isNaN(t)){ toast("Escribe el valor de la meta"); return false; }
+      cb({ name: v, metric: document.getElementById("idDlgIndMetric").value, op: document.getElementById("idDlgIndOp").value, target: t });
+    } } ],
+    onOpen: function(){ var i = document.getElementById("idDlgIndName"); if(i){ i.focus(); i.select(); } }
+  });
+}
+
+/* ---------- Eventos de la vista ---------- */
+(function(){
+  var root = document.getElementById("idRoot");
+  if(!root) return;
+  root.addEventListener("change", function(e){
+    if(e.target.id === "idTeamSel"){
+      state.activeTeamId = e.target.value;
+      save(); renderIdentity();
+      toast("Equipo activo: " + (activeTeam() ? activeTeam().name : ""));
+      return;
+    }
+    var team = activeTeam(); if(!team) return;
+    var id = teamIdentity(team);
+    if(e.target.id === "idOffText"){ id.offText = e.target.value; save(); toast("Filosofía ofensiva guardada"); }
+    if(e.target.id === "idDefText"){ id.defText = e.target.value; save(); toast("Filosofía defensiva guardada"); }
+  });
+  root.addEventListener("submit", function(e){
+    var f = e.target.getAttribute("data-idform"); if(!f) return;
+    e.preventDefault();
+    var team = activeTeam(); if(!team) return;
+    var id = teamIdentity(team);
+    if(f === "prin"){
+      var v = document.getElementById("idPrinText").value.trim(); if(!v) return;
+      id.principles.push({ id: uid("idp"), text: v });
+      save(); renderIdentity(); toast("Principio añadido");
+      return;
+    }
+    if(f === "rule"){
+      var v2 = document.getElementById("idRuleText").value.trim(); if(!v2) return;
+      id.rules.push({ id: uid("idp"), text: v2 });
+      save(); renderIdentity(); toast("Regla táctica añadida");
+      return;
+    }
+    if(f === "goal"){
+      var gv = document.getElementById("idGoalText").value.trim(); if(!gv) return;
+      id.goals.push({ id: uid("idg"), text: gv, indicator: document.getElementById("idGoalInd").value.trim() });
+      save(); renderIdentity(); toast("Objetivo añadido");
+      return;
+    }
+    if(f === "ind"){
+      var nm = document.getElementById("idIndName").value.trim();
+      var tg = +document.getElementById("idIndTarget").value;
+      if(!nm){ toast("Escribe qué mide el indicador"); return; }
+      if(isNaN(tg)){ toast("Escribe el valor de la meta"); return; }
+      id.indicators.push({ id: uid("idi"), name: nm, metric: document.getElementById("idIndMetric").value, op: document.getElementById("idIndOp").value, target: tg });
+      save(); renderIdentity(); toast("Indicador añadido");
+      return;
+    }
+  });
+  root.addEventListener("click", function(e){
+    var b = e.target.closest("[data-idact]"); if(!b) return;
+    var act = b.getAttribute("data-idact");
+    if(act === "goto-teams"){ navigate("equipos-mis"); return; }
+    var team = activeTeam(); if(!team) return;
+    var id = teamIdentity(team);
+    if(act === "export"){ exportIdentityPDF(); return; }
+    if(act === "offsys" || act === "defsys"){
+      var arr = act === "offsys" ? id.offSystems : id.defSystems;
+      var sid = b.getAttribute("data-sid");
+      var ix = arr.indexOf(sid);
+      if(ix >= 0) arr.splice(ix, 1); else arr.push(sid);
+      save(); renderIdentity();
+      return;
+    }
+    if(act === "examples"){
+      ["Nadie anota en transición dos veces corridas",
+       "El rebote defensivo se cierra entre los cinco antes de salir al contraataque",
+       "Comunicamos cada pantalla: sin voz no hay defensa"].forEach(function(t){
+        if(!id.principles.some(function(p){ return p.text === t; })) id.principles.push({ id: uid("idp"), text: t });
+      });
+      ["Con ventaja de 10+ no se tira antes de los 14 segundos del reloj de tiro",
+       "Dos pérdidas corridas: tiempo muerto y el balón va al mejor manejador"].forEach(function(t){
+        if(!id.rules.some(function(p){ return p.text === t; })) id.rules.push({ id: uid("idp"), text: t });
+      });
+      save(); renderIdentity(); toast("Ejemplos añadidos — edítalos a tu manera");
+      return;
+    }
+    var i = +b.getAttribute("data-i");
+    var lists = { prin: id.principles, rule: id.rules };
+    var kind = act.split("-")[0], op = act.split("-")[1];
+    if(lists[kind]){
+      var arr2 = lists[kind];
+      if(op === "up" || op === "down"){ idMove(arr2, i, op === "up" ? -1 : 1); save(); renderIdentity(); return; }
+      if(op === "edit"){
+        var cur = arr2[i]; if(!cur) return;
+        idEditTextDialog(kind === "prin" ? "Editar principio no negociable" : "Editar regla táctica", cur.text, function(v){
+          cur.text = v; save(); renderIdentity(); toast("Guardado");
+        });
+        return;
+      }
+      if(op === "del"){
+        var cur2 = arr2[i]; if(!cur2) return;
+        confirmDlg(kind === "prin" ? "Quitar principio" : "Quitar regla", "«" + cur2.text + "» saldrá de la identidad de " + team.name + ".", "Quitar", function(){
+          arr2.splice(i, 1); save(); renderIdentity(); toast("Eliminado de la identidad");
+        });
+        return;
+      }
+    }
+    if(act === "goal-edit"){
+      var gl = id.goals[i]; if(!gl) return;
+      idEditGoalDialog(gl, function(v, ind){ gl.text = v; gl.indicator = ind; save(); renderIdentity(); toast("Objetivo actualizado"); });
+      return;
+    }
+    if(act === "goal-del"){
+      var gl2 = id.goals[i]; if(!gl2) return;
+      confirmDlg("Quitar objetivo", "«" + gl2.text + "» saldrá de la identidad de " + team.name + ".", "Quitar", function(){
+        id.goals.splice(i, 1); save(); renderIdentity(); toast("Objetivo eliminado");
+      });
+      return;
+    }
+    if(act === "ind-edit"){
+      var ind = id.indicators[i]; if(!ind) return;
+      idEditIndDialog(ind, function(v){ ind.name = v.name; ind.metric = v.metric; ind.op = v.op; ind.target = v.target; save(); renderIdentity(); toast("Indicador actualizado"); });
+      return;
+    }
+    if(act === "ind-del"){
+      var ind2 = id.indicators[i]; if(!ind2) return;
+      confirmDlg("Quitar indicador", "«" + ind2.name + "» saldrá de la identidad de " + team.name + ".", "Quitar", function(){
+        id.indicators.splice(i, 1); save(); renderIdentity(); toast("Indicador eliminado");
+      });
+      return;
+    }
+  });
+})();
+
+/* ---------- Integración: franja en el Planificador ---------- */
+function renderPlanIdStrip(){
+  var box = document.getElementById("planIdStrip");
+  if(!box) return;
+  var team = activeTeam();
+  if(!team){ box.innerHTML = ""; return; }
+  var id = teamIdentity(team);
+  if(!id.principles.length){
+    box.innerHTML = '<div class="id-strip plain"><span class="ids-txt"><b>Identidad de ' + esc(team.name) + ':</b> todavía sin principios no negociables definidos. Cuando los definas en Team Identity, aparecerán aquí como referencia de cada práctica.</span>'
+      + '<button class="btn" type="button" data-idstrip="go">Definir la identidad</button></div>';
+    return;
+  }
+  box.innerHTML = '<div class="id-strip"><div class="ids-head"><span class="ids-title">Identidad de ' + esc(team.name) + ' — principios no negociables</span>'
+    + '<button class="btn sm" type="button" data-idstrip="go">Ver identidad completa</button></div>'
+    + '<ol class="ids-list">' + id.principles.map(function(p){ return '<li>' + esc(p.text) + '</li>'; }).join("") + '</ol></div>';
+}
+(function(){
+  var box = document.getElementById("planIdStrip");
+  if(!box) return;
+  box.addEventListener("click", function(e){
+    var b = e.target.closest("[data-idstrip]"); if(!b) return;
+    navigate("identidad");
+  });
+})();
+
+/* ---------- Integración: AI Assistant ---------- */
+function aiIdentityCheckHTML(){
+  var team = activeTeam();
+  if(!team) return "";
+  var id = teamIdentity(team);
+  var desc = idHasContent(id)
+    ? esc(team.name) + " tiene " + id.principles.length + (id.principles.length === 1 ? " principio" : " principios") + ", "
+      + id.offSystems.length + (id.offSystems.length === 1 ? " sistema ofensivo" : " sistemas ofensivos") + " y "
+      + id.defSystems.length + (id.defSystems.length === 1 ? " sistema defensivo" : " sistemas defensivos")
+      + " en su identidad. Al generar con esto activo, el enfoque de la práctica pasa a ser el de la identidad y los principios guían el resultado."
+    : esc(team.name) + " aún no tiene identidad definida en Team Identity: actívalo cuando la definas y el generador trabajará con ella.";
+  return '<label class="ai-idcheck"><input type="checkbox" id="aiIdFocus"' + (aiIdentityFocus ? " checked" : "") + ' />'
+    + '<span><span class="t">Priorizar el enfoque de identidad del equipo</span><span class="d">' + desc + '</span></span></label>';
+}
+
+/* ---------- Integración: Game Plan ---------- */
+function renderGPIdentity(){
+  var box = document.getElementById("gpIdentity");
+  if(!box) return;
+  var team = gpTeam();
+  if(!team){ box.innerHTML = ""; return; }
+  var id = teamIdentity(team);
+  if(!id.principles.length && !id.rules.length){
+    box.innerHTML = '<div class="gp-sec"><h3>Identidad del equipo</h3>'
+      + '<div class="id-strip plain"><span class="ids-txt"><b>' + esc(team.name) + '</b> aún no tiene principios ni reglas de identidad definidos. Cuando los definas, aparecerán aquí como recordatorio del partido.</span>'
+      + '<button class="btn" type="button" data-goto="identidad">Definir la identidad</button></div></div>';
+    return;
+  }
+  var sysLine = "";
+  if(id.offSystems.length || id.defSystems.length){
+    sysLine = '<div style="display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.7rem;">'
+      + id.offSystems.map(function(s){ return '<span class="chip"><span class="dot" style="background:#ff8a50"></span>' + esc(idOffSysName(s)) + '</span>'; }).join("")
+      + id.defSystems.map(function(s){ return '<span class="chip"><span class="dot" style="background:#5cc8f5"></span>' + esc(idDefSysName(s)) + '</span>'; }).join("")
+      + '</div>';
+  }
+  box.innerHTML = '<div class="gp-sec"><h3>Identidad del equipo — recordatorio</h3>'
+    + '<p>Los principios y las reglas de ' + esc(team.name) + ' para este partido, tal como están definidos en Team Identity. No se editan aquí: se viven aquí.</p>'
+    + '<div class="card"><div class="gp-idgrid">'
+    + '<div><h4>Principios no negociables</h4>' + (id.principles.length
+        ? '<ol>' + id.principles.map(function(p){ return '<li>' + esc(p.text) + '</li>'; }).join("") + '</ol>'
+        : '<p style="color:var(--muted);margin:0;">Sin principios definidos.</p>') + '</div>'
+    + '<div><h4>Reglas tácticas</h4>' + (id.rules.length
+        ? '<ul>' + id.rules.map(function(p){ return '<li>' + esc(p.text) + '</li>'; }).join("") + '</ul>'
+        : '<p style="color:var(--muted);margin:0;">Sin reglas definidas.</p>') + '</div>'
+    + '</div>' + sysLine
+    + '<div style="margin-top:.7rem;"><button class="btn sm" type="button" data-goto="identidad">Abrir Team Identity</button></div>'
+    + '</div></div>';
+}
+function gpIdentitySheetHTML(team){
+  if(!team) return "";
+  var id = teamIdentity(team);
+  if(!id.principles.length && !id.rules.length) return "";
+  var h = '<div class="ps-sec"><h3>Identidad del equipo — recordatorio</h3>';
+  if(id.principles.length){
+    h += '<h4>Principios no negociables</h4>' + id.principles.map(function(p, i){ return '<p>' + (i + 1) + '. ' + esc(p.text) + '</p>'; }).join("");
+  }
+  if(id.rules.length){
+    h += '<h4>Reglas tácticas</h4>' + id.rules.map(function(p){ return '<p>• ' + esc(p.text) + '</p>'; }).join("");
+  }
+  return h + '</div>';
+}
+
+/* ---------- Integración: Post Game Report ---------- */
+function pgrGameTeam(g){
+  if(g && g.teamId){ var t = state.teams.find(function(x){ return x.id === g.teamId; }); if(t) return t; }
+  return statsTeam();
+}
+function pgrIdentityHTML(g, rep){
+  var team = pgrGameTeam(g);
+  var head = '<div class="st-sec"><h3>Cumplimiento de identidad</h3>';
+  if(!team) return head + '<p>Sin equipo vinculado a este partido: la sección de identidad necesita el equipo del partido.</p></div>';
+  var id = teamIdentity(team);
+  if(!id.principles.length && !id.indicators.length){
+    return head + '<p>La identidad de ' + esc(team.name) + ' aplicada a este partido.</p>'
+      + '<div class="empty">«' + esc(team.name) + '» aún no tiene principios ni indicadores de identidad definidos, así que no hay cumplimiento que evaluar en este informe.'
+      + '<div style="margin-top:.7rem;"><button class="btn acc" type="button" data-pgr="goto-identity">Definir la identidad del equipo</button></div></div></div>';
+  }
+  if(!rep.idMarks || typeof rep.idMarks !== "object") rep.idMarks = {};
+  var h = head + '<p>Los indicadores de ' + esc(team.name) + ' con su meta contra el valor real de ESTE partido — calculado del Stats Center cuando el dato está registrado — y los principios no negociables con tu marca manual de cumplido o no cumplido.</p>';
+  if(id.indicators.length){
+    h += id.indicators.map(function(ind){
+      var m = idMetricDef(ind.metric);
+      var v = idGameMetric(g, ind.metric);
+      return '<div class="id-indrow"><div class="itext">' + esc(ind.name)
+        + '<span class="isrc">Meta: ' + ind.op + ' ' + ind.target + (m.u ? " " + m.u : "") + ' · Valor en este partido: <b style="color:var(--txt);">' + (v === null ? "sin dato registrado en el Stats Center" : idFmtVal(v, ind.metric)) + '</b></span></div>'
+        + idStatusChip(ind, v) + '</div>';
+    }).join("");
+  }
+  if(id.principles.length){
+    var doneN = id.principles.filter(function(p){ return rep.idMarks[p.id] === true; }).length;
+    h += '<p style="color:var(--muted);font-size:.92rem;margin:.9rem 0 .5rem;">Principios no negociables — marca manual del coach. Van <b style="color:var(--txt);">' + doneN + ' de ' + id.principles.length + '</b> marcados como cumplidos en este partido.</p>'
+      + id.principles.map(function(p){
+          var mv = rep.idMarks[p.id];
+          return '<div class="pgr-goal"><div class="gtext">' + esc(p.text) + '<span class="gsrc">Principio de identidad de ' + esc(team.name) + '</span></div>'
+            + '<div class="pgr-mark" role="group" aria-label="Marcar cumplimiento del principio">'
+            + '<button type="button" class="mk-yes" data-pgr="id-mark" data-pid="' + p.id + '" data-v="1" aria-pressed="' + (mv === true ? "true" : "false") + '">Cumplido</button>'
+            + '<button type="button" class="mk-no" data-pgr="id-mark" data-pid="' + p.id + '" data-v="0" aria-pressed="' + (mv === false ? "true" : "false") + '">No cumplido</button></div></div>';
+        }).join("");
+  }
+  return h + '</div>';
+}
+function pgrIdentitySheetHTML(g, rep){
+  var team = pgrGameTeam(g);
+  if(!team) return "";
+  var id = teamIdentity(team);
+  if(!id.principles.length && !id.indicators.length) return "";
+  var marks = (rep && rep.idMarks) || {};
+  var h = '<div class="ps-sec"><h3>Cumplimiento de identidad — ' + esc(team.name) + '</h3>';
+  if(id.indicators.length){
+    h += '<table><thead><tr><th>Indicador</th><th>Meta</th><th>Valor del partido</th><th>Estado</th></tr></thead><tbody>'
+      + id.indicators.map(function(ind){
+          var m = idMetricDef(ind.metric);
+          var v = idGameMetric(g, ind.metric);
+          var ok = idMeets(ind, v);
+          return '<tr><td>' + esc(ind.name) + '</td><td>' + ind.op + ' ' + ind.target + (m.u ? " " + m.u : "") + '</td><td>'
+            + (v === null ? "Sin dato en el Stats Center" : esc(idFmtVal(v, ind.metric))) + '</td><td><b>'
+            + (ok === null ? "Sin evaluar" : ok ? "✓ Cumple" : "✗ No cumple") + '</b></td></tr>';
+        }).join("") + '</tbody></table>';
+  }
+  if(id.principles.length){
+    h += '<h4>Principios no negociables (marca del coach)</h4>' + id.principles.map(function(p){
+      var mv = marks[p.id];
+      return '<p>• ' + esc(p.text) + ' — <b>' + (mv === true ? "✓ Cumplido" : mv === false ? "✗ No cumplido" : "Sin evaluar") + '</b></p>';
+    }).join("");
+  }
+  return h + '</div>';
+}
+
+/* ---------- Manual de identidad en PDF ---------- */
+function buildIdentitySheet(team){
+  var id = teamIdentity(team);
+  var TL = teamLang(team);
+  var txtOrNone = function(v){ return v && v.trim() ? '<p>' + esc(v) + '</p>' : '<p class="none">Sin definir.</p>'; };
+  var sysList = function(arr, fn){
+    return arr.length ? '<p>' + arr.map(function(s){ return esc(fn(s)); }).join(" · ") + '</p>' : '<p class="none">Sin sistemas marcados.</p>';
+  };
+  var goalsHTML = id.goals.length
+    ? '<table><thead><tr><th>Objetivo</th><th>Se mide con</th></tr></thead><tbody>'
+      + id.goals.map(function(gl){ return '<tr><td>' + esc(gl.text) + '</td><td>' + esc(gl.indicator || "—") + '</td></tr>'; }).join("") + '</tbody></table>'
+    : '<p class="none">Sin objetivos de identidad definidos.</p>';
+  var indHTML = id.indicators.length
+    ? '<table><thead><tr><th>Indicador</th><th>Qué mide</th><th>Meta</th><th>Promedio de temporada</th></tr></thead><tbody>'
+      + id.indicators.map(function(ind){
+          var m = idMetricDef(ind.metric);
+          var sea = idSeasonMetric(team.id, ind.metric);
+          var ok = idMeets(ind, sea.avg);
+          return '<tr><td><b>' + esc(ind.name) + '</b></td><td>' + esc(m.n) + '</td><td>' + ind.op + ' ' + ind.target + (m.u ? " " + m.u : "") + '</td><td>'
+            + (sea.avg === null ? "Sin dato registrado" : esc(idFmtVal(sea.avg, ind.metric)) + " (" + sea.n + (sea.n === 1 ? " partido" : " partidos") + ") — " + (ok ? "cumple" : "fuera de la meta")) + '</td></tr>';
+        }).join("") + '</tbody></table>'
+    : '<p class="none">Sin indicadores de cumplimiento definidos.</p>';
+  return '<div class="psheet"><div class="ps-head"><span class="ps-brand">Side<em>line</em></span><span class="ps-sub">Team Identity · Manual de identidad deportiva</span></div>'
+    + '<h2 style="font-size:30px;">' + esc(team.name) + '</h2>'
+    + '<div class="ps-meta">Manual de identidad del equipo' + (team.cat ? " · Categoría " + esc(team.cat) : "") + " · Rama " + TL.label
+    + ' · Preparado el ' + esc(fmtDate(todayStr())) + ' — para el cuerpo técnico y ' + TL.plural + ' del equipo.</div>'
+    + '<div class="ps-sec"><h3>Filosofía ofensiva</h3>' + txtOrNone(id.offText) + '<h4>Sistemas que la representan</h4>' + sysList(id.offSystems, idOffSysName) + '</div>'
+    + '<div class="ps-sec"><h3>Filosofía defensiva</h3>' + txtOrNone(id.defText) + '<h4>Sistemas y coberturas que la representan</h4>' + sysList(id.defSystems, idDefSysName) + '</div>'
+    + '<div class="ps-sec"><h3>Principios no negociables</h3>' + (id.principles.length
+        ? id.principles.map(function(p, i){ return '<p>' + (i + 1) + '. ' + esc(p.text) + '</p>'; }).join("")
+        : '<p class="none">Sin principios definidos.</p>') + '</div>'
+    + '<div class="ps-sec"><h3>Reglas tácticas</h3>' + (id.rules.length
+        ? id.rules.map(function(p){ return '<p>• ' + esc(p.text) + '</p>'; }).join("")
+        : '<p class="none">Sin reglas tácticas definidas.</p>') + '</div>'
+    + '<div class="ps-sec"><h3>Objetivos de identidad</h3>' + goalsHTML + '</div>'
+    + '<div class="ps-sec"><h3>Indicadores de cumplimiento</h3>' + indHTML + '</div>'
+    + '<div class="ps-foot">Sideline — Team Identity. Manual interno del equipo: así juega ' + esc(team.name) + ', y así se mide.</div></div>';
+}
+function exportIdentityPDF(){
+  var team = activeTeam();
+  if(!team){ toast("Crea un equipo primero en Team Manager"); return; }
+  var psHTML = buildIdentitySheet(team);
+  document.getElementById("printSheet").innerHTML = psHTML;
+  showDialog({ title: "Manual de identidad (PDF)",
+    bodyHTML: '<p class="dlgtext">Este es el manual de identidad de <b>' + esc(team.name) + '</b>: portada con el nombre del equipo, filosofía ofensiva y defensiva con sus sistemas, principios no negociables, reglas tácticas, objetivos e indicadores de cumplimiento con su promedio de temporada.</p>'
+      + '<p class="dlgtext">Para guardarlo y compartirlo con el cuerpo técnico y ' + teamLang(team).plural + ': abre esta página en tu navegador y usa <b>Imprimir → Guardar como PDF</b>; la página imprime únicamente esta hoja, con la identidad de Sideline.</p>'
+      + '<div class="psheet ps-preview" id="psIdPreview"></div>',
+    buttons: [ { label: "Listo", cls: "acc" } ],
+    onOpen: function(){
+      var pv = document.getElementById("psIdPreview");
+      if(pv) pv.innerHTML = psHTML.replace('class="psheet"', 'class="psheet-in"');
+    }
+  });
+}
 
 /* ================= Inicio ================= */
 document.getElementById("libCat").innerHTML = '<option value="todas">Todas las categorías</option>' + Object.keys(CATS).map(function(k){ return '<option value="'+k+'">'+CATS[k].n+'</option>'; }).join("");
