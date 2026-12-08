@@ -954,6 +954,21 @@
       .iq-drill .iq-ddesc{ color:var(--muted); font-size:.93rem; margin:.2rem 0 .5rem; }
       .iq-diag-card{ padding:.6rem; }
       .iq-diag-cap{ color:var(--muted); font-size:.92rem; margin:.6rem .3rem 0; }
+      .iq-sec .iq-game-txt{ color:var(--txt); }
+      .iq-drillbtns{ display:flex; gap:.5rem; flex-wrap:wrap; margin-top:.55rem; align-items:center; }
+      /* Exámenes por nivel */
+      .iq-levels-head{ margin-bottom:.6rem; }
+      .iq-levels-head h3{ font-size:1.45rem; font-weight:600; }
+      .iq-levels-head p{ color:var(--muted); font-size:.92rem; margin:.15rem 0 0; }
+      .iq-levels{ display:grid; gap:.8rem; margin-bottom:1.1rem; }
+      @media (min-width:700px){ .iq-levels{ grid-template-columns:1fr 1fr 1fr; } }
+      .iq-level{ background:var(--panel); border:1px solid var(--line); border-radius:var(--r-lg); padding:.95rem 1rem; display:flex; flex-direction:column; gap:.45rem; }
+      .iq-level .iq-lvname{ font-family:"Barlow Condensed",sans-serif; font-size:1.5rem; font-weight:700; letter-spacing:.03em; text-transform:uppercase; line-height:1.05; }
+      .iq-level .iq-lvdesc{ color:var(--muted); font-size:.92rem; margin:0; }
+      .iq-level .iq-lvbest{ display:flex; align-items:baseline; gap:.55rem; color:var(--muted); font-size:.9rem; margin-top:auto; }
+      .iq-level .iq-lvnum{ font-family:"Barlow Condensed",sans-serif; font-size:1.8rem; font-weight:700; line-height:1; color:var(--acc); }
+      .iq-level .btn{ margin-top:.35rem; }
+      .iq-legacy{ color:var(--faint); font-size:.88rem; margin:-.4rem 0 1.1rem; }
       /* Examen IQ */
       .iq-quizbar{ height:10px; border-radius:6px; background:var(--bg2); border:1px solid var(--line); overflow:hidden; margin:.6rem 0 1rem; }
       .iq-quizbar div{ height:100%; background:var(--acc-grad); transition:width .3s ease; }
@@ -1836,7 +1851,7 @@
       <section class="view" id="view-iq">
         <div class="viewhead">
           <h2>Basketball IQ Center</h2>
-          <p>Enciclopedia interactiva de terminología y conceptos de baloncesto: definición, representación animada en la cancha, propósito, ventajas, desventajas y ejercicios para enseñar cada concepto. Incluye exámenes de terminología para evaluar tu conocimiento.</p>
+          <p>Enciclopedia interactiva de terminología y conceptos de baloncesto: definición, representación animada en la cancha, propósito, ventajas, desventajas, su aplicación en el partido y ejercicios para enseñar cada concepto, enlazados con tu Drill Library. Incluye exámenes por nivel de dificultad — básico, intermedio y avanzado — para evaluar tu conocimiento.</p>
         </div>
         <div id="iqRoot"></div>
       </section>
@@ -2607,6 +2622,15 @@ var TRY_STATUS = {
 /* Basketball IQ Center: solo guarda el mejor resultado del examen;
    la enciclopedia es contenido fijo de la app y no toca datos previos. */
 if(state.iqBest === undefined) state.iqBest = null;
+/* Exámenes por nivel (Básico / Intermedio / Avanzado): mejor resultado por
+   nivel, por separado. Migración aditiva: state.iqBest se conserva como
+   mejor resultado general histórico y no se toca su significado. */
+if(!state.iqBestByLevel || typeof state.iqBestByLevel !== "object") state.iqBestByLevel = {};
+["basico", "intermedio", "avanzado"].forEach(function(k){
+  var b = state.iqBestByLevel[k];
+  if(b !== null && (typeof b !== "object" || isNaN(+b.pct))) state.iqBestByLevel[k] = null;
+  if(state.iqBestByLevel[k] === undefined) state.iqBestByLevel[k] = null;
+});
 /* Coaching Academy: lecciones completadas, mejor resultado por curso y
    clínicas propias del coach. Migración aditiva: no toca datos previos. */
 if(!state.academy || typeof state.academy !== "object") state.academy = { done:{}, best:{}, clinics:[] };
@@ -10162,7 +10186,10 @@ document.getElementById("tryoutRoot").addEventListener("submit", function(e){
    Enciclopedia de conceptos: contenido fijo en español con la terminología
    técnica en inglés. Cada concepto trae su diagrama animado con el mismo
    sistema de pizarra de la app (PlayAnimator) y ejercicios para enseñarlo.
-   El examen se genera desde las fichas; solo se guarda el mejor resultado. */
+   Cada ficha incluye su aplicación competitiva («En el partido»). El examen
+   se genera desde las fichas en tres niveles (Básico, Intermedio y
+   Avanzado, este último con escenarios de partido); se guarda el mejor
+   resultado de cada nivel por separado en state.iqBestByLevel. */
 var IQ_CATS = [
   { key:"pnr", n:"Defensa del P&R", c:"#38bdf8" },
   { key:"rot", n:"Rotaciones", c:"#34d399" },
@@ -10722,6 +10749,88 @@ var IQ_CONCEPTS = [
     ] } }
 ];
 
+/* ---------- Aplicación competitiva: «En el partido» ----------
+   Cuándo se usa cada concepto en un juego real (situación, marcador, tipo
+   de rival) y qué señal o lectura lo dispara. Contenido fijo, como el
+   resto de la enciclopedia. */
+var IQ_GAME = {
+  drop:"Es la cobertura base para abrir el partido mientras lees al rival: funciona contra armadores que penetran más de lo que tiran tras la cortina y con grandes rivales que no se abren. La señal para subir la cobertura (hedge o blitz) es clara: dos pull-ups anotados seguidos del manejador, o un grande rival que castiga saliendo del drop porque el tuyo se hunde demasiado.",
+  hedge:"Entra cuando el manejador rival sí castiga el tiro tras la cortina y tu grande es móvil para salir y recuperar. La señal: el rival pone la cortina alta, lejos de la pintura, y su armador ya anotó saliendo de ella. Contra un manejador que rechaza la cortina o la parte por el medio, la muestra blanda se castiga — si pasa dos veces, cambia el plan.",
+  blitz:"Es un cambio de ritmo, no una cobertura de todo el partido: abajo en el marcador y necesitas pérdidas, tras un tiempo muerto para sorprender, o cuando la estrella rival decide cada posesión desde el P&R. La señal que lo dispara es un manejador que se altera con la presión o tarda en soltar el balón; si el rival lo resuelve con dos pases y anota fácil dos veces, se guarda para otro momento.",
+  ice:"Se usa contra equipos que viven del P&R de banda buscando el centro: si el rival corre la misma acción lateral una y otra vez del mismo lado, el ICE se lo quita sin ayudas largas. La señal para el defensor es temprana — el grande rival baja a poner la cortina en el ala — y el grito de «ice» tiene que llegar antes de que la cortina se plante.",
+  lowman:"No se «llama» como una jugada: es la regla que sostiene la defensa en cada posesión, y en el partido se corrige en los tiempos muertos. La señal de que está fallando no es la penetración rival, es lo que pasa después: el grande que rueda recibe solo bajo el aro o tu defensa llega tarde a cada continuación. Ahí el ajuste es recordar quién es el low man en cada lado antes de salir a defender.",
+  nail:"Se refuerza contra equipos que atacan el centro: P&R central y penetraciones por el medio una y otra vez. La señal durante el partido: el rival llega a la línea de tiros libres sin oposición en varias posesiones. El ajuste es posicionar al defensor del lado débil con un pie en el nail por defecto, aceptando que contra un tirador élite en ese lado habrá que quedarse más en casa.",
+  xout:"Aparece en el partido como diagnóstico: si tu ayuda llega bien pero el tirador de la esquina contraria recibe solo posesión tras posesión, el problema no es el low man, es la segunda rotación. La señal es estadística y visual — dos o tres triples de esquina del mismo jugador — y el ajuste se trabaja en el tiempo muerto: el más cercano cierra, el otro cruza detrás, sin dudar.",
+  flare:"Se llama contra defensas que se hunden ayudando en el balón: drop profundo, zonas o ayudas muy agresivas del lado débil. La señal es el defensor de tu tirador dos pasos dentro de la pintura, mirando el balón. En el partido funciona especialmente tras tiempo muerto (ATO) o como primera acción de un cuarto, cuando la defensa rival todavía está ordenándose.",
+  pindown:"Es la acción para poner en ritmo a tu tirador contra una defensa que lo persigue: inicio de posesión, tras tiempo muerto o cuando lleva varios minutos sin tocar el balón. La señal para elegirla es su defensor pegado y persiguiendo por detrás de cada cortina; si el rival empieza a cambiar (switch) en la cortina, la lectura pasa a ser el sello del bloqueador dentro.",
+  spain:"Su escenario natural es el drop rival: el defensor del grande se hunde y queda atrapado en la cortina trasera. La señal para llamarla es ver al grande rival esperando abajo en cada P&R, sin salir nunca. También castiga defensas que persiguen al manejador por detrás. Si el rival cambia todo (switch), la Spain pierde su conflicto triple y conviene volver al P&R simple.",
+  peel:"Es reactivo: nadie lo llama desde el banco, lo ejecuta el defensor que ve a su compañero superado en penetración, en cualquier momento del partido. La señal es el grito y el cuerpo: el compañero batido no persigue, corre a la marca libre. En el partido se nota su ausencia en bandejas «fáciles» tras una primera línea superada; si pasa dos veces, se repasa la regla en el tiempo muerto.",
+  scram:"Se dispara justo después de un cambio que dejó el desajuste: tu pequeña con la grande rival cerca del aro. La ventana es el balón lejos — en el lado contrario o en manos del armador arriba —: ese es el momento de ejecutar el relevo antes de que el pase entre al poste. La señal para no hacerlo: el balón ya va camino al poste; ahí toca defender el mismatch con ayuda, no cambiar.",
+  motion:"Es el sistema de fondo, y en el partido rinde cuando las jugadas fijas ya fueron scouteadas o la defensa se carga sobre tu estrella: el movimiento continuo reparte los tiros y desgasta. La señal para apoyarse más en él: el rival niega y sobrepresiona a tu jugadora principal, y cada jugada marcada para ella muere en la negación. Contra defensas que cambian todo, el motion necesita cortes más agresivos al aro.",
+  horns:"Formación de control: se entra en Horns tras tiempo muerto, al inicio de un cuarto o cuando necesitas que tu armadora decida con los dos grandes involucrados. Contra grandes rivales lentos, la señal es clara — el pop y el P&R los sacan de la pintura —; contra un drop muy hundido, la salida es el grande que se abre. Si los grandes rivales se quedan bajo el aro sin salir, Horns pierde aire y conviene abrir la formación.",
+  princeton:"Su partido ideal es contra un rival más atlético que presiona y niega cada pase: los cortes backdoor castigan esa agresividad. También es gestión de marcador: arriba en el marcador en el último cuarto, posesiones largas de Princeton queman reloj y buscan la bandeja o la falta. La señal para evitarlo: el rival se hunde en una zona blanda y concede el tiro exterior — ahí el sistema se atasca y hay que atacar la zona de otra manera.",
+  matchup:"Entra como ajuste cuando la zona pura está siendo atacada por los huecos — el tirador que se instala entre dos áreas — o cuando quieres proteger a una jugadora cargada de faltas sin regalar presión sobre el balón. La señal: el rival anota dos veces seguidas desde el mismo hueco de tu zona. Exige comunicación constante; con un equipo cansado o con rotaciones nuevas, la individual simple suele ser más segura.",
+  boxone:"Se guarda para un escenario concreto: una sola jugadora rival domina el partido y las demás no amenazan. La señal es el box score al descanso — una jugadora con cerca de la mitad de los puntos de su equipo —. Se combina con volver a la defensa normal por tramos para no ser predecible. Si las jugadoras secundarias empiezan a anotar, la caja se abre y hay que salir de ella.",
+  zona131:"Es un cambio de ritmo: abajo en el marcador y necesitas acelerar al rival y provocar pérdidas, o para proteger a jugadoras en problemas de faltas sin dejar de presionar. La señal para salir de ella: el rival coloca a un tirador en la esquina y lo encuentra dos veces, o su armador la rompe por el centro con calma. Funciona en tramos cortos y por sorpresa, no como defensa de 40 minutos.",
+  switchall:"Se adopta cuando el P&R y las cortinas rival rompen cualquier otra cobertura: si con drop concede el pull-up y con hedge concede el roll, cambiar todo elimina la ventaja de raíz. La condición es el personal: cinco defensoras capaces de marcar dentro y fuera. La señal para abandonarlo: el rival empieza a buscar el mismatch en el poste y a cargar el rebote ofensivo contra tus pequeñas.",
+  zona23:"Su partido es contra el equipo interior: poste dominante, penetradores que viven en la pintura y poco tiro exterior fiable. También protege de las faltas a tu grande. La señal para salir: el rival anota tres triples en un cuarto o encuentra el poste alto con facilidad. Como cambio de esquema por tramos — tras tiempo muerto o al inicio de un cuarto — descoloca aunque no sea tu defensa principal.",
+  zona32:"Es la respuesta a la noche de triples del rival: si un equipo te anota desde el perímetro y no castiga dentro, la 3-2 persigue el balón arriba y cierra sobre los tiradores. La señal es el conteo: tres o más triples en un cuarto contra tu individual o tu 2-3. Su precio se paga abajo: si el rival mete a su grande y ataca el poste y el rebote, hay que volver a una estructura con más cuerpos en la pintura.",
+  floppy:"Se llama para tu tiradora, típicamente tras tiempo muerto (ATO), al inicio de un cuarto o en un saque de banda en campo ofensivo. La señal para elegirla es el defensor persiguiéndola por detrás de las cortinas: la doble escalonada lo castiga. Si el rival la defiende anticipando por encima y negando la salida, la lectura cambia al rizo o a usarla de señuelo y jugar para el bloqueador que sella.",
+  zoom:"Funciona contra defensas que persiguen al tirador y llegan tarde a todo: encadenar la cortina baja con el handoff pone a tu jugadora cuesta abajo sin que la defensa se reorganice. En el partido se usa tras tiempo muerto o como primera acción de posesión cuando necesitas a tu mejor penetradora en movimiento. La señal para no insistir: el rival cambia (switch) el handoff y la cadena se corta en seco.",
+  ghost:"Es el castigo directo a las coberturas agresivas: si el grande rival sale altísimo a la muestra (hedge) o salta al blitz en cada P&R, la cortina que nunca llega lo deja en tierra de nadie. La señal la da el propio defensor rival en las primeras posesiones: cuanto más se prepara para defender el P&R, más paga el fantasma. Contra un drop paciente que no reacciona a la finta, no crea nada.",
+  diamond:"Presión de remontada: tras canasta anotada, con el equipo abajo por dos o tres posesiones en el último cuarto, cuando necesitas pérdidas y no solo paradas. La señal para mantenerla: el armador rival sube mirando el balón y se apura con la primera trampa. Si el rival la rompe dos veces por el centro con pases tranquilos, el diamante está regalando bandejas y toca bajar a una presión más paciente.",
+  press221:"Es la presión de desgaste, sostenible durante tramos largos: tras tus canastas, para comerle segundos al reloj de posesión del rival y llegar a su ofensiva ya apretada. Su partido ideal es contra un equipo con una sola armadora: cada subida le cuesta piernas. La señal para subir un escalón (diamante o run and jump): vas abajo, queda poco y acompañar ya no basta — necesitas el robo.",
+  runjump:"Nace de la lectura dentro de la presión individual: el momento es el manejador rival subiendo confiado por la banda, con la vista en el balón y sin mirar el lado débil. En el partido se usa por oleadas — dos o tres subidas seguidas — para romper el ritmo de subida del rival. La señal para dejar de saltar: el rival empieza a pasar antes del salto y encuentra al jugador libre que deja el que salta.",
+  pressfc:"Se impone desde el salto inicial contra un armador joven o débil con el balón, o como respuesta en un último cuarto en el que hay que subir la intensidad de todo el equipo. La señal de que está funcionando no es el robo: es el reloj — el rival cruza el medio campo con 14-16 segundos y empieza su ofensiva lejos y desordenado —. Su coste es real: faltas y piernas, así que se dosifica con la rotación.",
+  boxset:"El BLOB bajo el canasto rival es posesión de puntos: últimos segundos de un cuarto, tras tiempo muerto o tras una falta en la que necesitas anotar sin montar toda la ofensiva. La señal para la primera opción la da la defensa del saque: si cambia todo dentro de la caja, el anotador es el bloqueador que sella; si persigue, el cortador al aro. Con ventaja mínima y pocos segundos, la misma caja sirve para entrar el balón seguro y gastar reloj.",
+  stack:"El SLOB en línea se usa cuando la posesión importa más que la sorpresa: asegurar la entrada con pocos segundos en el reloj, con ventaja corta y el rival a punto de hacer falta, o tras tiempo muerto para anotar desde el lateral. La señal para el sacador es la presión sobre él: si un defensor le tapa la visión y otro niega la primera salida, la opción es la seguridad hacia atrás, no forzar la cadena.",
+  elevator:"Es acción de momento grande: último tiro de un cuarto, ATO para tu mejor tiradora o la posesión que puede empatar o ganar el partido. La señal para llamarla es su defensora pegada, persiguiéndola por detrás en cada cortina del partido — las puertas la dejan fuera —. Si el rival la defiende con un cambio preparado arriba, la tiradora se convierte en señuelo y el pase va al bloqueador que queda libre tras cerrar.",
+  hammer:"Se llama contra la ayuda extrema del lado débil: si el low man rival se hunde en cada penetración y tu tiradora de esquina recibe sola, el martillo convierte esa ayuda en el triple de esquina. La señal es repetida: dos penetraciones seguidas por la línea de fondo con la esquina contraria abandonada. Exige al penetrador llegar a la línea de fondo sin perder el drible; si el rival protege la línea de fondo, la acción no nace."
+};
+
+/* ---------- Exámenes por nivel ---------- */
+var IQ_LEVELS = {
+  basico:{ n:"Básico", desc:"Definiciones y propósito: qué es cada concepto y para qué sirve." },
+  intermedio:{ n:"Intermedio", desc:"Ventajas, desventajas y propósito: cuándo aplica cada concepto y qué riesgo trae." },
+  avanzado:{ n:"Avanzado", desc:"Escenarios de partido: lee la situación y escoge el concepto o ajuste correcto." }
+};
+/* Escenarios del nivel avanzado: situación real de partido, el concepto
+   correcto y por qué. Las opciones incorrectas salen de otros conceptos. */
+var IQ_SCENARIOS = [
+  { id:"drop", q:"La armadora rival penetra fuerte pero su tiro tras cortina es flojo, y la grande rival solo castiga rodando al aro. Tu grande protege bien la pintura. ¿Qué cobertura del P&R encaja mejor?",
+    why:"El Drop protege el aro y la continuación sin regalar rotaciones: contra una manejadora que no castiga el pull-up, el espacio concedido no cuesta puntos." },
+  { id:"blitz", q:"La estrella rival lleva 18 puntos saliendo del pick and roll y decide cada posesión. Tus defensoras del lado débil rotan rápido y con disciplina. Necesitas sacarle el balón de las manos ya. ¿Qué ajuste?",
+    why:"El Blitz pone dos defensoras sobre la manejadora para forzar el pase apurado; solo funciona si las tres restantes reparten bien el 3 contra 4, y aquí rotan con disciplina." },
+  { id:"ice", q:"El rival corre el mismo pick and roll de banda una y otra vez buscando atacar el centro de tu defensa, y desde ahí reparte a las esquinas. Quieres defenderlo entre dos, sin ayudas largas. ¿Qué esquema?",
+    why:"El ICE niega la cortina y empuja al manejador hacia la banda, lejos del centro, defendiendo el P&R entre dos con la línea lateral como ayuda." },
+  { id:"xout", q:"Tu primera ayuda llega bien a cada penetración, pero la tiradora de la esquina contraria está recibiendo sola: ya anotó tres triples tras el pase de salida. ¿Qué concepto está fallando y hay que corregir?",
+    why:"La ayuda (low man) sí llega; lo que falla es la segunda rotación: el X-Out reparte las dos marcas del lado débil, el más cercano cierra y el otro cruza detrás." },
+  { id:"elevator", q:"Quedan 6 segundos en el reloj de posesión, sacas de banda en campo ofensivo y necesitas un triple. Tu mejor tiradora es perseguida pegada por su defensora en cada cortina. ¿Qué acción la libera de golpe?",
+    why:"En Elevator Doors la tiradora pasa entre los dos bloqueadores y las puertas se cierran tras ella: su defensora, que la persigue pegada, queda fuera de la jugada." },
+  { id:"hammer", q:"Cada vez que penetras por la línea de fondo, la ayuda del lado débil rival se hunde entera en la pintura y tu tiradora de la esquina contraria queda sola. ¿Qué acción castiga esa ayuda?",
+    why:"La Hammer convierte la ayuda del lado débil en el triple de esquina: la cortina trasera del grande elimina a la defensora de la tiradora justo cuando llega la penetración." },
+  { id:"boxone", q:"Al descanso, una sola jugadora rival suma 24 de los 40 puntos de su equipo; el resto apenas ha tirado. Tu equipo defiende bien la pintura en conjunto. ¿Qué defensa le apunta directamente a ella?",
+    why:"Box & One dedica una defensora individual a negar a la estrella en toda la cancha mientras las cuatro restantes protegen la pintura en caja." },
+  { id:"zona32", q:"El rival te ha anotado ocho triples en la primera mitad y casi no entra a la pintura: su grande no castiga dentro. Tu defensa individual no llega a los cierres. ¿Qué ajuste de zona encaja?",
+    why:"La Zona 3-2 pone tres defensoras arriba para perseguir el balón y cerrar sobre los tiradores; su precio abajo se paga poco contra un rival sin juego interior." },
+  { id:"zona23", q:"El rival anota todo dentro: su poste domina bajo el aro y sus penetradores viven en la pintura, pero de tres puntos tiran mal. Además, tu grande ya tiene tres faltas. ¿Qué defensa lo protege todo?",
+    why:"La Zona 2-3 sella la pintura con tres cuerpos abajo, cierra el poste y protege de las faltas a la grande; concede el tiro exterior, que es justo lo que este rival no castiga." },
+  { id:"ghost", q:"La grande rival sale altísimo a mostrarse en cada pick and roll y deja a su marca sola unos segundos. Tu bloqueadora tira bien desde el ala. ¿Qué finta castiga esa salida?",
+    why:"La Ghost Screen vende el P&R y se escapa antes del contacto: la defensora que salió a la muestra queda en tierra de nadie y la fantasma recibe abierta." },
+  { id:"diamond", q:"Vas abajo por 8 con tres minutos y el rival sube el balón caminando tras cada canasta tuya, consumiendo reloj. Acompañar ya no basta: necesitas pérdidas ahora. ¿Qué presión?",
+    why:"El Diamond Press 1-2-1-1 atrapa en las bandas tras el primer pase o el drible para forzar pérdidas; la 2-2-1, más paciente, está pensada para desgastar con más tiempo." },
+  { id:"scram", q:"Tras un cambio, tu armadora quedó marcando a la grande rival, que ya pide el balón en el poste. El balón está en el lado contrario de la cancha. ¿Qué relevo corrige el desajuste antes de que llegue el pase?",
+    why:"El Scram Switch se ejecuta lejos del balón: la defensora cercana toma a la grande y manda a la pequeña al perímetro, en la ventana en que el balón está en el lado contrario." },
+  { id:"princeton", q:"El rival es más atlético, presiona y niega cada pase en el perímetro, y tu equipo pasa el balón muy bien. Además vas arriba por 6 en el último cuarto. ¿Qué sistema castiga esa negación y quema reloj?",
+    why:"Princeton vive del pase y del corte: la negación se castiga con backdoors, y sus posesiones largas controlan el ritmo cuando vas arriba." },
+  { id:"switchall", q:"El pick and roll rival rompe todo: con drop te anota el pull-up y con hedge te castiga el roll. Tus cinco defensoras son versátiles y pueden marcar dentro y fuera. ¿Qué esquema elimina la ventaja de raíz?",
+    why:"Switch Everything cambia en todas las cortinas y nadie recupera a su marca: no hay ventaja automática del P&R, y con personal versátil el mismatch se sobrevive." },
+  { id:"stack", q:"Saque lateral en tu campo con 5 segundos, ventaja de 2 y el rival a una falta del bonus: lo único que no puede pasar es perder el balón. Necesitas la entrada más segura y ordenada. ¿Qué formación?",
+    why:"El Line / Stack esconde las salidas en cadena y tiene opción de seguridad hacia atrás: está pensado para entrar el balón con orden cuando la posesión vale el partido." },
+  { id:"peel", q:"Media cancha: tu defensora es superada limpio en penetración y la bandeja parece segura. Su compañera del nail está a dos pasos del penetrador. ¿Qué cambio reactivo salva la posesión?",
+    why:"En el Peel Switch la compañera cercana «pela» y toma al penetrador, y la defensora superada no persigue: corre a quedarse con la marca que quedó libre." }
+];
+
 var iqOpenId = null;
 var iqMode = "home"; /* home | quiz | result */
 var iqQuery = "";
@@ -10735,6 +10844,7 @@ var IQ_ICONS = {
   book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V6a2 2 0 0 1 2-2h13v13H6a2 2 0 0 0-2 2Zm0 0a2 2 0 0 0 2 2h13"/></svg>',
   target:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>',
   plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+  flag:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4h12l-2.5 4L17 12H5"/></svg>',
   quiz:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9.5a3 3 0 1 1 4.6 2.7c-.9.4-1.6 1-1.6 2.1"/><circle cx="12" cy="18" r=".6" fill="currentColor"/><rect x="4" y="3" width="16" height="18" rx="2"/></svg>'
 };
 function iqFind(id){ return IQ_CONCEPTS.find(function(c){ return c.id === id; }) || null; }
@@ -10745,22 +10855,55 @@ function iqMatches(c){
   var hay = iqNorm(c.name + " " + iqCat(c.cat).n + " " + c.short + " " + c.kw);
   return q.split(/\s+/).every(function(w){ return !w || hay.indexOf(w) >= 0; });
 }
-/* Busca un ejercicio de la Drill Library (mis ejercicios o la práctica actual)
-   cuyas palabras clave coincidan con el nombre guardado. */
+/* Busca un ejercicio recomendado en la Drill Library real: la misma bolsa
+   que usa el AI Assistant (tu biblioteca, el catálogo base y tus plantillas,
+   en ese orden de prioridad). Devuelve { x, src } o null si no existe. */
 function iqLibMatch(drill){
-  var pool = (state.myBlocks || []).concat(state.blocks || []);
-  for(var i = 0; i < pool.length; i++){
-    var n = iqNorm(pool[i].name);
-    for(var j = 0; j < drill.lib.length; j++){
-      if(drill.lib[j] && n.indexOf(iqNorm(drill.lib[j])) >= 0) return pool[i];
-    }
+  var pool = (typeof aiPool === "function") ? aiPool() : [];
+  if(!pool.length){
+    (state.myBlocks || []).forEach(function(x){ pool.push({ x:x, src:"Tu biblioteca" }); });
   }
-  return null;
+  var best = null, bestScore = 0;
+  pool.forEach(function(p){
+    var x = p.x, score = 0;
+    var n = iqNorm(x.name), dsc = iqNorm((x.desc || "") + " " + (x.objetivo || ""));
+    (drill.lib || []).forEach(function(k){
+      if(!k) return;
+      var kk = iqNorm(k);
+      if(kk && n.indexOf(kk) >= 0) score += 2;
+      else if(kk && dsc.indexOf(kk) >= 0) score += 1;
+    });
+    if(score > bestScore){ bestScore = score; best = p; }
+  });
+  return bestScore >= 2 ? best : null;
 }
 function iqShuffle(arr){
   var a = arr.slice();
   for(var i = a.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
   return a;
+}
+
+/* Tarjetas de examen por nivel, cada una con su mejor resultado guardado. */
+function iqLevelsHTML(){
+  var h = '<div class="iq-levels-head"><h3>Exámenes por nivel</h3>'
+    + '<p>El mismo examen de terminología en tres niveles de dificultad. Cada nivel guarda su mejor resultado por separado.</p></div>'
+    + '<div class="iq-levels">';
+  ["basico", "intermedio", "avanzado"].forEach(function(k){
+    var L = IQ_LEVELS[k];
+    var b = state.iqBestByLevel ? state.iqBestByLevel[k] : null;
+    h += '<div class="iq-level"><div class="iq-lvname">' + esc(L.n) + '</div>'
+      + '<p class="iq-lvdesc">' + esc(L.desc) + '</p>'
+      + (b
+        ? '<div class="iq-lvbest"><span class="iq-lvnum">' + b.pct + '%</span><span>Mejor resultado · ' + b.ok + ' de ' + b.total + ' correctas' + (b.fecha ? ' · ' + esc(b.fecha) : '') + '</span></div>'
+        : '<div class="iq-lvbest"><span>Sin intentos todavía en este nivel</span></div>')
+      + '<button class="btn acc" type="button" data-iq="start-quiz" data-level="' + k + '">' + IQ_ICONS.quiz + (b ? ' Repetir examen' : ' Hacer el examen') + '</button></div>';
+  });
+  h += '</div>';
+  if(state.iqBest){
+    h += '<p class="iq-legacy">Mejor resultado en el examen general anterior: ' + state.iqBest.pct + '%'
+      + (state.iqBest.fecha ? ' · ' + esc(state.iqBest.fecha) : '') + ' · ' + state.iqBest.ok + ' de ' + state.iqBest.total + ' correctas.</p>';
+  }
+  return h;
 }
 
 function renderIQ(){
@@ -10773,14 +10916,8 @@ function renderIQ(){
   if(c){ iqRenderFicha(root, c); return; }
   var html = '<div class="iq-topbar">'
     + '<div class="iq-search">' + IQ_ICONS.search + '<input type="search" id="iqSearch" placeholder="Buscar concepto o palabra clave… (ej. trampa, nail, cortina)" value="' + esc(iqQuery) + '" aria-label="Buscar conceptos" /></div>'
-    + '<button class="btn acc" type="button" data-iq="start-quiz">' + IQ_ICONS.quiz + ' Hacer el examen</button>'
-    + '</div>';
-  if(state.iqBest){
-    html += '<div class="iq-best"><span class="iq-bestnum">' + state.iqBest.pct + '%</span>'
-      + '<span class="iq-bestlbl">Tu mejor resultado en el examen de terminología'
-      + (state.iqBest.fecha ? ' · ' + esc(state.iqBest.fecha) : '') + ' · ' + state.iqBest.ok + ' de ' + state.iqBest.total + ' correctas</span>'
-      + '<button class="btn" type="button" data-iq="start-quiz">Repetir examen</button></div>';
-  }
+    + '</div>'
+    + iqLevelsHTML();
   var anyVisible = false;
   IQ_CATS.forEach(function(cat){
     var list = IQ_CONCEPTS.filter(function(x){ return x.cat === cat.key && iqMatches(x); });
@@ -10828,14 +10965,22 @@ function iqRenderFicha(root, c){
     + c.pros.map(function(p){ return '<li>' + IQ_ICONS.check + '<span>' + esc(p) + '</span></li>'; }).join("") + '</ul></div>'
     + '<div class="card iq-sec"><h3><span style="color:var(--bad)">' + IQ_ICONS.x + '</span> Desventajas</h3><ul class="iq-list bad">'
     + c.cons.map(function(p){ return '<li>' + IQ_ICONS.x + '<span>' + esc(p) + '</span></li>'; }).join("") + '</ul></div>'
+    + '<div class="card iq-sec iq-wide"><h3>' + IQ_ICONS.flag + ' En el partido</h3>'
+    + '<p class="iq-game-txt">' + esc(IQ_GAME[c.id] || "") + '</p></div>'
     + '<div class="card iq-sec iq-wide"><h3>' + IQ_ICONS.plus + ' Ejercicios para enseñarlo</h3>'
-    + '<p class="iq-sub">Ejercicios descritos para trabajarlo en práctica. Si uno coincide con tu Drill Library, puedes añadirlo directo a la práctica actual.</p>';
+    + '<p class="iq-sub">Cada ejercicio recomendado se busca en tu Drill Library — tu biblioteca, el catálogo base y tus plantillas —. Si existe, ábrelo desde aquí o añádelo directo a la práctica actual del Planificador.</p>';
   c.drills.forEach(function(d){
     var m = iqLibMatch(d);
-    html += '<div class="iq-drill"><div class="iq-dname">' + esc(d.n) + '</div><p class="iq-ddesc">' + esc(d.d) + '</p>'
-      + (m ? '<span class="chip"><span class="dot" style="background:var(--good)"></span>En tu Drill Library: ' + esc(m.name) + '</span> '
-            + '<button class="btn sm" type="button" data-iq="add-drill" data-exid="' + m.id + '">Añadir a la práctica</button>' : '')
-      + '</div>';
+    html += '<div class="iq-drill"><div class="iq-dname">' + esc(d.n) + '</div><p class="iq-ddesc">' + esc(d.d) + '</p>';
+    if(m){
+      html += '<span class="chip"><span class="dot" style="background:var(--good)"></span>'
+        + (m.src === "Tu biblioteca" ? 'En tu Drill Library' : 'En la Drill Library · ' + esc(m.src)) + ': ' + esc(m.x.name) + '</span>'
+        + '<div class="iq-drillbtns">'
+        + '<button class="btn sm" type="button" data-iq="open-drill" data-exid="' + esc(m.x.id) + '">Ver ejercicio</button>'
+        + '<button class="btn sm acc" type="button" data-iq="add-drill" data-exid="' + esc(m.x.id) + '">Añadir a la práctica actual</button>'
+        + '</div>';
+    }
+    html += '</div>';
   });
   html += '</div></div>';
   root.innerHTML = html;
@@ -10851,28 +10996,42 @@ function iqRenderFicha(root, c){
   root.querySelector('[data-iq="replay"]').addEventListener("click", function(){ anim.replay(); });
 }
 
-/* ---------- Examen de terminología (generado desde las fichas) ---------- */
-function iqBuildQuiz(){
+/* ---------- Examen de terminología por nivel (generado desde las fichas) ----------
+   Básico: definición y propósito. Intermedio: ventajas, desventajas y
+   propósito (cuándo aplica). Avanzado: escenarios de partido de
+   IQ_SCENARIOS, donde la respuesta es el concepto o ajuste correcto. */
+function iqBuildQuiz(level){
+  if(level === "avanzado"){
+    var qsS = iqShuffle(IQ_SCENARIOS).slice(0, 10).map(function(s){
+      var c = iqFind(s.id);
+      var othersS = iqShuffle(IQ_CONCEPTS.filter(function(x){ return x.id !== s.id; })).slice(0, 3);
+      var optsS = iqShuffle([c].concat(othersS).map(function(x){ return { txt:x.name, ok:x.id === s.id }; }));
+      return { concept:c, type:"scen", q:'<span class="iq-qconcept">Situación.</span> ' + esc(s.q), why:s.why, opts:optsS, picked:-1 };
+    });
+    return { level:"avanzado", qs:qsS, idx:0, ok:0, done:false };
+  }
+  var types = level === "intermedio" ? ["pro", "con", "uso"] : ["def", "uso"];
   var picks = iqShuffle(IQ_CONCEPTS).slice(0, 10);
-  var types = ["def", "pro", "uso"];
   var qs = picks.map(function(c, i){
-    var type = types[i % 3];
+    var type = types[i % types.length];
     var others = iqShuffle(IQ_CONCEPTS.filter(function(x){ return x.id !== c.id; })).slice(0, 3);
     var get = function(x){
       if(type === "def") return x.short;
       if(type === "pro") return x.pros[0];
+      if(type === "con") return x.cons[0];
       return x.purpose;
     };
     var opts = iqShuffle([c].concat(others).map(function(x){ return { txt:get(x), ok:x.id === c.id }; }));
     var q = type === "def" ? '¿Qué describe mejor el concepto <span class="iq-qconcept">' + esc(c.name) + '</span>?'
       : type === "pro" ? '¿Cuál es una ventaja de <span class="iq-qconcept">' + esc(c.name) + '</span>?'
+      : type === "con" ? '¿Cuál es una desventaja o riesgo de <span class="iq-qconcept">' + esc(c.name) + '</span>?'
       : '¿Cuál es el propósito principal de <span class="iq-qconcept">' + esc(c.name) + '</span>?';
     return { concept:c, type:type, q:q, opts:opts, picked:-1 };
   });
-  return { qs:qs, idx:0, ok:0, done:false };
+  return { level:(level === "intermedio" ? "intermedio" : "basico"), qs:qs, idx:0, ok:0, done:false };
 }
-function iqStartQuiz(){
-  iqQuiz = iqBuildQuiz();
+function iqStartQuiz(level){
+  iqQuiz = iqBuildQuiz(IQ_LEVELS[level] ? level : "basico");
   iqMode = "quiz";
   iqOpenId = null;
   renderIQ();
@@ -10882,7 +11041,7 @@ function iqRenderQuiz(root){
   var z = iqQuiz, q = z.qs[z.idx];
   var pct = Math.round((z.idx / z.qs.length) * 100);
   var letters = ["A", "B", "C", "D"];
-  var html = '<div class="card"><div class="chip">Examen de terminología · Pregunta ' + (z.idx + 1) + ' de ' + z.qs.length + '</div>'
+  var html = '<div class="card"><div class="chip">Examen · Nivel ' + esc((IQ_LEVELS[z.level] || IQ_LEVELS.basico).n) + ' · Pregunta ' + (z.idx + 1) + ' de ' + z.qs.length + '</div>'
     + '<div class="iq-quizbar"><div style="width:' + pct + '%"></div></div>'
     + '<p class="iq-q">' + q.q + '</p>'
     + '<div class="iq-opts">';
@@ -10897,7 +11056,7 @@ function iqRenderQuiz(root){
     var good = q.opts[q.picked].ok;
     html += '<div class="iq-feedback ' + (good ? "ok" : "no") + '"><div class="iq-fb-title">'
       + (good ? IQ_ICONS.check + ' Correcto' : IQ_ICONS.x + ' No exactamente') + '</div>'
-      + '<p><strong>' + esc(q.concept.name) + ':</strong> ' + esc(q.concept.short) + '</p>'
+      + '<p><strong>' + esc(q.concept.name) + ':</strong> ' + esc(q.type === "scen" ? q.why : q.concept.short) + '</p>'
       + '<button class="btn acc" type="button" data-iq="next">' + (z.idx >= z.qs.length - 1 ? "Ver mi resultado" : "Siguiente pregunta") + '</button></div>';
   }
   html += '</div>';
@@ -10906,18 +11065,21 @@ function iqRenderQuiz(root){
 function iqRenderResult(root){
   var z = iqQuiz;
   var pct = Math.round((z.ok / z.qs.length) * 100);
-  var isBest = state.iqBest && state.iqBest.pct === pct && state.iqBest.ok === z.ok;
+  var L = IQ_LEVELS[z.level] || IQ_LEVELS.basico;
+  var best = state.iqBestByLevel ? state.iqBestByLevel[z.level] : null;
+  var isBest = best && best.pct === pct && best.ok === z.ok;
   var msg = pct >= 90 ? "Dominio de élite: manejas la terminología como un staff profesional."
     : pct >= 70 ? "Muy buen nivel: la terminología está sólida; repasa los conceptos que fallaste en la enciclopedia."
     : pct >= 50 ? "Buen comienzo: vuelve a las fichas de los conceptos que fallaste y repite el examen."
     : "A estudiar: abre las fichas en la enciclopedia, mira las animaciones y vuelve a intentarlo.";
-  root.innerHTML = '<div class="card iq-result"><div class="chip">Examen completado</div>'
+  root.innerHTML = '<div class="card iq-result"><div class="chip">Examen completado · Nivel ' + esc(L.n) + '</div>'
     + '<div class="iq-score">' + pct + '%</div>'
     + '<p class="iq-scorelbl">' + z.ok + ' de ' + z.qs.length + ' respuestas correctas</p>'
-    + (isBest ? '<p class="iq-newbest">Es tu mejor resultado guardado.</p>' : '')
+    + (isBest ? '<p class="iq-newbest">Es tu mejor resultado guardado en el nivel ' + esc(L.n) + '.</p>'
+      : (best ? '<p class="iq-scorelbl">Tu mejor resultado en el nivel ' + esc(L.n) + ': ' + best.pct + '%.</p>' : ''))
     + '<p>' + esc(msg) + '</p>'
-    + '<div class="iq-resultbtns"><button class="btn acc" type="button" data-iq="start-quiz">Repetir examen</button>'
-    + '<button class="btn" type="button" data-iq="back">Volver a la enciclopedia</button></div></div>';
+    + '<div class="iq-resultbtns"><button class="btn acc" type="button" data-iq="start-quiz" data-level="' + z.level + '">Repetir examen</button>'
+    + '<button class="btn" type="button" data-iq="back">Cambiar de nivel · Enciclopedia</button></div></div>';
 }
 document.getElementById("iqRoot").addEventListener("click", function(e){
   var b = e.target.closest("[data-iq]");
@@ -10925,15 +11087,16 @@ document.getElementById("iqRoot").addEventListener("click", function(e){
   var act = b.getAttribute("data-iq");
   if(act === "open"){ iqOpenId = b.getAttribute("data-id"); iqMode = "home"; renderIQ(); window.scrollTo({ top:0 }); return; }
   if(act === "back"){ iqOpenId = null; iqMode = "home"; iqQuiz = null; renderIQ(); window.scrollTo({ top:0 }); return; }
-  if(act === "start-quiz"){ iqStartQuiz(); return; }
+  if(act === "start-quiz"){ iqStartQuiz(b.getAttribute("data-level") || "basico"); return; }
+  if(act === "open-drill"){
+    var entO = (typeof aiPoolFind === "function") ? aiPoolFind(b.getAttribute("data-exid")) : null;
+    if(entO) openHowTo(entO.x);
+    return;
+  }
   if(act === "add-drill"){
-    var pool = (state.myBlocks || []).concat(state.blocks || []);
-    var ex = pool.find(function(x){ return x.id === b.getAttribute("data-exid"); });
-    if(!ex) return;
-    state.blocks.push({ id:uid("b"), name:ex.name, cat:ex.cat || "ofensiva", lvl:ex.lvl || "Intermedio", min:+ex.min || 10,
-      video:ex.video || "", players:ex.players || "", prog:ex.prog || "", puntos:ex.puntos || "" });
-    save();
-    toast("«" + ex.name + "» añadido a la práctica actual");
+    var entA = (typeof aiPoolFind === "function") ? aiPoolFind(b.getAttribute("data-exid")) : null;
+    if(!entA) return;
+    addBlockToPractice(drillCopy(entA.x, uid("b")));
     return;
   }
   if(act === "answer"){
@@ -10949,12 +11112,14 @@ document.getElementById("iqRoot").addEventListener("click", function(e){
     if(!iqQuiz) return;
     if(iqQuiz.idx >= iqQuiz.qs.length - 1){
       var pct = Math.round((iqQuiz.ok / iqQuiz.qs.length) * 100);
-      if(!state.iqBest || pct > state.iqBest.pct){
-        var d = new Date();
-        state.iqBest = { pct:pct, ok:iqQuiz.ok, total:iqQuiz.qs.length,
-          fecha:d.getDate() + "/" + (d.getMonth() + 1) + "/" + d.getFullYear() };
-        save();
-      }
+      var lvl = IQ_LEVELS[iqQuiz.level] ? iqQuiz.level : "basico";
+      var d = new Date();
+      var rec = { pct:pct, ok:iqQuiz.ok, total:iqQuiz.qs.length,
+        fecha:d.getDate() + "/" + (d.getMonth() + 1) + "/" + d.getFullYear() };
+      var changed = false;
+      if(!state.iqBestByLevel[lvl] || pct > state.iqBestByLevel[lvl].pct){ state.iqBestByLevel[lvl] = rec; changed = true; }
+      if(!state.iqBest || pct > state.iqBest.pct){ state.iqBest = rec; changed = true; }
+      if(changed) save();
       iqMode = "result";
     } else {
       iqQuiz.idx++;
