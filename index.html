@@ -1593,7 +1593,42 @@
         .pa-histrow .wk{ min-width:0; }
         .pa-histrow .dom{ margin-left:0; }
       }
-    </style>
+  
+      /* ===== Simplificación: menú, Partidos, Biblioteca única, Pizarra simple ===== */
+      .side-more-toggle{ display:flex; align-items:center; gap:.65rem; width:100%; text-align:left; background:transparent; border:1px solid transparent; border-top:1px solid var(--line); color:var(--txt); border-radius:10px; padding:.6rem .6rem; font-weight:700; font-size:.96rem; min-height:2.8rem; margin-top:.55rem; cursor:pointer; font:inherit; }
+      .side-more-toggle .ic{ width:1.25rem; height:1.25rem; flex:none; }
+      .side-more-toggle .chev{ margin-left:auto; width:1.05rem; height:1.05rem; transition:transform .18s ease; }
+      .side-more-toggle[aria-expanded="true"] .chev{ transform:rotate(180deg); }
+      .side-more-items{ padding-left:.55rem; border-left:2px solid var(--line); margin:.15rem 0 .2rem .85rem; }
+      .partidos-tabs{ margin-bottom:1rem; }
+      .bib-tabs{ margin-bottom:1rem; }
+      .bib-tabs .fchip[aria-pressed="true"]{ background:var(--acc); border-color:var(--acc); color:#062a30; }
+      .partidos-tabs .fchip[aria-pressed="true"]{ background:var(--acc); border-color:var(--acc); color:#062a30; }
+      .bibgrid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(17rem,1fr)); gap:.8rem; }
+      .bibcard{ background:var(--panel); border:1px solid var(--line); border-radius:var(--r-lg); padding:.85rem .95rem; display:flex; flex-direction:column; gap:.5rem; }
+      .bibcard .bc-name{ font-weight:700; font-size:1rem; line-height:1.3; }
+      .bibcard .bc-desc{ color:var(--muted); font-size:.9rem; margin:0; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
+      .bibcard .bc-src{ color:var(--faint); font-size:.8rem; font-weight:600; }
+      .bibcard .bc-foot{ margin-top:auto; display:flex; align-items:center; gap:.5rem; flex-wrap:wrap; padding-top:.2rem; }
+      .bibcard .bc-foot .sp{ flex:1; }
+      .bib-subh{ margin:1.6rem 0 .3rem; font-size:1.15rem; }
+      .bib-subp{ color:var(--muted); margin:0 0 .9rem; font-size:.94rem; }
+      .bibcount{ color:var(--muted); font-size:.92rem; font-weight:600; }
+      .planmore-wrap{ position:relative; }
+      .planmore-menu{ position:absolute; top:calc(100% + .45rem); right:0; z-index:60; background:var(--panel); border:1px solid var(--line2); border-radius:var(--r-lg); padding:.55rem; display:flex; flex-direction:column; gap:.45rem; min-width:15.5rem; box-shadow:0 14px 34px rgba(0,0,0,.45); }
+      .planmore-menu[hidden]{ display:none; }
+      .boardadv-body[hidden]{ display:none; }
+      .boardadv > .boardopts-hint{ display:block; margin-top:.45rem; }
+      .planmore-menu .btn{ justify-content:flex-start; width:100%; }
+      .boardadv{ margin-bottom:1rem; }
+      .boardadv-toggle .chev{ width:1.05rem; height:1.05rem; transition:transform .18s ease; }
+      .boardadv-toggle[aria-expanded="true"] .chev{ transform:rotate(180deg); }
+      .boardadv-body{ margin-top:.7rem; display:grid; gap:.7rem; }
+      .boardadv-body .boardopts-bar{ margin:0; }
+      .boardadv-body .formrow{ margin:0; }
+      .addform-note{ grid-column:1/-1; color:var(--faint); font-size:.88rem; margin:0; }
+      @media (max-width:640px){ .bibgrid{ grid-template-columns:1fr; } .planmore-menu{ left:0; right:auto; } }
+  </style>
   <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1616,129 +1651,7 @@
           <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
         </button>
       </div>
-      <nav class="side-nav" aria-label="Áreas de Sideline">
-        <button class="side-item active" type="button" data-nav="inicio">
-          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg>
-          <span>Dashboard</span>
-        </button>
-        <div class="side-group">Team Management</div>
-        <button class="side-item" type="button" data-nav="equipos-mis">
-          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-          <span>Mis equipos</span>
-        </button>
-        <button class="side-item" type="button" data-nav="equipos-roster">
-          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="4" cy="6" r="1" fill="currentColor"/><circle cx="4" cy="12" r="1" fill="currentColor"/><circle cx="4" cy="18" r="1" fill="currentColor"/></svg>
-          <span>Roster</span>
-        </button>
-        <button class="side-item" type="button" data-nav="equipos-asist">
-          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg>
-          <span>Asistencia</span>
-        </button>
-        <button class="side-item" type="button" data-nav="identidad">
-          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 2.8v5.4c0 4.6-3 7.6-7 9.3-4-1.7-7-4.7-7-9.3V5.8z"/><path d="M12 8v5M9.5 10.5h5"/></svg>
-          <span>Team Identity</span>
-        </button>
-        <button class="side-item" type="button" data-nav="cal">
-          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
-          <span>Calendario</span>
-        </button>
-        <button class="side-item" type="button" data-nav="season">
-          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4.5h12.5L15 8.5l2.5 4H5"/></svg>
-          <span>Season Planner</span>
-        </button>
-        <div class="side-group">Coaching Tools</div>
-        <button class="side-item" type="button" data-nav="plan">
-          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 3.5V6h6V3.5M8.5 11h7M8.5 15h4"/></svg>
-          <span>Planificador de práctica</span>
-        </button>
-        <button class="side-item" type="button" data-nav="analytics">
-          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15.5v3M11.5 11v7.5M16 7.5V18.5M20.5 5v13.5"/></svg>
-          <span>Practice Analytics</span>
-        </button>
-        <button class="side-item" type="button" data-nav="pizarra">
-          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M12 18v2M8 22l4-2 4 2M7 13.5c2-2 3-4.5 5-4.5M14.5 8.5l2 2"/></svg>
-          <span>Pizarra táctica</span>
-        </button>
-        <button class="side-item" type="button" data-nav="biblio">
-          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V6a2 2 0 0 1 2-2h13v13H6a2 2 0 0 0-2 2Zm0 0a2 2 0 0 0 2 2h13"/></svg>
-          <span>Playbook</span>
-        </button>
-        <button class="side-item" type="button" data-nav="lib">
-          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>
-          <span>Drill Library</span>
-        </button>
-        <button class="side-item" type="button" data-nav="rotacion">
-          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
-          <span>Rotation Manager</span>
-        </button>
-        <div class="side-group">Game Preparation</div>
-        <button class="side-item" type="button" data-nav="scouting">
-          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>
-          <span>Scouting Report</span>
-        </button>
-        <button class="side-item" type="button" data-nav="especiales">
-          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9.5V13l2.5 1.7M9.5 2.5h5"/></svg>
-          <span>Special Situations</span>
-        </button>
-        <button class="side-item" type="button" data-nav="juego">
-          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
-          <span>Game Plan</span>
-        </button>
-        <button class="side-item" type="button" data-nav="envivo">
-          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2" fill="currentColor" stroke="none"/><path d="M7.5 7.5a6.4 6.4 0 0 0 0 9M16.5 7.5a6.4 6.4 0 0 1 0 9M4.9 4.9a10 10 0 0 0 0 14.2M19.1 4.9a10 10 0 0 1 0 14.2"/></svg>
-          <span>Partido en vivo</span>
-        </button>
-        <button class="side-item" type="button" data-nav="stats">
-          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5.5 21v-7M10.5 21V5M15.5 21v-10M20.5 21V8"/></svg>
-          <span>Stats Center</span>
-        </button>
-        <button class="side-item" type="button" data-nav="lineups">
-          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3.2"/><path d="M2.8 20c.5-3.1 2.6-4.7 5.2-4.7s4.7 1.6 5.2 4.7"/><path d="M15.5 5.3a3.2 3.2 0 0 1 0 5.9M17.8 15.6c1.9.6 3 1.9 3.4 4.4"/></svg>
-          <span>Lineup Analytics</span>
-        </button>
-        <button class="side-item" type="button" data-nav="informe">
-          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4.5V3h6v1.5M9 13l2 2 4-4.5"/></svg>
-          <span>Post Game Report</span>
-        </button>
-        <button class="side-item" type="button" data-nav="film">
-          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18M3 15h18M8 5v14M16 5v14"/><path d="M10.5 10.2v3.6l3-1.8z" fill="currentColor" stroke="none"/></svg>
-          <span>Film Room</span>
-        </button>
-        <div class="side-group">Player Development</div>
-        <button class="side-item" type="button" data-nav="desarrollo">
-          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>
-          <span>Desarrollo individual</span>
-        </button>
-        <button class="side-item" type="button" data-nav="tryout">
-          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>
-          <span>Tryout &amp; Combine</span>
-        </button>
-        <div class="side-group">Coach Development</div>
-        <button class="side-item" type="button" data-nav="academy">
-          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9 12 4l9.5 5L12 14z"/><path d="M6 11.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.5"/><path d="M21.5 9v5"/></svg>
-          <span>Coaching Academy</span>
-        </button>
-        <button class="side-item" type="button" data-nav="iq">
-          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a5 5 0 0 1 5 5c0 2-1 3.2-1.9 4.3-.7.8-1.1 1.4-1.1 2.7h-4c0-1.3-.4-1.9-1.1-2.7C8 11.2 7 10 7 8a5 5 0 0 1 5-5Z"/><path d="M10 18.5h4M10.8 21h2.4"/></svg>
-          <span>Basketball IQ</span>
-        </button>
-        <button class="side-item" type="button" data-nav="simulador">
-          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9.5V13l2.5 1.7M9.5 2.5h5M12 2.5V5"/></svg>
-          <span>Game Simulator</span>
-        </button>
-        <button class="side-item" type="button" data-nav="deflab">
-          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 2.8v5.4c0 4.6-3 7.6-7 9.3-4-1.7-7-4.7-7-9.3V5.8z"/><path d="M9 11.5l2.2 2.2L15.5 9.5"/></svg>
-          <span>Defensive Lab</span>
-        </button>
-        <button class="side-item" type="button" data-nav="offlab">
-          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 2.6 2.8 15.4 0 18M12 3c-2.8 2.6-2.8 15.4 0 18"/></svg>
-          <span>Offensive Lab</span>
-        </button>
-        <button class="side-item" type="button" data-nav="ai">
-          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="10" y="10" width="4" height="4"/><path d="M9 6V3M15 6V3M9 21v-3M15 21v-3M6 9H3M6 15H3M21 9h-3M21 15h-3"/></svg>
-          <span>AI Assistant</span>
-        </button>
-      </nav>
+      <nav class="side-nav" aria-label="Áreas de Sideline"><button class="side-item active" type="button" data-nav="inicio"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg><span>Inicio</span></button><button class="side-item" type="button" data-nav="plan"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 3.5V6h6V3.5M8.5 11h7M8.5 15h4"/></svg><span>Planificar</span></button><button class="side-item" type="button" data-nav="biblio"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V6a2 2 0 0 1 2-2h13v13H6a2 2 0 0 0-2 2Zm0 0a2 2 0 0 0 2 2h13"/></svg><span>Biblioteca</span></button><button class="side-item" type="button" data-nav="pizarra"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M12 18v2M8 22l4-2 4 2M7 13.5c2-2 3-4.5 5-4.5M14.5 8.5l2 2"/></svg><span>Pizarra</span></button><button class="side-item" type="button" data-nav="equipos-mis"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>Equipos</span></button><button class="side-item" type="button" data-nav="partidos"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><span>Partidos</span></button><button class="side-item" type="button" data-nav="desarrollo"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg><span>Desarrollo</span></button><button class="side-item" type="button" data-nav="cal"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Calendario</span></button><button class="side-more-toggle" type="button" id="moreToolsToggle" aria-expanded="false" aria-controls="moreTools"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h9M17 8h3M4 16h3M11 16h9"/><circle cx="15" cy="8" r="2.2"/><circle cx="9" cy="16" r="2.2"/></svg><span>Más herramientas</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="side-more-items" id="moreTools" hidden><button class="side-item" type="button" data-nav="season"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4.5h12.5L15 8.5l2.5 4H5"/></svg><span>Season Planner</span></button><button class="side-item" type="button" data-nav="analytics"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15.5v3M11.5 11v7.5M16 7.5V18.5M20.5 5v13.5"/></svg><span>Practice Analytics</span></button><button class="side-item" type="button" data-nav="tryout"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg><span>Tryout &amp; Combine</span></button><button class="side-item" type="button" data-nav="iq"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a5 5 0 0 1 5 5c0 2-1 3.2-1.9 4.3-.7.8-1.1 1.4-1.1 2.7h-4c0-1.3-.4-1.9-1.1-2.7C8 11.2 7 10 7 8a5 5 0 0 1 5-5Z"/><path d="M10 18.5h4M10.8 21h2.4"/></svg><span>Basketball IQ Center</span></button><button class="side-item" type="button" data-nav="academy"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9 12 4l9.5 5L12 14z"/><path d="M6 11.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.5"/><path d="M21.5 9v5"/></svg><span>Coaching Academy</span></button><button class="side-item" type="button" data-nav="simulador"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9.5V13l2.5 1.7M9.5 2.5h5M12 2.5V5"/></svg><span>Game Simulator</span></button><button class="side-item" type="button" data-nav="ai"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="10" y="10" width="4" height="4"/><path d="M9 6V3M15 6V3M9 21v-3M15 21v-3M6 9H3M6 15H3M21 9h-3M21 15h-3"/></svg><span>AI Assistant</span></button><button class="side-item" type="button" data-nav="identidad"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 2.8v5.4c0 4.6-3 7.6-7 9.3-4-1.7-7-4.7-7-9.3V5.8z"/><path d="M12 8v5M9.5 10.5h5"/></svg><span>Team Identity</span></button><button class="side-item" type="button" data-nav="equipos-asist"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg><span>Asistencia</span></button></div></nav>
       <div class="side-foot">SIDELINE PR · Coaching Platform</div>
     </aside>
     <div class="content-wrap">
@@ -1760,39 +1673,55 @@
       <section class="view" id="view-plan">
         <div class="viewhead">
           <h2>Planificador de práctica</h2>
-          <p>Arma la sesión por bloques. Ajusta la duración total de la práctica y los minutos de cada bloque; el total se actualiza al momento.</p>
+          <p>Describe la práctica o escoge bloques de la Biblioteca con un toque. El formulario completo vive en «Editar detalles» de cada bloque, solo cuando quieres afinar.</p>
         </div>
-        <div class="plan-actions">
-          <button class="btn acc" type="button" id="startRunBtn">
+        <div class="plan-actions"><button class="btn acc" type="button" id="startRunBtn">
             <svg class="ic" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M8 5.5v13l11-6.5z"/></svg>
             Iniciar práctica
-          </button>
-          <button class="btn" type="button" id="dupPracticeBtn">
-            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-            Duplicar práctica
-          </button>
-          <button class="btn" type="button" id="exportPdfBtn">
-            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7"/></svg>
-            Exportar PDF
-          </button>
-          <button class="btn acc" type="button" id="newPracticeBtn">
-            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
-            Nueva práctica
-          </button>
-          <button class="btn" type="button" id="promptPlanBtn">
+          </button><button class="btn" type="button" id="promptPlanBtn">
             <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.7 5.1L19 10l-5.3 1.9L12 17l-1.7-5.1L5 10l5.3-1.9z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg>
             Crear con prompt
-          </button>
-          <button class="btn" type="button" id="saveTemplateBtn">
+          </button><button class="btn" type="button" id="saveTemplateBtn">
             <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4.2L6 21z"/></svg>
             Guardar práctica como plantilla
-          </button>
-          <button class="btn" type="button" id="libBtnPlan">
+          </button><button class="btn" type="button" id="exportPdfBtn">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7"/></svg>
+            Exportar PDF
+          </button><div class="planmore-wrap"><button class="btn" type="button" id="planMoreBtn" aria-expanded="false" aria-controls="planMoreMenu">Más <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:15px;height:15px;"><path d="M6 9l6 6 6-6"/></svg></button><div class="planmore-menu" id="planMoreMenu" hidden><button class="btn" type="button" id="dupPracticeBtn">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            Duplicar práctica
+          </button><button class="btn acc" type="button" id="newPracticeBtn">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+            Nueva práctica
+          </button><button class="btn" type="button" id="libBtnPlan">
             <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V6a2 2 0 0 1 2-2h13v13H6a2 2 0 0 0-2 2Zm0 0a2 2 0 0 0 2 2h13"/></svg>
             Mi biblioteca
-          </button>
+          </button></div></div></div>
+        
+        <div class="card prompt-card" id="planPromptCard">
+          <h3 class="ai-h">Describe tu práctica</h3>
+          <p class="ai-sub">Escribe o dicta con el micrófono del teclado lo que quieres hoy — «práctica de 60 minutos, enfoque en tiro tras pantalla, nivel intermedio, 10 jugadoras» — y la plataforma te muestra lo que entendió en chips corregibles y arma la práctica con ejercicios reales de la Biblioteca, con los minutos exactos.</p>
+          <textarea class="prompt-ta" id="planPromptText" rows="3" maxlength="400" placeholder="Ej. Práctica de 60 minutos, enfoque en tiro tras pantalla, nivel intermedio, 10 jugadoras" aria-label="Describe tu práctica"></textarea>
+          <div class="ai-btnrow">
+            <button class="btn acc" type="button" id="planPromptBtn">Interpretar mi descripción</button>
+          </div>
+          <div id="planPromptChips" aria-live="polite"></div>
         </div>
-        <div id="planIdStrip"></div>
+        <div class="card" id="planPickerCard">
+          <h3 class="ai-h">Añade desde la Biblioteca</h3>
+          <p class="ai-sub">Un toque por bloque y entra a tu práctica con sus minutos — ajústalos con el stepper si quieres. Sin formularios.</p>
+          <div class="filters">
+            <input id="planPickSearch" type="search" placeholder="Buscar ejercicio…" aria-label="Buscar ejercicios de la Biblioteca" />
+            <select id="planPickCat" aria-label="Filtrar por categoría"></select>
+            <span class="bibcount" id="planPickCount"></span>
+          </div>
+          <div class="bibgrid" id="planPickGrid"></div>
+          <div class="empty" id="planPickEmpty" hidden>Ningún ejercicio coincide con esa búsqueda.</div>
+          <div class="ai-btnrow" style="margin-top:.8rem;">
+            <button class="btn" type="button" id="planPickAllBtn">Ver toda la Biblioteca</button>
+          </div>
+        </div>
+<div id="planIdStrip"></div>
         <div class="card totalbar-card">
           <div class="totalrow">
             <span class="totalnum" id="totalNum">0</span>
@@ -1826,65 +1755,7 @@
           </button>
           <span style="color:var(--faint);font-size:.9rem;">Elige un ejercicio o una jugada que ya guardaste, o crea un bloque nuevo abajo.</span>
         </div>
-        <form class="card addform" id="addBlockForm">
-          <div>
-            <label for="nbName">Nombre del bloque</label>
-            <input id="nbName" required maxlength="60" placeholder="Ej. Defensa en zona 2-3" />
-          </div>
-          <div>
-            <label for="nbDesc">Descripción (opcional)</label>
-            <input id="nbDesc" maxlength="140" placeholder="Ej. Énfasis en la comunicación" />
-          </div>
-          <div>
-            <label for="nbCat">Categoría</label>
-            <select id="nbCat"></select>
-          </div>
-          <div>
-            <label for="nbLvl">Dificultad</label>
-            <select id="nbLvl"></select>
-          </div>
-          <div>
-            <label for="nbMin">Minutos</label>
-            <input id="nbMin" type="number" min="1" max="120" value="10" required />
-          </div>
-          <div>
-            <label for="nbObj">Objetivo del bloque (opcional)</label>
-            <input id="nbObj" maxlength="140" placeholder="Ej. Que el equipo comunique cada pantalla" />
-          </div>
-          <div>
-            <label for="nbMat">Materiales (opcional)</label>
-            <input id="nbMat" maxlength="120" placeholder="Ej. 8 conos, 6 balones" />
-          </div>
-          <div>
-            <label for="nbPlay">Diagrama — jugada enlazada (opcional)</label>
-            <select id="nbPlay"></select>
-          </div>
-          <div>
-            <label for="nbVideo">Enlace de video (opcional)</label>
-            <input id="nbVideo" type="url" maxlength="300" placeholder="https://youtube.com/…" />
-          </div>
-          <div>
-            <label>Participantes (opcional)</label>
-            <div class="hrow">
-              <input id="nbJugMin" type="number" min="1" max="30" placeholder="Mín" aria-label="Cantidad mínima de participantes" />
-              <span>a</span>
-              <input id="nbJugMax" type="number" min="1" max="30" placeholder="Máx" aria-label="Cantidad máxima de participantes" />
-              <span>part.</span>
-            </div>
-          </div>
-          <div>
-            <label for="nbProg">Progresiones (opcional)</label>
-            <textarea id="nbProg" maxlength="600" placeholder="Cómo se avanza el ejercicio, del básico al avanzado"></textarea>
-          </div>
-          <div>
-            <label for="nbPuntos">Puntos de enseñanza (opcional, uno por línea)</label>
-            <textarea id="nbPuntos" maxlength="600" placeholder="Claves de coaching del ejercicio"></textarea>
-          </div>
-          <button class="btn acc" type="submit">
-            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
-            Añadir bloque
-          </button>
-        </form>
+        <form class="card addform" id="addBlockForm"><div><label for="nbName">Nombre del bloque</label><input id="nbName" required maxlength="60" placeholder="Ej. Defensa en zona 2-3" /></div><div><label for="nbCat">Categoría</label><select id="nbCat"></select></div><div><label for="nbMin">Minutos</label><input id="nbMin" type="number" min="1" max="120" value="10" required /></div><button class="btn acc" type="submit"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg> Añadir bloque</button><p class="addform-note">Para afinar un bloque — objetivo, materiales, progresiones, video o diagrama — añádelo y toca «Editar detalles» en su tarjeta.</p></form>
         <div class="card" id="runHistCard">
           <h3>Historial de prácticas ejecutadas</h3>
           <p class="rh-hint">Cada práctica que ejecutas en el modo en vivo queda registrada aquí: duración planificada frente a la real, bloques completados y el cumplimiento bloque por bloque. Este mismo registro alimenta la carga real del Season Planner.</p>
@@ -1895,10 +1766,10 @@
       <!-- ============ BIBLIOTECA ============ -->
       <section class="view" id="view-biblio">
         <div class="viewhead">
-          <h2>Biblioteca de jugadas</h2>
-          <p>Organiza tus jugadas en carpetas (playbooks por equipo), márcalas como favoritas y etiquétalas. Toca Play en cualquier tarjeta para ver la jugada animada paso a paso.</p>
+          <h2>Biblioteca</h2>
+          <p>Todo tu material en un solo lugar: los ejercicios del IQ Center, los Labs y Special Situations, el catálogo base y todo lo tuyo. Un toque en «A la práctica» y el bloque entra con sus minutos listos.</p>
         </div>
-        <div class="filters">
+        <div class="libtabs bib-tabs" role="group" aria-label="Secciones de la Biblioteca"><button class="fchip" type="button" data-btab="ex" aria-pressed="true">Ejercicios</button><button class="fchip" type="button" data-btab="plays" aria-pressed="false">Jugadas</button><button class="fchip" type="button" data-btab="tpl" aria-pressed="false">Plantillas</button></div><div id="biblioEx"><div class="filters"><input id="bibSearch" type="search" placeholder="Buscar ejercicio…" aria-label="Buscar ejercicios en la Biblioteca" /><select id="bibCatF" aria-label="Filtrar ejercicios por categoría"></select><span class="bibcount" id="bibExCount"></span><span style="flex:1"></span><button class="btn" type="button" id="bibNewExBtn">Crear ejercicio nuevo</button></div><div class="bibgrid" id="bibExGrid"></div><div class="empty" id="bibExEmpty" hidden>Ningún ejercicio coincide con esa búsqueda.</div></div><div id="biblioPlays" hidden><div class="filters">
           <select id="fCat" aria-label="Filtrar por categoría"></select>
           <div id="fLvl" role="group" aria-label="Filtrar por nivel"></div>
           <select id="fFolder" aria-label="Filtrar por carpeta o playbook"></select>
@@ -1918,7 +1789,7 @@
         </div>
         <div id="folderBar" class="folderbar" hidden></div>
         <div class="grid plays" id="playGrid"></div>
-        <div class="empty" id="playEmpty" hidden>Ninguna jugada coincide con esos filtros.</div>
+        <div class="empty" id="playEmpty" hidden>Ninguna jugada coincide con esos filtros.</div><h3 class="bib-subh">Del catálogo — Labs y Special Situations</h3><p class="bib-subp">Jugadas ya diagramadas en el Defensive Lab, el Offensive Lab y Special Situations. «A la práctica» la guarda en tu Playbook y la añade como bloque con su diagrama; «Ver ficha» abre su explicación completa en el origen.</p><div class="bibgrid" id="bibCatPlays"></div><div class="empty" id="bibCatPlaysEmpty" hidden>Todas las jugadas del catálogo ya están en tu Playbook.</div></div><div id="biblioTpl" hidden><div id="bibTplList"></div></div>
       </section>
 
       <!-- ============ PIZARRA ============ -->
@@ -1939,24 +1810,24 @@
             <button class="btn acc" type="button" id="playPromptBtn">Montar borrador en la pizarra</button>
           </div>
           <div id="playPromptOut" aria-live="polite"></div>
-        </div>
-        <div class="boardopts-bar">
+        </div><div class="boardadv"><button class="btn boardadv-toggle" type="button" id="boardAdvToggle" aria-expanded="false" aria-controls="boardAdvBody"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h9M17 8h3M4 16h3M11 16h9"/><circle cx="15" cy="8" r="2.2"/><circle cx="9" cy="16" r="2.2"/></svg><span>Herramientas avanzadas</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button><span class="boardopts-hint">Personalizar la cancha y los colores, fichas extra y conos, exportar e imprimir. La pizarra simple no los necesita.</span><div class="boardadv-body" id="boardAdvBody" hidden><div class="boardopts-bar">
           <button class="btn boardopts-toggle" type="button" id="boardOptsToggle" aria-expanded="false" aria-controls="boardOpts">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h9M17 8h3M4 16h3M11 16h9"/><circle cx="15" cy="8" r="2.2"/><circle cx="9" cy="16" r="2.2"/></svg>
             <span>Personalizar</span>
             <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
           </button>
           <span class="boardopts-hint">Cancha, colores de las piezas y velocidad de animación. Tus selecciones se guardan solas.</span>
-        </div>
-        <div class="card boardopts" id="boardOpts" aria-label="Opciones de personalización de la pizarra" hidden></div>
+        </div><div class="card boardopts" id="boardOpts" aria-label="Opciones de personalización de la pizarra" hidden></div><div class="formrow">
+          <span class="flabel">Fichas</span>
+          <div id="tokenBtns" style="display:flex;gap:.45rem;flex-wrap:wrap;align-items:center;"></div><div class="boardactions"><button class="btn" id="exportPngBtn" type="button">Exportar paso como PNG</button><button class="btn" id="printPlayBtn" type="button">Imprimir jugada paso a paso</button></div></div></div>
+        
+        
         <div class="toolbar" id="toolBar" role="group" aria-label="Herramientas de dibujo"></div>
         <div class="formrow">
           <span class="flabel">Formación</span>
           <div id="formBtns" style="display:flex;gap:.45rem;flex-wrap:wrap;"></div>
         </div>
-        <div class="formrow">
-          <span class="flabel">Fichas</span>
-          <div id="tokenBtns" style="display:flex;gap:.45rem;flex-wrap:wrap;align-items:center;"></div>
+        
         </div>
         <div class="card bigboard-card">
           <div class="boardwrap">
@@ -1965,12 +1836,12 @@
           <div class="stepsbar" id="stepsBar"></div>
           <button class="bigplay" id="bigPlayBtn"></button>
           <div class="boardactions">
-            <button class="btn" id="exportPngBtn" type="button">Exportar paso como PNG</button>
-            <button class="btn" id="printPlayBtn" type="button">Imprimir jugada paso a paso</button>
+            
+            
             <button class="btn" id="clearArrowsBtn" type="button">Borrar símbolos del paso</button>
             <button class="btn danger" id="clearAllBtn" type="button">Reiniciar pizarra</button>
           </div>
-          <p class="hint">Con la herramienta Balón, toca una ficha para darle el balón en el paso actual. Cada paso guarda posiciones, balón y símbolos por separado. Desde la fila «Fichas» añades jugadoras y defensoras extra (hasta 10 por lado, ideal para drills) y conos para marcar estaciones o recorridos; el símbolo «Tiro» dibuja el lanzamiento hacia el canasto.</p>
+          <p class="hint">Con la herramienta Balón, toca una ficha para darle el balón en el paso actual. Cada paso guarda posiciones, balón y símbolos por separado. Desde «Herramientas avanzadas» añades jugadoras y defensoras extra (hasta 10 por lado, ideal para drills) y conos para marcar estaciones o recorridos; el símbolo «Tiro» dibuja el lanzamiento hacia el canasto.</p>
         </div>
         <form class="card saveform" id="savePlayForm">
           <div>
@@ -3267,6 +3138,11 @@ if(["lenta","normal","rapida"].indexOf(state.boardPrefs.speed) < 0) state.boardP
 if(typeof state.boardPrefs.showDef !== "boolean") state.boardPrefs.showDef = true;
 /* Panel "Personalizar" de la pizarra: cerrado por defecto; se recuerda si el coach lo dejó abierto. */
 if(typeof state.boardPrefs.panelOpen !== "boolean") state.boardPrefs.panelOpen = false;
+/* Preferencias de la interfaz simplificada (migración aditiva): qué grupos
+   plegables dejó abiertos el coach. No toca ningún dato de trabajo. */
+if(!state.uiPrefs || typeof state.uiPrefs !== "object") state.uiPrefs = {};
+if(typeof state.uiPrefs.moreOpen !== "boolean") state.uiPrefs.moreOpen = false;
+if(typeof state.uiPrefs.boardAdvOpen !== "boolean") state.uiPrefs.boardAdvOpen = false;
 if(state.board.court !== "full") state.board.court = "half";
 function animSpeed(){
   var s = (state.boardPrefs && state.boardPrefs.speed) || "normal";
@@ -3662,13 +3538,22 @@ function deleteMyPlay(id){
 
 /* ================= Navegación (menú lateral) ================= */
 var currentNav = "inicio";
-var VIEW_TO_NAV = { inicio:"inicio", plan:"plan", analytics:"analytics", biblio:"biblio", pizarra:"pizarra", cal:"cal", season:"season", juego:"juego", scouting:"scouting", especiales:"especiales", envivo:"envivo", stats:"stats", lineups:"lineups", informe:"informe", film:"film", desarrollo:"desarrollo", tryout:"tryout", iq:"iq", simulador:"simulador", deflab:"deflab", offlab:"offlab", academy:"academy", ai:"ai", identidad:"identidad", equipos:"equipos-roster" };
+var VIEW_TO_NAV = { inicio:"inicio", plan:"plan", analytics:"analytics", biblio:"biblio", pizarra:"pizarra", cal:"cal", season:"season", juego:"partidos", scouting:"partidos", especiales:"partidos", envivo:"partidos", stats:"partidos", lineups:"partidos", informe:"partidos", film:"partidos", desarrollo:"desarrollo", tryout:"tryout", iq:"iq", simulador:"simulador", deflab:"iq", offlab:"iq", academy:"academy", ai:"ai", identidad:"identidad", equipos:"equipos-mis" };
 function setActiveNav(navId){
   currentNav = navId;
+  /* Menú simple: las vistas agrupadas iluminan su destino principal —
+     las de Partidos iluminan «Partidos» y los Labs iluminan el IQ Center. */
+  var remap = { juego:"partidos", envivo:"partidos", stats:"partidos", lineups:"partidos",
+    informe:"partidos", film:"partidos", scouting:"partidos", especiales:"partidos", rotacion:"partidos",
+    deflab:"iq", offlab:"iq", "equipos-roster":"equipos-mis", lib:"biblio" };
+  var hl = remap[navId] || navId;
   document.querySelectorAll(".side-item").forEach(function(b){
-    var on = b.getAttribute("data-nav") === navId;
+    var on = b.getAttribute("data-nav") === hl;
     b.classList.toggle("active", on);
     if(on) b.setAttribute("aria-current","page"); else b.removeAttribute("aria-current");
+    if(on && b.closest && b.closest("#moreTools") && state.uiPrefs && !state.uiPrefs.moreOpen){
+      state.uiPrefs.moreOpen = true; save(); applyMoreTools();
+    }
   });
 }
 function closeSidebar(){
@@ -3689,7 +3574,7 @@ function showView(name, navId){
   document.querySelectorAll("section.view").forEach(function(s){ s.classList.toggle("on", s.id==="view-"+name); });
   if(name !== "biblio" && name !== "juego" && name !== "iq" && name !== "especiales" && name !== "deflab" && name !== "offlab") killAnimators();
   if(name === "inicio") renderDashboard();
-  if(name === "biblio") renderLibrary();
+  if(name === "biblio") renderBiblio();
   if(name === "juego") renderPlan();
   if(name === "scouting") renderScouting();
   if(name === "especiales") renderSpecial();
@@ -3712,11 +3597,13 @@ function showView(name, navId){
   if(name === "identidad") renderIdentity();
   if(name === "pizarra") renderBoard();
   if(name === "equipos") renderTeams();
+  renderPartidosTabs(name, navId);
   closeSidebar();
   window.scrollTo({ top:0 });
 }
 function navigate(navId){
   if(navId === "inicio"){ showView("inicio","inicio"); return; }
+  if(navId === "partidos"){ showView("juego","partidos"); return; }
   if(navId === "equipos-mis"){ tmTab = "roster"; showView("equipos","equipos-mis"); return; }
   if(navId === "equipos-roster"){ tmTab = "roster"; showView("equipos","equipos-roster"); return; }
   if(navId === "equipos-asist"){ tmTab = "asist"; showView("equipos","equipos-asist"); return; }
@@ -3747,7 +3634,7 @@ function navigate(navId){
   if(navId === "academy"){ acCourseId = null; acLessonId = null; acMode = "home"; acQuiz = null; showView("academy","academy"); return; }
   if(navId === "ai"){ aiTool = "home"; showView("ai","ai"); return; }
   if(navId === "identidad"){ showView("identidad","identidad"); return; }
-  if(navId === "lib"){ setActiveNav("lib"); closeSidebar(); openLibrary(); return; }
+  if(navId === "lib"){ showView("biblio","biblio"); return; }
   showView(navId);
 }
 document.querySelectorAll(".side-item").forEach(function(b){
@@ -3923,20 +3810,21 @@ function renderDashboard(){
       "Añadir evento");
   }
 
-  /* --- Mi biblioteca (se conserva con sus conteos) --- */
-  var nEx = state.myBlocks.length, nPl = myPlays().length, nTp = state.templates.length;
-  var libCard = '<article class="dash-card" data-go="lib">'
+  /* --- Biblioteca única (ejercicios, jugadas y plantillas) --- */
+  buildCatalog();
+  var nEx = aiPool().length;
+  var nPl = state.plays.length + CAT_PLAYS.filter(function(e){ return !catPlayExisting(e); }).length;
+  var nTp = state.templates.length;
+  var libCard = '<article class="dash-card" data-go="biblio">'
     + '<div class="dash-chead"><span class="dash-ic" style="color:#fbbf24;background:rgba(251,191,36,.13)">'+DICON.lib+'</span>'
-    + '<span class="dash-clabel">Mi biblioteca</span></div>'
+    + '<span class="dash-clabel">Biblioteca</span></div>'
     + '<div class="dash-stats">'
     + '<div class="dash-stat"><b>'+nEx+'</b><span>Ejercicios</span></div>'
     + '<div class="dash-stat"><b>'+nPl+'</b><span>Jugadas</span></div>'
     + '<div class="dash-stat"><b>'+nTp+'</b><span>Plantillas</span></div>'
     + '</div>'
-    + '<p class="dash-sub">'+(nEx + nPl + nTp === 0
-        ? "Todavía no guardaste nada. Guarda bloques, jugadas y prácticas completas para reusarlos."
-        : "Todo lo que guardaste, listo para reusar en tu próxima práctica.")+'</p>'
-    + '<button class="btn" type="button">Abrir mi biblioteca</button></article>';
+    + '<p class="dash-sub">Todo para escoger en un solo lugar: el catálogo completo — IQ Center, Labs y Special Situations — y lo tuyo, listo para añadir a la práctica con un toque.</p>'
+    + '<button class="btn" type="button">Abrir la Biblioteca</button></article>';
 
   /* --- Coaching Academy (avance guardado) --- */
   var acCard = "";
@@ -3952,19 +3840,16 @@ function renderDashboard(){
 
   /* --- Accesos rápidos (solo secciones existentes) --- */
   var QUICK = [
-    { nav:"plan", label:"Planificador de práctica", icon:DICON.plan },
+    { nav:"plan", label:"Planificar práctica", icon:DICON.plan },
+    { nav:"biblio", label:"Biblioteca", icon:DICON.lib },
     { nav:"pizarra", label:"Pizarra táctica", icon:DICON.board },
-    { nav:"biblio", label:"Playbook", icon:DICON.plays },
-    { nav:"lib", label:"Drill Library", icon:DICON.lib },
-    { nav:"equipos-roster", label:"Roster", icon:DICON.team },
+    { nav:"equipos-mis", label:"Equipos", icon:DICON.team },
     { nav:"equipos-asist", label:"Asistencia", icon:DICON.team },
     { nav:"cal", label:"Calendario", icon:DICON.cal },
-    { nav:"scouting", label:"Scouting Report", icon:DICON.scout },
-    { nav:"juego", label:"Game Plan", icon:DICON.game },
-    { nav:"stats", label:"Stats Center", icon:DICON.stats },
+    { nav:"partidos", label:"Partidos", icon:DICON.game },
     { nav:"desarrollo", label:"Desarrollo individual", icon:DICON.scout },
-    { nav:"academy", label:"Coaching Academy", icon:DICON.acad },
-    { nav:"iq", label:"Basketball IQ", icon:DICON.bulb }
+    { nav:"iq", label:"Basketball IQ Center", icon:DICON.bulb },
+    { nav:"academy", label:"Coaching Academy", icon:DICON.acad }
   ];
   var quick = QUICK.map(function(q){
     return '<button class="quickbtn" type="button" data-navgo="'+q.nav+'">'+q.icon+esc(q.label)+'</button>';
@@ -4056,6 +3941,7 @@ function renderPlanner(){
     mountVizThumb(svg, state.blocks[+svg.getAttribute("data-vizthumb")]);
   });
   if(typeof renderRunHistory === "function") renderRunHistory();
+  if(typeof renderPlanPicker === "function") renderPlanPicker();
 }
 document.getElementById("blockList").addEventListener("click", function(e){
   var hb = e.target.closest("[data-howbtn]");
@@ -4103,30 +3989,12 @@ function editBlockDetails(i){
 document.getElementById("addBlockForm").addEventListener("submit", function(e){
   e.preventDefault();
   var name = document.getElementById("nbName").value.trim(); if(!name) return;
-  var jmn = document.getElementById("nbJugMin").value, jmx = document.getElementById("nbJugMax").value;
-  var jugMin = jmn === "" ? "" : Math.max(1, Math.min(30, +jmn || 1));
-  var jugMax = jmx === "" ? "" : Math.max(1, Math.min(30, +jmx || 1));
-  if(jugMin !== "" && jugMax !== "" && jugMax < jugMin){ var swp = jugMin; jugMin = jugMax; jugMax = swp; }
   state.blocks.push({ id:uid("b"), name:name, cat:document.getElementById("nbCat").value,
-    lvl:document.getElementById("nbLvl").value, min:Math.max(1, +document.getElementById("nbMin").value || 10),
-    desc:document.getElementById("nbDesc").value.trim(),
-    objetivo:document.getElementById("nbObj").value.trim(),
-    materiales:document.getElementById("nbMat").value.trim(),
-    playId:document.getElementById("nbPlay").value || "",
-    video:document.getElementById("nbVideo").value.trim(),
-    jugMin:jugMin, jugMax:jugMax,
-    progresiones:document.getElementById("nbProg").value.trim(),
-    puntos:document.getElementById("nbPuntos").value.trim() });
+    lvl:"Intermedio", min:Math.max(1, Math.min(120, +document.getElementById("nbMin").value || 10)),
+    desc:"", objetivo:"", materiales:"", playId:"", video:"", jugMin:"", jugMax:"",
+    progresiones:"", puntos:"", intensidad:"", variaciones:"", pasos:"" });
   document.getElementById("nbName").value = "";
-  document.getElementById("nbDesc").value = "";
-  document.getElementById("nbObj").value = "";
-  document.getElementById("nbMat").value = "";
-  document.getElementById("nbPlay").value = "";
-  document.getElementById("nbVideo").value = "";
-  document.getElementById("nbJugMin").value = "";
-  document.getElementById("nbJugMax").value = "";
-  document.getElementById("nbProg").value = "";
-  document.getElementById("nbPuntos").value = "";
+  document.getElementById("nbMin").value = "10";
   save(); renderPlanner(); toast("Bloque añadido a la práctica");
 });
 
@@ -6154,7 +6022,8 @@ function drillCopy(x, newId){
     progresiones:x.progresiones || "", puntos:x.puntos || "",
     intensidad:x.intensidad || "", variaciones:x.variaciones || "",
     pasos:x.pasos || "",
-    baseId:x.baseId || (DEFAULT_BLOCK_IDS[x.id] ? x.id : "") };
+    baseId:x.baseId || (DEFAULT_BLOCK_IDS[x.id] ? x.id : ""),
+    srcType:x.srcType || "", srcId:x.srcId || "", srcName:x.srcName || "" };
 }
 function jugStr(x){
   var a = x.jugMin, b = x.jugMax, hasA = a !== "" && a != null, hasB = b !== "" && b != null;
@@ -6345,6 +6214,9 @@ function openHowTo(block){
   } else {
     h += '<div class="how-note">Este ejercicio no tiene una jugada enlazada en la pizarra, así que su explicación va en texto. Para verlo en la cancha, enlaza una jugada desde «Editar datos del ejercicio».</div>';
   }
+  if(b.srcType && b.srcId){
+    h += '<div class="how-sec"><h4>Ficha completa en su origen</h4><p>Este ejercicio viene de ' + esc(b.srcName || "la Biblioteca") + ', donde está su ficha completa con su diagrama y su contexto.</p><button class="btn" type="button" id="howSrcBtn">Ver la ficha en su origen</button></div>';
+  }
   var steps = splitSteps(b.pasos || b.desc);
   h += '<div class="how-sec"><h4>Cómo se hace</h4>';
   if(steps.length > 1) h += '<ol class="how-steps">' + steps.map(function(s){ return '<li>' + esc(s) + '</li>'; }).join("") + '</ol>';
@@ -6373,6 +6245,8 @@ function openHowTo(block){
   if(/^https?:\/\//i.test(b.video || "")) h += '<div class="how-sec"><a class="btn" href="' + esc(b.video) + '" target="_blank" rel="noopener noreferrer">' + IC.play + ' Ver video del ejercicio</a></div>';
   document.getElementById("howBody").innerHTML = h;
   document.getElementById("howModal").hidden = false;
+  var hsb = document.getElementById("howSrcBtn");
+  if(hsb) hsb.addEventListener("click", function(){ var t2 = b.srcType, i2 = b.srcId; closeHow(); openCatalogSource(t2, i2); });
   var svg = document.getElementById("howSvg");
   if(svg && viz){
     if(viz.play.steps.length > 1){
@@ -6409,7 +6283,7 @@ function parseTags(str){
   return out.slice(0, 8);
 }
 function refreshPlayViews(){
-  if(document.getElementById("view-biblio").classList.contains("on")) renderLibrary();
+  if(document.getElementById("view-biblio").classList.contains("on")) renderBiblio();
   if(document.getElementById("view-juego").classList.contains("on")) renderPlan();
   renderLibraryPanel();
 }
@@ -12061,6 +11935,7 @@ var IQ_SCENARIOS = [
 
 var iqOpenId = null;
 var iqMode = "home"; /* home | quiz | result */
+var iqTab = "conceptos"; /* conceptos | profundidad (los Labs) */
 var iqQuery = "";
 var iqQuiz = null;
 var IQ_ICONS = {
@@ -12142,7 +12017,8 @@ function renderIQ(){
   if(iqMode === "result" && iqQuiz){ iqRenderResult(root); return; }
   var c = iqOpenId ? iqFind(iqOpenId) : null;
   if(c){ iqRenderFicha(root, c); return; }
-  var html = '<div class="iq-topbar">'
+  if(iqTab === "profundidad"){ iqRenderProfundidad(root); return; }
+  var html = iqTabsHTML() + '<div class="iq-topbar">'
     + '<div class="iq-search">' + IQ_ICONS.search + '<input type="search" id="iqSearch" placeholder="Buscar concepto o palabra clave… (ej. trampa, nail, cortina)" value="' + esc(iqQuery) + '" aria-label="Buscar conceptos" /></div>'
     + '</div>'
     + iqLevelsHTML();
@@ -15529,6 +15405,17 @@ function aiPool(){
   (state.templates || []).forEach(function(t){
     (t.blocks || []).forEach(function(x){ if(!seen[iqNorm(x.name)]){ pool.push({ x:x, src:"Tus plantillas" }); seen[iqNorm(x.name)] = true; } });
   });
+  /* Catálogo ampliado de la Biblioteca: los ejercicios ya escritos en las
+     fichas del IQ Center, los Labs y Special Situations, como piezas
+     reales escogibles. Sin duplicar por nombre con lo anterior. */
+  if(typeof buildCatalog === "function"){
+    buildCatalog();
+    var have = {};
+    pool.forEach(function(p){ have[iqNorm(p.x.name)] = true; });
+    CAT_EX.forEach(function(e){
+      if(!have[iqNorm(e.name)]){ pool.push({ x:catalogBlockShape(e), src:e.srcName }); have[iqNorm(e.name)] = true; }
+    });
+  }
   return pool;
 }
 function aiPoolFind(id){
@@ -19534,6 +19421,460 @@ function exportIdentityPDF(){
   });
 }
 
+
+/* ================= SIMPLIFICACIÓN — Catálogo ampliado y Biblioteca única ====
+   El catálogo se DERIVA en cada carga del contenido que ya existe en las
+   fichas (IQ Center, Defensive Lab, Offensive Lab y Special Situations):
+   no se guarda nada nuevo en el estado ni se inventa contenido. Cada
+   ejercicio nuevo nace del texto de su ficha, con su categoría según el
+   origen y un enlace de vuelta a esa ficha. */
+var CAT_EX = null, CAT_PLAYS = null;
+function buildCatalog(){
+  if(CAT_EX) return;
+  CAT_EX = []; CAT_PLAYS = [];
+  var seenEx = {}, seenPl = {};
+  DEFAULT_BLOCKS.forEach(function(b){ seenEx[iqNorm(b.name)] = true; });
+  (state.myBlocks || []).forEach(function(b){ seenEx[iqNorm(b.name)] = true; });
+  function addEx(name, desc, cat, lvl, srcType, srcId, srcName){
+    var k = iqNorm(name || "");
+    if(!k || seenEx[k]) return;
+    seenEx[k] = true;
+    CAT_EX.push({ cid:"cx" + CAT_EX.length, name:name, desc:desc || "", cat:CATS[cat] ? cat : "ofensiva",
+      lvl:lvl || "Intermedio", min:10, srcType:srcType, srcId:srcId, srcName:srcName });
+  }
+  var IQ_CATMAP = { pnr:"defensiva", rot:"defensiva", cor:"ofensiva", swi:"defensiva", sof:"ofensiva", sde:"defensiva", pre:"presion", saq:"saque-lateral" };
+  IQ_CONCEPTS.forEach(function(c){
+    (c.drills || []).forEach(function(d){ addEx(d.n, d.d, IQ_CATMAP[c.cat] || "ofensiva", "Intermedio", "iq", c.id, "IQ Center · " + c.name); });
+  });
+  DL_SYSTEMS.forEach(function(s){
+    (s.drills || []).forEach(function(d){ addEx(d.n, d.d, "defensiva", "Intermedio", "dl", s.id, "Defensive Lab · " + s.name); });
+  });
+  OL_SYSTEMS.forEach(function(s){
+    (s.drills || []).forEach(function(d){ addEx(d.n, d.d, "ofensiva", "Intermedio", "ol", s.id, "Offensive Lab · " + s.name); });
+  });
+  SS_SITS.forEach(function(s){
+    (s.drills || []).forEach(function(d){ addEx(d.n, d.d, s.playCat || "ofensiva", "Intermedio", "ss", s.id, "Special Situations · " + s.name); });
+  });
+  function addPlay(name, desc, cat, lvl, srcType, srcId, srcName){
+    var k = iqNorm(name || "");
+    if(!k || seenPl[k]) return;
+    seenPl[k] = true;
+    CAT_PLAYS.push({ cid:"cp" + CAT_PLAYS.length, name:name, desc:desc || "", cat:CATS[cat] ? cat : "ofensiva",
+      lvl:lvl || "Intermedio", srcType:srcType, srcId:srcId, srcName:srcName });
+  }
+  SS_SITS.forEach(function(s){ if(s.diagram) addPlay(s.name, s.short, s.playCat, "Intermedio", "ss", s.id, "Special Situations"); });
+  OL_SYSTEMS.forEach(function(s){ addPlay(s.name, s.short, "ofensiva", "Intermedio", "ol", s.id, "Offensive Lab"); });
+  DL_SYSTEMS.forEach(function(s){ addPlay(s.name, s.short, "defensiva", "Avanzado", "dl", s.id, "Defensive Lab"); });
+}
+/* Forma de bloque completo de un ejercicio del catálogo (para la bolsa del
+   asistente, la Biblioteca y el Planificador). */
+function catalogBlockShape(e){
+  return { id:e.cid, name:e.name, desc:e.desc, pasos:e.desc, cat:e.cat, lvl:e.lvl, min:e.min,
+    objetivo:"", materiales:"", playId:"", video:"", jugMin:"", jugMax:"", progresiones:"", puntos:"",
+    intensidad:"", variaciones:"", srcType:e.srcType, srcId:e.srcId, srcName:e.srcName };
+}
+/* Abre la ficha de origen de una pieza del catálogo. */
+function openCatalogSource(srcType, srcId){
+  if(srcType === "iq"){ iqOpenId = srcId; iqMode = "home"; iqTab = "conceptos"; showView("iq", "iq"); return; }
+  if(srcType === "dl"){ dlOpenId = srcId; showView("deflab", "iq"); return; }
+  if(srcType === "ol"){ olOpenId = srcId; olSolId = null; showView("offlab", "iq"); return; }
+  if(srcType === "ss"){ ssOpenId = srcId; showView("especiales", "partidos"); return; }
+}
+/* Jugadas del Defensive Lab en el Playbook (mismo patrón ssId/olId). */
+function dlPlayFor(sys){ return state.plays.find(function(p){ return p.dlId === sys.id; }) || null; }
+function dlEnsurePlay(sys, folderId){
+  var pl = dlPlayFor(sys);
+  if(pl){ if(folderId !== undefined) pl.folderId = folderId; return pl; }
+  var d = dlDiagram(sys);
+  if(!d) return null;
+  pl = { id:uid("p"), name:sys.name, cat:"defensiva", lvl:"Avanzado",
+    desc:sys.tag + " — " + sys.short,
+    tokens:JSON.parse(JSON.stringify(d.tokens)), steps:JSON.parse(JSON.stringify(d.steps)),
+    court:d.court || "half", fav:false, tags:["Defensive Lab", dlGroup(sys.grp).n],
+    folderId:folderId || "", dlId:sys.id };
+  normPlay(pl);
+  state.plays.push(pl);
+  return pl;
+}
+function catPlayExisting(e){
+  if(!e) return null;
+  if(e.srcType === "ss"){ var s1 = ssFind(e.srcId); return s1 ? ssPlayFor(s1) : null; }
+  if(e.srcType === "ol"){ var s2 = olFind(e.srcId); return s2 ? olPlayFor(s2) : null; }
+  if(e.srcType === "dl"){ var s3 = dlFind(e.srcId); return s3 ? dlPlayFor(s3) : null; }
+  return null;
+}
+function catPlayEnsure(e){
+  if(!e) return null;
+  if(e.srcType === "ss"){ var s1 = ssFind(e.srcId); return s1 ? ssEnsurePlay(s1) : null; }
+  if(e.srcType === "ol"){ var s2 = olFind(e.srcId); return s2 ? olEnsurePlay(s2) : null; }
+  if(e.srcType === "dl"){ var s3 = dlFind(e.srcId); return s3 ? dlEnsurePlay(s3) : null; }
+  return null;
+}
+
+/* ---------- Biblioteca única: Ejercicios / Jugadas / Plantillas ---------- */
+var bibTab = "ex", bibQuery = "", bibCatSel = "todas";
+var pickMins = {};
+function bibCardHTML(p){
+  var x = p.x, key = x.id;
+  var mins = pickMins[key] || (+x.min || 10);
+  return '<article class="bibcard">'
+    + '<div class="bc-name">' + esc(x.name) + '</div>'
+    + '<div class="libmeta">' + catChip(x.cat) + '<span class="chip lvl">' + esc(x.lvl || "Intermedio") + '</span></div>'
+    + (x.desc ? '<p class="bc-desc">' + esc(x.desc) + '</p>' : '')
+    + '<div class="bc-src">' + esc(p.src) + '</div>'
+    + '<div class="bc-foot">'
+    + '<div class="stepper"><button class="ibtn" type="button" data-pickdec="' + key + '" aria-label="Quitar 5 minutos a ' + esc(x.name) + '">' + IC.minus + '</button>'
+    + '<span class="mins">' + mins + '<small>min</small></span>'
+    + '<button class="ibtn" type="button" data-pickinc="' + key + '" aria-label="Añadir 5 minutos a ' + esc(x.name) + '">' + IC.plus + '</button></div>'
+    + '<span class="sp"></span>'
+    + '<button class="btn sm" type="button" data-pickhow="' + key + '">Cómo se hace</button>'
+    + '<button class="btn sm acc" type="button" data-pickadd="' + key + '">' + IC.plus + ' A la práctica</button>'
+    + '</div></article>';
+}
+function renderBiblio(){
+  buildCatalog();
+  document.querySelectorAll("#view-biblio [data-btab]").forEach(function(b){
+    var t = b.getAttribute("data-btab");
+    var n = t === "ex" ? aiPool().length
+      : t === "plays" ? state.plays.length + CAT_PLAYS.filter(function(e){ return !catPlayExisting(e); }).length
+      : state.templates.length;
+    b.textContent = (t === "ex" ? "Ejercicios" : t === "plays" ? "Jugadas" : "Plantillas") + " (" + n + ")";
+    b.setAttribute("aria-pressed", t === bibTab ? "true" : "false");
+  });
+  var exEl = document.getElementById("biblioEx"), plEl = document.getElementById("biblioPlays"), tpEl = document.getElementById("biblioTpl");
+  if(exEl) exEl.hidden = bibTab !== "ex";
+  if(plEl) plEl.hidden = bibTab !== "plays";
+  if(tpEl) tpEl.hidden = bibTab !== "tpl";
+  if(bibTab === "ex") renderBibEx();
+  else if(bibTab === "plays"){ renderLibrary(); renderBibCatPlays(); }
+  else renderBibTpl();
+}
+function renderBibEx(){
+  var grid = document.getElementById("bibExGrid"); if(!grid) return;
+  var list = aiPool().filter(function(p){
+    var x = p.x;
+    if(bibCatSel !== "todas" && x.cat !== bibCatSel) return false;
+    if(bibQuery && iqNorm(x.name + " " + (x.desc || "") + " " + p.src).indexOf(bibQuery) < 0) return false;
+    return true;
+  });
+  grid.innerHTML = list.map(bibCardHTML).join("");
+  document.getElementById("bibExEmpty").hidden = list.length > 0;
+  document.getElementById("bibExCount").textContent = list.length + (list.length === 1 ? " ejercicio" : " ejercicios") + " para escoger";
+}
+function renderBibCatPlays(){
+  buildCatalog();
+  var grid = document.getElementById("bibCatPlays"); if(!grid) return;
+  var list = CAT_PLAYS.filter(function(e){ return !catPlayExisting(e); });
+  grid.innerHTML = list.map(function(e){
+    return '<article class="bibcard"><div class="bc-name">' + esc(e.name) + '</div>'
+      + '<div class="libmeta">' + catChip(e.cat) + '<span class="chip lvl">' + esc(e.lvl) + '</span></div>'
+      + (e.desc ? '<p class="bc-desc">' + esc(e.desc) + '</p>' : '')
+      + '<div class="bc-src">' + esc(e.srcName) + ' · con diagrama animado</div>'
+      + '<div class="bc-foot"><button class="btn sm" type="button" data-catplay-how="' + e.cid + '">Ver ficha</button><span class="sp"></span>'
+      + '<button class="btn sm acc" type="button" data-catplay-add="' + e.cid + '">' + IC.plus + ' A la práctica</button></div></article>';
+  }).join("");
+  document.getElementById("bibCatPlaysEmpty").hidden = list.length > 0;
+}
+function renderBibTpl(){
+  var list = document.getElementById("bibTplList"); if(!list) return;
+  var tps = state.templates;
+  list.innerHTML = tps.length ? tps.map(function(t){
+    var mins = t.blocks.reduce(function(s, b){ return s + (+b.min || 0); }, 0);
+    return '<div class="libitem"><div class="libmain"><div class="libname">' + esc(t.name) + '</div>'
+      + '<div class="libmeta"><span>' + t.blocks.length + (t.blocks.length === 1 ? " bloque" : " bloques") + '</span><span>·</span><span>' + mins + ' min en bloques</span><span>·</span><span>Práctica de ' + (t.duracion || 90) + ' min</span></div></div>'
+      + '<button class="btn" type="button" data-btpl-use="' + t.id + '">Usar plantilla</button>'
+      + '<button class="btn" type="button" data-btpl-dup="' + t.id + '">' + IC.copy + ' Duplicar</button>'
+      + '<button class="ibtn" type="button" data-btpl-del="' + t.id + '" aria-label="Eliminar plantilla ' + esc(t.name) + '">' + IC.trash + '</button></div>';
+  }).join("") : '<div class="empty">No tienes plantillas guardadas. Arma una práctica y toca «Guardar como plantilla» en el Planificador.</div>';
+}
+document.querySelectorAll("#view-biblio [data-btab]").forEach(function(b){
+  b.addEventListener("click", function(){ bibTab = b.getAttribute("data-btab"); renderBiblio(); });
+});
+var bibSearchEl = document.getElementById("bibSearch");
+if(bibSearchEl) bibSearchEl.addEventListener("input", function(){ bibQuery = iqNorm(this.value); renderBibEx(); });
+var bibCatEl = document.getElementById("bibCatF");
+if(bibCatEl){
+  bibCatEl.innerHTML = '<option value="todas">Todas las categorías</option>' + Object.keys(CATS).map(function(k){ return '<option value="' + k + '">' + CATS[k].n + '</option>'; }).join("");
+  bibCatEl.addEventListener("change", function(){ bibCatSel = this.value; renderBibEx(); });
+}
+var bibNewBtn = document.getElementById("bibNewExBtn");
+if(bibNewBtn) bibNewBtn.addEventListener("click", function(){ aiTool = "drill"; showView("ai", "ai"); });
+document.getElementById("bibTplList").addEventListener("click", function(e){
+  var b = e.target.closest("[data-btpl-use],[data-btpl-dup],[data-btpl-del]"); if(!b) return;
+  if(b.hasAttribute("data-btpl-use")){
+    var tid = b.getAttribute("data-btpl-use");
+    var dirty = state.blocks.length > 0 && state.practiceSig !== currentSig();
+    if(dirty) confirmDlg("Práctica sin guardar", "La práctica actual tiene bloques que no has guardado como plantilla. Si cargas la plantilla, se pierde tal como está.", "Cargar de todos modos", function(){ loadTemplate(tid); });
+    else loadTemplate(tid);
+  }
+  if(b.hasAttribute("data-btpl-dup")){
+    var td = state.templates.find(function(v){ return v.id === b.getAttribute("data-btpl-dup"); });
+    if(td){
+      state.templates.push({ id:uid("t"), name:td.name + " (copia)", duracion:td.duracion || 90, blocks:JSON.parse(JSON.stringify(td.blocks)) });
+      save(); renderBibTpl(); renderBiblio(); toast("Plantilla duplicada: «" + td.name + " (copia)»");
+    }
+  }
+  if(b.hasAttribute("data-btpl-del")){
+    var tid2 = b.getAttribute("data-btpl-del");
+    var t2 = state.templates.find(function(v){ return v.id === tid2; });
+    confirmDlg("Eliminar plantilla", "«" + (t2 ? t2.name : "") + "» se eliminará de tu biblioteca.", "Eliminar", function(){
+      state.templates = state.templates.filter(function(v){ return v.id !== tid2; });
+      save(); renderBibTpl(); renderBiblio(); toast("Plantilla eliminada");
+    });
+  }
+});
+document.getElementById("biblioPlays").addEventListener("click", function(e){
+  var b = e.target.closest("[data-catplay-add],[data-catplay-how]"); if(!b) return;
+  buildCatalog();
+  if(b.hasAttribute("data-catplay-how")){
+    var e1 = CAT_PLAYS.find(function(v){ return v.cid === b.getAttribute("data-catplay-how"); });
+    if(e1) openCatalogSource(e1.srcType, e1.srcId);
+    return;
+  }
+  var e2 = CAT_PLAYS.find(function(v){ return v.cid === b.getAttribute("data-catplay-add"); });
+  if(!e2) return;
+  var pl = catPlayEnsure(e2);
+  if(!pl){ toast("Esa jugada no tiene diagrama disponible"); return; }
+  save(); refreshPlaySelects();
+  addBlockToPractice({ id:uid("b"), name:pl.name, cat:pl.cat, lvl:pl.lvl, min:10, desc:pl.desc || "",
+    objetivo:"", materiales:"", playId:pl.id, video:"", jugMin:"", jugMax:"", progresiones:"", puntos:"", intensidad:"", variaciones:"" });
+  renderBiblio();
+});
+/* Un toque: stepper y añadir desde cualquier rejilla de la Biblioteca
+   (la vista Biblioteca y el selector del Planificador comparten tarjetas). */
+document.addEventListener("click", function(e){
+  var inc = e.target.closest("[data-pickinc]"), dec = e.target.closest("[data-pickdec]"),
+      add = e.target.closest("[data-pickadd]"), how = e.target.closest("[data-pickhow]");
+  var b = inc || dec || add || how;
+  if(!b) return;
+  var key = b.getAttribute("data-pickinc") || b.getAttribute("data-pickdec") || b.getAttribute("data-pickadd") || b.getAttribute("data-pickhow");
+  var ent = (typeof aiPoolFind === "function") ? aiPoolFind(key) : null;
+  if(!ent) return;
+  if(inc || dec){
+    var cur = pickMins[key] || (+ent.x.min || 10);
+    pickMins[key] = Math.max(5, Math.min(120, cur + (inc ? 5 : -5)));
+    if(document.getElementById("view-biblio").classList.contains("on")) renderBibEx();
+    if(document.getElementById("view-plan").classList.contains("on")) renderPlanPicker();
+    return;
+  }
+  if(how){ openHowTo(ent.x); return; }
+  if(add){
+    var nb = drillCopy(ent.x, uid("b"));
+    nb.min = pickMins[key] || (+ent.x.min || 10);
+    addBlockToPractice(nb);
+  }
+});
+
+/* ---------- Planificador: selector de la Biblioteca + prompt integrado ---- */
+var planPickQuery = "", planPickCatSel = "todas";
+function renderPlanPicker(){
+  var grid = document.getElementById("planPickGrid"); if(!grid) return;
+  var list = aiPool().filter(function(p){
+    var x = p.x;
+    if(planPickCatSel !== "todas" && x.cat !== planPickCatSel) return false;
+    if(planPickQuery && iqNorm(x.name + " " + (x.desc || "") + " " + p.src).indexOf(planPickQuery) < 0) return false;
+    return true;
+  });
+  var show = list.slice(0, 12);
+  grid.innerHTML = show.map(bibCardHTML).join("");
+  document.getElementById("planPickEmpty").hidden = list.length > 0;
+  document.getElementById("planPickCount").textContent = list.length + (list.length === 1 ? " ejercicio" : " ejercicios") + " en la Biblioteca" + (list.length > show.length ? " · mostrando " + show.length : "");
+}
+var ppSearchEl = document.getElementById("planPickSearch");
+if(ppSearchEl) ppSearchEl.addEventListener("input", function(){ planPickQuery = iqNorm(this.value); renderPlanPicker(); });
+var ppCatEl = document.getElementById("planPickCat");
+if(ppCatEl){
+  ppCatEl.innerHTML = '<option value="todas">Todas las categorías</option>' + Object.keys(CATS).map(function(k){ return '<option value="' + k + '">' + CATS[k].n + '</option>'; }).join("");
+  ppCatEl.addEventListener("change", function(){ planPickCatSel = this.value; renderPlanPicker(); });
+}
+var ppAllBtn = document.getElementById("planPickAllBtn");
+if(ppAllBtn) ppAllBtn.addEventListener("click", function(){ bibTab = "ex"; showView("biblio", "biblio"); });
+
+var planPromptParsed = null, planPromptText = "";
+function planPromptChipsHTML(){
+  var p = planPromptParsed;
+  if(!p) return "";
+  var h = '<div class="pchiprow">';
+  h += '<div class="pchip"><span class="plabel">Duración</span><input type="number" id="ppDur" min="20" max="240" step="5" value="' + p.total + '" aria-label="Duración en minutos" /><span class="punit">min</span>' + aiPromptBadge(p.totalDefault, "por defecto") + '</div>';
+  p.focuses.forEach(function(f, i){
+    h += '<div class="pchip"><span class="plabel">' + (i === 0 ? "Enfoque" : "Enfoque " + (i + 1)) + '</span><select class="ppFocus" data-i="' + i + '" aria-label="Enfoque ' + (i + 1) + '">' + catOptions(f) + '</select>'
+      + (p.focuses.length > 1 ? '<button class="pchip-x" type="button" data-pp="focus-del" data-i="' + i + '" aria-label="Quitar este enfoque">&times;</button>' : '')
+      + (i === 0 ? aiPromptBadge(p.focusDefault, "por defecto") : '') + '</div>';
+  });
+  var rest = Object.keys(CATS).filter(function(k){ return p.focuses.indexOf(k) < 0; });
+  if(rest.length && p.focuses.length < 3){
+    h += '<div class="pchip"><select id="ppFocusAdd" aria-label="Añadir otro enfoque"><option value="">+ Añadir enfoque…</option>'
+      + rest.map(function(k){ return '<option value="' + k + '">' + CATS[k].n + '</option>'; }).join("") + '</select></div>';
+  }
+  h += '<div class="pchip"><span class="plabel">Nivel</span><select id="ppLvl" aria-label="Nivel">'
+    + '<option' + (p.lvl === "Todos" ? " selected" : "") + '>Todos</option>'
+    + LEVELS.map(function(l){ return '<option' + (p.lvl === l ? " selected" : "") + '>' + l + '</option>'; }).join("")
+    + '</select>' + aiPromptBadge(p.lvlDefault, "por defecto") + '</div>';
+  h += '<div class="pchip"><span class="plabel">Jugadoras</span><input type="number" id="ppPlayers" min="2" max="30" placeholder="—" value="' + (p.players || "") + '" aria-label="Número de jugadoras" />' + aiPromptBadge(!p.players, "sin indicar") + '</div>';
+  h += '</div>';
+  h += '<p class="prompt-note">Esto es lo que entendí de tu descripción. Corrige cualquier chip antes de generar: la práctica se arma con ejercicios reales de la Biblioteca, con los minutos exactos pedidos.</p>';
+  h += '<div class="ai-btnrow"><button class="btn acc" type="button" data-pp="gen">Generar práctica con esto</button></div>';
+  return h;
+}
+function planPromptSync(){
+  var p = planPromptParsed;
+  if(!p) return;
+  var d = document.getElementById("ppDur");
+  if(d) p.total = Math.max(20, Math.min(240, +d.value || p.total));
+  var sels = document.querySelectorAll(".ppFocus");
+  if(sels.length){
+    var fs = [];
+    sels.forEach(function(s){ if(fs.indexOf(s.value) < 0) fs.push(s.value); });
+    if(fs.length) p.focuses = fs;
+  }
+  var lv = document.getElementById("ppLvl");
+  if(lv) p.lvl = lv.value;
+  var pl = document.getElementById("ppPlayers");
+  if(pl) p.players = +pl.value > 0 ? Math.max(2, Math.min(30, +pl.value)) : null;
+}
+var planPromptBtnEl = document.getElementById("planPromptBtn");
+if(planPromptBtnEl) planPromptBtnEl.addEventListener("click", function(){
+  var ta = document.getElementById("planPromptText");
+  planPromptText = ta ? ta.value.trim() : "";
+  if(!planPromptText){ toast("Escribe o dicta primero tu descripción de la práctica"); if(ta) ta.focus(); return; }
+  planPromptParsed = parsePracticePrompt(planPromptText);
+  var ch = document.getElementById("planPromptChips");
+  if(ch){ ch.innerHTML = planPromptChipsHTML(); ch.scrollIntoView({ block:"nearest" }); }
+});
+var planChipsEl = document.getElementById("planPromptChips");
+if(planChipsEl){
+  planChipsEl.addEventListener("click", function(e){
+    var b = e.target.closest("[data-pp]"); if(!b) return;
+    var act = b.getAttribute("data-pp");
+    if(act === "focus-del"){
+      planPromptSync();
+      if(planPromptParsed && planPromptParsed.focuses.length > 1){
+        planPromptParsed.focuses.splice(+b.getAttribute("data-i"), 1);
+        planChipsEl.innerHTML = planPromptChipsHTML();
+      }
+      return;
+    }
+    if(act === "gen"){
+      planPromptSync();
+      if(!planPromptParsed) return;
+      aiIdentityFocus = false;
+      aiGeneratePlan(planPromptParsed.total, planPromptParsed.focuses[0], planPromptParsed.lvl,
+        { focuses:planPromptParsed.focuses, players:planPromptParsed.players });
+      if(aiGenPlan) aiGenPlan.promptText = planPromptText;
+      aiLoadGenPlan();
+    }
+  });
+  planChipsEl.addEventListener("change", function(e){
+    if(e.target.id === "ppFocusAdd" && e.target.value && planPromptParsed){
+      planPromptSync();
+      planPromptParsed.focuses.push(e.target.value);
+      planChipsEl.innerHTML = planPromptChipsHTML();
+    }
+  });
+}
+/* Menú «Más» del Planificador */
+var planMoreBtnEl = document.getElementById("planMoreBtn");
+var planMoreMenuEl = document.getElementById("planMoreMenu");
+if(planMoreBtnEl && planMoreMenuEl){
+  planMoreBtnEl.addEventListener("click", function(e){
+    e.stopPropagation();
+    var open = planMoreMenuEl.hidden;
+    planMoreMenuEl.hidden = !open;
+    planMoreBtnEl.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+  planMoreMenuEl.addEventListener("click", function(){
+    planMoreMenuEl.hidden = true;
+    planMoreBtnEl.setAttribute("aria-expanded", "false");
+  });
+  document.addEventListener("click", function(e){
+    if(!planMoreMenuEl.hidden && !e.target.closest(".planmore-wrap")){
+      planMoreMenuEl.hidden = true;
+      planMoreBtnEl.setAttribute("aria-expanded", "false");
+    }
+  });
+}
+
+/* ---------- Partidos: pestañas compartidas sobre las vistas existentes --- */
+var PARTIDOS_TABS = [
+  { v:"juego", n:"Game Plan" }, { v:"envivo", n:"Partido en vivo" }, { v:"stats", n:"Stats Center" },
+  { v:"informe", n:"Post Game Report" }, { v:"scouting", n:"Scouting Report" }, { v:"lineups", n:"Lineup Analytics" },
+  { v:"rotacion", n:"Rotation Manager" }, { v:"especiales", n:"Special Situations" }, { v:"film", n:"Film Room" }
+];
+function renderPartidosTabs(name, navId){
+  document.querySelectorAll(".partidos-tabs").forEach(function(el){ el.remove(); });
+  if(["juego","envivo","stats","informe","scouting","lineups","especiales","film"].indexOf(name) < 0) return;
+  var sec = document.getElementById("view-" + name); if(!sec) return;
+  var active = (name === "juego" && navId === "rotacion") ? "rotacion" : name;
+  var bar = document.createElement("div");
+  bar.className = "partidos-tabs libtabs";
+  bar.setAttribute("role", "group");
+  bar.setAttribute("aria-label", "Secciones de Partidos");
+  bar.innerHTML = PARTIDOS_TABS.map(function(t){
+    return '<button class="fchip" type="button" data-ptab="' + t.v + '" aria-pressed="' + (t.v === active ? "true" : "false") + '">' + t.n + '</button>';
+  }).join("");
+  sec.insertBefore(bar, sec.firstChild);
+}
+document.addEventListener("click", function(e){
+  var b = e.target.closest("[data-ptab]"); if(!b) return;
+  navigate(b.getAttribute("data-ptab"));
+});
+
+/* ---------- IQ Center: pestaña Profundidad (los Labs, dentro) ---------- */
+function iqTabsHTML(){
+  return '<div class="libtabs" role="group" aria-label="Secciones del Basketball IQ Center">'
+    + '<button class="fchip" type="button" data-iqtab="conceptos" aria-pressed="' + (iqTab === "conceptos" ? "true" : "false") + '">Conceptos</button>'
+    + '<button class="fchip" type="button" data-iqtab="profundidad" aria-pressed="' + (iqTab === "profundidad" ? "true" : "false") + '">Profundidad — Labs</button></div>';
+}
+function iqRenderProfundidad(root){
+  root.innerHTML = iqTabsHTML()
+    + '<p style="color:var(--muted);margin:0 0 1rem;">La capa profunda del IQ Center: cada sistema con la responsabilidad de cada defensor u atacante, sus vulnerabilidades, los errores comunes al aprenderlo y sus ejercicios. El mismo contenido de los Labs, ahora dentro del IQ Center.</p>'
+    + '<div class="bibgrid">'
+    + '<article class="bibcard"><div class="bc-name">Defensive Lab</div>'
+    + '<p class="bc-desc">Los ' + DL_SYSTEMS.length + ' sistemas defensivos en profundidad: coberturas del pick and roll, ayudas y rotaciones, cambios y sistemas de equipo — responsabilidad de X1 a X5, vulnerabilidades y errores comunes.</p>'
+    + '<div class="bc-foot"><button class="btn acc" type="button" data-iqlab="deflab">Abrir Defensive Lab</button></div></article>'
+    + '<article class="bibcard"><div class="bc-name">Offensive Lab</div>'
+    + '<p class="bc-desc">Los ' + OL_SYSTEMS.length + ' sistemas ofensivos en profundidad: lecturas defensivas, opciones secundarias, progresión de enseñanza y las soluciones contra cada tipo de defensa.</p>'
+    + '<div class="bc-foot"><button class="btn acc" type="button" data-iqlab="offlab">Abrir Offensive Lab</button></div></article>'
+    + '</div>';
+}
+document.getElementById("view-iq").addEventListener("click", function(e){
+  var t = e.target.closest("[data-iqtab]");
+  if(t){ iqTab = t.getAttribute("data-iqtab"); iqOpenId = null; iqMode = "home"; renderIQ(); window.scrollTo({ top:0 }); return; }
+  var l = e.target.closest("[data-iqlab]");
+  if(l){
+    if(l.getAttribute("data-iqlab") === "deflab"){ dlOpenId = null; showView("deflab", "iq"); }
+    else { olOpenId = null; olSolId = null; showView("offlab", "iq"); }
+  }
+});
+
+/* ---------- Grupos plegables que recuerdan su estado ---------- */
+function applyMoreTools(){
+  var open = !!(state.uiPrefs && state.uiPrefs.moreOpen);
+  var box = document.getElementById("moreTools");
+  var tg = document.getElementById("moreToolsToggle");
+  if(box) box.hidden = !open;
+  if(tg) tg.setAttribute("aria-expanded", open ? "true" : "false");
+}
+var moreToolsBtnEl = document.getElementById("moreToolsToggle");
+if(moreToolsBtnEl) moreToolsBtnEl.addEventListener("click", function(){
+  state.uiPrefs.moreOpen = !state.uiPrefs.moreOpen;
+  save(); applyMoreTools();
+});
+applyMoreTools();
+function applyBoardAdv(){
+  var open = !!(state.uiPrefs && state.uiPrefs.boardAdvOpen);
+  var body = document.getElementById("boardAdvBody");
+  var tg = document.getElementById("boardAdvToggle");
+  if(body) body.hidden = !open;
+  if(tg) tg.setAttribute("aria-expanded", open ? "true" : "false");
+}
+var boardAdvBtnEl = document.getElementById("boardAdvToggle");
+if(boardAdvBtnEl) boardAdvBtnEl.addEventListener("click", function(){
+  state.uiPrefs.boardAdvOpen = !state.uiPrefs.boardAdvOpen;
+  save(); applyBoardAdv();
+});
+applyBoardAdv();
+
 /* ================= Inicio ================= */
 document.getElementById("libCat").innerHTML = '<option value="todas">Todas las categorías</option>' + Object.keys(CATS).map(function(k){ return '<option value="'+k+'">'+CATS[k].n+'</option>'; }).join("");
 document.getElementById("libDiff").innerHTML = '<option value="todas">Todas las dificultades</option>' + LEVELS.map(function(l){ return '<option>'+l+'</option>'; }).join("");
@@ -19545,13 +19886,13 @@ document.getElementById("folderBar").addEventListener("click", function(e){
   addPlaybookToPractice(b.getAttribute("data-addpb"));
 });
 document.getElementById("nbCat").innerHTML = catOptions("ofensiva");
-document.getElementById("nbLvl").innerHTML = lvlOptions("Intermedio");
 document.getElementById("spCat").innerHTML = catOptions("ofensiva");
 document.getElementById("spLvl").innerHTML = lvlOptions("Intermedio");
 refreshPlaySelects();
 renderToolbar();
 renderDashboard();
 renderPlanner();
+renderBiblio();
 renderCalendar();
 renderBoard();
 </script>
