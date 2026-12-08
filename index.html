@@ -856,6 +856,40 @@
       .ac-clinic a{ color:var(--acc2); font-weight:700; font-size:.88rem; text-decoration:none; display:inline-flex; align-items:center; gap:.3rem; margin-top:.35rem; }
       .ac-clinic a svg{ width:15px; height:15px; }
 
+      /* ---------- Film Room ---------- */
+      .film-tabs{ display:flex; gap:.45rem; flex-wrap:wrap; margin-bottom:1rem; }
+      .film-form{ display:grid; gap:.7rem; margin-bottom:1rem; }
+      @media (min-width:860px){ .film-form{ grid-template-columns:1.6fr 1.2fr 1fr auto; align-items:end; } .film-form .film-wide{ grid-column:1/-1; } }
+      .film-card{ display:flex; gap:.8rem; align-items:center; background:var(--panel); border:1px solid var(--line); border-radius:var(--r-lg); padding:.9rem 1rem; margin-bottom:.6rem; flex-wrap:wrap; }
+      .film-card .fc-main{ flex:1; min-width:200px; }
+      .film-card .fc-name{ font-family:"Barlow Condensed",sans-serif; font-size:1.6rem; font-weight:700; line-height:1.05; text-transform:uppercase; letter-spacing:.03em; }
+      .film-card .fc-meta{ color:var(--muted); font-size:.9rem; margin-top:.2rem; }
+      .film-player{ position:relative; width:100%; aspect-ratio:16/9; background:#000; border:1px solid var(--line); border-radius:var(--r-lg); overflow:hidden; margin-bottom:1rem; }
+      .film-player iframe{ position:absolute; inset:0; width:100%; height:100%; border:0; }
+      .film-openbox{ display:flex; gap:.8rem; align-items:center; flex-wrap:wrap; background:var(--panel); border:1px dashed var(--line2); border-radius:var(--r-lg); padding:1rem; margin-bottom:1rem; }
+      .film-openbox p{ margin:0; color:var(--muted); font-size:.93rem; flex:1 1 240px; }
+      .film-head{ display:flex; gap:.7rem; align-items:flex-end; flex-wrap:wrap; margin-bottom:.8rem; }
+      .film-head .fh-title{ flex:1 1 220px; }
+      .film-note{ background:var(--panel); border:1px solid var(--line); border-radius:var(--r-lg); padding:.85rem 1rem; margin-bottom:.6rem; }
+      .film-note.is-error{ border-color:var(--bad); background:rgba(251,113,133,.06); }
+      .film-note .fn-top{ display:flex; align-items:center; gap:.55rem; flex-wrap:wrap; }
+      .film-note .fn-time{ font-family:"Barlow Condensed",sans-serif; font-size:1.3rem; font-weight:700; color:var(--ink); background:var(--acc-grad); border:1px solid var(--acc-deep); border-radius:var(--r-sm); padding:.1rem .6rem; cursor:pointer; line-height:1.15; }
+      .film-note .fn-time:hover{ filter:brightness(1.08); }
+      .film-note .fn-text{ margin:.55rem 0 0; line-height:1.5; }
+      .film-note .fn-sub{ color:var(--muted); font-size:.88rem; margin-top:.4rem; }
+      .film-note .fn-actions{ display:flex; gap:.45rem; flex-wrap:wrap; margin-top:.65rem; align-items:center; }
+      .film-note .fn-fix{ display:flex; gap:.5rem; align-items:center; flex-wrap:wrap; margin-top:.6rem; border:1px solid var(--line); border-radius:var(--r-md); padding:.55rem .7rem; background:var(--panel2); font-size:.92rem; }
+      .film-note .fn-fix b{ color:var(--txt); }
+      .chip.ferr{ color:var(--bad); border-color:var(--bad); }
+      .film-noteform{ display:grid; gap:.7rem; margin-bottom:1rem; }
+      @media (min-width:860px){ .film-noteform{ grid-template-columns:.7fr 1.1fr 2.2fr auto; align-items:end; } .film-noteform .fn-wide{ grid-column:1/-1; } }
+      .film-assignrow{ display:flex; gap:.4rem; flex-wrap:wrap; align-items:center; }
+      .film-group{ margin-bottom:1.4rem; }
+      .film-group > h3{ font-size:1.3rem; font-weight:700; margin-bottom:.5rem; display:flex; align-items:center; gap:.6rem; flex-wrap:wrap; }
+      .asg-pick{ display:flex; gap:.45rem; flex-wrap:wrap; }
+      button.chip.asg-toggle{ cursor:pointer; font:inherit; }
+      button.chip.asg-toggle[aria-pressed="true"]{ background:var(--acc-grad); border-color:var(--acc-deep); color:var(--ink); }
+
       /* Sidebar: ajustes finales (van tras .ibtn para ganar la cascada) */
       .sidebar .brandlogo{ height:44px; }
       .sidebar .side-brandname{ font-size:1.28rem; letter-spacing:.05em; }
@@ -945,6 +979,10 @@
         <button class="side-item" type="button" data-nav="stats">
           <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5.5 21v-7M10.5 21V5M15.5 21v-10M20.5 21V8"/></svg>
           <span>Stats Center</span>
+        </button>
+        <button class="side-item" type="button" data-nav="film">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18M3 15h18M8 5v14M16 5v14"/><path d="M10.5 10.2v3.6l3-1.8z" fill="currentColor" stroke="none"/></svg>
+          <span>Film Room</span>
         </button>
         <div class="side-group">Player Development</div>
         <button class="side-item" type="button" data-nav="desarrollo">
@@ -1330,6 +1368,15 @@
         <div id="statsRoot"></div>
       </section>
 
+      <!-- ============ FILM ROOM ============ -->
+      <section class="view" id="view-film">
+        <div class="viewhead">
+          <h2>Film Room</h2>
+          <p>Análisis de video de tus partidos: guarda los enlaces, anota cada posesión por minuto con su clasificación, marca los errores a corregir, arma tus clips ofensivos y defensivos y asigna videos y notas a tu roster para que cada quien los estudie.</p>
+        </div>
+        <div id="filmRoot"></div>
+      </section>
+
       <!-- ============ PLAYER DEVELOPMENT ============ -->
       <section class="view" id="view-desarrollo">
         <div class="viewhead">
@@ -1701,6 +1748,112 @@ function findScoutForRival(name){
     if(!rn) return false;
     return rn === n || (rn.length >= 4 && n.indexOf(rn) >= 0) || (n.length >= 4 && rn.indexOf(n) >= 0);
   }) || null;
+}
+/* Film Room: videoteca de partidos con anotaciones por minuto, clasificación
+   de posesiones, errores a corregir, clips y asignaciones al roster.
+   Migración aditiva: state.films nace vacío; no toca datos previos. */
+var FILM_TYPES = {
+  of:{ label:"Ofensiva",           c:"#ff6b1a" },
+  de:{ label:"Defensiva",          c:"#38bdf8" },
+  tr:{ label:"Transición",         c:"#34d399" },
+  es:{ label:"Situación especial", c:"#f472b6" }
+};
+if(!Array.isArray(state.films)) state.films = [];
+function normFilmNote(n){
+  if(!(n.secs >= 0)) n.secs = 0;
+  if(typeof n.text !== "string") n.text = "";
+  if(!FILM_TYPES[n.type]) n.type = "of";
+  if(typeof n.error !== "boolean") n.error = false;
+  if(!Array.isArray(n.assigned)) n.assigned = [];
+  if(typeof n.fixId !== "string") n.fixId = "";
+  if(n.fixSrc !== "lib" && n.fixSrc !== "blk") n.fixSrc = "lib";
+  return n;
+}
+function normFilm(v){
+  if(typeof v.title !== "string") v.title = "";
+  if(typeof v.rival !== "string") v.rival = "";
+  if(typeof v.fecha !== "string") v.fecha = "";
+  if(typeof v.url !== "string") v.url = "";
+  if(!Array.isArray(v.assigned)) v.assigned = [];
+  if(!Array.isArray(v.notes)) v.notes = [];
+  v.notes.forEach(normFilmNote);
+  return v;
+}
+state.films.forEach(normFilm);
+function findFilm(id){ return state.films.find(function(v){ return v.id === id; }) || null; }
+function findFilmNote(video, nid){
+  return video ? (video.notes.find(function(n){ return n.id === nid; }) || null) : null;
+}
+/* Reconoce YouTube y Vimeo para embeber el reproductor y para abrir el
+   video en un momento exacto; cualquier otro enlace se abre externo. */
+function filmProvider(url){
+  var u = String(url || "").trim();
+  if(!u) return { kind:"web", id:"" };
+  var m = u.match(/(?:youtube\.com\/(?:watch\?[^#]*v=|embed\/|shorts\/|live\/)|youtu\.be\/)([\w-]{6,})/i);
+  if(m) return { kind:"youtube", id:m[1] };
+  m = u.match(/vimeo\.com\/(?:video\/)?(\d+)/i);
+  if(m) return { kind:"vimeo", id:m[1] };
+  return { kind:"web", id:"" };
+}
+function filmEmbedUrl(v, secs){
+  var p = filmProvider(v.url), s = Math.max(0, Math.floor(+secs || 0));
+  if(p.kind === "youtube") return "https://www.youtube-nocookie.com/embed/" + p.id + "?rel=0" + (s ? "&start=" + s : "");
+  if(p.kind === "vimeo") return "https://player.vimeo.com/video/" + p.id + (s ? "#t=" + s + "s" : "");
+  return "";
+}
+function filmWatchUrl(v, secs){
+  var p = filmProvider(v.url), s = Math.max(0, Math.floor(+secs || 0));
+  if(p.kind === "youtube") return "https://www.youtube.com/watch?v=" + p.id + (s ? "&t=" + s + "s" : "");
+  if(p.kind === "vimeo") return "https://vimeo.com/" + p.id + (s ? "#t=" + Math.floor(s / 60) + "m" + (s % 60) + "s" : "");
+  return v.url || "";
+}
+function fmtTC(secs){
+  var s = Math.max(0, Math.floor(+secs || 0));
+  var h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), ss = s % 60;
+  var mm = h ? (m < 10 ? "0" + m : "" + m) : "" + m;
+  return (h ? h + ":" : "") + mm + ":" + (ss < 10 ? "0" + ss : "" + ss);
+}
+/* Acepta "12:34", "1:02:03" o segundos sueltos ("90"). Devuelve null si no vale. */
+function parseTC(str){
+  var t = String(str || "").trim();
+  if(!t) return null;
+  if(/^\d+$/.test(t)) return +t;
+  var parts = t.split(":");
+  if(parts.length < 2 || parts.length > 3) return null;
+  var total = 0;
+  for(var i = 0; i < parts.length; i++){
+    if(!/^\d{1,2}$/.test(parts[i])) return null;
+    total = total * 60 + (+parts[i]);
+  }
+  return total;
+}
+function filmPlayerById(pid){
+  var found = null;
+  state.teams.forEach(function(t){
+    t.players.forEach(function(p){ if(p.id === pid) found = p; });
+  });
+  return found;
+}
+function filmPlayerName(pid){
+  var p = filmPlayerById(pid);
+  return p ? p.name : "";
+}
+function filmFixDrill(note){
+  if(!note || !note.fixId) return null;
+  var src = note.fixSrc === "blk" ? state.blocks : state.myBlocks;
+  return src.find(function(x){ return x.id === note.fixId; }) || null;
+}
+function filmErrorCount(v){
+  return v.notes.filter(function(n){ return n.error; }).length;
+}
+function filmAllErrors(){
+  var out = [];
+  state.films.forEach(function(v){
+    v.notes.forEach(function(n){ if(n.error) out.push({ video:v, note:n }); });
+  });
+  return out.sort(function(a, b){
+    return String(a.video.title).localeCompare(String(b.video.title)) || (a.note.secs - b.note.secs);
+  });
 }
 /* Tryout & Combine: eventos de evaluación de talento con participantes,
    diez métricas, pesos configurables por evento y clasificación final.
@@ -2250,7 +2403,7 @@ function deleteMyPlay(id){
 
 /* ================= Navegación (menú lateral) ================= */
 var currentNav = "inicio";
-var VIEW_TO_NAV = { inicio:"inicio", plan:"plan", biblio:"biblio", pizarra:"pizarra", cal:"cal", juego:"juego", scouting:"scouting", stats:"stats", desarrollo:"desarrollo", tryout:"tryout", iq:"iq", academy:"academy", equipos:"equipos-roster" };
+var VIEW_TO_NAV = { inicio:"inicio", plan:"plan", biblio:"biblio", pizarra:"pizarra", cal:"cal", juego:"juego", scouting:"scouting", stats:"stats", film:"film", desarrollo:"desarrollo", tryout:"tryout", iq:"iq", academy:"academy", equipos:"equipos-roster" };
 function setActiveNav(navId){
   currentNav = navId;
   document.querySelectorAll(".side-item").forEach(function(b){
@@ -2281,6 +2434,7 @@ function showView(name, navId){
   if(name === "juego") renderPlan();
   if(name === "scouting") renderScouting();
   if(name === "stats") renderStats();
+  if(name === "film") renderFilm();
   if(name === "desarrollo") renderDev();
   if(name === "tryout") renderTryout();
   if(name === "iq") renderIQ();
@@ -2306,6 +2460,7 @@ function navigate(navId){
   }, 60); return; }
   if(navId === "scouting"){ scoutOpenId = null; showView("scouting","scouting"); return; }
   if(navId === "stats"){ statsOpenId = null; shotSel = "team"; showView("stats","stats"); return; }
+  if(navId === "film"){ filmOpenId = null; filmMode = "list"; showView("film","film"); return; }
   if(navId === "desarrollo"){ showView("desarrollo","desarrollo"); return; }
   if(navId === "tryout"){ tryoutOpenId = null; showView("tryout","tryout"); return; }
   if(navId === "iq"){ iqOpenId = null; iqMode = "home"; showView("iq","iq"); return; }
@@ -7964,6 +8119,413 @@ document.getElementById("acRoot").addEventListener("click", function(e){
     toast("Clínica eliminada de tu lista");
     return;
   }
+});
+
+/* ================= Film Room — Análisis de video ================= */
+var filmOpenId = null, filmMode = "list", filmTab = "notes", filmFilter = "all", filmNewError = false, filmSeekSecs = null;
+var FILM_BACK = '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>';
+function filmTabsHTML(){
+  var errs = filmAllErrors().length;
+  function tab(mode, label){
+    return '<button class="fchip" type="button" data-fact="tab" data-mode="' + mode + '" aria-pressed="' + (filmMode === mode) + '">' + label + '</button>';
+  }
+  return '<div class="film-tabs" role="group" aria-label="Vistas del Film Room">'
+    + tab("list", "Videoteca")
+    + tab("errors", "Errores a corregir" + (errs ? " (" + errs + ")" : ""))
+    + tab("assigned", "Asignados")
+    + '</div>';
+}
+function filmTypeChip(t){
+  var ty = FILM_TYPES[t] || FILM_TYPES.of;
+  return '<span class="chip"><span class="dot" style="background:' + ty.c + '"></span>' + ty.label + '</span>';
+}
+function filmAssignNames(ids){
+  return (ids || []).map(filmPlayerName).filter(Boolean);
+}
+function filmNoteCardHTML(v, n, showVideo){
+  var fix = filmFixDrill(n);
+  var names = filmAssignNames(n.assigned);
+  var h = '<div class="film-note' + (n.error ? " is-error" : "") + '">'
+    + '<div class="fn-top">'
+    + '<button class="fn-time" type="button" data-fact="seek" data-vid="' + v.id + '" data-nid="' + n.id + '" aria-label="Ver el video en el minuto ' + fmtTC(n.secs) + '">' + fmtTC(n.secs) + '</button>'
+    + filmTypeChip(n.type)
+    + (n.error ? '<span class="chip ferr">Error a corregir</span>' : '')
+    + (showVideo ? '<span class="chip">' + esc(v.title || "Video sin título") + (v.rival ? " · vs " + esc(v.rival) : "") + '</span>' : '')
+    + '<span style="flex:1"></span>'
+    + '<button class="ibtn" type="button" data-fact="editnote" data-vid="' + v.id + '" data-nid="' + n.id + '" aria-label="Editar esta anotación">' + IC.edit + '</button>'
+    + '<button class="ibtn" type="button" data-fact="delnote" data-vid="' + v.id + '" data-nid="' + n.id + '" aria-label="Eliminar esta anotación">' + IC.trash + '</button>'
+    + '</div>'
+    + (n.text ? '<p class="fn-text">' + esc(n.text) + '</p>' : '')
+    + (names.length ? '<div class="fn-sub">Asignada a: ' + esc(names.join(", ")) + '</div>' : '')
+    + '<div class="fn-actions">'
+    + '<button class="btn sm" type="button" data-fact="toggleerr" data-vid="' + v.id + '" data-nid="' + n.id + '">' + (n.error ? "Quitar marca de error" : "Marcar error a corregir") + '</button>'
+    + '<button class="btn sm" type="button" data-fact="assignnote" data-vid="' + v.id + '" data-nid="' + n.id + '">Asignar</button>'
+    + '<button class="btn sm" type="button" data-fact="fix" data-vid="' + v.id + '" data-nid="' + n.id + '">' + (fix ? "Cambiar corrección" : "Corrección con un ejercicio") + '</button>'
+    + '<a class="btn sm" href="' + esc(filmWatchUrl(v, n.secs)) + '" target="_blank" rel="noopener noreferrer">Abrir en el video</a>'
+    + '</div>';
+  if(fix){
+    h += '<div class="fn-fix"><span>Corrección: <b>' + esc(fix.name) + '</b> · ' + esc((CATS[fix.cat] || {}).n || "") + ' · ' + (+fix.min || 10) + ' min</span><span style="flex:1"></span>'
+      + '<button class="btn sm acc" type="button" data-fact="fixtopractice" data-vid="' + v.id + '" data-nid="' + n.id + '">Añadir a la práctica</button></div>';
+  } else if(n.fixId){
+    h += '<div class="fn-fix"><span>La corrección enlazada ya no está en tu biblioteca; enlaza otra con «Cambiar corrección».</span></div>';
+  }
+  return h + '</div>';
+}
+function renderFilm(){
+  var root = document.getElementById("filmRoot");
+  if(!root) return;
+  if(filmMode === "detail"){
+    var v = filmOpenId ? findFilm(filmOpenId) : null;
+    if(v){ renderFilmDetail(root, v); return; }
+    filmOpenId = null; filmMode = "list";
+  }
+  if(filmMode === "errors"){ renderFilmErrors(root); return; }
+  if(filmMode === "assigned"){ renderFilmAssigned(root); return; }
+  renderFilmList(root);
+}
+function renderFilmList(root){
+  var cards = state.films.map(function(v){
+    var prov = filmProvider(v.url);
+    var errs = filmErrorCount(v);
+    var names = filmAssignNames(v.assigned);
+    return '<div class="film-card"><div class="fc-main"><div class="fc-name">' + esc(v.title || "Video sin título") + '</div>'
+      + '<div class="fc-meta">'
+      + (v.rival ? "vs " + esc(v.rival) + " · " : "")
+      + (v.fecha ? esc(fmtDate(v.fecha)) + " · " : "")
+      + v.notes.length + (v.notes.length === 1 ? " anotación" : " anotaciones")
+      + (errs ? " · " + errs + (errs === 1 ? " error a corregir" : " errores a corregir") : "")
+      + " · " + (prov.kind === "youtube" ? "YouTube" : prov.kind === "vimeo" ? "Vimeo" : "Enlace externo")
+      + (names.length ? "<br>Asignado a: " + esc(names.join(", ")) : "")
+      + '</div></div>'
+      + '<button class="btn acc" type="button" data-fact="open" data-id="' + v.id + '">Abrir video</button>'
+      + '<button class="ibtn" type="button" data-fact="del" data-id="' + v.id + '" aria-label="Eliminar el video ' + esc(v.title) + '">' + IC.trash + '</button></div>';
+  }).join("");
+  root.innerHTML = filmTabsHTML()
+    + '<form class="card film-form" id="filmNewForm">'
+    + '<div><label for="filmNewTitle">Título / partido</label><input id="filmNewTitle" required maxlength="80" placeholder="Ej. Partido vs Capitanes — segunda mitad" /></div>'
+    + '<div><label for="filmNewRival">Rival (opcional)</label><input id="filmNewRival" maxlength="60" placeholder="Ej. Capitanes de Arecibo" /></div>'
+    + '<div><label for="filmNewFecha">Fecha (opcional)</label><input id="filmNewFecha" type="date" /></div>'
+    + '<button class="btn acc" type="submit">' + IC.plus + ' Añadir video</button>'
+    + '<div class="film-wide"><label for="filmNewUrl">Enlace del video</label><input id="filmNewUrl" type="url" required maxlength="500" placeholder="https://www.youtube.com/watch?v=… · Vimeo o cualquier enlace" /></div>'
+    + '</form>'
+    + (state.films.length ? cards : '<div class="empty">Todavía no tienes videos en tu Film Room. Registra el primero con el formulario de arriba: pega el enlace del partido y empieza a anotarlo por minuto.</div>');
+}
+function renderFilmDetail(root, v){
+  var seek = filmSeekSecs; filmSeekSecs = null;
+  var prov = filmProvider(v.url);
+  var embed = filmEmbedUrl(v, seek || 0);
+  var names = filmAssignNames(v.assigned);
+  var sorted = v.notes.slice().sort(function(a, b){ return a.secs - b.secs; });
+  var cntOf = sorted.filter(function(n){ return n.type === "of"; }).length;
+  var cntDe = sorted.filter(function(n){ return n.type === "de"; }).length;
+  var cntErr = sorted.filter(function(n){ return n.error; }).length;
+
+  var h = '<button class="btn" type="button" data-fact="back">' + FILM_BACK + ' Volver a la videoteca</button>'
+    + '<div class="card" style="margin-top:.8rem;"><div class="film-head">'
+    + '<div class="fh-title"><label for="filmTitle">Título / partido</label><input id="filmTitle" data-ffield="title" maxlength="80" value="' + esc(v.title) + '" /></div>'
+    + '<div><label for="filmRival">Rival</label><input id="filmRival" data-ffield="rival" maxlength="60" value="' + esc(v.rival) + '" /></div>'
+    + '<div><label for="filmFecha">Fecha</label><input id="filmFecha" data-ffield="fecha" type="date" value="' + esc(v.fecha) + '" /></div>'
+    + '</div>'
+    + '<div><label for="filmUrl">Enlace del video</label><input id="filmUrl" data-ffield="url" type="url" maxlength="500" value="' + esc(v.url) + '" /></div>'
+    + '<div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.8rem;align-items:center;">'
+    + '<button class="btn" type="button" data-fact="assignvideo">Asignar video</button>'
+    + '<span style="color:var(--muted);font-size:.9rem;">' + (names.length ? "Asignado a: " + esc(names.join(", ")) : "Sin asignar: asígnalo a tu roster para que lo estudien.") + '</span>'
+    + '<span style="flex:1"></span>'
+    + '<button class="btn danger" type="button" data-fact="del" data-id="' + v.id + '">Eliminar video</button>'
+    + '</div>'
+    + '<p style="color:var(--muted);margin:.7rem 0 0;">' + sorted.length + (sorted.length === 1 ? " anotación" : " anotaciones")
+    + (cntErr ? " · " + cntErr + (cntErr === 1 ? " error a corregir" : " errores a corregir") : "")
+    + '. Todo lo que escribas se guarda automáticamente.</p></div>';
+
+  if(embed){
+    h += '<div class="film-player" id="filmPlayer"><iframe src="' + esc(embed) + '" title="Video: ' + esc(v.title) + '" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>'
+      + '<div class="librow" style="margin:-.4rem 0 1rem;"><span class="chip">' + (prov.kind === "youtube" ? "YouTube" : "Vimeo") + '</span>'
+      + '<a class="btn sm" href="' + esc(filmWatchUrl(v, 0)) + '" target="_blank" rel="noopener noreferrer">Abrir en ' + (prov.kind === "youtube" ? "YouTube" : "Vimeo") + '</a>'
+      + '<span style="color:var(--faint);font-size:.88rem;">Toca la marca de tiempo de una anotación para ver ese momento aquí.</span></div>';
+  } else if(v.url){
+    h += '<div class="film-openbox"><p>Este enlace no se puede reproducir dentro de Sideline. Ábrelo en su página con el botón; cuando el enlace es de YouTube o Vimeo, las marcas de tiempo de las anotaciones te llevan al momento exacto.</p>'
+      + '<a class="btn acc" href="' + esc(v.url) + '" target="_blank" rel="noopener noreferrer">' + IC.play + ' Abrir video</a></div>';
+  }
+
+  h += '<div class="libtabs" role="group" aria-label="Secciones del video">'
+    + '<button class="fchip" type="button" data-fact="tab2" data-tab="notes" aria-pressed="' + (filmTab === "notes") + '">Anotaciones (' + sorted.length + ')</button>'
+    + '<button class="fchip" type="button" data-fact="tab2" data-tab="of" aria-pressed="' + (filmTab === "of") + '">Clips ofensivos (' + cntOf + ')</button>'
+    + '<button class="fchip" type="button" data-fact="tab2" data-tab="de" aria-pressed="' + (filmTab === "de") + '">Clips defensivos (' + cntDe + ')</button>'
+    + '</div>';
+
+  if(filmTab === "of" || filmTab === "de"){
+    var clips = sorted.filter(function(n){ return n.type === filmTab; });
+    h += '<div class="scout-sec" style="margin-top:0;"><h3>' + (filmTab === "of" ? "Clips ofensivos" : "Clips defensivos") + '</h3>'
+      + '<p>Lista automática con las anotaciones ' + (filmTab === "of" ? "ofensivas" : "defensivas") + ' de este video, en orden de aparición. Toca una marca de tiempo para ver el momento.</p></div>'
+      + (clips.length ? clips.map(function(n){ return filmNoteCardHTML(v, n, false); }).join("")
+        : '<div class="empty">Todavía no hay anotaciones ' + (filmTab === "of" ? "ofensivas" : "defensivas") + ' en este video. Añádelas desde la pestaña Anotaciones clasificándolas como ' + (filmTab === "of" ? "Ofensiva" : "Defensiva") + '.</div>');
+    root.innerHTML = h;
+    return;
+  }
+
+  var typeOpts = Object.keys(FILM_TYPES).map(function(k){
+    return '<option value="' + k + '">' + FILM_TYPES[k].label + '</option>';
+  }).join("");
+  h += '<form class="card film-noteform" id="filmNoteForm">'
+    + '<div><label for="fnTime">Minuto del video</label><input id="fnTime" required placeholder="Ej. 12:34" inputmode="numeric" /></div>'
+    + '<div><label for="fnType">Clasificación de la posesión</label><select id="fnType">' + typeOpts + '</select></div>'
+    + '<div><label for="fnText">Anotación</label><input id="fnText" required maxlength="400" placeholder="Ej. La ayuda llega tarde y cede la penetración" /></div>'
+    + '<button class="btn acc" type="submit">' + IC.plus + ' Añadir anotación</button>'
+    + '<div class="fn-wide film-assignrow"><span style="color:var(--muted);font-size:.9rem;">¿Es un error a corregir en práctica?</span>'
+    + '<button class="fchip" type="button" data-fact="errtoggle" aria-pressed="' + filmNewError + '">Error a corregir</button></div>'
+    + '</form>';
+
+  var filters = [["all", "Todas"], ["of", "Ofensivas"], ["de", "Defensivas"], ["tr", "Transición"], ["es", "Situación especial"], ["err", "Errores"]];
+  h += '<div class="libtabs" role="group" aria-label="Filtrar anotaciones por clasificación">'
+    + filters.map(function(f){
+        return '<button class="fchip" type="button" data-fact="filter" data-f="' + f[0] + '" aria-pressed="' + (filmFilter === f[0]) + '">' + f[1] + '</button>';
+      }).join("") + '</div>';
+
+  var shown = sorted.filter(function(n){
+    if(filmFilter === "all") return true;
+    if(filmFilter === "err") return n.error;
+    return n.type === filmFilter;
+  });
+  h += shown.length ? shown.map(function(n){ return filmNoteCardHTML(v, n, false); }).join("")
+    : '<div class="empty">' + (sorted.length ? "No hay anotaciones con ese filtro en este video." : "Este video todavía no tiene anotaciones. Añade la primera con el formulario de arriba: minuto del video, clasificación de la posesión y tu nota.") + '</div>';
+  root.innerHTML = h;
+}
+function renderFilmErrors(root){
+  var errs = filmAllErrors();
+  root.innerHTML = filmTabsHTML()
+    + '<div class="scout-sec" style="margin-top:0;"><h3>Errores a corregir</h3><p>Todos los momentos marcados como error en tus videos, reunidos para trabajarlos en práctica. Enlaza cada error con un ejercicio de tu Drill Library y añádelo a la práctica con un toque.</p></div>'
+    + (errs.length ? errs.map(function(x){ return filmNoteCardHTML(x.video, x.note, true); }).join("")
+      : '<div class="empty">No hay errores marcados todavía. Abre un video y marca una anotación como «Error a corregir» para verla aquí.</div>');
+}
+function renderFilmAssigned(root){
+  var lang = activeLang();
+  var byPlayer = {};
+  state.films.forEach(function(v){
+    v.assigned.forEach(function(pid){
+      (byPlayer[pid] = byPlayer[pid] || { videos:[], notes:[] }).videos.push(v);
+    });
+    v.notes.forEach(function(n){
+      n.assigned.forEach(function(pid){
+        (byPlayer[pid] = byPlayer[pid] || { videos:[], notes:[] }).notes.push({ v:v, n:n });
+      });
+    });
+  });
+  var pids = Object.keys(byPlayer).filter(function(pid){ return !!filmPlayerName(pid); });
+  var h = filmTabsHTML()
+    + '<div class="scout-sec" style="margin-top:0;"><h3>Asignados por ' + lang.singular + '</h3><p>Lo que cada quien tiene por ver y estudiar: los videos completos y las anotaciones puntuales que le asignaste desde el Film Room.</p></div>';
+  if(!pids.length){
+    root.innerHTML = h + '<div class="empty">Todavía no hay asignaciones. Abre un video y usa «Asignar video» o el botón «Asignar» de cualquiera de sus anotaciones.</div>';
+    return;
+  }
+  pids.sort(function(a, b){ return filmPlayerName(a).localeCompare(filmPlayerName(b)); });
+  h += pids.map(function(pid){
+    var p = filmPlayerById(pid), g = byPlayer[pid];
+    var items = "";
+    g.videos.forEach(function(v){
+      items += '<div class="film-note"><div class="fn-top"><span class="chip">Video completo</span><b>' + esc(v.title || "Video sin título") + '</b><span style="flex:1"></span>'
+        + '<button class="btn sm" type="button" data-fact="open" data-id="' + v.id + '">Abrir</button></div>'
+        + ((v.rival || v.fecha) ? '<div class="fn-sub">' + (v.rival ? "vs " + esc(v.rival) : "") + (v.fecha ? (v.rival ? " · " : "") + esc(fmtDate(v.fecha)) : "") + '</div>' : '')
+        + '</div>';
+    });
+    g.notes.slice().sort(function(a, b){ return a.n.secs - b.n.secs; }).forEach(function(x){
+      items += filmNoteCardHTML(x.v, x.n, true);
+    });
+    return '<div class="film-group"><h3>' + avatarHTML(p, "") + '<span>' + esc(numPrefix(p)) + esc(p.name) + '</span></h3>' + items + '</div>';
+  }).join("");
+  root.innerHTML = h;
+}
+function filmAssignDialog(owner){
+  var team = activeTeam();
+  var lang = activeLang();
+  if(!team || !team.players.length){
+    showDialog({ title:"Asignar", bodyHTML:'<p class="dlgtext">Para asignar necesitas un equipo con roster. Crea tu equipo en Team Manager y vuelve aquí.</p>', buttons:[{ label:"Listo", cls:"acc" }] });
+    return;
+  }
+  var chips = sortedPlayers(team).map(function(p){
+    var on = owner.assigned.indexOf(p.id) >= 0;
+    return '<button class="chip asg-toggle" type="button" data-asgpid="' + p.id + '" aria-pressed="' + on + '">' + esc(numPrefix(p)) + esc(p.name) + '</button>';
+  }).join("");
+  showDialog({
+    title:"Asignar a " + lang.plural + " de " + team.name,
+    bodyHTML:'<p class="dlgtext">Toca un nombre para asignar o quitar la asignación. Los cambios se guardan al momento.</p><div class="asg-pick" id="asgPick">' + chips + '</div>',
+    buttons:[{ label:"Listo", cls:"acc", onClick:function(){ renderFilm(); } }],
+    onOpen:function(){
+      var box = document.getElementById("asgPick");
+      if(!box) return;
+      box.addEventListener("click", function(e){
+        var b = e.target.closest("[data-asgpid]"); if(!b) return;
+        var pid = b.getAttribute("data-asgpid");
+        var i = owner.assigned.indexOf(pid);
+        if(i >= 0) owner.assigned.splice(i, 1); else owner.assigned.push(pid);
+        b.setAttribute("aria-pressed", owner.assigned.indexOf(pid) >= 0 ? "true" : "false");
+        save();
+      });
+    }
+  });
+}
+function filmFixDialog(v, n){
+  function opts(list, src){
+    return list.map(function(x){
+      var sel = (n.fixId === x.id && n.fixSrc === src) ? " selected" : "";
+      return '<option value="' + src + ':' + x.id + '"' + sel + '>' + esc(x.name) + ' (' + (+x.min || 10) + ' min)</option>';
+    }).join("");
+  }
+  if(!state.myBlocks.length && !state.blocks.length){
+    showDialog({ title:"Corrección del error", bodyHTML:'<p class="dlgtext">Todavía no tienes ejercicios en tu Drill Library ni en la práctica actual. Guarda ejercicios en Mi biblioteca y vuelve para enlazar la corrección.</p>', buttons:[{ label:"Listo", cls:"acc" }] });
+    return;
+  }
+  showDialog({
+    title:"Corrección del error",
+    bodyHTML:'<div class="dlgform"><div><label for="fxSel">Ejercicio de corrección (Drill Library)</label><select id="fxSel">'
+      + '<option value="">Sin corrección enlazada</option>'
+      + (state.myBlocks.length ? '<optgroup label="Mi biblioteca">' + opts(state.myBlocks, "lib") + '</optgroup>' : '')
+      + (state.blocks.length ? '<optgroup label="Práctica actual">' + opts(state.blocks, "blk") + '</optgroup>' : '')
+      + '</select></div>'
+      + '<p class="dlgtext">El ejercicio queda enlazado a esta anotación; desde su tarjeta podrás añadirlo a tu práctica actual con un toque.</p></div>',
+    buttons:[
+      { label:"Cancelar" },
+      { label:"Guardar corrección", cls:"acc", onClick:function(){
+          var val = document.getElementById("fxSel").value;
+          if(!val){ n.fixId = ""; }
+          else { var parts = val.split(":"); n.fixSrc = parts[0]; n.fixId = parts.slice(1).join(":"); }
+          save(); renderFilm(); toast("Corrección enlazada a la anotación");
+        } }
+    ]
+  });
+}
+function filmNoteDialog(v, n){
+  var errOn = n.error;
+  var typeOpts = Object.keys(FILM_TYPES).map(function(k){
+    return '<option value="' + k + '"' + (k === n.type ? " selected" : "") + '>' + FILM_TYPES[k].label + '</option>';
+  }).join("");
+  showDialog({
+    title:"Editar anotación",
+    bodyHTML:'<div class="dlgform">'
+      + '<div class="frow"><div><label for="neTime">Minuto del video</label><input id="neTime" value="' + fmtTC(n.secs) + '" inputmode="numeric" /></div>'
+      + '<div><label for="neType">Clasificación de la posesión</label><select id="neType">' + typeOpts + '</select></div></div>'
+      + '<div><label for="neText">Anotación</label><textarea id="neText" maxlength="400">' + esc(n.text) + '</textarea></div>'
+      + '<div class="film-assignrow"><span style="color:var(--muted);font-size:.9rem;">¿Es un error a corregir en práctica?</span><button class="fchip" type="button" id="neErrToggle" aria-pressed="' + errOn + '">Error a corregir</button></div>'
+      + '</div>',
+    buttons:[
+      { label:"Cancelar" },
+      { label:"Guardar anotación", cls:"acc", onClick:function(){
+          var secs = parseTC(document.getElementById("neTime").value);
+          if(secs === null){ toast("Escribe el minuto como 12:34"); return false; }
+          n.secs = secs;
+          n.type = document.getElementById("neType").value;
+          n.text = document.getElementById("neText").value.trim();
+          n.error = errOn;
+          save(); renderFilm(); toast("Anotación guardada");
+        } }
+    ],
+    onOpen:function(){
+      var t = document.getElementById("neErrToggle");
+      if(t) t.addEventListener("click", function(){
+        errOn = !errOn;
+        t.setAttribute("aria-pressed", errOn ? "true" : "false");
+      });
+    }
+  });
+}
+document.getElementById("filmRoot").addEventListener("click", function(e){
+  var b = e.target.closest("[data-fact]"); if(!b) return;
+  var act = b.getAttribute("data-fact");
+  if(act === "tab"){ filmMode = b.getAttribute("data-mode"); filmOpenId = null; filmSeekSecs = null; renderFilm(); window.scrollTo({ top:0 }); return; }
+  if(act === "open"){ filmOpenId = b.getAttribute("data-id"); filmMode = "detail"; filmTab = "notes"; filmFilter = "all"; filmSeekSecs = null; renderFilm(); window.scrollTo({ top:0 }); return; }
+  if(act === "back"){ filmOpenId = null; filmMode = "list"; filmSeekSecs = null; renderFilm(); window.scrollTo({ top:0 }); return; }
+  if(act === "del"){
+    var target = findFilm(b.getAttribute("data-id")); if(!target) return;
+    confirmDlg("Eliminar video", "El video «" + (target.title || "sin título") + "» se eliminará con todas sus anotaciones y asignaciones. Esta acción no se puede deshacer.", "Eliminar", function(){
+      state.films = state.films.filter(function(x){ return x.id !== target.id; });
+      if(filmOpenId === target.id){ filmOpenId = null; filmMode = "list"; }
+      save(); renderFilm(); toast("Video eliminado del Film Room");
+    });
+    return;
+  }
+  if(act === "tab2"){ filmTab = b.getAttribute("data-tab"); renderFilm(); return; }
+  if(act === "filter"){ filmFilter = b.getAttribute("data-f"); renderFilm(); return; }
+  if(act === "errtoggle"){ filmNewError = !filmNewError; b.setAttribute("aria-pressed", filmNewError ? "true" : "false"); return; }
+  var v = b.getAttribute("data-vid") ? findFilm(b.getAttribute("data-vid")) : (filmOpenId ? findFilm(filmOpenId) : null);
+  var n = (v && b.getAttribute("data-nid")) ? findFilmNote(v, b.getAttribute("data-nid")) : null;
+  if(act === "seek"){
+    if(!v) return;
+    var secs = n ? n.secs : 0;
+    if(filmProvider(v.url).kind === "web"){ window.open(filmWatchUrl(v, secs), "_blank", "noopener"); return; }
+    filmOpenId = v.id; filmMode = "detail"; filmSeekSecs = secs;
+    renderFilm();
+    setTimeout(function(){
+      var pl = document.getElementById("filmPlayer");
+      if(pl) pl.scrollIntoView({ block:"center" });
+    }, 60);
+    return;
+  }
+  if(!v) return;
+  if(act === "assignvideo"){ filmAssignDialog(v); return; }
+  if(!n) return;
+  if(act === "assignnote"){ filmAssignDialog(n); return; }
+  if(act === "editnote"){ filmNoteDialog(v, n); return; }
+  if(act === "toggleerr"){
+    n.error = !n.error;
+    save(); renderFilm();
+    toast(n.error ? "Anotación marcada como error a corregir" : "Marca de error retirada");
+    return;
+  }
+  if(act === "fix"){ filmFixDialog(v, n); return; }
+  if(act === "fixtopractice"){
+    var d = filmFixDrill(n);
+    if(!d){ toast("Ese ejercicio ya no está en tu biblioteca"); return; }
+    addBlockToPractice(drillCopy(d, uid("b")));
+    return;
+  }
+  if(act === "delnote"){
+    confirmDlg("Eliminar anotación", "La anotación del minuto " + fmtTC(n.secs) + " se eliminará. Esta acción no se puede deshacer.", "Eliminar", function(){
+      v.notes = v.notes.filter(function(x){ return x.id !== n.id; });
+      save(); renderFilm(); toast("Anotación eliminada");
+    });
+    return;
+  }
+});
+document.getElementById("filmRoot").addEventListener("submit", function(e){
+  e.preventDefault();
+  if(e.target.id === "filmNewForm"){
+    var url = document.getElementById("filmNewUrl").value.trim();
+    if(url && !/^https?:\/\//i.test(url)) url = "https://" + url;
+    var v = { id:uid("fv"), title:document.getElementById("filmNewTitle").value.trim(),
+      rival:document.getElementById("filmNewRival").value.trim(),
+      fecha:document.getElementById("filmNewFecha").value,
+      url:url, assigned:[], notes:[] };
+    state.films.push(v);
+    save();
+    filmOpenId = v.id; filmMode = "detail"; filmTab = "notes"; filmFilter = "all"; filmSeekSecs = null;
+    renderFilm(); window.scrollTo({ top:0 });
+    toast("Video añadido al Film Room");
+    return;
+  }
+  if(e.target.id === "filmNoteForm"){
+    var v2 = filmOpenId ? findFilm(filmOpenId) : null; if(!v2) return;
+    var secs = parseTC(document.getElementById("fnTime").value);
+    if(secs === null){ toast("Escribe el minuto como 12:34"); return; }
+    var text = document.getElementById("fnText").value.trim();
+    if(!text){ toast("Escribe la anotación"); return; }
+    v2.notes.push({ id:uid("fn"), secs:secs, text:text, type:document.getElementById("fnType").value,
+      error:filmNewError, assigned:[], fixId:"", fixSrc:"lib" });
+    filmNewError = false;
+    save(); renderFilm();
+    toast("Anotación añadida en el " + fmtTC(secs));
+    return;
+  }
+});
+document.getElementById("filmRoot").addEventListener("change", function(e){
+  var f = e.target.closest("[data-ffield]"); if(!f) return;
+  var v = filmOpenId ? findFilm(filmOpenId) : null; if(!v) return;
+  var k = f.getAttribute("data-ffield");
+  v[k] = f.value;
+  if(k === "url"){
+    var u = v.url.trim();
+    if(u && !/^https?:\/\//i.test(u)) v.url = "https://" + u;
+    save(); renderFilm(); return;
+  }
+  save();
 });
 
 /* ================= Inicio ================= */
