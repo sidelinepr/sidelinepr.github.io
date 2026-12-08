@@ -884,6 +884,17 @@
       .ac-clinic .ac-cl-desc{ color:var(--muted); font-size:.92rem; margin:.2rem 0 0; }
       .ac-clinic a{ color:var(--acc2); font-weight:700; font-size:.88rem; text-decoration:none; display:inline-flex; align-items:center; gap:.3rem; margin-top:.35rem; }
       .ac-clinic a svg{ width:15px; height:15px; }
+      .ac-gloss-search{ margin-bottom:1rem; }
+      .ac-gloss-search label{ display:block; margin-bottom:.35rem; }
+      .ac-gloss-search input{ width:100%; }
+      .ac-gloss-list{ display:grid; gap:.6rem; }
+      @media (min-width:820px){ .ac-gloss-list{ grid-template-columns:1fr 1fr; } }
+      .ac-gterm{ background:var(--panel); border:1px solid var(--line); border-radius:var(--r-md); padding:.85rem .95rem; }
+      .ac-gterm[hidden]{ display:none; }
+      .ac-gterm .ac-gt-name{ font-weight:700; font-size:1.05rem; display:flex; align-items:center; gap:.55rem; flex-wrap:wrap; }
+      .ac-gterm p{ color:var(--muted); font-size:.93rem; margin:.3rem 0 0; line-height:1.5; }
+      .ac-gterm .ac-gt-link{ margin-left:auto; }
+      button.chip.ac-gt-link{ cursor:pointer; font:inherit; }
 
       /* ---------- Film Room ---------- */
       .film-tabs{ display:flex; gap:.45rem; flex-wrap:wrap; margin-bottom:1rem; }
@@ -2890,7 +2901,7 @@ function renderDashboard(){
       + '<div class="dash-chead"><span class="dash-ic" style="color:#a78bfa;background:rgba(167,139,250,.13)">' + DICON.acad + '</span><span class="dash-clabel">Coaching Academy</span><span class="chip" style="margin-left:auto;">' + ao.pct + '%</span></div>'
       + '<div class="dash-big">' + ao.done + ' <small>de ' + ao.total + ' lecciones completadas</small></div>'
       + '<div class="ac-bar" style="margin:.2rem 0 .6rem;"><div style="width:' + ao.pct + '%"></div></div>'
-      + '<p class="dash-sub">' + (ao.done === 0 ? "Educación continua: cursos de defensa, ofensiva y reglamento, con prueba de conocimiento por curso." : (ao.pct >= 100 ? "Completaste todos los cursos de la Academy. Repasa las lecciones o repite las pruebas cuando quieras." : "Sigue tu educación continua donde la dejaste: lecciones, videos y pruebas por curso.")) + '</p>'
+      + '<p class="dash-sub">' + (ao.done === 0 ? "Educación continua: seis cursos —defensa, ofensiva, reglamento, transición, presión y gestión de partido— más el glosario de terminología, con prueba de conocimiento por curso." : (ao.pct >= 100 ? "Completaste todos los cursos de la Academy. Repasa las lecciones o repite las pruebas cuando quieras." : "Sigue tu educación continua donde la dejaste: lecciones, videos y pruebas por curso.")) + '</p>'
       + '<div class="dash-btnrow"><button class="btn acc" type="button" data-navgo="academy">' + (ao.done === 0 ? "Empezar un curso" : "Continuar en la Academy") + '</button></div></article>';
   }
 
@@ -8459,6 +8470,147 @@ var ACADEMY_COURSES = [
     { q:"Una falta técnica se castiga con…", opts:["2 tiros libres y el balón para el mismo equipo","1 tiro libre y saque desde el centro para el equipo rival","Solo un saque de banda","Expulsión automática del jugador"], ok:1, why:"La técnica vale 1 tiro libre y saque desde la prolongación de la línea central para el equipo contrario." },
     { q:"En los últimos 2 minutos del cuarto periodo, tras una canasta, ¿a qué equipo puede concederse un tiempo muerto?", opts:["Al equipo que anotó","A cualquiera de los dos","Solo al equipo que recibió la canasta","A ninguno, está prohibido"], ok:2, why:"En ese tramo el reloj se detiene tras la canasta y la oportunidad de tiempo muerto es solo para el equipo que la recibió." },
     { q:"Según el reglamento FIBA, una vez el balón toca el aro…", opts:["Nadie puede tocarlo hasta que salga del cilindro","Puede tocarse aunque esté sobre el cilindro","Solo puede tocarlo la defensa","Tocarlo es siempre violación"], ok:1, why:"A diferencia de otras reglas, en FIBA el balón que ya tocó el aro puede tocarse aunque esté sobre el cilindro." }
+  ] },
+{ id:"tra", title:"Transición: correr y frenar", color:"#34d399", lvl:"Todos los niveles",
+  desc:"El partido se juega en los dos sentidos: atacar la ventaja al contraataque con carriles y primer pase, y frenar al rival protegiendo la pintura antes de emparejar.",
+  lessons:[
+  { id:"tra-1", title:"Transición ofensiva: carriles, primer pase y llegada", mins:10,
+    video:"transición ofensiva baloncesto carriles outlet pass contraataque",
+    body:[
+      "La transición ofensiva empieza antes de tener el balón: en el instante en que se asegura el rebote o se roba, el equipo ya está corriendo. El primer objetivo es el primer pase (outlet): el reboteador busca de inmediato al base abierto hacia la banda —no dribla contra la presión— y el balón avanza más rápido por el aire que por el suelo. Si el pase de salida no está, el reboteador protege, pivota y recién entonces sale en drible por el centro.",
+      "Los carriles ordenan la llegada. El primer jugador corre por el centro directo al aro (rim runner), normalmente el grande que baja primero: su trabajo es sellar profundo o arrastrar a la defensa. Los dos siguientes ocupan las bandas bien abiertos, pegados a la línea lateral, para estirar la cancha y ser opción de tiro o de penetración. El manejador empuja por el medio leyendo: si el rim runner gana la posición, se le entrega; si la defensa colapsa, el balón sale a la banda.",
+      "La regla de oro de la llegada: atacar antes de que la defensa se organice, pero sin forzar. Si hay ventaja numérica (3 contra 2, 2 contra 1), se ataca el aro con decisión; si la defensa ya igualó los números, el equipo no se detiene a pensar: fluye directo a la ofensiva temprana con el trailer, que es el tema de la siguiente lección. Transición no es sinónimo de prisa: es sinónimo de ventaja."
+    ],
+    points:["Primer pase de salida a la banda: el balón viaja más rápido por el aire que en drible.","Carriles: rim runner al aro, dos jugadores bien abiertos en las bandas, manejador por el centro.","Con ventaja numérica se ataca el aro; sin ventaja, se fluye a la ofensiva temprana.","El reboteador no dribla contra presión: protege, pivota y busca el outlet."],
+    iq:[] },
+  { id:"tra-2", title:"El trailer y la ofensiva temprana: atacar sin detenerse", mins:9,
+    video:"early offense trailer drag screen ofensiva temprana baloncesto",
+    body:[
+      "Cuando la primera oleada no produce el canasto, llega el trailer: el grande que corrió detrás de la jugada y entra por el centro de la cancha, a la altura del tiro libre extendido. Su llegada tardía es una ventaja: la defensa ya retrocedió protegiendo el aro y suele dejarlo libre para recibir, tirar de media distancia o iniciar la siguiente acción.",
+      "La acción firma de la ofensiva temprana (early offense) es el drag screen: el trailer pone la cortina al manejador que todavía empuja el balón ya en campo ofensivo, antes de que la defensa fije sus emparejamientos. Como el defensor del trailer viene corriendo hacia atrás, llega tarde a la cobertura y el pick and roll nace con ventaja. Del drag salen las lecturas de siempre: penetración, continuación del grande, apertura del trailer (pop) o pase a la esquina.",
+      "Si tampoco el drag produce ventaja, el equipo ya está colocado: esquinas ocupadas, un grande en juego y el balón en movimiento. La ofensiva temprana no es una jugada separada de la transición: es su continuación natural, y su virtud es que el equipo ataca dos veces —al contraataque y al semi-contraataque— sin regalarle a la defensa ni un segundo para organizarse."
+    ],
+    points:["El trailer entra por el centro tras la primera oleada: llega libre porque la defensa protegió el aro.","Drag screen: cortina en carrera al manejador, con el defensor del grande llegando tarde.","La ofensiva temprana es la continuación de la transición, no una jugada aparte.","Si no hay ventaja, el equipo ya queda colocado para el ataque en sistema."],
+    iq:[] },
+  { id:"tra-3", title:"Transición defensiva: volver, proteger la pintura y emparejar", mins:10,
+    video:"transición defensiva baloncesto sprint back proteger la pintura",
+    body:[
+      "La transición defensiva se gana con la primera reacción: al perder el balón, nadie se queda mirando el error. Solo rebotan ofensivamente los jugadores que el plan manda; el resto hace sprint de vuelta, corriendo de frente hacia su aro el mayor tramo posible, con una prioridad absoluta: llegar antes que el balón y proteger la pintura.",
+      "El orden de prioridades es fijo y se entrena hasta que sea reflejo: primero el balón y el aro, después emparejar. El primer defensor que vuelve se planta entre el balón y el aro; el segundo protege el centro de la pintura; a partir de ahí, cada quien busca marca comunicando en voz alta («¡tengo balón!», «¡tengo centro!») para que nadie duplique asignaciones ni deje libre al rim runner rival.",
+      "Dos errores matan la transición defensiva: correr pegado al jugador equivocado dejando el centro abierto, y señalar marcas en vez de ocupar espacios. La regla práctica: se defiende primero el espacio (aro, pintura, balón) y después al hombre. Y todo empieza en el otro extremo: un mal tiro sin balance defensivo —con jugadores detrás de la línea del balón— es una transición rival regalada antes de que ocurra."
+    ],
+    points:["Al perder el balón: sprint de vuelta inmediato, sin lamentar el error.","Prioridades en orden: el balón, la pintura y después emparejar con la marca.","Comunicación en voz alta: quién toma el balón y quién protege el centro.","El balance nace en ataque: sin jugadores detrás del balón, no hay contraataque rival fácil."],
+    iq:[] },
+  { id:"tra-4", title:"Entrenar la transición: ejercicios y reglas no negociables", mins:9,
+    video:"ejercicios transición baloncesto 3 contra 2 continuo 11 man fast break drill",
+    body:[
+      "La transición se entrena en continuo, con el balón cambiando de manos sin pausas largas: el formato clásico es el 3 contra 2 / 2 contra 1 en ida y vuelta, donde el que ataca pasa a defender en inferioridad. El ejercicio de los 11 (11-man fast break) lleva la idea más lejos: tres atacantes contra dos defensores con rotaciones constantes, de modo que cada posesión nace de la anterior y nadie descansa en los extremos de la cancha.",
+      "Las reglas del equipo se entrenan igual que los ejercicios. Ejemplos habituales: «nadie camina de vuelta», «el balón nunca nos gana por el centro», «dos al rebote ofensivo y tres al balance» —o al revés, según la identidad del equipo—. Cada regla debe ser observable y exigible en el ejercicio: si el coach no puede verla cumplirse o fallar, no es una regla, es un deseo.",
+      "El cierre del trabajo es medir: en los scrimmages de práctica se cuentan las posesiones de transición ganadas y perdidas, y los puntos recibidos tras pérdida propia. Lo que se mide en el entrenamiento aparece en el partido: un equipo que entrena la transición como sistema —y no como calentamiento— corre cuando debe correr y frena cuando debe frenar."
+    ],
+    points:["Formatos en continuo: 3 contra 2 / 2 contra 1 y el 11-man fast break.","Las reglas de transición deben ser observables: «nadie camina de vuelta», «el balón no nos gana por el centro».","El balance ofensivo (quién rebotea y quién vuelve) se decide antes del partido, no en la jugada.","Mide en los scrimmages las transiciones ganadas y perdidas: lo medido aparece el día del juego."],
+    iq:[] }
+  ],
+  exam:[
+    { q:"¿Qué es el primer pase (outlet) en la transición ofensiva?", opts:["El pase del reboteador al base abierto hacia la banda para iniciar el contraataque","El primer pase del saque de fondo tras una canasta recibida","Un pase entre los dos grandes en el poste alto","El pase de entrada con el que empieza la jugada en sistema"], ok:0, why:"El outlet es la salida rápida: el reboteador busca al base abierto hacia la banda y el balón avanza por el aire, más rápido que en drible." },
+    { q:"En los carriles de la transición, ¿qué hace el rim runner?", opts:["Se queda en media cancha como balance defensivo","Corre por el centro directo al aro para sellar profundo o arrastrar a la defensa","Ocupa la esquina y espera el tiro de tres","Pone la cortina en media cancha al manejador"], ok:1, why:"El rim runner es el primero en llegar: corre por el centro al aro, sella profundo o arrastra a la defensa y libera a los demás." },
+    { q:"¿Qué es el drag screen?", opts:["Una cortina ilegal en movimiento","Una cortina del base al grande en el poste bajo","La cortina del trailer al manejador que todavía empuja el balón en la ofensiva temprana","Un bloqueo de salida para liberar al tirador"], ok:2, why:"El drag screen nace en carrera: el trailer bloquea al manejador antes de que la defensa fije emparejamientos, y el defensor del grande llega tarde a la cobertura." },
+    { q:"¿Cuál es la primera prioridad al defender en transición?", opts:["Que cada quien busque a su marca original","Correr hacia el tirador de la esquina","Proteger el balón, el aro y la pintura, y después emparejar","Hacer falta lo antes posible para detener el reloj"], ok:2, why:"En transición se defiende primero el espacio —balón, aro y pintura— y después se empareja; perseguir marcas originales deja el centro abierto." },
+    { q:"Si la defensa rival ya igualó los números en la llegada, lo correcto es…", opts:["Detenerse y esperar a que llegue todo el equipo","Forzar el tiro rápido de todos modos","Fluir a la ofensiva temprana con el trailer y el drag screen","Devolver el balón a media cancha y reiniciar la jugada"], ok:2, why:"Sin ventaja numérica no se fuerza: la transición continúa en la ofensiva temprana, atacando al trailer y al drag antes de que la defensa se fije." }
+  ] },
+{ id:"pre", title:"Construir una defensa de presión", color:"#f43f5e", lvl:"Avanzado",
+  desc:"Presionar con plan, no con euforia: principios y personal, la Diamond 1-2-1-1, la 2-2-1 de desgaste, el Run and Jump y el criterio para apretar o soltar según el partido.",
+  lessons:[
+  { id:"pre-1", title:"Principios de la presión: objetivos, personal y reglas", mins:10,
+    video:"principios defensa presionante baloncesto full court press fundamentos",
+    body:[
+      "Presionar no es correr detrás del balón: es imponerle al rival tres problemas —el reloj, el espacio y la prisa—. Una buena presión persigue objetivos concretos: desgastar al manejador, robarle tiempo a su reloj de tiro, forzar el balón hacia las bandas y las esquinas (donde las líneas de la cancha ayudan a defender) y acelerar al rival hasta que juegue a un ritmo que no controla.",
+      "El personal manda: la presión exige velocidad lateral, anticipación y fondo físico para sostenerla sin que las faltas la desarmen. Con un equipo corto de rotación o cargado de faltas, presionar todo el partido es un regalo para el rival: el plan decide de antemano en qué momentos se aprieta —tras tiro libre propio, tras tiempo muerto, en tramos cortos de tres o cuatro posesiones— y cuándo se defiende en media cancha.",
+      "Toda presión vive de sus reglas: el primer defensor canaliza al manejador hacia la trampa preparada, la trampa se cierra con dos cuerpos y manos activas sin cometer falta, los demás defensores roban líneas de pase —no miran el balón: ocupan a los receptores— y el último hombre protege el aro ante el pase largo. Si una regla se rompe, la presión no «casi funciona»: concede un canasto fácil."
+    ],
+    points:["Objetivos: desgastar al manejador, comer reloj, forzar el balón a banda y esquina.","El personal y las faltas deciden cuánto se puede presionar; el plan fija los momentos.","La trampa se cierra sin falta; los demás roban líneas de pase y el último protege el aro.","Presión sin reglas compartidas = canastos fáciles en contra."],
+    iq:["pressfc"] },
+  { id:"pre-2", title:"Diamond Press 1-2-1-1: la trampa tras canasta", mins:11,
+    video:"diamond press 1-2-1-1 zona presionante baloncesto explicada",
+    body:[
+      "La Diamond Press (1-2-1-1) se monta tras canasta o tiro libre propio, con el balón por entrar desde el fondo. La forma es un rombo: un defensor sobre el sacador o frente al receptor inicial, dos en las bandas a la altura del tiro libre, uno en el centro como interceptor y uno atrás como seguridad. Su momento natural es el saque: ahí el rival tiene 5 segundos para entrar el balón y el espacio reducido juega a favor de la trampa.",
+      "La primera trampa se cierra en la esquina del fondo: el defensor del receptor lo canaliza hacia la banda, el defensor de esa banda baja a cerrar con él y el balón queda encerrado entre dos cuerpos, la línea lateral y la línea de fondo. Los interceptores leen los ojos del atrapado: su pase de escape suele ir al centro o de vuelta al sacador, y ahí nacen los robos que produce esta presión.",
+      "Su punto débil es conocido: si el balón llega al centro por alto o rompe la primera línea en drible, el rombo queda detrás de la jugada. Por eso la Diamond se combina con una salida ordenada: si el rival supera el primer tercio de cancha, el equipo repliega a su defensa de media cancha sin insistir en trampas imposibles a mitad de camino."
+    ],
+    points:["Se monta tras canasta o tiro libre: 1 sobre el saque, 2 en bandas, 1 de interceptor y 1 de seguridad.","La trampa vive en la esquina del fondo: dos cuerpos, la lateral y el fondo como defensores extra.","Los interceptores leen los ojos del atrapado: los robos nacen del pase de escape.","Si el balón llega al centro, se repliega: no se persigue la trampa a media cancha."],
+    iq:["diamond"] },
+  { id:"pre-3", title:"Presión 2-2-1: contener, canalizar y desgastar", mins:10,
+    video:"presión 2-2-1 zona presionante baloncesto explicada",
+    body:[
+      "La 2-2-1 es la presión de desgaste: dos defensores arriba, dos en el centro y uno protegiendo el fondo. No busca el robo espectacular en cada posesión, sino algo igual de valioso: que el rival gaste 8 a 10 segundos en cruzar la cancha, que su base llegue cansado a organizar y que el ataque empiece lejos del aro y con el reloj ya herido.",
+      "Los dos de arriba no se lanzan: canalizan al manejador hacia una banda, donde el defensor central de ese lado sube a cerrar con el de arriba una trampa cerca de media cancha. El pase que la presión «regala» a propósito es el pase atrás o el lateral seguro; el que castiga es el pase cruzado por encima de la primera línea, que el seguridad y el central del lado contrario leen para robar.",
+      "Contra equipos con buen manejo, la 2-2-1 pura se rompe por el centro; los ajustes habituales son convertirla en trampa fuerte solo tras canasta, subirla a 1-2-1-1 en partidos puntuales o bajar a media cancha cuando el rival la ataca dos veces seguidas con éxito. Presionar bien también es reconocer cuándo la presión dejó de pagar."
+    ],
+    points:["2-2-1 = desgaste: el rival cruza tarde, cansado y empieza lejos del aro.","Arriba se canaliza a la banda; la trampa se cierra cerca de media cancha.","El pase «regalado» es el seguro (atrás o lateral); se castiga el pase cruzado por alto.","Si el centro se rompe dos veces seguidas, se ajusta o se baja a media cancha."],
+    iq:["press221"] },
+  { id:"pre-4", title:"Run and Jump, presión individual y el arte de soltar", mins:10,
+    video:"run and jump defensa presión individual cancha completa baloncesto",
+    body:[
+      "El Run and Jump es presión individual con trampas sorpresa: cada defensor marca a su hombre en toda la cancha, y cuando el manejador pasa en drible cerca de un compañero, ese defensor «salta» sobre el balón para atraparlo por sorpresa, mientras el defensor del balón rota al hombre que quedó libre. Vive de la lectura y la comunicación: un salto anunciado, o sin rotación detrás, es un canasto regalado.",
+      "La presión individual pura —sin trampas— es la versión más honesta: cinco duelos en toda la cancha que desgastan al rival y le niegan las recepciones cómodas. Exige contención sin falta: el defensor canaliza con el cuerpo y las caderas, no con las manos, porque tres faltas rápidas del mejor defensor desarman el plan entero.",
+      "Y el cierre del curso: saber soltar. Se suelta la presión cuando el rival la rompe con pases por encima dos o tres veces seguidas, cuando el equipo entra en penalización, cuando el manejador rival gana su duelo con claridad o cuando el marcador pide posesiones largas y control. La presión es una herramienta del plan de partido, no una identidad innegociable: el buen coach presiona cuando paga y defiende en media cancha cuando toca."
+    ],
+    points:["Run and Jump: el defensor cercano salta al balón por sorpresa y el del balón rota al libre.","Presión individual: canalizar con cadera y pies, no con las manos.","Se suelta al romperse por alto repetidamente, al entrar en penalización o si el duelo se pierde.","La presión es una herramienta del plan, no una identidad innegociable."],
+    iq:["runjump","pressfc"] }
+  ],
+  exam:[
+    { q:"¿Cuál de estos NO es un objetivo real de una defensa de presión bien construida?", opts:["Desgastar al manejador y comerle tiempo de reloj","Forzar el balón hacia las bandas y las esquinas","Robar el balón en cada posesión sin importar el costo","Acelerar al rival hasta sacarlo de su ritmo"], ok:2, why:"La presión busca ventaja acumulada —reloj, ritmo y desgaste—; lanzarse a robar en cada posesión rompe las reglas y concede canastos fáciles." },
+    { q:"En la Diamond Press 1-2-1-1, ¿dónde se cierra la primera trampa?", opts:["En el centro de la cancha","En la esquina del fondo, contra la banda y la línea de fondo","Junto al aro propio","En la prolongación de la línea de tiros libres"], ok:1, why:"La trampa de la Diamond nace en el saque: dos defensores cierran al receptor en la esquina del fondo, con la línea lateral y la de fondo como ayuda." },
+    { q:"La presión 2-2-1 se caracteriza principalmente por…", opts:["Atrapar en cada esquina con máxima agresividad","Desgastar: el rival cruza tarde y empieza su ataque lejos del aro y con menos reloj","Ser una defensa exclusiva de media cancha","Cambiar a individual en cada posesión"], ok:1, why:"La 2-2-1 es contención y desgaste: canaliza a la banda, cierra cerca de media cancha y le roba segundos y energía al ataque rival." },
+    { q:"En el Run and Jump, la trampa nace cuando…", opts:["El coach lo grita desde el banquillo en cada jugada","El defensor cercano al manejador salta sobre el balón por sorpresa y se rota al hombre libre","Los cinco defensores corren hacia el balón a la vez","El rival cruza la línea de media cancha"], ok:1, why:"El salto es una lectura del defensor cercano al drible: sorpresa, trampa y rotación inmediata hacia el hombre que quedó libre." },
+    { q:"¿Cuál es una señal clara para soltar la presión y bajar a media cancha?", opts:["El rival anotó una vez en transición","El público está empujando fuerte al equipo rival","El rival la rompe repetidamente con pases por encima o el equipo entró en penalización","El base rival pidió un tiempo muerto"], ok:2, why:"Si la presión se rompe por alto una y otra vez, o las faltas la vuelven un riesgo, insistir regala canastos: se suelta y se defiende en media cancha." }
+  ] },
+{ id:"ges", title:"Gestión de partido", color:"#fbbf24", lvl:"Intermedio",
+  desc:"El partido también se dirige: rotaciones con plan, tiempos muertos que cambian el juego, el final cerrado bajo control y los saques de últimos minutos preparados de antemano.",
+  lessons:[
+  { id:"ges-1", title:"Rotaciones y minutos: el partido se planifica antes", mins:10,
+    video:"rotaciones minutos gestión del banquillo entrenador baloncesto",
+    body:[
+      "Una rotación no se improvisa en el minuto 6: se dibuja antes del partido. El plan reparte los minutos según el rival, el calendario y el estado físico; fija las unidades que jugarán juntas —porque los quintetos rinden como combinaciones, no como individuos— y prevé los descansos de los jugadores clave para que lleguen enteros al último cuarto.",
+      "Durante el partido, el plan se ajusta con criterio, no con pánico. Los motivos legítimos para romperlo: las faltas (la segunda falta temprana de un titular pide banquillo para protegerlo), un emparejamiento que está haciendo daño, un jugador en racha que merece seguir y el cansancio visible. Lo que no funciona: castigar cada error con un cambio —destruye la confianza— ni mirar solo el marcador para decidir quién juega.",
+      "La comunicación sostiene la rotación: el jugador que sabe cuándo entra y por qué rinde mejor que el que vive sorprendido. Los roles se hablan antes —quién cierra los partidos, quién es el especialista defensivo, quién entra a tirar los libres— y en el banquillo cada cambio se anuncia con tiempo, para que el jugador entre caliente y con su asignación clara."
+    ],
+    points:["La rotación se dibuja antes: minutos, unidades que juegan juntas y descansos planificados.","Se rompe el plan por faltas, emparejamientos, rachas o cansancio — no por cada error.","La segunda falta temprana del titular se protege con banquillo a tiempo.","Roles claros y cambios anunciados con tiempo: nadie rinde viviendo sorprendido."],
+    iq:[] },
+  { id:"ges-2", title:"Tiempos muertos: cuándo pedirlos y qué decir en 60 segundos", mins:9,
+    video:"tiempos muertos entrenador baloncesto cuándo pedirlos gestión de partido",
+    body:[
+      "El tiempo muerto es un recurso escaso —en FIBA: 2 en la primera mitad y 3 en la segunda, con un máximo de 2 en los últimos dos minutos del cuarto periodo— y se gasta con intención. Sus usos principales: frenar una racha rival antes de que se haga grande (pedirlo alrededor del parcial de 6-0 u 8-0, no al 14-0), descansar a un equipo agotado, corregir un emparejamiento y preparar una jugada de saque o el final del partido.",
+      "Los 60 segundos se organizan antes de abrir la boca: el staff decide el único mensaje principal —un ajuste, no cinco—. La estructura que funciona: primero lo que hay que corregir, en una frase; después, el ajuste con su responsable («cambiamos a drop y tú te quedas con el grande»); y al final, la primera acción al volver: la jugada de saque o la primera defensa. Si hay pizarra, un solo dibujo claro vale más que tres.",
+      "También hay tiempos que no se piden: con el rival desorganizado tras tu canasta no se le regala un respiro, y quemar el último tiempo en el tercer cuarto puede costar el final. El coach guarda siempre al menos uno para los últimos dos minutos si el partido está abierto: es cuando su valor se multiplica —vale una jugada preparada, adelantar el saque al campo ofensivo y la calma de tu equipo—."
+    ],
+    points:["Usos: frenar la racha temprano (al 6-0 u 8-0), descansar, ajustar un emparejamiento, preparar el saque.","60 segundos = un mensaje: corrección, ajuste con responsable y primera acción al volver.","No se le regala un respiro al rival desorganizado tras tu canasta.","Guarda al menos un tiempo para los últimos 2:00 si el partido está abierto."],
+    iq:[] },
+  { id:"ges-3", title:"El final cerrado: faltas estratégicas, reloj y posesiones", mins:11,
+    video:"final de partido faltas estratégicas gestión del reloj baloncesto",
+    body:[
+      "El final cerrado se juega en dos tableros: el marcador y el reloj. Abajo por 3 o menos con el balón, la decisión es atacar rápido para el 2 y extender el partido con faltas, o buscar el triple del empate: depende del tiempo restante, de tus tiradores y de cuántos tiempos te quedan. Arriba por 3 en la última posesión rival, la escuela moderna ordena hacer falta antes del tiro —con el balón en el suelo y sin acción de tiro— para cambiar su triple por dos tiros libres.",
+      "La falta estratégica funciona si está preparada: quién la comete (un jugador con faltas disponibles, nunca tu mejor defensor a una falta de salir), sobre quién (el peor tirador de tiros libres del rival entre los que pueden recibir) y cuándo (con el reloj donde el plan lo marca, no en pánico tras una canasta). Y ojo con el detalle que cuesta partidos: hacerla sobre un jugador en acción de tiro regala tres libres o un 2+1 que arruina el plan.",
+      "Del otro lado del balón: si defiendes la ventaja, tu equipo debe saber la consigna antes del saque rival —¿se cambia todo?, ¿se protege el triple o el aro?— y quién rebotea el tiro libre decisivo. La mayoría de los finales no se pierden en la jugada grande: se pierden en un rebote de tiro libre, una falta tonta o un saque mal ejecutado. Todo eso se practica entre semana como una unidad más del plan."
+    ],
+    points:["Abajo por 3: atacar el 2 y extender con faltas, o buscar el triple — según reloj, tiradores y tiempos.","Arriba por 3: falta antes del tiro, con el balón en el suelo y sin acción de tiro.","La falta se planifica: quién la da, sobre quién y con cuánto reloj.","Los finales se pierden en detalles: rebote del libre, falta tonta, saque mal ejecutado."],
+    iq:[] },
+  { id:"ges-4", title:"Saques de cierre y comunicación con la mesa y los oficiales", mins:10,
+    video:"jugadas de saque banda y fondo últimos minutos ATO baloncesto",
+    body:[
+      "Los saques de los últimos minutos no se inventan bajo presión: el equipo tiene su menú ATO (after timeout) preparado, con una jugada de saque lateral (SLOB) y una de fondo (BLOB) para buscar el tiro, y versiones para cuando solo se necesita conservar el balón. Cada jugada tiene un receptor primario, una segunda opción y un plan si la defensa niega todo: normalmente, el pase de seguridad hacia atrás y la falta que el rival se verá obligado a cometer.",
+      "El saque se ejecuta con detalles que se entrenan: el sacador conoce la cuenta de 5 segundos y no se apura al tercero, los receptores venden sus cortes aunque sean señuelo, y el equipo sabe que tras un tiempo muerto en los últimos 2 minutos puede elegir sacar en el campo ofensivo. En las fichas enlazadas tienes los sets de saque con su representación: Box Set, Line/Stack, Elevator Doors y Hammer.",
+      "La mesa y los oficiales son parte del partido: el coach confirma el marcador y el reloj ante cualquier duda razonable —con calma y por el canal que el reglamento permite—, solicita los tiempos muertos en la mesa de oficiales y trata a los árbitros con una profesionalidad que también es estrategia: el crédito que construyes en el primer cuarto se cobra en la jugada dudosa del último. Gritar cada decisión no cambia ninguna y desgasta a tu propio equipo."
+    ],
+    points:["Menú ATO preparado: un SLOB y un BLOB de tiro, y versiones para conservar el balón.","Cada saque tiene receptor primario, segunda opción y pase de seguridad si niegan todo.","El sacador gestiona la cuenta de 5 segundos; los señuelos venden sus cortes.","Con la mesa se verifican marcador y reloj con calma; con los oficiales, profesionalidad que rinde al final."],
+    iq:["boxset","stack","elevator","hammer"] }
+  ],
+  exam:[
+    { q:"¿Cuál es la forma correcta de construir la rotación de un partido?", opts:["Improvisarla según cómo se sienta el coach en el momento","Dibujarla antes: minutos, unidades que juegan juntas y descansos de los jugadores clave","Jugar a los titulares hasta que no puedan más","Cambiar siempre a quien cometa un error"], ok:1, why:"La rotación se planifica antes del partido —minutos, combinaciones y descansos— y se ajusta por faltas, emparejamientos, rachas o cansancio, no por impulsos." },
+    { q:"Ante una racha rival, ¿cuándo conviene pedir el tiempo muerto?", opts:["Cuando el parcial llegue a 14-0, para que valga la pena","Temprano, alrededor del 6-0 u 8-0, antes de que la racha se haga grande","Nunca: los tiempos muertos son solo para el final","Solo si el público lo está pidiendo"], ok:1, why:"El tiempo muerto frena rachas cuando aún son manejables; esperar al 14-0 lo convierte en un intento de rescate en vez de un ajuste." },
+    { q:"¿Cómo se aprovechan mejor los 60 segundos de un tiempo muerto?", opts:["Con cinco correcciones rápidas para todo el equipo","Sentando a los jugadores en silencio hasta que acabe","Con un solo mensaje: la corrección, el ajuste con su responsable y la primera acción al volver","Repasando todo el plan de partido desde el inicio"], ok:2, why:"Un tiempo, un mensaje: corrección breve, ajuste asignado a un responsable y la primera acción al regresar a la cancha." },
+    { q:"Arriba por 3 en la última posesión rival, la estrategia recomendada es…", opts:["Defender normal y confiar en que fallen","Hacer falta antes del tiro, con el balón en el suelo y sin acción de tiro","Cambiar a zona 2-3 para proteger la pintura","Pedir un tiempo muerto en plena posesión rival"], ok:1, why:"La falta previa al tiro cambia el posible triple del empate por dos tiros libres; después se rebotea el segundo y se gestiona el balón." },
+    { q:"En un saque de cierre (ATO), ¿qué debe tener toda jugada preparada?", opts:["Un solo receptor y mucha improvisación","Receptor primario, segunda opción y pase de seguridad si la defensa niega todo","Únicamente opciones de tiro de tres puntos","Que la ejecute siempre el mismo jugador"], ok:1, why:"La defensa puede negar la primera opción: sin segunda lectura ni pase de seguridad, el saque de cierre termina en violación de 5 segundos o en pérdida." }
   ] }
 ];
 
@@ -8474,6 +8626,7 @@ var AC_ICONS = {
   play:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10.5 9.5v5l4.5-2.5z" fill="currentColor" stroke="none"/></svg>',
   ext:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4 11 13M19 13.5V19a1.5 1.5 0 0 1-1.5 1.5h-12A1.5 1.5 0 0 1 4 19V7a1.5 1.5 0 0 1 1.5-1.5H11"/></svg>',
   quiz:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9.5a3 3 0 1 1 4.6 2.7c-.9.4-1.6 1-1.6 2.1"/><circle cx="12" cy="18" r=".6" fill="currentColor"/><rect x="4" y="3" width="16" height="18" rx="2"/></svg>',
+  book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2.5H6.5A2.5 2.5 0 0 0 4 5v14.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>',
   trash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V5a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 5v2M6.5 7l1 12a1.5 1.5 0 0 0 1.5 1.4h6A1.5 1.5 0 0 0 16.5 19l1-12"/></svg>'
 };
 function acCourse(id){ return ACADEMY_COURSES.find(function(c){ return c.id === id; }) || null; }
@@ -8488,11 +8641,86 @@ function acOverall(){
 }
 function acVideoUrl(l){ return "https://www.youtube.com/results?search_query=" + encodeURIComponent(l.video); }
 
+/* ================= Glosario de terminología =================
+   Consulta rápida dentro de la Academy: términos del baloncesto moderno
+   con su definición en español; los que tienen ficha en el Basketball IQ
+   Center enlazan a ella. Contenido fijo, sin estado propio. */
+var ACADEMY_GLOSSARY = [
+  { t:"ATO", d:"Siglas de After Time Out: la jugada diseñada que se ejecuta justo después de un tiempo muerto, casi siempre desde un saque.", iq:null },
+  { t:"Blitz", d:"Trampa en el pick and roll: el defensor del grande sale agresivo y, junto al defensor del balón, encierra al manejador para obligarlo a soltar el balón o retroceder.", iq:"blitz" },
+  { t:"BLOB", d:"Siglas de Baseline Out Of Bounds: jugada de saque desde la línea de fondo, bajo el canasto rival, diseñada normalmente para un tiro cercano o una continuación.", iq:"boxset" },
+  { t:"Bonus", d:"La penalización: desde la quinta falta de equipo dentro de un cuarto, toda falta personal sin acción de tiro se castiga con dos tiros libres.", iq:null },
+  { t:"Closeout", d:"La carrera controlada del defensor hacia el tirador: sprint en la primera mitad del camino y pasos cortos al final, con la cadera baja y una mano alta, para contestar el tiro sin ser superado por el amago.", iq:null },
+  { t:"Closeout corto (short closeout)", d:"El cierre reducido contra un tirador mediocre: el defensor llega menos agresivo, protegiendo primero la penetración y concediendo algo de espacio al tiro.", iq:null },
+  { t:"Curl", d:"El rizo: saliendo de una cortina, el tirador se enrosca pegado al bloqueador hacia el aro, castigando al defensor que lo persigue por detrás.", iq:"pindown" },
+  { t:"Dead ball", d:"Balón muerto: el juego está detenido (tras una falta, una violación, una canasta o una salida) y el reloj no corre; es el momento de las sustituciones y los tiempos muertos.", iq:null },
+  { t:"Deny", d:"Negar el pase: el defensor se coloca en la línea entre el balón y su marca, con un brazo en el carril de pase, para impedirle la recepción.", iq:null },
+  { t:"Dig", d:"La «excavación»: el defensor cercano baja una mano rápida sobre el balón del jugador de poste o del penetrador para incomodarlo o robar, sin abandonar del todo a su marca.", iq:null },
+  { t:"Drag screen", d:"La cortina en carrera: el trailer bloquea al manejador que todavía empuja el balón en transición, aprovechando que el defensor del grande viene retrocediendo.", iq:null },
+  { t:"Drop coverage", d:"Cobertura del pick and roll en la que el defensor del grande retrocede hacia la pintura para proteger el aro, mientras el defensor del balón pasa por encima de la cortina.", iq:"drop" },
+  { t:"Duck-in", d:"La entrada brusca al poste: el grande, desde el lado débil o el poste alto, se mete de golpe en la pintura sellando a su defensor para recibir cerca del aro.", iq:null },
+  { t:"Early offense", d:"La ofensiva temprana: el ataque que nace al llegar, antes de que la defensa se organice, usando al trailer y al drag screen sin pasar por una jugada en sistema.", iq:null },
+  { t:"Euro step", d:"El paso europeo: al entrar a canasta, el atacante da dos pasos largos en direcciones opuestas para esquivar al defensor y terminar del otro lado.", iq:null },
+  { t:"Fade", d:"La apertura: saliendo de la cortina, el tirador se aleja de ella hacia el lado contrario en vez de acercarse al balón, castigando al defensor que pasa por debajo.", iq:"pindown" },
+  { t:"Flare", d:"La cortina de alejamiento: el bloqueador se pone de espaldas al balón y el tirador se abre hacia el lado contrario, castigando al defensor que se hundió ayudando en el centro.", iq:"flare" },
+  { t:"Flat", d:"La cortina plana: el bloqueador se coloca de espaldas al aro, en línea con el manejador, de modo que este puede usarla hacia cualquiera de los dos lados.", iq:null },
+  { t:"Floater", d:"La flotadora: el tiro suave con una mano y parábola alta, lanzado en carrera antes de llegar a los grandes, para superar al defensor del aro sin chocar con él.", iq:null },
+  { t:"Front the post", d:"Defender el poste por delante: el defensor se coloca entre el balón y el jugador de poste, negando el pase directo y confiando en la ayuda por detrás ante el pase bombeado.", iq:null },
+  { t:"Ghost screen", d:"La cortina fantasma: el bloqueador finge poner la cortina y se abre (corta o se aleja) antes del contacto, sorprendiendo a la defensa que ya reaccionaba al pick and roll.", iq:"ghost" },
+  { t:"Hedge", d:"La salida del defensor del grande en el pick and roll: sale a frenar al manejador un instante (show) y recupera a su marca sin cambiar de hombre.", iq:"hedge" },
+  { t:"Hostage dribble", d:"El drible rehén: el manejador mantiene a su defensor atrapado detrás de su cadera en el pick and roll, avanzando despacio con el balón protegido mientras decide.", iq:null },
+  { t:"ICE", d:"Cobertura lateral del pick and roll: el defensor del balón se coloca para negar la cortina y enviar al manejador hacia la línea de fondo, donde el grande lo espera usando la banda como defensor extra.", iq:"ice" },
+  { t:"Kick-out", d:"El pase hacia afuera: el penetrador, al atraer la ayuda, devuelve el balón a un tirador abierto en el perímetro en vez de forzar el tiro contra la defensa.", iq:null },
+  { t:"Mismatch", d:"Desajuste favorable: un emparejamiento donde un atacante tiene ventaja clara —de tamaño, velocidad o habilidad— sobre su defensor; el ataque lo busca y la defensa lo esconde.", iq:null },
+  { t:"Nail", d:"El «clavo»: el punto central de la línea de tiros libres. Es la posición de ayuda clave del lado débil para frenar penetraciones por el centro con un stunt.", iq:"nail" },
+  { t:"Over", d:"Pasar por encima de la cortina: el defensor del balón persigue al manejador sobre el bloqueador, negando el tiro tras cortina y persiguiendo la penetración desde atrás.", iq:null },
+  { t:"Pin down", d:"La cortina vertical: el bloqueador baja hacia la línea de fondo para liberar al tirador, que sube hacia el balón y lee según su defensor: curl, salida recta o fade.", iq:"pindown" },
+  { t:"Pocket pass", d:"El pase de bolsillo: en el pick and roll, el manejador desliza el pase bajo, entre los dos defensores, al hueco por donde llega el grande que continúa.", iq:null },
+  { t:"Reject the screen", d:"Rechazar la cortina: el manejador finge usarla y ataca por el lado contrario, castigando al defensor que ya se había cargado hacia el bloqueador.", iq:null },
+  { t:"Seal", d:"El sello: el atacante usa su cuerpo para fijar al defensor detrás (o delante) y ganar la posición de recepción; típico del rim runner en transición y del jugador de poste.", iq:null },
+  { t:"Short roll", d:"La continuación corta del grande tras la cortina: en vez de llegar hasta el aro, se detiene en el poste alto o en la línea de tiros libres y decide en 4 contra 3: tirar, penetrar o pasar a la esquina.", iq:null },
+  { t:"Show", d:"La salida breve del defensor del grande en el pick and roll: se muestra frente al manejador para frenarlo un instante y recupera a su hombre; es la acción central del hedge.", iq:"hedge" },
+  { t:"Skip pass", d:"El pase cruzado: el balón viaja por encima de la defensa de un lado de la cancha al contrario, castigando a una defensa cargada hacia el balón.", iq:null },
+  { t:"SLOB", d:"Siglas de Sideline Out Of Bounds: jugada de saque de banda, muy usada tras tiempo muerto para ejecutar la acción preparada (ATO).", iq:"stack" },
+  { t:"Snake dribble", d:"El drible serpiente: en el pick and roll, el manejador cruza su cuerpo y el balón de un lado al otro de la cortina, sellando a su defensor detrás y atacando el espacio que deja el grande.", iq:null },
+  { t:"Spain action", d:"Pick and roll con cortina trasera: un tercer atacante bloquea por la espalda al defensor del grande que continúa, creando dos ventajas en la misma acción.", iq:"spain" },
+  { t:"Step-through", d:"El paso a través: tras recoger el balón con el pie de pivote fijo, el jugador amaga, pasa su pierna libre por delante del defensor y termina del otro lado sin levantar el pivote antes de soltar el balón.", iq:null },
+  { t:"Stunt", d:"El amago de ayuda: el defensor sale un paso hacia el balón o hacia el grande que continúa para frenarlo, y recupera enseguida a su marca sin comprometerse del todo.", iq:"nail" },
+  { t:"Stunt and recover", d:"Amagar y recuperar: salir un paso a frenar al balón o al roll (stunt) y volver de inmediato a la marca propia; es la ayuda que no se convierte en abandono.", iq:"nail" },
+  { t:"Switch", d:"El cambio de marcas: dos defensores intercambian a sus atacantes en una cortina en vez de perseguirlos, manteniendo siempre un cuerpo frente a cada atacante.", iq:"switchall" },
+  { t:"Tag", d:"El «toque» defensivo: el defensor del lado débil marca momentáneamente al grande que continúa (roll) mientras el defensor de ese grande se recupera, y luego vuelve a su hombre.", iq:null },
+  { t:"Top lock", d:"La negación por arriba: el defensor se coloca entre su marca y la cortina, del lado del balón, para impedir que el tirador use un pin down y forzarlo al corte backdoor o hacia el centro.", iq:null },
+  { t:"Transition defense", d:"La defensa de transición: la reacción colectiva al perder el balón —volver corriendo, proteger la pintura y emparejar— antes de que el rival ataque con ventaja.", iq:null },
+  { t:"Two-way", d:"Jugador completo en los dos lados de la cancha: aporta en ataque y en defensa a nivel alto; es el perfil más valioso del baloncesto moderno.", iq:null },
+  { t:"Under", d:"Pasar por debajo de la cortina: el defensor del balón cruza entre el bloqueador y el defensor del grande, concediendo el tiro lejano y protegiendo la penetración.", iq:null },
+  { t:"Weak side", d:"El lado débil: la mitad de la cancha contraria a donde está el balón. Sus defensores son los que ayudan y rotan; sus atacantes castigan las ayudas excesivas con tiros y cortes.", iq:null }
+];
+function acRenderGlossary(root){
+  var html = '<button class="btn ghost iq-back" type="button" data-ac="home">' + AC_ICONS.back + ' Volver a la Academy</button>'
+    + '<div class="iq-ficha-head"><h3>Glosario de terminología</h3>'
+    + '<span class="chip" style="--c:#2dd4bf"><span class="dot"></span>' + ACADEMY_GLOSSARY.length + ' términos</span></div>'
+    + '<p class="ac-secsub">El vocabulario del baloncesto moderno, en español claro: busca cualquier término y, si tiene ficha animada en el Basketball IQ Center, ábrela desde aquí mismo.</p>'
+    + '<div class="ac-gloss-search"><label for="acGlossSearch">Buscar un término</label>'
+    + '<input id="acGlossSearch" type="search" maxlength="60" placeholder="Ej. closeout, drag, BLOB…" autocomplete="off" /></div>'
+    + '<p class="ac-secsub" id="acGlossCount" aria-live="polite">' + ACADEMY_GLOSSARY.length + ' términos en el glosario.</p>'
+    + '<div class="ac-gloss-list">';
+  ACADEMY_GLOSSARY.forEach(function(g){
+    var cc = g.iq && (typeof iqFind === "function") ? iqFind(g.iq) : null;
+    html += '<div class="ac-gterm" data-search="' + esc((g.t + " " + g.d).toLowerCase()) + '">'
+      + '<div class="ac-gt-name">' + esc(g.t)
+      + (cc ? '<button class="chip ac-gt-link" type="button" data-ac="iq" data-id="' + cc.id + '"><span class="dot" style="background:' + iqCat(cc.cat).c + '"></span>Ver ficha: ' + esc(cc.name) + '</button>' : '')
+      + '</div><p>' + esc(g.d) + '</p></div>';
+  });
+  html += '</div><div class="empty" id="acGlossEmpty" hidden>Ningún término coincide con tu búsqueda. Prueba con otra palabra: por ejemplo «cortina», «pase» o «saque».</div>';
+  root.innerHTML = html;
+}
+
 function renderAcademy(){
   var root = document.getElementById("acRoot");
   if(!root) return;
   if(acMode === "quiz" && acQuiz){ acRenderQuiz(root); return; }
   if(acMode === "result" && acQuiz){ acRenderResult(root); return; }
+  if(acMode === "gloss"){ acRenderGlossary(root); return; }
   var c = acCourseId ? acCourse(acCourseId) : null;
   if(c && acMode === "lesson"){
     var l = acLessonOf(c, acLessonId);
@@ -8522,6 +8750,12 @@ function acRenderHome(root){
       + '<span class="ac-cgo">' + (done === 0 ? 'Empezar el curso' : (pct >= 100 ? 'Repasar el curso' : 'Continuar el curso')) + ' ' + AC_ICONS.go + '</span></button>';
   });
   html += '</div>';
+
+  /* --- Glosario de terminología --- */
+  html += '<div class="card ac-examcard" style="margin-bottom:1.6rem;"><span class="dash-ic" style="color:#2dd4bf;background:rgba(45,212,191,.13)">' + AC_ICONS.book + '</span>'
+    + '<div class="ac-examt"><strong>Glosario de terminología</strong>'
+    + '<p>' + ACADEMY_GLOSSARY.length + ' términos del baloncesto moderno con su definición en español y buscador: closeout, drag screen, Spain action, BLOB, SLOB y más. Los que tienen ficha enlazan al Basketball IQ Center.</p></div>'
+    + '<button class="btn acc" type="button" data-ac="gloss">' + AC_ICONS.book + ' Abrir el glosario</button></div>';
 
   /* --- Mis clínicas --- */
   html += '<h3 class="ac-sectitle">Mis clínicas</h3>'
@@ -8672,6 +8906,7 @@ document.getElementById("acRoot").addEventListener("click", function(e){
   if(!b) return;
   var act = b.getAttribute("data-ac");
   if(act === "home"){ acCourseId = null; acLessonId = null; acMode = "home"; acQuiz = null; renderAcademy(); window.scrollTo({ top:0 }); return; }
+  if(act === "gloss"){ acCourseId = null; acLessonId = null; acMode = "gloss"; acQuiz = null; renderAcademy(); window.scrollTo({ top:0 }); return; }
   if(act === "course"){ acCourseId = b.getAttribute("data-id"); acLessonId = null; acMode = "course"; acQuiz = null; renderAcademy(); window.scrollTo({ top:0 }); return; }
   if(act === "lesson"){ acLessonId = b.getAttribute("data-id"); acMode = "lesson"; renderAcademy(); window.scrollTo({ top:0 }); return; }
   if(act === "toggle-done"){
@@ -8739,6 +8974,21 @@ document.getElementById("acRoot").addEventListener("click", function(e){
     toast("Clínica eliminada de tu lista");
     return;
   }
+});
+document.getElementById("acRoot").addEventListener("input", function(e){
+  if(!e.target || e.target.id !== "acGlossSearch") return;
+  var q = e.target.value.trim().toLowerCase();
+  var terms = document.querySelectorAll("#acRoot .ac-gterm");
+  var shown = 0;
+  terms.forEach(function(el){
+    var hit = !q || (el.getAttribute("data-search") || "").indexOf(q) >= 0;
+    el.hidden = !hit;
+    if(hit) shown++;
+  });
+  var cnt = document.getElementById("acGlossCount");
+  if(cnt) cnt.textContent = q ? (shown + (shown === 1 ? " término coincide" : " términos coinciden") + " con «" + e.target.value.trim() + "».") : (ACADEMY_GLOSSARY.length + " términos en el glosario.");
+  var empty = document.getElementById("acGlossEmpty");
+  if(empty) empty.hidden = shown !== 0;
 });
 
 /* ================= Film Room — Análisis de video ================= */
