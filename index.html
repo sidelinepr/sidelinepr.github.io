@@ -211,6 +211,11 @@
       .swatches{ display:inline-flex; gap:.45rem; flex-wrap:wrap; }
       .swatch{ width:2.3rem; height:2.3rem; min-height:2.3rem; border-radius:50%; border:2px solid var(--line2); padding:0; flex:none; }
       .swatch[aria-pressed="true"]{ border-color:var(--acc); box-shadow:0 0 0 2px var(--acc-soft); }
+      .paldots{ display:inline-flex; gap:.3rem; flex-wrap:wrap; }
+      .paldots i{ width:1.15rem; height:1.15rem; border-radius:50%; border:1px solid rgba(255,255,255,.4); display:block; flex:none; }
+      .tokcount{ font-size:.78rem; font-weight:700; color:var(--faint); background:var(--panel2); border:1px solid var(--line2); border-radius:99px; padding:.08rem .5rem; }
+      .tool:disabled{ opacity:.38; cursor:default; }
+      .tool:disabled:hover{ border-color:var(--line2); }
       #bigSvg.fullcourt{ max-width:430px; margin:0 auto; }
 
       /* ---------- Calendario ---------- */
@@ -1914,6 +1919,10 @@
           <span class="flabel">Formación</span>
           <div id="formBtns" style="display:flex;gap:.45rem;flex-wrap:wrap;"></div>
         </div>
+        <div class="formrow">
+          <span class="flabel">Fichas</span>
+          <div id="tokenBtns" style="display:flex;gap:.45rem;flex-wrap:wrap;align-items:center;"></div>
+        </div>
         <div class="card bigboard-card">
           <div class="boardwrap">
             <svg id="bigSvg" viewBox="0 0 150 140" preserveAspectRatio="xMidYMid meet" role="application" aria-label="Pizarra de media cancha"></svg>
@@ -1926,7 +1935,7 @@
             <button class="btn" id="clearArrowsBtn" type="button">Borrar símbolos del paso</button>
             <button class="btn danger" id="clearAllBtn" type="button">Reiniciar pizarra</button>
           </div>
-          <p class="hint">Con la herramienta Balón, toca una ficha para darle el balón en el paso actual. Cada paso guarda posiciones, balón y símbolos por separado.</p>
+          <p class="hint">Con la herramienta Balón, toca una ficha para darle el balón en el paso actual. Cada paso guarda posiciones, balón y símbolos por separado. Desde la fila «Fichas» añades jugadoras y defensoras extra (hasta 10 por lado, ideal para drills) y conos para marcar estaciones o recorridos; el símbolo «Tiro» dibuja el lanzamiento hacia el canasto.</p>
         </div>
         <form class="card saveform" id="savePlayForm">
           <div>
@@ -3206,9 +3215,13 @@ state.blocks.forEach(normBlock);
 state.myBlocks.forEach(normBlock);
 state.templates.forEach(function(t){ (t.blocks || []).forEach(normBlock); });
 /* Fase 02 — Pizarra: cancha completa, colores personalizados y velocidad.
-   Migración aditiva: preferencias del coach con la paleta suave por defecto. */
-var OFF_COLORS = ["#f2e8d5","#cfe0d8","#f0d9b5","#d7dee6","#ecd7d2"];
-var DEF_COLORS = ["#e0a458","#b7c49a","#d99f83","#c0b2d6","#9fbccb"];
+   Migración aditiva: preferencias del coach (tono de cancha y velocidad). */
+/* Paleta por jugadora: cada número tiene su propio color, claramente distinto
+   de los demás, para distinguir a cada ficha de un vistazo en el diagrama.
+   Las ofensivas van en tonos vivos; las defensoras (X) en tonos profundos de
+   la misma familia, así el lado se reconoce también por el tono. */
+var OFF_COLORS = ["#ef4444","#3b82f6","#22c55e","#f97316","#a855f7","#ec4899","#facc15","#2dd4bf","#a3e635","#f8fafc"];
+var DEF_COLORS = ["#b91c1c","#1d4ed8","#15803d","#c2410c","#7c3aed","#be185d","#a16207","#0f766e","#4d7c0f","#334155"];
 var COURT_COLORS = ["#2b3f47","#274156","#2f463c","#3a3f45","#46323a"];
 if(!state.boardPrefs || typeof state.boardPrefs !== "object") state.boardPrefs = {};
 if(OFF_COLORS.indexOf(state.boardPrefs.off) < 0) state.boardPrefs.off = OFF_COLORS[0];
@@ -3300,6 +3313,7 @@ var IC = {
   pass:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20L18 6" stroke-dasharray="3.5 3"/><path d="M12 5h6v6"/></svg>',
   dribble:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19c3-1 3-4 6-5s3-4 6-5c1.7-.6 2.7-1.6 3.5-3"/><path d="M13 5h6v6"/></svg>',
   screen:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20L16 8"/><path d="M13.2 5.2l5.6 5.6"/></svg>',
+  shot:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 21c5.5-.5 8-3.5 10-8 1.3-2.9 3.2-5.2 6.5-6.6"/><path d="M15 4.8l4.2.4-.6 4.2"/><path d="M14.5 19.5h7M16.6 19.5l.9 2.5M20.4 19.5l-.9 2.5"/></svg>',
   ball:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c3 3.4 3 13.6 0 17M12 3.5c-3 3.4-3 13.6 0 17"/></svg>',
   eraser:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21l-3.5-3.5a2 2 0 0 1 0-2.8L13 5.2a2 2 0 0 1 2.8 0l3 3a2 2 0 0 1 0 2.8L12 18"/><path d="M7 21h13M11 9l6 6"/></svg>'
 };
@@ -3343,6 +3357,13 @@ function courtMarkup(uidp, mode){
   + marker;
 }
 function arrowPath(a){
+  if(a.type === "shot"){
+    /* El tiro se dibuja como un arco: la parábola del lanzamiento hacia el
+       canasto, con la flecha en el extremo final. */
+    var sdx = a.x2-a.x1, sdy = a.y2-a.y1, slen = Math.hypot(sdx,sdy) || 1;
+    var cx = (a.x1+a.x2)/2, cy = (a.y1+a.y2)/2 - slen*0.24;
+    return "M"+a.x1+" "+a.y1+" Q"+cx+" "+cy+" "+a.x2+" "+a.y2;
+  }
   if(a.type === "dribble"){
     var dx = a.x2-a.x1, dy = a.y2-a.y1, len = Math.hypot(dx,dy) || 1;
     var ux = dx/len, uy = dy/len, px = -uy, py = ux;
@@ -3357,7 +3378,7 @@ function arrowPath(a){
 }
 function drawArrow(g, a, uidp){
   var grp = el("g", { "class":"arrow" }, g);
-  var col = a.type==="pass" ? "#8fd0d4" : "#ece5d8";
+  var col = a.type==="pass" ? "#8fd0d4" : (a.type==="shot" ? "#ffc53d" : "#ece5d8");
   if(a.type === "screen"){
     el("line", { x1:a.x1, y1:a.y1, x2:a.x2, y2:a.y2, stroke:col, "stroke-width":1.7, "stroke-linecap":"round" }, grp);
     var dx=a.x2-a.x1, dy=a.y2-a.y1, len=Math.hypot(dx,dy)||1, px=-dy/len, py=dx/len;
@@ -3366,6 +3387,7 @@ function drawArrow(g, a, uidp){
     var p = el("path", { d:arrowPath(a), fill:"none", stroke:col, "stroke-width":1.7, "stroke-linecap":"round",
       "marker-end":"url(#ah-"+uidp+")" }, grp);
     if(a.type==="pass") p.setAttribute("stroke-dasharray","4 3");
+    if(a.type==="shot") p.setAttribute("stroke-width","2.1");
   }
   return grp;
 }
@@ -3374,20 +3396,44 @@ var KIND_STYLE = {
   def:{ fill:"#e0a458", stroke:"#7c4f1c", txt:"#38220d" },
   opp:{ fill:"#54646c", stroke:"#bcc7c1", txt:"#f4f1e8" }
 };
-function kindStyle(kind){
-  var bp = state.boardPrefs || {};
-  if(kind === "off") return { fill:bp.off || KIND_STYLE.off.fill, stroke:KIND_STYLE.off.stroke, txt:KIND_STYLE.off.txt };
-  if(kind === "def") return { fill:bp.def || KIND_STYLE.def.fill, stroke:KIND_STYLE.def.stroke, txt:KIND_STYLE.def.txt };
+function tokenNum(tk){ var m = String(tk.id).match(/(\d+)$/); return m ? parseInt(m[1], 10) : 1; }
+function txtOnColor(hex){
+  var r = parseInt(hex.slice(1,3),16)/255, g = parseInt(hex.slice(3,5),16)/255, b = parseInt(hex.slice(5,7),16)/255;
+  var lum = 0.2126*r + 0.7152*g + 0.0722*b;
+  return lum > 0.62 ? "#1b2a31" : "#ffffff";
+}
+/* Cada ficha lleva el color de SU número en la paleta de su lado: ninguna
+   jugadora comparte color con otra del mismo lado. */
+function tokenStyle(tk){
+  if(tk.kind === "off"){
+    var oc = OFF_COLORS[(tokenNum(tk)-1) % OFF_COLORS.length];
+    return { fill:oc, stroke:"rgba(6,10,12,.55)", txt:txtOnColor(oc) };
+  }
+  if(tk.kind === "def"){
+    var dc = DEF_COLORS[(tokenNum(tk)-1) % DEF_COLORS.length];
+    return { fill:dc, stroke:"rgba(6,10,12,.55)", txt:"#ffffff" };
+  }
   return KIND_STYLE.opp;
 }
 function buildTokens(svg, tokens, radius){
   var layer = el("g", { "class":"token-layer" }, svg);
   var map = {};
   tokens.forEach(function(tk){
-    var st = kindStyle(tk.kind);
     var g = el("g", { "class":"token", "data-id":tk.id }, layer);
+    if(tk.kind === "cone"){
+      /* Cono de entrenamiento: triángulo naranja con banda blanca, sin número */
+      var cw = radius*0.88, ch = radius*1.05;
+      el("path", { d:"M0 "+(-ch)+" L"+cw+" "+(ch*0.72)+" L"+(-cw)+" "+(ch*0.72)+" Z",
+        fill:"#f97316", stroke:"#fff7ed", "stroke-width":1.1, "stroke-linejoin":"round" }, g);
+      el("line", { x1:-cw*0.52, y1:ch*0.18, x2:cw*0.52, y2:ch*0.18, stroke:"#fff7ed", "stroke-width":1.5 }, g);
+      el("line", { x1:-cw*1.18, y1:ch*0.92, x2:cw*1.18, y2:ch*0.92, stroke:"#f97316", "stroke-width":1.8, "stroke-linecap":"round" }, g);
+      map[tk.id] = g;
+      return;
+    }
+    var st = tokenStyle(tk);
     el("circle", { r:radius, fill:st.fill, stroke:st.stroke, "stroke-width":1.5 }, g);
-    var tx = el("text", { "text-anchor":"middle", "dominant-baseline":"central", "font-size":radius*0.92,
+    var tx = el("text", { "text-anchor":"middle", "dominant-baseline":"central",
+      "font-size":(String(tk.label).length > 2 ? radius*0.7 : radius*0.92),
       "font-weight":"700", fill:st.txt, "font-family":"Barlow, sans-serif" }, g);
     tx.textContent = tk.label;
     map[tk.id] = g;
@@ -4162,6 +4208,7 @@ var TOOLS = [
   { id:"pass", n:"Pase", ic:"pass" },
   { id:"dribble", n:"Drible", ic:"dribble" },
   { id:"screen", n:"Pantalla", ic:"screen" },
+  { id:"shot", n:"Tiro", ic:"shot" },
   { id:"ball", n:"Balón", ic:"ball" },
   { id:"erase", n:"Borrar símbolo", ic:"eraser" }
 ];
@@ -4195,6 +4242,79 @@ function applyFormation(name){
 }
 function curStep(){ return board.steps[board.cur]; }
 function boardHasDef(){ return board.tokens.some(function(t){ return t.kind === "def"; }); }
+/* Fichas extra para drills: hasta 10 jugadoras y 10 defensoras, más los conos
+   que el ejercicio necesite. Añadir/quitar toca SOLO la pizarra en curso: las
+   jugadas ya guardadas conservan sus fichas tal cual. */
+var MAX_SIDE = 10;
+function tokensOfKind(kind){ return board.tokens.filter(function(t){ return t.kind === kind; }); }
+function nextTokenNum(kind){
+  var max = 0;
+  tokensOfKind(kind).forEach(function(t){ var n = tokenNum(t); if(n > max) max = n; });
+  return max + 1;
+}
+function defaultSpot(kind, n){
+  var dims = courtDims(board.court);
+  if(kind === "off") return [Math.min(136, 16 + (n-1)*13.5), dims.h - 11];
+  if(kind === "def") return [Math.min(136, 16 + (n-1)*13.5), Math.max(10, dims.h - 23)];
+  return [22 + ((n-1) % 6)*12, 48 + Math.floor((n-1)/6)*15];
+}
+function addBoardToken(kind){
+  stopBigPlay();
+  if(kind !== "cone" && tokensOfKind(kind).length >= MAX_SIDE){ toast("Máximo " + MAX_SIDE + " por lado"); return; }
+  var n = nextTokenNum(kind);
+  var tk = kind === "off" ? T(String(n), String(n), "off")
+         : kind === "def" ? T("X"+n, "X"+n, "def")
+         : T("K"+n, "", "cone");
+  board.tokens.push(tk);
+  var spot = defaultSpot(kind, n);
+  board.steps.forEach(function(st){ if(!st.pos[tk.id]) st.pos[tk.id] = [spot[0], spot[1]]; });
+  save(); renderBoard();
+  toast(kind === "cone" ? "Cono " + n + " añadido — arrástralo a su sitio"
+    : kind === "def" ? "Defensora X" + n + " añadida — arrástrala a su sitio"
+    : "Jugadora " + n + " añadida — arrástrala a su sitio");
+}
+function removeBoardToken(kind){
+  stopBigPlay();
+  var list = tokensOfKind(kind);
+  if(!list.length) return;
+  if(kind === "off" && list.length <= 1){ toast("Debe quedar al menos una jugadora"); return; }
+  var victim = list[0];
+  list.forEach(function(t){ if(tokenNum(t) > tokenNum(victim)) victim = t; });
+  board.tokens = board.tokens.filter(function(t){ return t.id !== victim.id; });
+  board.steps.forEach(function(st){
+    delete st.pos[victim.id];
+    if(st.ball === victim.id){
+      var first = board.tokens.filter(function(t){ return t.kind === "off"; })[0] || board.tokens[0];
+      st.ball = first ? first.id : st.ball;
+    }
+  });
+  save(); renderBoard();
+  toast(kind === "cone" ? "Cono quitado" : kind === "def" ? "Defensora " + victim.label + " quitada" : "Jugadora " + victim.label + " quitada");
+}
+function renderTokenBtns(){
+  var root = document.getElementById("tokenBtns"); if(!root) return;
+  var no = tokensOfKind("off").length, nd = tokensOfKind("def").length, nk = tokensOfKind("cone").length;
+  function btn(act, ic, label, count, dis){
+    return '<button class="tool" type="button" data-tok="'+act+'"'+(dis ? " disabled" : "")+'>'+ic+label+(count ? ' <span class="tokcount">'+count+'</span>' : '')+'</button>';
+  }
+  root.innerHTML =
+      btn("add-off", IC.plus, "Jugadora", no + "/" + MAX_SIDE, no >= MAX_SIDE)
+    + btn("del-off", IC.minus, "Jugadora", "", no <= 1)
+    + btn("add-def", IC.plus, "Defensora", nd + "/" + MAX_SIDE, nd >= MAX_SIDE)
+    + btn("del-def", IC.minus, "Defensora", "", nd === 0)
+    + btn("add-cone", IC.plus, "Cono", nk ? String(nk) : "", false)
+    + btn("del-cone", IC.minus, "Cono", "", nk === 0);
+}
+document.getElementById("tokenBtns").addEventListener("click", function(e){
+  var b = e.target.closest("[data-tok]"); if(!b || b.disabled) return;
+  var act = b.getAttribute("data-tok");
+  if(act === "add-off") addBoardToken("off");
+  else if(act === "del-off") removeBoardToken("off");
+  else if(act === "add-def") addBoardToken("def");
+  else if(act === "del-def") removeBoardToken("def");
+  else if(act === "add-cone") addBoardToken("cone");
+  else if(act === "del-cone") removeBoardToken("cone");
+});
 function applyBoardOptsPanel(){
   var open = !!(state.boardPrefs && state.boardPrefs.panelOpen);
   var panel = document.getElementById("boardOpts");
@@ -4228,9 +4348,10 @@ function renderBoardOpts(){
     +   '<span style="color:var(--faint);font-size:.88rem;">Piezas X que se mueven como las ofensivas</span></div>'
     + '<div class="bo-row"><span class="flabel">Velocidad</span>'
     +   seg([{v:"lenta",n:"Lenta"},{v:"normal",n:"Normal"},{v:"rapida",n:"Rápida"}], bp.speed, "speed") + '</div>'
-    + '<div class="bo-row bo-wide"><span class="flabel">Colores</span><span>Ofensivas</span>'
-    +   sw(OFF_COLORS, bp.off, "offcolor", "Color de las piezas ofensivas")
-    +   '<span>Defensivas</span>' + sw(DEF_COLORS, bp.def, "defcolor", "Color de las piezas defensivas")
+    + '<div class="bo-row bo-wide"><span class="flabel">Colores</span><span>Ofensivas · un color por jugadora</span>'
+    +   '<span class="paldots" aria-label="Paleta de colores de las jugadoras ofensivas">' + OFF_COLORS.map(function(c){ return '<i style="background:'+c+'"></i>'; }).join("") + '</span>'
+    +   '<span>Defensivas · un color por defensora</span>'
+    +   '<span class="paldots" aria-label="Paleta de colores de las defensoras">' + DEF_COLORS.map(function(c){ return '<i style="background:'+c+'"></i>'; }).join("") + '</span>'
     +   '<span>Cancha</span>' + sw(COURT_COLORS, bp.court, "courtcolor", "Tono de la superficie de la cancha") + '</div>';
   applyBoardOptsPanel();
 }
@@ -4239,8 +4360,6 @@ document.getElementById("boardOpts").addEventListener("click", function(e){
   if(b.hasAttribute("data-court")){ setCourtMode(b.getAttribute("data-court")); return; }
   if(b.hasAttribute("data-defvis")){ setDefenders(b.getAttribute("data-defvis") === "show"); return; }
   if(b.hasAttribute("data-speed")){ state.boardPrefs.speed = b.getAttribute("data-speed"); save(); renderBoardOpts(); toast("Velocidad de animación: " + state.boardPrefs.speed); return; }
-  if(b.hasAttribute("data-offcolor")){ state.boardPrefs.off = b.getAttribute("data-offcolor"); save(); renderBoard(); return; }
-  if(b.hasAttribute("data-defcolor")){ state.boardPrefs.def = b.getAttribute("data-defcolor"); save(); renderBoard(); return; }
   if(b.hasAttribute("data-courtcolor")){ state.boardPrefs.court = b.getAttribute("data-courtcolor"); save(); renderBoard(); return; }
 });
 function setCourtMode(mode){
@@ -4295,6 +4414,7 @@ function renderBoard(){
   renderBoardArrows();
   renderBoardTokens();
   renderStepsBar();
+  renderTokenBtns();
   syncBigPlayBtn();
   renderBoardOpts();
 }
@@ -4582,7 +4702,11 @@ bigSvg.addEventListener("pointerdown", function(ev){
   var pt = clampPt(svgPoint(bigSvg, ev));
   var tokenEl = ev.target.closest ? ev.target.closest(".token") : null;
   if(tool === "ball"){
-    if(tokenEl){ curStep().ball = tokenEl.getAttribute("data-id"); save(); renderBoardTokens(); toast("Balón asignado en el paso " + (board.cur+1)); }
+    if(tokenEl){
+      var btk = board.tokens.find(function(t){ return t.id === tokenEl.getAttribute("data-id"); });
+      if(btk && btk.kind === "cone"){ toast("El balón va en una jugadora, no en un cono"); return; }
+      curStep().ball = tokenEl.getAttribute("data-id"); save(); renderBoardTokens(); toast("Balón asignado en el paso " + (board.cur+1));
+    }
     return;
   }
   if(tool === "erase") return;
