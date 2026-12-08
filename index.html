@@ -669,12 +669,12 @@
             <input id="nbVideo" type="url" maxlength="300" placeholder="https://youtube.com/…" />
           </div>
           <div>
-            <label>Jugadores (opcional)</label>
+            <label>Participantes (opcional)</label>
             <div class="hrow">
-              <input id="nbJugMin" type="number" min="1" max="30" placeholder="Mín" aria-label="Cantidad mínima de jugadores" />
+              <input id="nbJugMin" type="number" min="1" max="30" placeholder="Mín" aria-label="Cantidad mínima de participantes" />
               <span>a</span>
-              <input id="nbJugMax" type="number" min="1" max="30" placeholder="Máx" aria-label="Cantidad máxima de jugadores" />
-              <span>jug.</span>
+              <input id="nbJugMax" type="number" min="1" max="30" placeholder="Máx" aria-label="Cantidad máxima de participantes" />
+              <span>part.</span>
             </div>
           </div>
           <div>
@@ -725,7 +725,7 @@
       <section class="view" id="view-pizarra">
         <div class="viewhead">
           <h2>Pizarra</h2>
-          <p>Cancha FIBA a escala — media cancha o cancha completa. Arrastra las jugadoras y las defensoras, dibuja los símbolos y reproduce los pasos.</p>
+          <p>Cancha FIBA a escala — media cancha o cancha completa. Arrastra las fichas ofensivas y las defensivas, dibuja los símbolos y reproduce los pasos.</p>
         </div>
         <div class="card boardopts" id="boardOpts" aria-label="Opciones de la pizarra"></div>
         <div class="toolbar" id="toolBar" role="group" aria-label="Herramientas de dibujo"></div>
@@ -745,7 +745,7 @@
             <button class="btn" id="clearArrowsBtn" type="button">Borrar símbolos del paso</button>
             <button class="btn danger" id="clearAllBtn" type="button">Reiniciar pizarra</button>
           </div>
-          <p class="hint">Con la herramienta Balón, toca una jugadora para darle el balón en el paso actual. Cada paso guarda posiciones, balón y símbolos por separado.</p>
+          <p class="hint">Con la herramienta Balón, toca una ficha para darle el balón en el paso actual. Cada paso guarda posiciones, balón y símbolos por separado.</p>
         </div>
         <form class="card saveform" id="savePlayForm">
           <div>
@@ -896,12 +896,13 @@
             <label for="tmTeamSel">Equipo activo</label>
             <select id="tmTeamSel"></select>
           </div>
+          <span class="chip" id="tmRamaChip" hidden></span>
           <div class="tm-teambtns">
             <button class="btn acc" type="button" id="tmNewTeam">
               <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
               Nuevo equipo
             </button>
-            <button class="btn" type="button" id="tmRenameTeam">Renombrar</button>
+            <button class="btn" type="button" id="tmRenameTeam">Editar equipo</button>
             <button class="btn danger" type="button" id="tmDeleteTeam">Eliminar equipo</button>
           </div>
         </div>
@@ -947,7 +948,7 @@
       </div>
     </div>
 
-    <!-- ============ EXPEDIENTE DE JUGADORA ============ -->
+    <!-- ============ EXPEDIENTE DEPORTIVO ============ -->
     <div class="modal" id="playerModal" hidden>
       <div class="modal-back" data-close="1"></div>
       <div class="modal-panel wide" role="dialog" aria-modal="true" aria-labelledby="pmTitle">
@@ -1073,7 +1074,7 @@ var DEFAULT_PLAYS = [
         [A("pass",143,73,131,21), A("cut",108,58,78,85), A("cut",79,26,71,27)])
     ]},
   { id:"p-canasto", name:"Saque bajo el canasto — caja", cat:"saque-canasto", lvl:"Principiante",
-    desc:"Formación en caja: el poste cruza la pantalla y la alera corta directo al aro.",
+    desc:"Formación en caja: el poste cruza la pantalla y el 2 corta directo al aro.",
     tokens:[T("S","S","off"),T("1","1","off"),T("2","2","off"),T("3","3","off"),T("4","4","off"),T("5","5","off")],
     steps:[
       S({"S":[98,7],"1":[75,95],"2":[55,32],"3":[95,32],"4":[58,50],"5":[92,50]},"S"),
@@ -1122,7 +1123,7 @@ var DEFAULT_EVENTS = [
 ];
 
 var DEFAULT_PLAN = { rival:"Vaqueros de Bayamón", fecha:"2026-12-11",
-  enfoque:"Presión alta tras canasta convertida, correr en transición con los tres carriles y cerrar el rebote defensivo entre las cinco.",
+  enfoque:"Presión alta tras canasta convertida, correr en transición con los tres carriles y cerrar el rebote defensivo en equipo.",
   plays:["p-cuernos","p-presion","p-transicion"] };
 
 var FORMATIONS = {
@@ -1170,6 +1171,9 @@ state.teams.forEach(function(t){
   if(!Array.isArray(t.staff)) t.staff = [];
   if(!t.att || typeof t.att !== "object") t.att = {};
   if(!Array.isArray(t.games)) t.games = [];
+  /* Rama del equipo (inclusividad): los equipos ya creados reciben Femenina,
+     que es la rama que el coach usa hoy; se puede cambiar al editar el equipo. */
+  if(["femenina","masculina","mixta"].indexOf(t.rama) < 0) t.rama = "femenina";
 });
 /* Carpetas (playbooks) de la biblioteca de jugadas + favoritas y etiquetas.
    Migración aditiva: las jugadas ya guardadas reciben los campos vacíos. */
@@ -1701,12 +1705,13 @@ function renderDashboard(){
   if(team){
     var pct = teamOverallPct(team);
     var sessions = teamSessionsCount(team);
+    var TL = teamLang(team);
     band = '<div class="team-band">'
-      + '<div class="team-band-top"><div><div class="tb-label">Mi equipo</div>'
+      + '<div class="team-band-top"><div><div class="tb-label">Mi equipo · Rama '+esc(TL.label)+'</div>'
       + '<div class="team-band-name">'+esc(team.name)+(team.cat ? ' <span class="team-band-cat">· '+esc(team.cat)+'</span>' : '')+'</div></div>'
       + '<button class="btn" type="button" data-navgo="equipos-mis">Ver equipo</button></div>'
       + '<div class="team-band-stats">'
-      + '<div class="tb-stat"><b>'+team.players.length+'</b><span>Jugadoras activas</span></div>'
+      + '<div class="tb-stat"><b>'+team.players.length+'</b><span>'+TL.activas+'</span></div>'
       + '<div class="tb-stat"><b>'+(pct !== null ? pct + "%" : "—")+'</b><span>Asistencia</span></div>'
       + '<div class="tb-stat"><b>'+sessions+'</b><span>Prácticas realizadas</span></div>'
       + '</div>'
@@ -1715,7 +1720,7 @@ function renderDashboard(){
   } else {
     band = '<div class="team-band"><div class="team-band-top"><div><div class="tb-label">Mi equipo</div>'
       + '<div class="team-band-name">Sin equipo activo</div>'
-      + '<p class="dash-sub">Crea tu primer equipo para ver aquí sus jugadoras activas, su asistencia y sus prácticas realizadas.</p></div>'
+      + '<p class="dash-sub">Crea tu primer equipo para ver aquí su roster, su asistencia y sus prácticas realizadas.</p></div>'
       + '<button class="btn acc" type="button" data-navgo="equipos-mis">Crear equipo</button></div></div>';
   }
 
@@ -2118,7 +2123,7 @@ function renderBoardOpts(){
   root.innerHTML =
       '<div class="bo-row"><span class="flabel">Cancha</span>'
     +   seg([{v:"half",n:"Media cancha"},{v:"full",n:"Cancha completa"}], board.court, "court") + '</div>'
-    + '<div class="bo-row"><span class="flabel">Defensoras</span>'
+    + '<div class="bo-row"><span class="flabel">Defensas</span>'
     +   seg([{v:"show",n:"Mostrar (X)"},{v:"hide",n:"Ocultar"}], boardHasDef() ? "show" : "hide", "defvis")
     +   '<span style="color:var(--faint);font-size:.88rem;">Piezas X que se mueven como las ofensivas</span></div>'
     + '<div class="bo-row"><span class="flabel">Velocidad</span>'
@@ -2162,7 +2167,7 @@ function setDefenders(show){
         st.pos[tk.id] = off ? [off[0], Math.max(5, Math.min(dims.h - 5, off[1] - 8))] : [75, Math.min(92, dims.h - 5)];
       });
     });
-    toast("Defensoras (X) añadidas a todos los pasos");
+    toast("Defensas (X) añadidas a todos los pasos");
   }
   if(!show && boardHasDef()){
     var defIds = {};
@@ -2171,7 +2176,7 @@ function setDefenders(show){
       for(var id in defIds) delete st.pos[id];
       if(defIds[st.ball]) st.ball = board.tokens.length ? board.tokens[0].id : st.ball;
     });
-    toast("Defensoras ocultas en esta jugada");
+    toast("Defensas ocultas en esta jugada");
   }
   save(); renderBoard();
 }
@@ -2230,7 +2235,7 @@ function renderStepsBar(){
     board.steps.splice(board.cur+1, 0, { pos:pos, ball:prev.ball, arrows:[] });
     board.cur++;
     save(); renderBoardArrows(); renderBoardTokens(); renderStepsBar();
-    toast("Paso " + (board.cur+1) + " creado — mueve las jugadoras y dibuja los símbolos");
+    toast("Paso " + (board.cur+1) + " creado — mueve las fichas y dibuja los símbolos");
   });
   var del = document.getElementById("delStepBtn");
   if(del) del.addEventListener("click", function(){
@@ -2802,9 +2807,9 @@ function drillCopy(x, newId){
 }
 function jugStr(x){
   var a = x.jugMin, b = x.jugMax, hasA = a !== "" && a != null, hasB = b !== "" && b != null;
-  if(hasA && hasB) return a + "–" + b + " jugadoras";
-  if(hasA) return "Desde " + a + " jugadoras";
-  if(hasB) return "Hasta " + b + " jugadoras";
+  if(hasA && hasB) return a + "–" + b + " participantes";
+  if(hasA) return "Desde " + a + " participantes";
+  if(hasB) return "Hasta " + b + " participantes";
   return "";
 }
 function puntosArr(t){
@@ -2815,7 +2820,7 @@ function drillExtrasHTML(x){
   var hasVideo = /^https?:\/\//i.test(x.video || "");
   if(!js && !x.progresiones && !pts.length && !hasVideo) return "";
   var h = '<div class="bextra">';
-  if(js) h += '<span class="bline"><b>Jugadores:</b> ' + esc(js) + '</span>';
+  if(js) h += '<span class="bline"><b>Participantes:</b> ' + esc(js) + '</span>';
   if(x.progresiones) h += '<span class="bline"><b>Progresiones:</b> ' + esc(x.progresiones) + '</span>';
   if(pts.length) h += '<span class="bline"><b>Puntos de enseñanza:</b></span><ul class="puntos">'
     + pts.map(function(p){ return '<li>' + esc(p) + '</li>'; }).join("") + '</ul>';
@@ -2831,7 +2836,7 @@ function drillFieldsHTML(x){
     + '<div class="frow"><div><label for="dfCat">Categoría</label><select id="dfCat">' + catOptions(x.cat) + '</select></div>'
     + '<div><label for="dfLvl">Dificultad</label><select id="dfLvl">' + lvlOptions(x.lvl || "Intermedio") + '</select></div></div>'
     + '<div class="frow"><div><label for="dfMin">Minutos</label><input id="dfMin" type="number" min="1" max="120" value="' + (+x.min || 10) + '" /></div>'
-    + '<div><label>Cantidad de jugadores</label><div class="hrow"><input id="dfJugMin" type="number" min="1" max="30" placeholder="Mín" aria-label="Jugadores mínimo" value="' + (x.jugMin === "" || x.jugMin == null ? "" : x.jugMin) + '" /><span>a</span><input id="dfJugMax" type="number" min="1" max="30" placeholder="Máx" aria-label="Jugadores máximo" value="' + (x.jugMax === "" || x.jugMax == null ? "" : x.jugMax) + '" /><span>jug.</span></div></div></div>'
+    + '<div><label>Cantidad de participantes</label><div class="hrow"><input id="dfJugMin" type="number" min="1" max="30" placeholder="Mín" aria-label="Participantes mínimo" value="' + (x.jugMin === "" || x.jugMin == null ? "" : x.jugMin) + '" /><span>a</span><input id="dfJugMax" type="number" min="1" max="30" placeholder="Máx" aria-label="Participantes máximo" value="' + (x.jugMax === "" || x.jugMax == null ? "" : x.jugMax) + '" /><span>part.</span></div></div></div>'
     + '<div><label for="dfVideo">Enlace de video (opcional)</label><input id="dfVideo" type="url" maxlength="300" placeholder="https://youtube.com/…" value="' + esc(x.video || "") + '" /></div>'
     + '<div><label for="dfObj">Objetivo</label><input id="dfObj" maxlength="200" value="' + esc(x.objetivo || "") + '" /></div>'
     + '<div><label for="dfMat">Materiales</label><input id="dfMat" maxlength="200" placeholder="Ej. 8 conos, 6 balones" value="' + esc(x.materiales || "") + '" /></div>'
@@ -3503,6 +3508,19 @@ function activeTeam(){
   if(!t){ t = state.teams[0]; state.activeTeamId = t.id; }
   return t;
 }
+/* Lenguaje según la rama del equipo: todo el texto visible que habla del
+   roster se adapta (jugadoras / jugadores / integrantes). Sin equipo activo
+   se usa el lenguaje neutro de la rama mixta. */
+var RAMAS = {
+  femenina:  { label:"Femenina",  plural:"jugadoras",   singular:"jugadora",   cap:"Jugadora",   art:"la", activas:"Jugadoras activas",   add:"Añadir jugadora" },
+  masculina: { label:"Masculina", plural:"jugadores",   singular:"jugador",    cap:"Jugador",    art:"el", activas:"Jugadores activos",   add:"Añadir jugador" },
+  mixta:     { label:"Mixta",     plural:"integrantes", singular:"integrante", cap:"Integrante", art:"la", activas:"Integrantes activos", add:"Añadir integrante" }
+};
+function teamLang(team){ return RAMAS[(team && team.rama) || "femenina"] || RAMAS.femenina; }
+function activeLang(){
+  var t = activeTeam();
+  return t ? teamLang(t) : RAMAS.mixta;
+}
 function todayStr(){ var d = new Date(); return dstr(d.getFullYear(), d.getMonth(), d.getDate()); }
 function fmtDate(ds){
   if(!ds) return "";
@@ -3566,8 +3584,13 @@ function renderTeams(){
   var team = activeTeam();
   var sel = document.getElementById("tmTeamSel");
   sel.innerHTML = state.teams.length
-    ? state.teams.map(function(t){ return '<option value="'+t.id+'"'+(team && t.id === team.id ? " selected" : "")+'>'+esc(t.name)+(t.cat ? " — " + esc(t.cat) : "")+'</option>'; }).join("")
+    ? state.teams.map(function(t){ return '<option value="'+t.id+'"'+(team && t.id === team.id ? " selected" : "")+'>'+esc(t.name)+(t.cat ? " — " + esc(t.cat) : "")+" · Rama " + teamLang(t).label + '</option>'; }).join("")
     : '<option value="">Sin equipos todavía</option>';
+  var ramaChip = document.getElementById("tmRamaChip");
+  if(ramaChip){
+    ramaChip.hidden = !team;
+    if(team) ramaChip.textContent = "Rama " + teamLang(team).label;
+  }
   document.getElementById("tmEmpty").hidden = !!team;
   document.getElementById("tmBody").hidden = !team;
   document.getElementById("tmRenameTeam").disabled = !team;
@@ -3589,9 +3612,10 @@ function renderTeams(){
 /* ---------- Roster ---------- */
 function rosterHTML(team){
   var players = sortedPlayers(team);
-  var head = '<div class="tm-panelhead"><h3>Roster · '+players.length+(players.length === 1 ? " jugadora" : " jugadoras")+'</h3>'
-    + '<button class="btn acc" type="button" data-tm="add-player">'+IC.plus+' Añadir jugadora</button></div>';
-  if(!players.length) return head + '<div class="empty">Este equipo todavía no tiene jugadoras. Añade la primera con su foto, posición, estatura, edad y número de uniforme. Toca una jugadora para abrir su expediente.</div>';
+  var L = teamLang(team);
+  var head = '<div class="tm-panelhead"><h3>Roster · '+players.length+(players.length === 1 ? " " + L.singular : " " + L.plural)+'</h3>'
+    + '<button class="btn acc" type="button" data-tm="add-player">'+IC.plus+' '+L.add+'</button></div>';
+  if(!players.length) return head + '<div class="empty">Este equipo todavía no tiene '+L.plural+'. Añade la primera ficha con su foto, posición, estatura, edad y número de uniforme. Toca cualquier ficha del roster para abrir su expediente.</div>';
   return head + '<div class="rostergrid">' + players.map(function(p){
     var st = attStats(team, p.id);
     var meta = [p.pos ? esc(p.pos) : "", esc(heightStr(p)), p.age ? esc(p.age) + " años" : ""].filter(Boolean).join(" · ");
@@ -3608,6 +3632,7 @@ function rosterHTML(team){
   }).join("") + '</div>';
 }
 function playerForm(team, p){
+  var L = teamLang(team);
   tmPhoto = p ? (p.photo || null) : null;
   var vFt = p && p.ft !== "" && p.ft != null ? p.ft : "";
   var vIn = p && p["in"] !== "" && p["in"] != null ? p["in"] : "";
@@ -3615,10 +3640,10 @@ function playerForm(team, p){
   var vNum = p && p.num !== "" && p.num != null ? p.num : "";
   var posOpts = POSITIONS.map(function(x){ return '<option'+(p && p.pos === x ? " selected" : "")+'>'+x+'</option>'; }).join("");
   showDialog({
-    title: p ? "Editar jugadora" : "Añadir jugadora",
+    title: p ? "Editar " + L.singular : L.add,
     bodyHTML: '<div class="dlgform">'
       + '<div class="photofield"><span id="pfPrev">'+(p ? avatarHTML(p, "lg") : '<span class="avatar avatar-fb lg" aria-hidden="true">?</span>')+'</span>'
-      + '<div><label for="pfPhoto">Foto de la jugadora</label><input id="pfPhoto" type="file" accept="image/*" />'
+      + '<div><label for="pfPhoto">Foto de '+L.art+' '+L.singular+'</label><input id="pfPhoto" type="file" accept="image/*" />'
       + '<p class="hint" style="margin:.35rem 0 0;">La foto se reduce automáticamente para que quepa en el almacenamiento de este navegador.</p></div></div>'
       + '<div><label for="pfName">Nombre</label><input id="pfName" maxlength="60" placeholder="Nombre y apellidos" value="'+(p ? esc(p.name) : "")+'" /></div>'
       + '<div class="frow"><div><label for="pfNum">Número de uniforme</label><input id="pfNum" type="number" min="0" max="99" placeholder="Ej. 7" value="'+vNum+'" /></div>'
@@ -3626,9 +3651,9 @@ function playerForm(team, p){
       + '<div class="frow"><div><label>Estatura</label><div class="hrow"><input id="pfFt" type="number" min="3" max="8" placeholder="5" aria-label="Estatura en pies" value="'+vFt+'" /><span>pies</span><input id="pfIn" type="number" min="0" max="11" placeholder="7" aria-label="Estatura en pulgadas" value="'+vIn+'" /><span>pulg.</span></div></div>'
       + '<div><label for="pfAge">Edad</label><input id="pfAge" type="number" min="5" max="60" placeholder="Ej. 16" value="'+vAge+'" /></div></div>'
       + '</div>',
-    buttons: [ { label:"Cancelar" }, { label: p ? "Guardar cambios" : "Añadir jugadora", cls:"acc", onClick:function(){
+    buttons: [ { label:"Cancelar" }, { label: p ? "Guardar cambios" : L.add, cls:"acc", onClick:function(){
       var n = document.getElementById("pfName").value.trim();
-      if(!n){ toast("Escribe el nombre de la jugadora"); return false; }
+      if(!n){ toast("Escribe el nombre de " + L.art + " " + L.singular); return false; }
       var numV = document.getElementById("pfNum").value;
       var ftV = document.getElementById("pfFt").value;
       var inV = document.getElementById("pfIn").value;
@@ -3647,7 +3672,7 @@ function playerForm(team, p){
       var okSave = save();
       renderTeams();
       if(p && !document.getElementById("playerModal").hidden) renderPlayerFile(team, p);
-      toast(okSave ? (p ? "Jugadora actualizada" : "«" + n + "» añadida al roster")
+      toast(okSave ? (p ? "Datos actualizados" : "«" + n + "» se añadió al roster")
                    : "El almacenamiento está lleno: puede que la foto no se haya guardado");
     } } ],
     onOpen: function(){
@@ -3656,7 +3681,7 @@ function playerForm(team, p){
         if(!f) return;
         processPhoto(f, function(dataUrl){
           tmPhoto = dataUrl;
-          document.getElementById("pfPrev").innerHTML = '<img class="avatar lg" src="'+dataUrl+'" alt="Foto nueva de la jugadora" />';
+          document.getElementById("pfPrev").innerHTML = '<img class="avatar lg" src="'+dataUrl+'" alt="Foto nueva" />';
         });
       });
       var i = document.getElementById("pfName");
@@ -3665,11 +3690,12 @@ function playerForm(team, p){
   });
 }
 function deletePlayer(team, p){
-  confirmDlg("Eliminar jugadora", "«" + p.name + "» saldrá del roster junto con su registro de asistencia y disponibilidad. Esta acción no se puede deshacer.", "Eliminar", function(){
+  var L = teamLang(team);
+  confirmDlg("Eliminar " + L.singular, "«" + p.name + "» saldrá del roster junto con su registro de asistencia y disponibilidad. Esta acción no se puede deshacer.", "Eliminar", function(){
     team.players = team.players.filter(function(x){ return x.id !== p.id; });
     Object.keys(team.att || {}).forEach(function(d){ if(team.att[d]) delete team.att[d][p.id]; });
     (team.games || []).forEach(function(g){ if(g.avail) delete g.avail[p.id]; });
-    save(); renderTeams(); toast("Jugadora eliminada del roster");
+    save(); renderTeams(); toast("Se eliminó a «" + p.name + "» del roster");
   });
 }
 
@@ -3703,7 +3729,7 @@ function renderPlayerFile(team, pref){
         }).join("") : '<p class="pm-none">Sin partidos registrados todavía.</p>')
       + '<h4 class="pm-h">Notas del coach</h4>'
       + '<textarea id="pmNotes" maxlength="600" placeholder="Observaciones, enfoque de trabajo, seguimiento…">'+esc(p.notes || "")+'</textarea>'
-      + '<div class="dlg-btns"><button class="btn danger" type="button" id="pmDelete">Eliminar jugadora</button><span style="flex:1"></span>'
+      + '<div class="dlg-btns"><button class="btn danger" type="button" id="pmDelete">Eliminar '+teamLang(team).singular+'</button><span style="flex:1"></span>'
       + '<button class="btn" type="button" id="pmClose">Cerrar</button><button class="btn acc" type="button" id="pmEdit">Editar datos</button></div>';
   document.getElementById("pmNotes").addEventListener("change", function(){
     p.notes = this.value;
@@ -3722,6 +3748,7 @@ document.getElementById("playerModal").addEventListener("click", function(e){
 
 /* ---------- Asistencia ---------- */
 function attHTML(team){
+  var L = teamLang(team);
   var dates = Object.keys(team.att || {}).sort().reverse();
   var rec = (team.att || {})[tmAttDate] || {};
   var hasRec = Object.keys(rec).length > 0;
@@ -3734,7 +3761,7 @@ function attHTML(team){
         ? '<div class="sesschips"><span class="flabel">Sesiones:</span>' + dates.map(function(d){
             return '<button class="fchip" type="button" data-tm="att-date" data-date="'+d+'" aria-pressed="'+(d === tmAttDate)+'">'+esc(fmtDate(d))+'</button>';
           }).join("") + '</div>'
-        : '<p class="hint" style="margin:0 0 .6rem;">Todavía no hay sesiones registradas. Elige la fecha y marca la asistencia de cada jugadora.</p>')
+        : '<p class="hint" style="margin:0 0 .6rem;">Todavía no hay sesiones registradas. Elige la fecha y marca la asistencia de cada '+L.singular+'.</p>')
     + '<h3 class="tm-h">'+esc(fmtDate(tmAttDate))+'</h3>'
     + (players.length ? players.map(function(p){
         var s = rec[p.id] || "";
@@ -3743,7 +3770,7 @@ function attHTML(team){
           + '<span class="seg" role="group" aria-label="Asistencia de '+esc(p.name)+'">'
           + ["P","T","A"].map(function(k){ return '<button type="button" data-tm="att-mark" data-id="'+p.id+'" data-st="'+k+'" aria-pressed="'+(s === k)+'" class="st-'+k+'">'+ATT_LBL[k]+'</button>'; }).join("")
           + '</span></div>';
-      }).join("") : '<div class="empty">Añade jugadoras al roster para registrar su asistencia.</div>')
+      }).join("") : '<div class="empty">Añade '+L.plural+' al roster para registrar su asistencia.</div>')
     + '</div>'
     + '<h3 class="tm-h" style="margin-top:1.2rem;">Resumen de asistencia</h3>'
     + '<div class="card">' + (players.length ? players.map(function(p){
@@ -3752,7 +3779,7 @@ function attHTML(team){
           + '<span class="sumcounts">P '+st.p+' · T '+st.t+' · A '+st.a+'</span>'
           + '<span class="attbar"><i style="width:'+(st.pct || 0)+'%"></i></span>'
           + '<span class="sumpct">'+(st.pct === null ? "—" : st.pct + "%")+'</span></div>';
-      }).join("") : '<p style="color:var(--muted);margin:0;">Sin jugadoras en el roster.</p>')
+      }).join("") : '<p style="color:var(--muted);margin:0;">Sin '+L.plural+' en el roster.</p>')
     + '</div>';
   return h;
 }
@@ -3766,6 +3793,7 @@ function markAtt(team, pid, st){
 
 /* ---------- Partidos y disponibilidad ---------- */
 function gamesHTML(team){
+  var L = teamLang(team);
   var games = (team.games || []).slice().sort(function(a, b){ return a.date < b.date ? 1 : -1; });
   if(!games.length) tmGameId = null;
   else if(!games.some(function(g){ return g.id === tmGameId; })) tmGameId = games[0].id;
@@ -3793,7 +3821,7 @@ function gamesHTML(team){
                 return '<button type="button" data-tm="av-mark" data-id="'+p.id+'" data-st="'+pr[0]+'" aria-pressed="'+(s === pr[0])+'" class="st-'+pr[0]+'">'+pr[1]+'</button>';
               }).join("")
             + '</span></div>';
-        }).join("") : '<div class="empty">Añade jugadoras al roster para marcar su disponibilidad.</div>')
+        }).join("") : '<div class="empty">Añade '+L.plural+' al roster para marcar su disponibilidad.</div>')
       + '</div>';
   } else if(!games.length){
     h += '<div class="empty" style="margin-top:1rem;">Todavía no hay partidos. Añade el primero con su fecha y rival para marcar la disponibilidad del equipo.</div>';
@@ -3845,17 +3873,25 @@ function staffForm(team, s){
 
 /* ---------- Equipos: crear, renombrar, eliminar ---------- */
 function teamForm(team){
+  var curRama = team ? (team.rama || "femenina") : "femenina";
+  var ramaOpts = Object.keys(RAMAS).map(function(k){
+    return '<option value="'+k+'"'+(k === curRama ? " selected" : "")+'>'+RAMAS[k].label+'</option>';
+  }).join("");
   showDialog({
-    title: team ? "Renombrar equipo" : "Nuevo equipo",
+    title: team ? "Editar equipo" : "Nuevo equipo",
     bodyHTML: '<div class="dlgform"><div><label for="tfName">Nombre del equipo</label><input id="tfName" maxlength="50" placeholder="Ej. Esmeraldas" value="'+(team ? esc(team.name) : "")+'" /></div>'
-      + '<div><label for="tfCat">Categoría</label><input id="tfCat" maxlength="40" placeholder="Ej. Senior A, Juvenil" value="'+(team ? esc(team.cat || "") : "")+'" /></div></div>',
+      + '<div><label for="tfCat">Categoría</label><input id="tfCat" maxlength="40" placeholder="Ej. Senior A, Juvenil" value="'+(team ? esc(team.cat || "") : "")+'" /></div>'
+      + '<div><label for="tfRama">Rama</label><select id="tfRama">'+ramaOpts+'</select>'
+      + '<p class="hint" style="margin:.35rem 0 0;">El lenguaje de la app se adapta a la rama: jugadoras, jugadores o integrantes.</p></div></div>',
     buttons: [ { label:"Cancelar" }, { label: team ? "Guardar" : "Crear equipo", cls:"acc", onClick:function(){
       var n = document.getElementById("tfName").value.trim();
       if(!n){ toast("Escribe el nombre del equipo"); return false; }
       var c = document.getElementById("tfCat").value.trim();
-      if(team){ team.name = n; team.cat = c; toast("Equipo actualizado"); }
+      var r = document.getElementById("tfRama").value;
+      if(RAMAS[r] === undefined) r = "femenina";
+      if(team){ team.name = n; team.cat = c; team.rama = r; toast("Equipo actualizado"); }
       else {
-        var t = { id:uid("eq"), name:n, cat:c, players:[], staff:[], att:{}, games:[] };
+        var t = { id:uid("eq"), name:n, cat:c, rama:r, players:[], staff:[], att:{}, games:[] };
         state.teams.push(t);
         state.activeTeamId = t.id;
         tmTab = "roster"; tmGameId = null;
