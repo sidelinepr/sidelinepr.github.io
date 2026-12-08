@@ -890,6 +890,55 @@
       button.chip.asg-toggle{ cursor:pointer; font:inherit; }
       button.chip.asg-toggle[aria-pressed="true"]{ background:var(--acc-grad); border-color:var(--acc-deep); color:var(--ink); }
 
+      /* ---------- AI Assistant ---------- */
+      .ai-intro{ color:var(--muted); font-size:.98rem; margin:0 0 1.1rem; max-width:62ch; }
+      .ai-intro b{ color:var(--txt); }
+      .ai-grid{ display:grid; gap:.9rem; margin-bottom:1.4rem; }
+      @media (min-width:560px){ .ai-grid{ grid-template-columns:1fr 1fr; } }
+      @media (min-width:1020px){ .ai-grid{ grid-template-columns:1fr 1fr 1fr; } }
+      .ai-tool{ text-align:left; background:var(--panel); border:1px solid var(--line); border-radius:var(--r-lg); padding:1rem; color:var(--txt); display:flex; flex-direction:column; gap:.5rem; width:100%; min-height:0; }
+      .ai-tool:hover{ border-color:var(--acc); }
+      .ai-tool .ai-tic{ width:2.7rem; height:2.7rem; border-radius:10px; display:grid; place-items:center; background:var(--acc-soft); color:var(--acc); }
+      .ai-tool .ai-tic svg{ width:23px; height:23px; }
+      .ai-tool .ai-ttitle{ font-family:"Barlow Condensed",sans-serif; font-size:1.5rem; font-weight:700; letter-spacing:.03em; text-transform:uppercase; line-height:1.05; }
+      .ai-tool .ai-tdesc{ color:var(--muted); font-size:.92rem; margin:0; }
+      .ai-tool .ai-tstatus{ margin-top:auto; color:var(--faint); font-size:.83rem; font-weight:600; }
+      .ai-tool .ai-tgo{ color:var(--acc2); font-weight:700; font-size:.88rem; display:inline-flex; align-items:center; gap:.35rem; }
+      .ai-tool .ai-tgo svg{ width:16px; height:16px; }
+      .ai-back{ margin-bottom:.9rem; }
+      .ai-h{ font-size:1.6rem; font-weight:700; margin-bottom:.25rem; }
+      .ai-sub{ color:var(--muted); font-size:.93rem; margin:0 0 .9rem; max-width:68ch; }
+      .ai-form{ display:grid; gap:.8rem; }
+      @media (min-width:760px){ .ai-form{ grid-template-columns:repeat(3,1fr); align-items:end; } .ai-form .wide{ grid-column:1/-1; } .ai-form .half{ grid-column:span 2; } }
+      .ai-out{ margin-top:1.1rem; }
+      .ai-phase{ font-size:.78rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--acc2); margin:1.1rem 0 .5rem; }
+      .ai-phase:first-child{ margin-top:0; }
+      .ai-totalrow{ display:flex; align-items:baseline; gap:.8rem; flex-wrap:wrap; margin-bottom:.4rem; }
+      .ai-totalrow .tnum{ font-family:"Barlow Condensed",sans-serif; font-size:2.4rem; font-weight:700; line-height:1; color:var(--acc); }
+      .ai-totalrow .tlbl{ color:var(--muted); font-weight:600; }
+      .ai-btnrow{ display:flex; gap:.5rem; flex-wrap:wrap; margin-top:1rem; }
+      .ai-sec{ margin-top:1.5rem; }
+      .ai-sec > h3{ font-size:1.5rem; font-weight:700; margin-bottom:.3rem; }
+      .ai-sec > p{ color:var(--muted); font-size:.93rem; margin:0 0 .8rem; max-width:70ch; }
+      .ai-list{ margin:0; padding-left:1.15rem; color:var(--muted); }
+      .ai-list li{ margin:.3rem 0; }
+      .ai-list li b{ color:var(--txt); }
+      .ai-finding{ background:var(--panel); border:1px solid var(--line); border-radius:var(--r-lg); padding:1rem; margin-bottom:.8rem; }
+      .ai-finding h4{ font-family:"Barlow Condensed",sans-serif; font-size:1.3rem; font-weight:700; letter-spacing:.03em; text-transform:uppercase; margin:0 0 .35rem; line-height:1.05; }
+      .ai-finding p{ color:var(--muted); font-size:.94rem; margin:0 0 .5rem; }
+      .ai-finding p:last-child{ margin-bottom:0; }
+      .ai-finding p b, .ai-finding li b{ color:var(--txt); }
+      .ai-chips{ display:flex; gap:.45rem; flex-wrap:wrap; margin-top:.6rem; }
+      .ai-src{ color:var(--faint); font-size:.8rem; font-weight:700; letter-spacing:.05em; text-transform:uppercase; }
+      .ai-step{ display:flex; align-items:center; gap:.6rem; margin:1.15rem 0 .55rem; }
+      .ai-step:first-child{ margin-top:0; }
+      .ai-step .n{ width:1.7rem; height:1.7rem; flex:none; border-radius:50%; background:var(--acc-grad); color:var(--ink); font-weight:700; display:grid; place-items:center; font-size:.95rem; }
+      .ai-step h4{ font-family:"Barlow Condensed",sans-serif; font-size:1.25rem; font-weight:700; letter-spacing:.03em; text-transform:uppercase; margin:0; line-height:1; }
+      .ai-ficha{ background:var(--panel2); border:1px solid var(--line); border-radius:var(--r-md); padding:.85rem .95rem; }
+      .ai-ficha .fname{ font-weight:700; font-size:1.05rem; }
+      .ai-quote{ border-left:3px solid var(--acc-deep); background:var(--panel2); border-radius:0 var(--r-md) var(--r-md) 0; padding:.6rem .85rem; color:var(--muted); font-size:.93rem; margin:.4rem 0 .7rem; }
+      .ai-quote b{ color:var(--txt); display:block; margin-bottom:.15rem; }
+
       /* Sidebar: ajustes finales (van tras .ibtn para ganar la cascada) */
       .sidebar .brandlogo{ height:44px; }
       .sidebar .side-brandname{ font-size:1.28rem; letter-spacing:.05em; }
@@ -1001,6 +1050,10 @@
         <button class="side-item" type="button" data-nav="iq">
           <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a5 5 0 0 1 5 5c0 2-1 3.2-1.9 4.3-.7.8-1.1 1.4-1.1 2.7h-4c0-1.3-.4-1.9-1.1-2.7C8 11.2 7 10 7 8a5 5 0 0 1 5-5Z"/><path d="M10 18.5h4M10.8 21h2.4"/></svg>
           <span>Basketball IQ</span>
+        </button>
+        <button class="side-item" type="button" data-nav="ai">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="10" y="10" width="4" height="4"/><path d="M9 6V3M15 6V3M9 21v-3M15 21v-3M6 9H3M6 15H3M21 9h-3M21 15h-3"/></svg>
+          <span>AI Assistant</span>
         </button>
       </nav>
       <div class="side-foot">SIDELINE PR · Coaching Platform</div>
@@ -1411,6 +1464,15 @@
           <p>Educación continua en formato de cursos y clínicas: lecciones en orden, en español con la terminología técnica en inglés. Cada lección trae su video educativo y enlaza con las fichas del Basketball IQ Center; al final de cada curso, una prueba de conocimiento guarda tu mejor resultado.</p>
         </div>
         <div id="acRoot"></div>
+      </section>
+
+      <!-- ============ AI ASSISTANT ============ -->
+      <section class="view" id="view-ai">
+        <div class="viewhead">
+          <h2>AI Assistant</h2>
+          <p>Tu asistente técnico virtual: genera planes de práctica, recomienda ajustes defensivos, analiza tus estadísticas, crea ejercicios personalizados, sugiere tácticas según tu roster y prepara la estrategia contra cada rival — con los datos que ya guardaste en la app.</p>
+        </div>
+        <div id="aiRoot"></div>
       </section>
 
       <!-- ============ SCOUTING REPORT ============ -->
@@ -2403,7 +2465,7 @@ function deleteMyPlay(id){
 
 /* ================= Navegación (menú lateral) ================= */
 var currentNav = "inicio";
-var VIEW_TO_NAV = { inicio:"inicio", plan:"plan", biblio:"biblio", pizarra:"pizarra", cal:"cal", juego:"juego", scouting:"scouting", stats:"stats", film:"film", desarrollo:"desarrollo", tryout:"tryout", iq:"iq", academy:"academy", equipos:"equipos-roster" };
+var VIEW_TO_NAV = { inicio:"inicio", plan:"plan", biblio:"biblio", pizarra:"pizarra", cal:"cal", juego:"juego", scouting:"scouting", stats:"stats", film:"film", desarrollo:"desarrollo", tryout:"tryout", iq:"iq", academy:"academy", ai:"ai", equipos:"equipos-roster" };
 function setActiveNav(navId){
   currentNav = navId;
   document.querySelectorAll(".side-item").forEach(function(b){
@@ -2439,6 +2501,7 @@ function showView(name, navId){
   if(name === "tryout") renderTryout();
   if(name === "iq") renderIQ();
   if(name === "academy") renderAcademy();
+  if(name === "ai") renderAI();
   if(name === "pizarra") renderBoard();
   if(name === "equipos") renderTeams();
   closeSidebar();
@@ -2465,6 +2528,7 @@ function navigate(navId){
   if(navId === "tryout"){ tryoutOpenId = null; showView("tryout","tryout"); return; }
   if(navId === "iq"){ iqOpenId = null; iqMode = "home"; showView("iq","iq"); return; }
   if(navId === "academy"){ acCourseId = null; acLessonId = null; acMode = "home"; acQuiz = null; showView("academy","academy"); return; }
+  if(navId === "ai"){ aiTool = "home"; showView("ai","ai"); return; }
   if(navId === "lib"){ setActiveNav("lib"); closeSidebar(); openLibrary(); return; }
   showView(navId);
 }
@@ -8527,6 +8591,1026 @@ document.getElementById("filmRoot").addEventListener("change", function(e){
   }
   save();
 });
+
+/* ================= AI Assistant =================
+   Asistente técnico virtual del piloto: trabaja sin conexión, con reglas
+   y LOS DATOS REALES que el coach ya guardó en la app — su Drill Library
+   (state.myBlocks + catálogo base), su roster (equipo activo y sus
+   evaluaciones de Player Development), su scouting (state.scouting) y sus
+   estadísticas (state.stats del Stats Center). No es un chat: son seis
+   herramientas que generan resultados concretos. No se inventa nada: si
+   falta información, la herramienta lo dice. Solo se guarda lo que el
+   coach decide guardar (la práctica cargada, una plantilla, un ejercicio
+   nuevo en Mi biblioteca o el Game Plan). */
+var aiTool = "home";
+var aiGenPlan = null;
+var aiPlanSeed = 0;
+var aiDefProblem = "pnr";
+var aiDrillDraft = null;
+var aiDrillSaved = false;
+var aiRivalId = "";
+
+var AI_ICONS = {
+  plan:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 3.5V6h6V3.5M8.5 11h7M8.5 15h4"/></svg>',
+  def:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 2.5V11c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V5.5z"/><path d="M9.5 12l2 2 3.5-4"/></svg>',
+  stats:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5.5 21v-7M10.5 21V5M15.5 21v-10M20.5 21V8"/></svg>',
+  drill:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.7 5.1L19 10l-5.3 1.9L12 17l-1.7-5.1L5 10l5.3-1.9z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg>',
+  roster:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+  rival:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>',
+  go:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+  back:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>'
+};
+var AI_TOOLS = [
+  { id:"plan",   t:"Generar plan de práctica",       d:"Arma una práctica completa con ejercicios de tu Drill Library, en orden lógico y con los minutos repartidos hasta llenar la duración." },
+  { id:"def",    t:"Ajustes defensivos",             d:"Describe el problema que te está costando partidos y recibe ajustes concretos, fichas del IQ Center y ejercicios para trabajarlo." },
+  { id:"stats",  t:"Análisis de estadísticas",       d:"Lee tus partidos del Stats Center y produce conclusiones claras: zonas del Shot Chart, eficiencia, pérdidas, cuartos y qué practicar." },
+  { id:"drill",  t:"Crear ejercicio personalizado",  d:"Un asistente paso a paso que genera la ficha completa del ejercicio y la guarda en Mi biblioteca, lista para usar." },
+  { id:"roster", t:"Sugerencias según el roster",    d:"Lee tu equipo activo — posiciones, estatura y evaluaciones — y sugiere enfoques coherentes con sistemas del IQ Center." },
+  { id:"rival",  t:"Estrategia contra un rival",     d:"Escoge un informe del Scouting Report y genera las claves del partido: a quién frenar, cómo atacar y qué ajustes usar." }
+];
+function aiToolStatus(id){
+  if(id === "plan") return "Tu Drill Library: " + state.myBlocks.length + (state.myBlocks.length === 1 ? " ejercicio" : " ejercicios") + " + catálogo base";
+  if(id === "def") return "Enlazado con el Basketball IQ Center y tu biblioteca";
+  if(id === "stats"){ var n = statsGames().length; return n ? n + (n === 1 ? " partido registrado" : " partidos registrados") + " en el Stats Center" : "Sin partidos registrados todavía"; }
+  if(id === "drill") return "El resultado se guarda en Mi biblioteca";
+  if(id === "roster"){ var t = activeTeam(); return t ? esc(t.name) + " · " + t.players.length + " en el roster" : "Sin equipo activo todavía"; }
+  if(id === "rival") return state.scouting.length ? state.scouting.length + (state.scouting.length === 1 ? " informe" : " informes") + " en el Scouting Report" : "Sin informes de scouting todavía";
+  return "";
+}
+function aiBackHTML(){
+  return '<button class="btn ghost ai-back" type="button" data-ai="home">' + AI_ICONS.back + ' Volver a las herramientas</button>';
+}
+/* La bolsa de ejercicios del asistente: primero los del coach (Mi
+   biblioteca) y después el catálogo base, sin duplicar por nombre. */
+function aiPool(){
+  var pool = [], seen = {};
+  (state.myBlocks || []).forEach(function(x){ pool.push({ x:x, src:"Tu biblioteca" }); seen[iqNorm(x.name)] = true; });
+  DEFAULT_BLOCKS.forEach(function(x){ if(!seen[iqNorm(x.name)]) pool.push({ x:x, src:"Catálogo base" }); });
+  (state.templates || []).forEach(function(t){
+    (t.blocks || []).forEach(function(x){ if(!seen[iqNorm(x.name)]){ pool.push({ x:x, src:"Tus plantillas" }); seen[iqNorm(x.name)] = true; } });
+  });
+  return pool;
+}
+function aiPoolFind(id){
+  var pool = aiPool();
+  for(var i = 0; i < pool.length; i++) if(pool[i].x.id === id) return pool[i];
+  return null;
+}
+/* Busca ejercicios por categoría y palabras clave, con los del coach primero. */
+function aiFindDrills(cats, kw, limit){
+  var pool = aiPool();
+  var scored = [];
+  pool.forEach(function(p, ix){
+    var x = p.x, score = p.src === "Tu biblioteca" ? 1 : 0;
+    if(cats && cats.indexOf(x.cat) >= 0) score += 3;
+    if(kw && kw.length){
+      var hay = iqNorm(x.name + " " + (x.desc || "") + " " + (x.objetivo || ""));
+      kw.forEach(function(k){ if(k && hay.indexOf(iqNorm(k)) >= 0) score += 2; });
+    }
+    if(score >= 3) scored.push({ p:p, score:score, ix:ix });
+  });
+  scored.sort(function(a, b){ return (b.score - a.score) || (a.ix - b.ix); });
+  return scored.slice(0, limit || 3).map(function(s){ return s.p; });
+}
+function aiDrillRow(p){
+  var x = p.x;
+  return '<div class="libitem"><div class="libmain"><div class="libname">' + esc(x.name) + '</div>'
+    + '<div class="libmeta">' + catChip(x.cat) + '<span class="chip lvl">' + esc(x.lvl || "Intermedio") + '</span><span>' + (+x.min || 10) + ' min</span><span class="ai-src">' + esc(p.src) + '</span></div>'
+    + (x.desc ? '<div class="libdesc">' + esc(x.desc) + '</div>' : '')
+    + drillExtrasHTML(x)
+    + '</div><button class="btn" type="button" data-ai="add-drill" data-id="' + x.id + '">' + IC.plus + ' A la práctica</button></div>';
+}
+function aiDrillsHTML(list, emptyMsg){
+  if(!list.length) return '<div class="empty">' + esc(emptyMsg || "No se encontraron ejercicios relacionados en tu biblioteca ni en el catálogo base.") + '</div>';
+  return list.map(aiDrillRow).join("");
+}
+function aiIQBtn(id){
+  var c = iqFind(id);
+  if(!c) return "";
+  return '<button class="btn sm" type="button" data-ai="iq" data-id="' + c.id + '">' + IC.target + ' ' + esc(c.name) + ' · IQ Center</button>';
+}
+function aiOpenIQ(id){
+  if(!iqFind(id)) return;
+  iqOpenId = id; iqMode = "home";
+  showView("iq", "iq");
+}
+
+function renderAI(){
+  var root = document.getElementById("aiRoot");
+  if(!root) return;
+  if(aiTool === "plan") return aiRenderPlanTool(root);
+  if(aiTool === "def") return aiRenderDefTool(root);
+  if(aiTool === "stats") return aiRenderStatsTool(root);
+  if(aiTool === "drill") return aiRenderDrillTool(root);
+  if(aiTool === "roster") return aiRenderRosterTool(root);
+  if(aiTool === "rival") return aiRenderRivalTool(root);
+  aiTool = "home";
+  root.innerHTML = '<p class="ai-intro">El asistente trabaja <b>con tus datos reales</b>: tu Drill Library, tu roster, tus informes de scouting y tus estadísticas. Elige una herramienta y genera el resultado al momento.</p>'
+    + '<div class="ai-grid">' + AI_TOOLS.map(function(t){
+        return '<button class="ai-tool" type="button" data-ai="tool" data-id="' + t.id + '">'
+          + '<span class="ai-tic">' + AI_ICONS[t.id] + '</span>'
+          + '<span class="ai-ttitle">' + esc(t.t) + '</span>'
+          + '<p class="ai-tdesc">' + esc(t.d) + '</p>'
+          + '<span class="ai-tstatus">' + aiToolStatus(t.id) + '</span>'
+          + '<span class="ai-tgo">Abrir herramienta ' + AI_ICONS.go + '</span></button>';
+      }).join("") + '</div>';
+}
+
+/* ---------- 1 · Generar plan de práctica ---------- */
+function aiRenderPlanTool(root){
+  root.innerHTML = aiBackHTML()
+    + '<div class="card"><h3 class="ai-h">Generar plan de práctica</h3>'
+    + '<p class="ai-sub">Escoge la duración total, el enfoque principal y el nivel. El asistente arma la práctica con ejercicios de tu Drill Library — y del catálogo base si falta material — repartiendo los minutos en orden lógico: calentamiento, técnica, conceptos, juego y cierre, hasta llenar la duración exacta.</p>'
+    + '<form class="ai-form" id="aiPlanForm">'
+    + '<div><label for="aiDur">Duración total (minutos)</label><input id="aiDur" type="number" min="20" max="240" step="5" value="' + (aiGenPlan ? aiGenPlan.total : (state.duracion || 90)) + '" required /></div>'
+    + '<div><label for="aiFocus">Enfoque principal</label><select id="aiFocus">' + catOptions(aiGenPlan ? aiGenPlan.focus : "defensiva") + '</select></div>'
+    + '<div><label for="aiLvl">Nivel</label><select id="aiLvl"><option' + (aiGenPlan && aiGenPlan.lvl === "Todos" ? " selected" : "") + '>Todos</option>'
+    + LEVELS.map(function(l){ return '<option' + (aiGenPlan && aiGenPlan.lvl === l ? " selected" : "") + '>' + l + '</option>'; }).join("") + '</select></div>'
+    + '<button class="btn acc" type="submit">' + AI_ICONS.plan + ' Generar práctica</button>'
+    + '</form></div>'
+    + '<div class="ai-out" id="aiPlanOut">' + (aiGenPlan ? aiPlanHTML() : '<div class="empty">Todavía no generaste una práctica con el asistente. Ajusta duración, enfoque y nivel, y toca «Generar práctica».</div>') + '</div>';
+}
+function aiGeneratePlan(total, focus, lvl){
+  aiPlanSeed++;
+  var pool = aiPool();
+  var used = {};
+  function phaseBlocks(cats, target){
+    var out = [], sum = 0;
+    function attempt(filterFn){
+      var list = pool.filter(filterFn);
+      if(!list.length) return;
+      var start = (aiPlanSeed * 7 + out.length * 3) % list.length;
+      for(var k = 0; k < list.length && sum < target; k++){
+        var p = list[(start + k) % list.length];
+        if(out.indexOf(p) >= 0) continue;
+        var remain = target - sum;
+        var mins = Math.max(3, Math.min(+p.x.min || 10, remain));
+        if(remain - mins > 0 && remain - mins < 3) mins = remain;
+        out.push({ p:p, min:mins });
+        sum += mins;
+      }
+    }
+    attempt(function(p){ return cats.indexOf(p.x.cat) >= 0 && !used[p.x.id] && (lvl === "Todos" || (p.x.lvl || "Intermedio") === lvl); });
+    if(sum < target) attempt(function(p){ return cats.indexOf(p.x.cat) >= 0 && !used[p.x.id]; });
+    if(sum < target) attempt(function(p){ return cats.indexOf(p.x.cat) >= 0; });
+    if(sum < target) attempt(function(p){ return !used[p.x.id]; });
+    if(sum < target) attempt(function(){ return true; });
+    var i = 0;
+    while(sum < target && out.length){ out[i % out.length].min++; sum++; i++; }
+    out.forEach(function(o){ used[o.p.x.id] = true; });
+    return out;
+  }
+  var gameCats = ["transicion", "presion", "ofensiva", "defensiva"];
+  if(gameCats.indexOf(focus) < 0) gameCats.unshift(focus);
+  var phases = [
+    { label:"Calentamiento", cats:["calentamiento"], target:Math.max(5, Math.round(total * 0.12)) },
+    { label:"Técnica",       cats:[focus],           target:Math.max(6, Math.round(total * 0.26)) },
+    { label:"Conceptos",     cats:[focus],           target:Math.max(6, Math.round(total * 0.30)) },
+    { label:"Juego",         cats:gameCats,          target:Math.max(6, Math.round(total * 0.22)) },
+    { label:"Cierre",        cats:["cierre"],        target:Math.max(4, Math.round(total * 0.10)) }
+  ];
+  var blocks = [], sum = 0, fromLib = 0;
+  phases.forEach(function(ph){
+    phaseBlocks(ph.cats, ph.target).forEach(function(o){
+      var b = drillCopy(o.p.x, uid("b"));
+      b.min = o.min;
+      blocks.push({ data:b, phase:ph.label, src:o.p.src });
+      sum += o.min;
+      if(o.p.src === "Tu biblioteca") fromLib++;
+    });
+  });
+  var diff = total - sum, guard = 0;
+  while(diff !== 0 && blocks.length && guard++ < 500){
+    if(diff > 0){
+      var big = blocks.reduce(function(a, b){ return b.data.min > a.data.min ? b : a; }, blocks[0]);
+      big.data.min++; sum++; diff--;
+    } else {
+      var big2 = null;
+      blocks.forEach(function(b){ if(b.data.min > 4 && (!big2 || b.data.min > big2.data.min)) big2 = b; });
+      if(!big2) break;
+      big2.data.min--; sum--; diff++;
+    }
+  }
+  aiGenPlan = { total:total, focus:focus, lvl:lvl, blocks:blocks, sum:sum, fromLib:fromLib };
+  return aiGenPlan;
+}
+function aiPlanHTML(){
+  var g = aiGenPlan;
+  if(!g) return "";
+  var h = '<div class="card"><div class="ai-totalrow"><span class="tnum">' + g.sum + '</span>'
+    + '<span class="tlbl">minutos generados de ' + g.total + ' pedidos · ' + g.blocks.length + ' bloques</span>'
+    + catChip(g.focus) + '<span class="chip lvl">' + esc(g.lvl) + '</span></div>'
+    + '<p style="color:var(--muted);margin:0;">' + g.fromLib + (g.fromLib === 1 ? ' ejercicio viene' : ' ejercicios vienen') + ' de tu Drill Library'
+    + (g.blocks.length - g.fromLib > 0 ? ' y ' + (g.blocks.length - g.fromLib) + ' del catálogo base o tus plantillas' : '')
+    + '. Puedes cargarla tal cual en el Planificador y ajustarla ahí, o guardarla como plantilla.</p></div>';
+  var lastPhase = "";
+  g.blocks.forEach(function(w){
+    if(w.phase !== lastPhase){ h += '<div class="ai-phase">' + esc(w.phase) + '</div>'; lastPhase = w.phase; }
+    var b = w.data;
+    h += '<div class="block"><span class="bar" style="background:' + (CATS[b.cat] ? CATS[b.cat].c : "#888") + '"></span>'
+      + '<div class="main"><div class="bname">' + esc(b.name) + '</div>'
+      + (b.desc ? '<div style="color:var(--muted);font-size:.9rem;">' + esc(b.desc) + '</div>' : '')
+      + '<div class="meta">' + catChip(b.cat) + '<span class="chip lvl">' + esc(b.lvl || "Intermedio") + '</span><span class="ai-src">' + esc(w.src) + '</span></div></div>'
+      + '<div class="stepper"><span class="mins">' + b.min + '<small>min</small></span></div></div>';
+  });
+  h += '<div class="ai-btnrow">'
+    + '<button class="btn acc" type="button" data-ai="load-plan">Cargar en el Planificador</button>'
+    + '<button class="btn" type="button" data-ai="save-plan-tpl">' + IC.save + ' Guardar como plantilla</button>'
+    + '<button class="btn" type="button" data-ai="regen">Generar otra versión</button></div>';
+  return h;
+}
+function aiLoadGenPlan(){
+  if(!aiGenPlan) return;
+  var doLoad = function(){
+    state.blocks = aiGenPlan.blocks.map(function(w){ return drillCopy(w.data, uid("b")); });
+    state.duracion = aiGenPlan.total;
+    state.practiceSig = currentSig();
+    save(); renderPlanner();
+    showView("plan", "plan");
+    toast("Práctica generada cargada en el Planificador");
+  };
+  var dirty = state.blocks.length > 0 && state.practiceSig !== currentSig();
+  if(dirty){
+    confirmDlg("Reemplazar la práctica actual", "La práctica que tienes en el Planificador no está guardada como plantilla. Si cargas la generada, la actual se pierde tal como está.", "Cargar la generada", doLoad);
+  } else doLoad();
+}
+
+/* ---------- 2 · Ajustes defensivos ---------- */
+var AI_DEF_PROBLEMS = [
+  { id:"pnr", label:"Nos mata el pick and roll central",
+    diag:"El P&R central es la acción más eficiente del baloncesto moderno: si la cobertura no está clara, el manejador juega 2 contra 1 contra tu grande en cada posesión.",
+    ajustes:["Elige UNA cobertura principal y repítela hasta que salga automática: contra un manejador que no castiga el pull-up, Drop; si su tiro tras cortina duele, Hedge o Blitz.",
+    "El defensor del balón pasa SIEMPRE por encima de la cortina y recupera en línea recta; pasar por debajo regala el triple.",
+    "El defensor del lado débil se coloca en el nail para frenar la primera penetración sin abandonar a su marca.",
+    "Comunicación antes de la acción: el grande anuncia la cobertura («¡drop!», «¡show!») en cuanto ve venir la cortina."],
+    concepts:["drop","hedge","blitz","nail"], cats:["defensiva"], kw:["pick","pantalla","roll","cobertura"] },
+  { id:"pnr-side", label:"Nos castiga el pick and roll de banda",
+    diag:"En banda, el ataque busca el centro: si tu defensor se deja usar la cortina hacia el medio, toda la ayuda llega tarde y la pintura queda abierta.",
+    ajustes:["Juega ICE: el defensor del balón se coloca del lado de la cortina, la niega y fuerza al manejador hacia la línea lateral, con el grande conteniendo abajo.",
+    "La banda es tu defensor extra: no regales la línea de fondo, pero empuja siempre hacia afuera, nunca hacia el centro.",
+    "El aviso «¡ice!» tiene que llegar antes de que la cortina se plante; si llega tarde, se cambia a Hedge esa posesión.",
+    "El lado débil no se hunde: en el P&R de banda la defensa se resuelve entre dos, los demás se quedan con sus marcas."],
+    concepts:["ice","hedge"], cats:["defensiva"], kw:["pick","banda","lateral","ice"] },
+  { id:"star", label:"La estrella rival nos está anotando todo",
+    diag:"Cuando una sola jugadora concentra la anotación rival, defenderla «normal» no basta: hay que sacarla de su ritmo y obligar a que anoten las demás.",
+    ajustes:["Niega el balón: defensa de cara, sin dejarle recibir cómodo; cada recepción tiene que costarle trabajo y metros.",
+    "Considera Box & One en los tramos calientes: cuatro en zona y tu mejor defensora pegada a la estrella en todas partes.",
+    "Fuerza su lado débil y su tiro menos eficiente: si vive de la penetración, pasa por debajo y protege la pintura; si vive del triple, cierre alto y por encima de cada cortina.",
+    "Atácala en defensa: que defienda acciones duras (cortinas, posteos) para cargarla de faltas y cansancio."],
+    concepts:["boxone","matchup","blitz"], cats:["defensiva","presion"], kw:["presion","trampa","negacion","ayuda"] },
+  { id:"trans", label:"Nos anotan mucho en transición",
+    diag:"Los puntos fáciles en transición casi nunca son problema de velocidad: son problema de balance — cuántas vuelven, quién frena el balón y quién protege el aro.",
+    ajustes:["Regla de oro: dos vuelven siempre (la armadora y la última del rebote ofensivo no atacan el cristal).",
+    "La primera que vuelve frena el balón en el centro; la segunda protege el aro; nadie corre detrás del balón.",
+    "Tras tiro libre o canasta, sal con match-ups asignados desde el saque: cada quien sabe a quién recoge en la vuelta.",
+    "Reduce las pérdidas arriba: cada pérdida en el perímetro es una transición rival casi segura."],
+    concepts:["matchup","lowman"], cats:["transicion","defensiva"], kw:["transicion","balance","vuelta"] },
+  { id:"reb", label:"Perdemos el rebote defensivo",
+    diag:"El rebote defensivo se pierde antes del tiro: sin contacto (box out) y sin perseguir los rebotes largos, el rival suma segundas oportunidades.",
+    ajustes:["Box out con contacto en CADA tiro: primero se busca el cuerpo, después el balón. Nada de mirar el vuelo del balón.",
+    "Las cinco cierran: las perimetrales bajan a por los rebotes largos, que hoy son casi la mitad de los rebotes.",
+    "Si tu grande sale a ayudar o a contestar el tiro, la ayuda rota también al box out de su marca: rebote en cadena.",
+    "Mide el problema en práctica: posesión que termina en rebote ofensivo rival, se repite."],
+    concepts:["matchup","lowman"], cats:["defensiva","fisico"], kw:["rebote","box","cierre"] },
+  { id:"paint", label:"Nos penetran y anotan en la pintura",
+    diag:"Si el balón llega al corazón de la pintura, la posesión ya está perdida: el problema suele ser la primera ayuda (low man) y la ayuda en el nail, no el defensor del balón.",
+    ajustes:["Low man siempre presente: el defensor del lado débil más cercano al aro es la primera ayuda y protege la pintura antes que su marca.",
+    "Ayuda en el nail contra las penetraciones por el medio: un paso de amago (stunt) frena al penetrador sin regalar el tiro.",
+    "El defensor del balón fuerza hacia su ayuda, nunca hacia el centro libre: orienta el cuerpo y ofrece el lado donde espera la ayuda.",
+    "Tras la primera ayuda, el X-Out reparte las marcas del lado débil: el más cercano cierra, el otro cruza detrás."],
+    concepts:["lowman","nail","xout"], cats:["defensiva"], kw:["ayuda","rotacion","pintura"] },
+  { id:"threes", label:"Llegamos tarde a los cierres y nos llueven triples",
+    diag:"Los triples abiertos nacen de dos fallos: ayudas demasiado profundas que dejan al tirador, y cierres descontrolados que el tirador castiga con amago y penetración.",
+    ajustes:["Cierre bajo control (close-out): sprint al 75% y pasos cortos al final, mano alta sobre el tiro, sin saltar al amago.",
+    "Conoce al personal: a los tiradores no se les ayuda NUNCA desde su lado; la ayuda viene del defensor del no-tirador.",
+    "En rotaciones, el X-Out prioriza cerrar sobre el tirador más peligroso, no sobre la marca original.",
+    "En cortinas para tiradores (pin down, flare), pasa por encima y persigue; cambiar solo si el plan lo marca."],
+    concepts:["xout","peel","pindown"], cats:["defensiva"], kw:["cierre","rotacion","cortina"] },
+  { id:"post", label:"Nos castigan en el poste bajo",
+    diag:"Contra un poste dominante, defender por detrás y esperar es regalar posición. La defensa del poste empieza antes de la recepción.",
+    ajustes:["Lucha la posición: tres cuartos por delante o frente completo (front) si tienes ayuda detrás preparada.",
+    "La ayuda al poste llega desde el lado débil bajo (low man), no desde el perímetro fuerte: no regales el triple de la esquina contraria.",
+    "Si el poste ya recibió profundo, considera el doble equipo en el primer bote, con rotación ensayada detrás.",
+    "En el otro lado: ataca a su poste en transición y en el P&R para que defienda en espacio y acumule faltas."],
+    concepts:["lowman","matchup","scram"], cats:["defensiva"], kw:["poste","ayuda","doble"] },
+  { id:"fouls", label:"Cometemos demasiadas faltas defendiendo",
+    diag:"Las faltas defensivas casi siempre son de posición, no de agresividad: llegar tarde obliga a defender con las manos en vez de con los pies.",
+    ajustes:["Defiende con los pies: desplazamiento lateral y pecho al frente; las manos entran solo al balón, nunca al cuerpo.",
+    "Verticalidad en el aro: brazos rectos hacia arriba, sin bajarlos sobre el tirador.",
+    "Anticípate un paso: la mayoría de las faltas llegan por reaccionar tarde a la cortina o al corte; la comunicación temprana las evita.",
+    "Si una cobertura te genera faltas (ej. el grande en el Hedge), baja a una más conservadora (Drop) y protege al equipo del bonus."],
+    concepts:["drop","peel"], cats:["defensiva","fisico"], kw:["desplazamiento","defensa","pies"] },
+  { id:"pressbreak", label:"Nos rompen la presión con facilidad",
+    diag:"Una presión que se rompe fácil suele fallar en la primera línea: trampa blanda, manos bajas o el centro de la cancha abierto de par en par.",
+    ajustes:["La trampa se cierra con dos cuerpos y cuatro manos activas, contra la banda o la línea de fondo — nunca en el centro.",
+    "El centro de la presión es intocable: un defensor siempre entre el balón y el centro de la cancha.",
+    "Tras el primer pase, la presión no muere: se convierte en recuperación con match-ups y sprint a las marcas.",
+    "Si te la rompen dos veces seguidas, cambia el dibujo (2-2-1 a 1-2-1-1) o baja a media cancha: la presión también se dosifica."],
+    concepts:["zona131","blitz"], cats:["presion"], kw:["presion","trampa","2-2-1"] }
+];
+function aiDefProblem(id){
+  return AI_DEF_PROBLEMS.find(function(p){ return p.id === id; }) || AI_DEF_PROBLEMS[0];
+}
+function aiRenderDefTool(root){
+  var prob = aiDefProblem(aiDefProblem);
+  var drills = aiFindDrills(prob.cats, prob.kw, 3);
+  root.innerHTML = aiBackHTML()
+    + '<div class="card"><h3 class="ai-h">Ajustes defensivos</h3>'
+    + '<p class="ai-sub">Elige el problema que estás teniendo. El asistente te recomienda ajustes concretos, enlaza las fichas del Basketball IQ Center que lo explican y busca en tu biblioteca los ejercicios para trabajarlo.</p>'
+    + '<div class="filters" role="group" aria-label="Problemas defensivos">'
+    + AI_DEF_PROBLEMS.map(function(p){
+        return '<button class="fchip" type="button" data-ai="def-problem" data-id="' + p.id + '" aria-pressed="' + (p.id === prob.id ? "true" : "false") + '">' + esc(p.label) + '</button>';
+      }).join("") + '</div></div>'
+    + '<div class="ai-out"><div class="ai-finding"><h4>' + esc(prob.label) + '</h4>'
+    + '<p>' + esc(prob.diag) + '</p>'
+    + '<p style="margin-top:.6rem;"><b>Ajustes recomendados</b></p>'
+    + '<ul class="ai-list">' + prob.ajustes.map(function(a){ return '<li>' + esc(a) + '</li>'; }).join("") + '</ul>'
+    + '<div class="ai-chips">' + prob.concepts.map(aiIQBtn).join("") + '</div></div>'
+    + '<div class="ai-sec"><h3>Ejercicios para trabajarlo</h3><p>De tu Drill Library y del catálogo base, relacionados con este problema. Añade el que quieras directo a la práctica actual.</p>'
+    + aiDrillsHTML(drills, "No hay ejercicios de defensa relacionados en tu biblioteca todavía. Crea uno con la herramienta «Crear ejercicio personalizado» y aparecerá aquí.")
+    + '</div></div>';
+}
+/* ---------- 3 · Análisis de estadísticas ---------- */
+function aiAnalyzeStats(games){
+  var S = seasonAggregates();
+  var poss = possEst(S.agg.fga, S.agg.fta, S.agg.orb, S.agg.tov);
+  var oposs = possEst(S.oppAgg.fga, S.oppAgg.fta, S.oppAgg.orb, S.oppAgg.tov);
+  var r1 = function(v){ return Math.round(v * 10) / 10; };
+  var A = { n:S.n, S:S,
+    offR: poss > 0 ? r1(S.ourPts / poss * 100) : null,
+    defR: oposs > 0 ? r1(S.oppPts / oposs * 100) : null,
+    ppg: r1(S.ourPts / S.n), oppg: r1(S.oppPts / S.n),
+    tovAvg: r1(S.agg.tov / S.n),
+    ftPct: S.agg.fta > 0 ? S.agg.ftm / S.agg.fta * 100 : null,
+    transAvg: r1(S.trans / S.n),
+    transShare: S.ourPts > 0 ? S.trans / S.ourPts * 100 : 0,
+    bestOff:null, worstOff:null, bestDef:null, worstDef:null,
+    qUs:[0,0,0,0], qThem:[0,0,0,0], qGames:0, worstQ:-1, bestQ:-1,
+    zones:[], bestZone:null, worstZone:null, shotsTotal:0 };
+  games.forEach(function(g){
+    var tt = teamTotals(g);
+    var p1 = possEst(tt.fga, tt.fta, tt.orb, tt.tov);
+    var p2 = possEst(g.opp.fga, g.opp.fta, g.opp.orb, g.opp.tov);
+    if(p1 > 0){
+      var off = r1(gameOurPts(g) / p1 * 100);
+      if(!A.bestOff || off > A.bestOff.v) A.bestOff = { v:off, g:g };
+      if(!A.worstOff || off < A.worstOff.v) A.worstOff = { v:off, g:g };
+    }
+    if(p2 > 0){
+      var def = r1(gameOppPts(g) / p2 * 100);
+      if(!A.bestDef || def < A.bestDef.v) A.bestDef = { v:def, g:g };
+      if(!A.worstDef || def > A.worstDef.v) A.worstDef = { v:def, g:g };
+    }
+    if(sumQ(g.qThem) > 0 || sumQ(g.qUs) > 0){
+      A.qGames++;
+      for(var i = 0; i < 4; i++){ A.qThem[i] += n0(g.qThem[i]); A.qUs[i] += n0(g.qUs[i]); }
+    }
+    g.shots.forEach(function(s){ A.shotsTotal++; });
+  });
+  if(A.qGames){
+    var mx = -1, mn = Infinity, mxU = -1;
+    A.qThem.forEach(function(v, i){ if(v > mx){ mx = v; A.worstQ = i; } });
+    A.qUs.forEach(function(v, i){ if(v > mxU){ mxU = v; A.bestQ = i; } });
+  }
+  A.zones = SHOT_ZONES.map(function(z){
+    var att = 0, made = 0;
+    games.forEach(function(g){ g.shots.forEach(function(s){ if(shotZone(s.x, s.y) === z.k){ att++; if(s.made) made++; } }); });
+    return { k:z.k, n:z.n, att:att, made:made, pct: att > 0 ? made / att * 100 : null };
+  });
+  A.zones.forEach(function(z){
+    if(z.att >= 4 && z.pct !== null){
+      if(!A.bestZone || z.pct > A.bestZone.pct) A.bestZone = z;
+      if(!A.worstZone || z.pct < A.worstZone.pct) A.worstZone = z;
+    }
+  });
+  /* Áreas que más necesitan práctica, por reglas sobre los números reales */
+  var areas = [];
+  if(A.tovAvg >= 15) areas.push({ t:"Cuidado del balón",
+    why:"Promedias <b>" + A.tovAvg + " pérdidas por partido</b>: cada pérdida es una posesión regalada y, muchas veces, una transición rival. Es el área con retorno más rápido en práctica.",
+    cats:["ofensiva"], kw:["manejo","pase","presion"] });
+  if(A.worstZone && A.worstZone.pct < 40) areas.push({ t:"Tiro desde " + A.worstZone.n.toLowerCase(),
+    why:"Es tu zona más fría del Shot Chart: <b>" + fmtPct(A.worstZone.made, A.worstZone.att) + "</b> con " + A.worstZone.att + " intentos registrados. Volumen de tiro específico desde esa zona, con pies orientados y ritmo de partido.",
+    cats:["tiro"], kw: A.worstZone.k === "pintura" ? ["pintura","bandeja","finaliz"] : (A.worstZone.k === "media" ? ["media","pull","tiro"] : ["triple","esquina","tiro"]) });
+  if(A.worstQ >= 0 && A.qGames >= 2){
+    var avgQ = (A.qThem[0] + A.qThem[1] + A.qThem[2] + A.qThem[3]) / 4 / A.qGames;
+    var wqAvg = A.qThem[A.worstQ] / A.qGames;
+    if(avgQ > 0 && wqAvg >= avgQ * 1.25) areas.push({ t:"Defensa en el " + (A.worstQ + 1) + ".º cuarto",
+      why:"Es el cuarto donde más te anotan: <b>" + wqAvg.toFixed(1) + " puntos permitidos por partido</b> contra un promedio de " + avgQ.toFixed(1) + " por cuarto. Suele ser energía y comunicación: trabaja tramos defensivos con la intensidad de ese momento del partido.",
+      cats:["defensiva"], kw:["ayuda","rotacion","comunicacion"] });
+  }
+  if(A.defR !== null && A.offR !== null && A.defR > A.offR && A.defR >= 100) areas.push({ t:"Eficiencia defensiva",
+    why:"Permites <b>" + A.defR + " puntos por cada 100 posesiones</b>, más de lo que anotas (" + A.offR + "). La ayuda y las rotaciones son el primer lugar donde buscar esos puntos.",
+    cats:["defensiva"], kw:["ayuda","rotacion","pintura"] });
+  if(A.ftPct !== null && S.agg.fta >= 10 && A.ftPct < 60) areas.push({ t:"Tiros libres",
+    why:"Vas <b>" + Math.round(A.ftPct) + "% en tiros libres</b> (" + S.agg.ftm + " de " + S.agg.fta + "): son los puntos más baratos del partido y se ganan con rutina y repetición bajo fatiga.",
+    cats:["tiro"], kw:["libre","rutina"] });
+  if(S.n >= 2 && A.transShare < 10) areas.push({ t:"Transición ofensiva",
+    why:"Solo el <b>" + Math.round(A.transShare) + "% de tus puntos</b> llega en transición (" + A.transAvg + " por partido). Correr con carriles tras el rebote genera los tiros más fáciles antes de que la defensa se plante.",
+    cats:["transicion"], kw:["transicion","carriles","salida"] });
+  A.areas = areas.slice(0, 3);
+  return A;
+}
+function aiRenderStatsTool(root){
+  var team = statsTeam();
+  var games = statsGames();
+  if(!games.length){
+    root.innerHTML = aiBackHTML() + '<div class="empty">Todavía no hay partidos registrados' + (team ? ' de «' + esc(team.name) + '»' : '') + ' en el Stats Center, así que el asistente no tiene datos que analizar — y no va a inventarlos. Registra tu primer partido con sus líneas, cuartos y mapa de tiros, y vuelve a por el análisis.'
+      + '<div style="margin-top:.7rem;"><button class="btn acc" type="button" data-ai="goto" data-to="stats">Ir al Stats Center</button></div></div>';
+    return;
+  }
+  var A = aiAnalyzeStats(games);
+  var rec = seasonRecord(team ? team.id : "");
+  var r1s = function(v){ return v === null ? "—" : v; };
+  var h = aiBackHTML()
+    + '<div class="card"><h3 class="ai-h">Análisis de estadísticas</h3>'
+    + '<p class="ai-sub">Conclusiones calculadas de los <b>' + A.n + (A.n === 1 ? ' partido registrado' : ' partidos registrados') + '</b>' + (team ? ' de «' + esc(team.name) + '»' : '') + ' en el Stats Center. Todo sale de tus números: si un dato no está registrado, el análisis lo dice.</p>'
+    + '<div class="st-tiles">'
+    + '<div class="st-tile"><b>' + rec.w + "–" + rec.l + '</b><span>Récord (V–D)</span></div>'
+    + '<div class="st-tile"><b>' + A.ppg + '</b><span>Puntos por partido</span></div>'
+    + '<div class="st-tile"><b>' + A.oppg + '</b><span>Permitidos por partido</span></div>'
+    + '<div class="st-tile"><b>' + r1s(A.offR) + '</b><span>Ef. ofensiva / 100 pos.</span></div>'
+    + '<div class="st-tile"><b>' + r1s(A.defR) + '</b><span>Ef. defensiva / 100 pos.</span></div>'
+    + '</div></div>';
+  /* Eficiencia contra el promedio */
+  var eff = '<div class="ai-finding"><h4>Eficiencia contra tu promedio</h4>';
+  if(A.offR !== null){
+    eff += '<p>Tu eficiencia ofensiva de temporada es <b>' + A.offR + '</b> puntos por cada 100 posesiones'
+      + (A.bestOff ? '; tu mejor partido fue contra <b>' + esc(A.bestOff.g.rival || "el rival") + '</b> (' + A.bestOff.v + ')' : '')
+      + (A.worstOff ? ' y el más flojo contra <b>' + esc(A.worstOff.g.rival || "el rival") + '</b> (' + A.worstOff.v + ').' : '.') + '</p>';
+  }
+  if(A.defR !== null){
+    eff += '<p>En defensa permites <b>' + A.defR + '</b> por cada 100 posesiones'
+      + (A.bestDef ? '; tu mejor noche defensiva fue contra <b>' + esc(A.bestDef.g.rival || "el rival") + '</b> (' + A.bestDef.v + ')' : '')
+      + (A.worstDef ? ' y la peor contra <b>' + esc(A.worstDef.g.rival || "el rival") + '</b> (' + A.worstDef.v + ').' : '.')
+      + (A.offR !== null ? (A.defR <= A.offR ? ' Permites menos por posesión de lo que produces: tu identidad hoy es defensiva.' : ' Permites más por posesión de lo que produces: la defensa es donde está tu margen de mejora.') : '') + '</p>';
+  }
+  if(A.offR === null && A.defR === null) eff += '<p>Sin posesiones estimables todavía: registra tiros intentados, libres y pérdidas en las líneas de los partidos para calcular la eficiencia.</p>';
+  eff += '<p>Pierdes el balón <b>' + A.tovAvg + ' veces por partido</b> y anotas <b>' + A.transAvg + ' puntos en transición</b> por partido (' + Math.round(A.transShare) + '% de tu anotación).</p></div>';
+  h += '<div class="ai-out">' + eff;
+  /* Shot Chart */
+  var sc = '<div class="ai-finding"><h4>Shot Chart — tus zonas</h4>';
+  if(!A.shotsTotal){
+    sc += '<p>No hay tiros registrados en los mapas de tiro de tus partidos, así que no se pueden comparar zonas. Marca los tiros en el Shot Chart del Stats Center (● anotado / ✕ fallado) y este análisis aparecerá.</p>';
+  } else {
+    sc += A.zones.map(function(z){
+      return '<div class="zonerow"><span class="zn">' + esc(z.n) + '</span><span class="zv">' + z.made + ' anotados / ' + z.att + ' intentos</span><span class="zp">' + fmtPct(z.made, z.att) + '</span></div>';
+    }).join("");
+    if(A.bestZone) sc += '<p style="margin-top:.6rem;">Tu zona más caliente: <b>' + esc(A.bestZone.n) + '</b> con ' + fmtPct(A.bestZone.made, A.bestZone.att) + ' — busca generar más tiros ahí.</p>';
+    if(A.worstZone && A.worstZone !== A.bestZone) sc += '<p>Tu zona más fría: <b>' + esc(A.worstZone.n) + '</b> con ' + fmtPct(A.worstZone.made, A.worstZone.att) + ' — o se trabaja en práctica o se deja de forzar ese tiro.</p>';
+    if(!A.bestZone) sc += '<p style="margin-top:.6rem;">Hay ' + A.shotsTotal + ' tiros registrados, pero ninguna zona llega a 4 intentos: registra más mapas para que la comparación por zonas sea fiable.</p>';
+  }
+  sc += '</div>';
+  h += sc;
+  /* Cuartos */
+  var qc = '<div class="ai-finding"><h4>Puntos por cuarto</h4>';
+  if(!A.qGames){
+    qc += '<p>No registraste los puntos por cuarto en ningún partido. Llénalos en el Stats Center y el asistente podrá decirte en qué cuarto te anotan más.</p>';
+  } else {
+    qc += '<div class="zonerow"><span class="zn">Cuarto</span><span class="zv">Anotados (total)</span><span class="zp">Permitidos</span></div>'
+      + [0,1,2,3].map(function(i){
+          return '<div class="zonerow"><span class="zn">' + (i + 1) + '.º cuarto</span><span class="zv">' + A.qUs[i] + '</span><span class="zp">' + A.qThem[i] + '</span></div>';
+        }).join("");
+    if(A.worstQ >= 0) qc += '<p style="margin-top:.6rem;">Te anotan más en el <b>' + (A.worstQ + 1) + '.º cuarto</b>: ' + (A.qThem[A.worstQ] / A.qGames).toFixed(1) + ' puntos por partido en ese tramo. Es el momento a blindar con energía, comunicación y tus mejores defensoras en cancha.</p>';
+    if(A.bestQ >= 0) qc += '<p>Tu mejor cuarto anotando es el <b>' + (A.bestQ + 1) + '.º</b> (' + (A.qUs[A.bestQ] / A.qGames).toFixed(1) + ' por partido): identifica qué quintetos y qué ritmo coinciden ahí.</p>';
+  }
+  qc += '</div>';
+  h += qc;
+  /* Áreas a practicar */
+  h += '<div class="ai-sec"><h3>Lo que más necesita práctica</h3><p>Las áreas que tus propios números señalan, con ejercicios de tu biblioteca para atacarlas. Si un área no aparece, es porque tus datos no la marcan como problema.</p>';
+  if(A.areas.length){
+    A.areas.forEach(function(ar){
+      h += '<div class="ai-finding"><h4>' + esc(ar.t) + '</h4><p>' + ar.why + '</p>'
+        + aiDrillsHTML(aiFindDrills(ar.cats, ar.kw, 2), "Sin ejercicios relacionados en tu biblioteca todavía: crea uno con «Crear ejercicio personalizado».")
+        + '</div>';
+    });
+  } else {
+    h += '<div class="ai-finding"><h4>Sin áreas críticas según tus números</h4><p>Con los partidos registrados, ninguna regla del análisis marca un problema claro (pérdidas, zonas frías, cuartos débiles, libres o transición están dentro de rango). Sigue registrando partidos: con más muestra, el análisis se afina.</p></div>';
+  }
+  h += '</div></div>';
+  root.innerHTML = h;
+}
+
+/* ---------- 4 · Crear ejercicio personalizado ---------- */
+var AI_GOALS = [
+  { id:"tiro-cortina", label:"Mejorar el tiro saliendo de cortinas",
+    name:"Tiro saliendo de cortinas — catch & shoot", cat:"tiro", lvl:"Intermedio", min:12, jugMin:4, jugMax:12,
+    materiales:"2 balones, 4 conos (o compañeras como cortina)",
+    objetivo:"Anotar tras cortina con los pies ya orientados al aro y en un solo tiempo.",
+    desc:"Dos filas: pasadora en el ala y tiradora que sale de la cortina (cono o compañera) hacia el codo o la esquina. Recibe con los pies en el aire ya girados hacia el aro y tira en un tiempo. Series de 5 tiros por lado y se rota; la pasadora se convierte en tiradora.",
+    puntos:"Pies orientados al aro antes de recibir\nManos listas, mostrando el blanco a la pasadora\nTiro en equilibrio, sin caer hacia adelante\nPedir el balón con la voz al salir de la cortina",
+    progresiones:"1) Sin defensa, a ritmo de calentamiento. 2) Una defensora cierra tarde con la mano alta. 3) Lectura completa: si la defensora pasa por debajo, tiro; si persigue pegada, un bote y pull-up." },
+  { id:"pnr-def", label:"Defender el pick and roll",
+    name:"Defensa del P&R — cobertura y recuperación", cat:"defensiva", lvl:"Intermedio", min:14, jugMin:4, jugMax:10,
+    materiales:"2 balones, media cancha",
+    objetivo:"Que la pareja defensiva ejecute la cobertura elegida (drop o hedge) con comunicación temprana y recuperación correcta.",
+    desc:"2 contra 2 continuo en el centro y en ambas bandas. La pareja atacante corre el P&R libre; la defensiva anuncia la cobertura antes de la cortina y la ejecuta. La posesión sigue viva tras el tiro para trabajar el rebote. Series de 6 posesiones por pareja.",
+    puntos:"El grande anuncia la cobertura antes de la cortina\nEl defensor del balón pasa por encima, nunca por debajo\nEl grande contiene dos dribles y recupera a su marca\nHablar en cada acción: «¡voy!», «¡vuelve!», «¡mía!»",
+    progresiones:"1) Ataque guiado: solo roll. 2) Se añade el pop. 3) Ataque libre con puntuación: la defensa suma por parada sin falta." },
+  { id:"rebote", label:"Dominar el rebote con box out",
+    name:"Box out y rebote — contacto primero", cat:"defensiva", lvl:"Principiante", min:10, jugMin:6, jugMax:12,
+    materiales:"2 balones",
+    objetivo:"Crear el hábito de buscar el cuerpo antes que el balón en cada tiro.",
+    desc:"3 contra 3 en la pintura y el perímetro. El entrenador tira a fallar a propósito; la defensa hace box out con contacto a su marca y persigue el rebote, incluidos los largos. Si el ataque captura el rebote ofensivo, la posesión se repite.",
+    puntos:"Primero el cuerpo, después el balón\nAntebrazo y cadera: sellar sin empujar con las manos\nLas perimetrales bajan a por los rebotes largos\nGritar «¡tiro!» en cuanto sale el balón",
+    progresiones:"1) Sin salto: solo sellar y caminar el rebote. 2) Con salto y salida en drible. 3) 4 contra 4 con segunda jugada tras el rebote." },
+  { id:"transicion", label:"Correr la transición con ventaja",
+    name:"Transición continua 3 contra 2 / 2 contra 1", cat:"transicion", lvl:"Intermedio", min:12, jugMin:7, jugMax:12,
+    materiales:"2 balones, cancha completa",
+    objetivo:"Atacar antes de que la defensa se plante: carriles abiertos y decisión en menos de 4 segundos.",
+    desc:"Oleadas continuas: 3 atacan contra 2, quien defiende sale al siguiente ataque y se suma una defensora. El pase va adelantado, los carriles se llenan pegados a las bandas y el balón no se detiene en el medio.",
+    puntos:"Carriles abiertos, pegados a las bandas\nPase adelantado: el balón viaja más rápido que el drible\nEl armador ataca el medio y decide antes del tiro libre\nLa última decide: bandeja, tiro abierto o frenar y jugar",
+    progresiones:"1) Sin oposición en la vuelta (solo ida). 2) 3 contra 2 con recuperación. 3) 4 contra 3 con tráiler." },
+  { id:"manejo-presion", label:"Manejo de balón bajo presión",
+    name:"Salir de la presión — manejo y pase", cat:"ofensiva", lvl:"Intermedio", min:10, jugMin:4, jugMax:10,
+    materiales:"3 balones, 6 conos",
+    objetivo:"Proteger el balón contra la trampa y encontrar la salida corta sin pérdidas.",
+    desc:"2 contra 2 en un carril lateral: las defensoras atrapan a la manejadora contra la banda; ella protege, retrocede un drible para crear espacio y pasa por encima o entre la trampa a la compañera que se abre. Se rota tras cada posesión.",
+    puntos:"Proteger el balón lejos del cuerpo de la defensora\nNunca driblear hacia la trampa: un drible atrás crea el espacio\nPivote y pase por encima, con amago previo\nLa receptora se abre hacia el balón, no espera parada",
+    progresiones:"1) Trampa anunciada y estática. 2) Trampa en vivo desde el drible. 3) 3 contra 3 con trampa libre en toda la media cancha." },
+  { id:"libres", label:"Subir el porcentaje de tiros libres",
+    name:"Tiros libres bajo fatiga — rutina fija", cat:"tiro", lvl:"Principiante", min:8, jugMin:2, jugMax:12,
+    materiales:"1 balón por pareja",
+    objetivo:"Construir una rutina de tiro libre idéntica en cada intento y sostenerla con las piernas cansadas.",
+    desc:"Por parejas: una tira, otra rebotea y pasa. Tras cada serie de 2 libres, sprint a la otra línea de fondo y vuelta antes de la siguiente serie — el tiro libre llega con el pulso alto, como en el partido. Se anota el porcentaje de cada serie.",
+    puntos:"La misma rutina siempre: botes, respiración, mirada\nCodo bajo el balón y muñeca que termina hacia el aro\nNo mirar el resultado: terminar el gesto completo\nRespirar antes de recibir el balón de vuelta",
+    progresiones:"1) Series tranquilas, técnica. 2) Con sprint entre series. 3) Con consecuencia de equipo: el % de la pareja suma o resta puntos." },
+  { id:"cierre", label:"Ejecutar en el cierre del partido",
+    name:"Cierre de partido — últimos 30 segundos", cat:"ofensiva", lvl:"Avanzado", min:12, jugMin:10, jugMax:12,
+    materiales:"1 balón, reloj visible",
+    objetivo:"Ejecutar las situaciones especiales de cierre con calma: saque, ventaja corta y tiro libre.",
+    desc:"5 contra 5 con escenarios que marca el entrenador: abajo por 2 con 24 segundos y saque lateral; arriba por 3 sin faltas por dar; empate con última posesión. Cada escenario se juega dos veces cambiando el rol. Se detiene solo para corregir la primera lectura.",
+    puntos:"Saber el marcador, el reloj y las faltas antes del saque\nLa primera opción se busca con decisión; la segunda ya está leída\nSin faltas tontas con ventaja: defender vertical\nTras el tiro, el rebote cierra el partido",
+    progresiones:"1) 5 contra 0 caminando la jugada. 2) Defensa al 75%. 3) En vivo con marcador y consecuencias reales." },
+  { id:"libre", label:"Objetivo libre — lo escribo yo",
+    name:"", cat:"ofensiva", lvl:"Intermedio", min:10, jugMin:"", jugMax:"",
+    materiales:"", objetivo:"", desc:"", puntos:"", progresiones:"" }
+];
+function aiGoal(id){ return AI_GOALS.find(function(g){ return g.id === id; }) || AI_GOALS[0]; }
+function aiRenderDrillTool(root){
+  var d = aiDrillDraft;
+  var preset = d ? (d.presetId || "libre") : "tiro-cortina";
+  var base = d || aiGoal("tiro-cortina");
+  var goalOpts = AI_GOALS.map(function(g){
+    return '<option value="' + g.id + '"' + (g.id === preset ? " selected" : "") + '>' + esc(g.label) + '</option>';
+  }).join("");
+  root.innerHTML = aiBackHTML()
+    + '<div class="card"><h3 class="ai-h">Crear ejercicio personalizado</h3>'
+    + '<p class="ai-sub">Paso a paso: elige el objetivo y el asistente propone la ficha completa — nombre, descripción, puntos de enseñanza y progresiones — lista para ajustar y guardar en Mi biblioteca.</p>'
+    + '<form id="aiDrillForm">'
+    + '<div class="ai-step"><span class="n">1</span><h4>Objetivo del ejercicio</h4></div>'
+    + '<div class="ai-form"><div class="wide"><label for="aiGoalPreset">¿Qué quieres trabajar?</label><select id="aiGoalPreset">' + goalOpts + '</select></div></div>'
+    + '<div class="ai-step"><span class="n">2</span><h4>Categoría, nivel y participantes</h4></div>'
+    + '<div class="ai-form">'
+    + '<div><label for="aiDCat">Categoría</label><select id="aiDCat">' + catOptions(base.cat || "ofensiva") + '</select></div>'
+    + '<div><label for="aiDLvl">Nivel</label><select id="aiDLvl">' + lvlOptions(base.lvl || "Intermedio") + '</select></div>'
+    + '<div><label for="aiDMin">Duración (min)</label><input id="aiDMin" type="number" min="1" max="120" value="' + (+base.min || 10) + '" required /></div>'
+    + '<div><label for="aiDJugMin">Participantes (mín.)</label><input id="aiDJugMin" type="number" min="1" max="30" value="' + (base.jugMin === "" || base.jugMin == null ? "" : base.jugMin) + '" /></div>'
+    + '<div><label for="aiDJugMax">Participantes (máx.)</label><input id="aiDJugMax" type="number" min="1" max="30" value="' + (base.jugMax === "" || base.jugMax == null ? "" : base.jugMax) + '" /></div>'
+    + '<div><label for="aiDMat">Materiales</label><input id="aiDMat" maxlength="120" value="' + esc(base.materiales || "") + '" placeholder="Ej. 2 balones, 6 conos" /></div>'
+    + '</div>'
+    + '<div class="ai-step"><span class="n">3</span><h4>La ficha: nombre y descripción guiada</h4></div>'
+    + '<div class="ai-form">'
+    + '<div class="wide"><label for="aiDName">Nombre del ejercicio</label><input id="aiDName" required maxlength="70" value="' + esc(base.name || "") + '" placeholder="Ej. Tiro tras cortina en el codo" /></div>'
+    + '<div class="wide"><label for="aiDObj">Objetivo en una frase</label><input id="aiDObj" maxlength="160" value="' + esc(base.objetivo || "") + '" placeholder="Qué debe lograr quien lo practica" /></div>'
+    + '<div class="wide"><label for="aiDDesc">Descripción — cómo se organiza y cómo se juega</label><textarea id="aiDDesc" maxlength="900" rows="4" placeholder="Formaciones, rotaciones, cómo se puntúa y cuándo se detiene…">' + esc(base.desc || "") + '</textarea></div>'
+    + '<div class="wide"><label for="aiDPuntos">Puntos de enseñanza (uno por línea)</label><textarea id="aiDPuntos" maxlength="700" rows="3" placeholder="Las claves de coaching que repetirás durante el ejercicio">' + esc(base.puntos || "") + '</textarea></div>'
+    + '<div class="wide"><label for="aiDProg">Progresiones</label><textarea id="aiDProg" maxlength="700" rows="3" placeholder="Cómo sube la dificultad: del básico al avanzado">' + esc(base.progresiones || "") + '</textarea></div>'
+    + '</div>'
+    + '<div class="ai-step"><span class="n">4</span><h4>Genera la ficha</h4></div>'
+    + '<button class="btn acc" type="submit">' + AI_ICONS.drill + ' Generar la ficha del ejercicio</button>'
+    + '</form></div>'
+    + '<div class="ai-out" id="aiDrillPreview">' + (d ? aiDrillPreviewHTML() : '<div class="empty">La ficha generada aparecerá aquí, lista para guardarla en Mi biblioteca.</div>') + '</div>';
+}
+function aiApplyGoalPreset(id){
+  var g = aiGoal(id);
+  var set = function(elId, v){ var el = document.getElementById(elId); if(el) el.value = v; };
+  set("aiDName", g.name); set("aiDCat", g.cat); set("aiDLvl", g.lvl); set("aiDMin", g.min);
+  set("aiDJugMin", g.jugMin === "" ? "" : g.jugMin); set("aiDJugMax", g.jugMax === "" ? "" : g.jugMax);
+  set("aiDMat", g.materiales); set("aiDObj", g.objetivo); set("aiDDesc", g.desc);
+  set("aiDPuntos", g.puntos); set("aiDProg", g.progresiones);
+  aiDrillDraft = null; aiDrillSaved = false;
+  var pv = document.getElementById("aiDrillPreview");
+  if(pv) pv.innerHTML = '<div class="empty">La ficha generada aparecerá aquí, lista para guardarla en Mi biblioteca.</div>';
+}
+function aiBuildDrillDraft(){
+  var v = function(id){ var el = document.getElementById(id); return el ? el.value : ""; };
+  var name = v("aiDName").trim();
+  if(!name){ toast("Escribe el nombre del ejercicio"); return; }
+  var keepId = (aiDrillDraft && !aiDrillSaved) ? aiDrillDraft.id : uid("m");
+  aiDrillDraft = normBlock(drillCopy({
+    name: name,
+    cat: v("aiDCat") || "ofensiva",
+    lvl: v("aiDLvl") || "Intermedio",
+    min: Math.max(1, Math.min(120, +v("aiDMin") || 10)),
+    desc: v("aiDDesc").trim(),
+    objetivo: v("aiDObj").trim(),
+    materiales: v("aiDMat").trim(),
+    playId: "", video: "",
+    jugMin: v("aiDJugMin") === "" ? "" : Math.max(1, +v("aiDJugMin") || ""),
+    jugMax: v("aiDJugMax") === "" ? "" : Math.max(1, +v("aiDJugMax") || ""),
+    progresiones: v("aiDProg").trim(),
+    puntos: v("aiDPuntos").trim()
+  }, keepId));
+  aiDrillDraft.presetId = v("aiGoalPreset");
+  aiDrillSaved = false;
+}
+function aiDrillPreviewHTML(){
+  var d = aiDrillDraft;
+  if(!d) return "";
+  var js = jugStr(d);
+  var pts = puntosArr(d.puntos);
+  var h = '<div class="ai-sec" style="margin-top:0;"><h3>Ficha generada</h3>'
+    + '<div class="ai-ficha"><div class="fname">' + esc(d.name) + '</div>'
+    + '<div class="libmeta" style="display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.4rem;">' + catChip(d.cat) + '<span class="chip lvl">' + esc(d.lvl) + '</span><span class="chip">' + d.min + ' min</span>'
+    + (js ? '<span class="chip">' + esc(js) + '</span>' : '') + '</div>'
+    + (d.objetivo ? '<p style="color:var(--muted);margin:.6rem 0 0;"><b style="color:var(--txt);">Objetivo:</b> ' + esc(d.objetivo) + '</p>' : '')
+    + (d.desc ? '<p style="color:var(--muted);margin:.45rem 0 0;">' + esc(d.desc) + '</p>' : '')
+    + (d.materiales ? '<p style="color:var(--muted);margin:.45rem 0 0;"><b style="color:var(--txt);">Materiales:</b> ' + esc(d.materiales) + '</p>' : '')
+    + (pts.length ? '<p style="color:var(--muted);margin:.45rem 0 0;"><b style="color:var(--txt);">Puntos de enseñanza:</b></p><ul class="puntos">' + pts.map(function(p){ return '<li>' + esc(p) + '</li>'; }).join("") + '</ul>' : '')
+    + (d.progresiones ? '<p style="color:var(--muted);margin:.45rem 0 0;"><b style="color:var(--txt);">Progresiones:</b> ' + esc(d.progresiones) + '</p>' : '')
+    + '</div>';
+  if(aiDrillSaved){
+    h += '<div class="ai-btnrow"><span class="chip" style="border-color:var(--good);color:var(--good);">Guardado en Mi biblioteca</span>'
+      + '<button class="btn" type="button" data-ai="open-lib">' + IC.lib + ' Ver en Mi biblioteca</button>'
+      + '<button class="btn" type="button" data-ai="drill-new">Crear otro ejercicio</button></div>';
+  } else {
+    h += '<div class="ai-btnrow"><button class="btn acc" type="button" data-ai="drill-save">' + IC.save + ' Guardar en Mi biblioteca</button>'
+      + '<button class="btn" type="button" data-ai="drill-save-add">' + IC.plus + ' Guardar y añadir a la práctica</button></div>';
+  }
+  return h + '</div>';
+}
+function aiSaveDrill(andPractice){
+  if(!aiDrillDraft || aiDrillSaved) return;
+  var item = drillCopy(aiDrillDraft, aiDrillDraft.id);
+  state.myBlocks.push(item);
+  if(!save()){
+    state.myBlocks.pop();
+    toast("El almacenamiento está lleno: el ejercicio no se pudo guardar");
+    return;
+  }
+  aiDrillSaved = true;
+  if(andPractice){
+    addBlockToPractice(drillCopy(item, uid("b")));
+    showView("plan", "plan");
+    return;
+  }
+  toast("Ejercicio «" + item.name + "» guardado en Mi biblioteca");
+  renderAI();
+}
+
+/* ---------- 5 · Sugerencias tácticas según el roster ---------- */
+function aiHeightIn(p){
+  var ft = +p.ft || 0, inch = +p["in"] || 0;
+  if(!ft && !inch) return 0;
+  return ft * 12 + inch;
+}
+function aiHeightStr(inches){
+  var ft = Math.floor(inches / 12), rem = Math.round(inches - ft * 12);
+  if(rem === 12){ ft++; rem = 0; }
+  return ft + "'" + rem + '"';
+}
+var AI_CRIT_PLAN = {
+  manejo:   { cats:["ofensiva"], kw:["manejo","drible"], concepts:[] },
+  pases:    { cats:["ofensiva"], kw:["pase","pases"], concepts:["motion"] },
+  tiro:     { cats:["tiro"], kw:["tiro","cortina"], concepts:["flare","pindown"] },
+  iq:       { cats:["ofensiva"], kw:["conceptos","lectura"], concepts:["princeton","motion"] },
+  sistemas: { cats:["ofensiva"], kw:["sistemas","conceptos"], concepts:["horns","motion"] },
+  defensa:  { cats:["defensiva"], kw:["defensa","ayuda"], concepts:["blitz","zona131"] },
+  actitud:  { cats:["fisico"], kw:[], concepts:[] },
+  condicion:{ cats:["fisico"], kw:["fisico","condicion","carrera"], concepts:[] }
+};
+function aiRenderRosterTool(root){
+  var team = activeTeam();
+  if(!team){
+    root.innerHTML = aiBackHTML() + '<div class="empty">Todavía no tienes un equipo activo. Crea tu equipo y su roster en Team Manager: las sugerencias salen de sus posiciones, su estatura y sus evaluaciones.'
+      + '<div style="margin-top:.7rem;"><button class="btn acc" type="button" data-ai="goto" data-to="equipos-mis">Ir a Team Manager</button></div></div>';
+    return;
+  }
+  var TL = teamLang(team);
+  var players = team.players;
+  if(!players.length){
+    root.innerHTML = aiBackHTML() + '<div class="empty">El equipo «' + esc(team.name) + '» todavía no tiene ' + TL.plural + ' en el roster. Añade el roster en Team Manager y el asistente podrá leerlo.'
+      + '<div style="margin-top:.7rem;"><button class="btn acc" type="button" data-ai="goto" data-to="equipos-roster">Ir al roster</button></div></div>';
+    return;
+  }
+  var withH = players.filter(function(p){ return aiHeightIn(p) > 0; });
+  var avgH = withH.length ? withH.reduce(function(s, p){ return s + aiHeightIn(p); }, 0) / withH.length : 0;
+  var tall = withH.filter(function(p){ return aiHeightIn(p) >= 69; }).length;
+  var posCount = {};
+  POSITIONS.forEach(function(pos){ posCount[pos] = 0; });
+  players.forEach(function(p){ if(posCount[p.pos] !== undefined) posCount[p.pos]++; });
+  var bigs = posCount.PF + posCount.C, guards = posCount.PG + posCount.SG;
+  var critSum = {}, evald = 0;
+  players.forEach(function(p){
+    var rec = devRec(team.id, p.id, false);
+    if(rec.tech.length){
+      evald++;
+      var last = sortedByDate(rec.tech)[rec.tech.length - 1];
+      DEV_CRITERIA.forEach(function(c){ critSum[c.k] = (critSum[c.k] || 0) + (+last.scores[c.k] || 0); });
+    }
+  });
+  var critAvg = {};
+  if(evald) DEV_CRITERIA.forEach(function(c){ critAvg[c.k] = Math.round((critSum[c.k] || 0) / evald * 10) / 10; });
+  var posLine = POSITIONS.map(function(pos){ return pos + ": " + posCount[pos]; }).join(" · ");
+  var h = aiBackHTML()
+    + '<div class="card"><h3 class="ai-h">Sugerencias según el roster</h3>'
+    + '<p class="ai-sub">Lectura del equipo activo, <b>«' + esc(team.name) + '»</b> (rama ' + esc(teamLang(team).label.toLowerCase()) + '), con las posiciones, la estatura y las evaluaciones de Player Development que tengas registradas.</p>'
+    + '<div class="st-tiles">'
+    + '<div class="st-tile"><b>' + players.length + '</b><span>' + esc(TL.cap) + 's en el roster</span></div>'
+    + '<div class="st-tile"><b>' + (withH.length ? aiHeightStr(avgH) : "—") + '</b><span>Estatura promedio' + (withH.length < players.length ? ' (' + withH.length + ' con dato)' : '') + '</span></div>'
+    + '<div class="st-tile"><b>' + tall + '</b><span>De 5\'9" o más</span></div>'
+    + '<div class="st-tile"><b>' + bigs + ' / ' + guards + '</b><span>Interiores (PF·C) / Perímetro (PG·SG)</span></div>'
+    + '<div class="st-tile"><b>' + evald + '</b><span>Con evaluación técnica</span></div>'
+    + '</div>'
+    + '<p style="color:var(--muted);margin:.7rem 0 0;">Por posición — ' + esc(posLine) + '</p></div>'
+    + '<div class="ai-out">';
+  var cards = [];
+  if(withH.length >= Math.ceil(players.length / 2)){
+    if(avgH >= 68) cards.push({ t:"Equipo alto: vive en la pintura",
+      why:"Tu promedio de estatura es <b>" + aiHeightStr(avgH) + "</b> con " + tall + " " + TL.plural + " de 5'9\" o más. Juega media cancha con ventaja: posteos, cortes desde el poste alto y sistemas que metan dos interiores en la acción; en defensa, protege el aro con zona o match-up y gana el rebote.",
+      concepts:["horns","matchup","zona131"], cats:["ofensiva"], kw:["poste","cuernos","interior"] });
+    else if(avgH <= 64.5) cards.push({ t:"Equipo bajo: presión y velocidad",
+      why:"Tu promedio de estatura es <b>" + aiHeightStr(avgH) + "</b>: no vas a ganar el partido en el poste, lo ganas en el ritmo. Presión toda la cancha, transición tras cada rebote y ataque con espacios (cinco abiertas); en defensa, individual agresivo y trampas antes que zona pasiva.",
+      concepts:["zona131","motion"], cats:["presion","transicion"], kw:["presion","transicion","2-2-1"] });
+    else cards.push({ t:"Plantilla equilibrada: ofensiva por conceptos",
+      why:"Tu promedio de estatura (<b>" + aiHeightStr(avgH) + "</b>) no te ata a un estilo: puedes mezclar. Una ofensiva por conceptos (motion) con entradas de sistemas según el rival te da versatilidad sin depender de una sola jugadora.",
+      concepts:["motion","horns"], cats:["ofensiva"], kw:["conceptos","motion","cuernos"] });
+  } else {
+    h += '<div class="ai-finding"><h4>Faltan estaturas en el roster</h4><p>Solo ' + withH.length + ' de ' + players.length + ' ' + TL.plural + ' tienen estatura registrada, así que el asistente no basa ninguna sugerencia en el tamaño. Añade las estaturas en Team Manager y esta lectura se completa.</p></div>';
+  }
+  if(posCount.C === 0 && players.length >= 5) cards.push({ t:"Sin centro natural: small ball",
+    why:"No tienes ninguna C en el roster. Juega con cinco abiertas: tu «grande» es una PF móvil que saca a la defensora rival de la pintura, y en defensa protege el aro por comité (low man y rebote entre las cinco).",
+    concepts:["motion","princeton"], cats:["ofensiva"], kw:["conceptos","espacio","corte"] });
+  if(bigs >= 4 && guards >= 2) cards.push({ t:"Doble poste disponible",
+    why:"Tienes <b>" + bigs + " interiores</b> (PF/C): puedes sostener tramos con dos grandes en cancha. Cuernos (Horns) te da poste alto y bajo a la vez, y tu ventaja en el rebote ofensivo debe ser una fuente de puntos, no un accidente.",
+    concepts:["horns"], cats:["ofensiva","defensiva"], kw:["poste","rebote","cuernos"] });
+  if(guards >= Math.ceil(players.length * 0.55) && players.length >= 6) cards.push({ t:"Perímetro profundo: sube el ritmo",
+    why:"El <b>" + Math.round(guards / players.length * 100) + "% de tu roster</b> es perímetro (PG/SG). Rota corto y fresco, presiona tras canasta y busca el tiro temprano en transición antes de jugar 5 contra 5.",
+    concepts:["zona131"], cats:["presion","transicion"], kw:["presion","transicion","ritmo"] });
+  if(evald >= 3){
+    var best = null, worst = null;
+    DEV_CRITERIA.forEach(function(c){
+      var v = critAvg[c.k];
+      if(v === undefined) return;
+      if(!best || v > best.v) best = { c:c, v:v };
+      if(!worst || v < worst.v) worst = { c:c, v:v };
+    });
+    if(best && best.v >= 3.8){
+      var bp = AI_CRIT_PLAN[best.c.k] || { concepts:[], cats:[], kw:[] };
+      cards.push({ t:"Apóyate en tu fortaleza: " + best.c.n.toLowerCase(),
+        why:"En las últimas evaluaciones técnicas, tu equipo promedia <b>" + best.v.toFixed(1) + "/5 en " + esc(best.c.n) + "</b> (sobre " + evald + " " + TL.plural + " evaluadas). Construye el plan de partido sobre eso: es lo que tu equipo ya hace bien bajo presión.",
+        concepts:bp.concepts, cats:bp.cats, kw:bp.kw });
+    }
+    if(worst && worst.v <= 2.8 && worst.c.k !== (best && best.c.k)){
+      var wp = AI_CRIT_PLAN[worst.c.k] || { concepts:[], cats:[], kw:[] };
+      cards.push({ t:"A entrenar: " + worst.c.n.toLowerCase(),
+        why:"Es tu criterio más bajo en las evaluaciones: <b>" + worst.v.toFixed(1) + "/5</b> en promedio. No lo escondas en los partidos; atácalo en práctica con volumen específico durante las próximas semanas y vuelve a evaluar para medir el progreso.",
+        concepts:wp.concepts, cats:wp.cats, kw:wp.kw });
+    }
+  } else {
+    h += '<div class="ai-finding"><h4>Sin evaluaciones técnicas todavía</h4><p>Las sugerencias de arriba usan posiciones y estatura. Cuando registres evaluaciones en Player Development (ya hay ' + evald + '), el asistente también leerá las fortalezas y debilidades técnicas reales de tu equipo.</p>'
+      + '<div class="ai-btnrow"><button class="btn" type="button" data-ai="goto" data-to="desarrollo">Ir a Desarrollo individual</button></div></div>';
+  }
+  cards.forEach(function(cd){
+    h += '<div class="ai-finding"><h4>' + esc(cd.t) + '</h4><p>' + cd.why + '</p>'
+      + (cd.concepts && cd.concepts.length ? '<div class="ai-chips">' + cd.concepts.map(aiIQBtn).join("") + '</div>' : '')
+      + (cd.cats ? aiDrillsHTML(aiFindDrills(cd.cats, cd.kw, 2), "Sin ejercicios relacionados en tu biblioteca todavía.") : '')
+      + '</div>';
+  });
+  if(!cards.length) h += '<div class="empty">Con los datos actuales no sale ninguna sugerencia clara: completa estaturas y evaluaciones y vuelve a intentarlo.</div>';
+  h += '</div>';
+  root.innerHTML = h;
+}
+
+/* ---------- 6 · Estrategia contra un rival ---------- */
+function aiScanLines(text, rules){
+  var t = iqNorm(text || "");
+  var out = [];
+  if(!t) return out;
+  rules.forEach(function(r){
+    var hit = r.kw.some(function(k){ return t.indexOf(iqNorm(k)) >= 0; });
+    if(hit) out.push(r.line);
+  });
+  return out;
+}
+function aiRivalStrategy(rep){
+  var players = rep.players.slice().sort(function(a, b){ return (+b.threat || 0) - (+a.threat || 0); });
+  var top = players.length ? players[0] : null;
+  var frenar = [];
+  if(top){
+    frenar = frenar.concat(aiScanLines(top.weaknesses, [
+      { kw:["izquierd"], line:"Fórzale el lado izquierdo: la defensora se coloca sobre su mano fuerte y la ayuda espera en su lado débil." },
+      { kw:["derech"], line:"Fórzale el lado derecho: ciérrale su mano fuerte y hazle terminar con la débil." },
+      { kw:["tiro","triple"], line:"Puedes pasar por debajo de sus cortinas y cargar la pintura: su tiro no es su arma principal." },
+      { kw:["lento","lenta"], line:"Atácale en espacio y en transición: hazle defender lejos del aro, donde sufre." },
+      { kw:["falta"], line:"Atácale el aro desde el primer cuarto: busca sacarle faltas y sentarla." },
+      { kw:["presion","manejo","perdida"], line:"Presiónale el balón y valora la trampa en sus P&R: su manejo sufre bajo presión." },
+      { kw:["rebote"], line:"Ataca el rebote ofensivo cuando esté en cancha: no cierra bien su marca." }
+    ]));
+    frenar = frenar.concat(aiScanLines(top.strengths, [
+      { kw:["penet"], line:"Vive de penetrar: la primera ayuda (low man) se prepara de su lado y su defensora la fuerza hacia la ayuda." },
+      { kw:["triple","tiro","esquina"], line:"Vive del tiro: cierre alto, por encima de cada cortina, y nada de ayudas desde su lado." },
+      { kw:["poste","interior"], line:"Vive en el poste: tres cuartos por delante al recibir y ayuda baja lista para el doble equipo en el primer bote." },
+      { kw:["rapid","veloc","transicion"], line:"Es su motor en transición: balance defensivo — dos vuelven siempre mientras ella esté en cancha." }
+    ]));
+    if(!frenar.length){
+      frenar.push((+top.threat || 0) >= 4
+        ? "Tu mejor defensora la toma de principio a fin, con la ayuda anunciada en cada acción: el plan pasa por desgastarla y que anoten las demás."
+        : "Defensa de equipo, sin plan individual especial: ayuda correcta y cierres bajo control.");
+    }
+  }
+  var attack = [];
+  attack = attack.concat(aiScanLines(rep.def, [
+    { kw:["zona"], line:"Defiende en zona: sobrecarga un lado, balón al poste alto, esquinas siempre ocupadas y paciencia — el tiro bueno llega tras 2–3 pases." },
+    { kw:["hombre","individual","personal"], line:"Defiende individual: cortinas y puertas atrás constantes, y ataca en el P&R a su defensor más débil." },
+    { kw:["presion","presión"], line:"Presiona: sube el balón con dos manejadoras y castiga su presión con puertas atrás y pases adelantados." },
+    { kw:["2-3","23"], line:"Su 2-3 cede el poste alto y las esquinas: coloca a tu mejor pasadora en el centro de la zona." },
+    { kw:["1-3-1","131"], line:"Su 1-3-1 cede las esquinas y el fondo: ataca por la línea de fondo con cortes desde el lado débil." }
+  ]));
+  attack = attack.concat(aiScanLines(rep.pnrDef, [
+    { kw:["drop"], line:"Su grande juega Drop en el P&R: castígalo con el pull-up tras la cortina y con el pop de tu grande." },
+    { kw:["camb","switch"], line:"Cambian en las cortinas: busca el mismatch tras el cambio y atácalo en el poste o en el 1 contra 1." },
+    { kw:["hedge","show","muestra"], line:"Su grande sale alto (hedge): el pase rápido al roll, antes de que recupere, es tu mejor tiro." },
+    { kw:["blitz","trampa","trap"], line:"Atrapan al manejador: ten siempre lista la salida corta — tu grande en el short roll juega 4 contra 3." },
+    { kw:["ice"], line:"Hacen ICE en banda: ataca el centro rechazando la cortina o juega el P&R desde el centro de la cancha." }
+  ]));
+  attack = attack.concat(aiScanLines(rep.weaknesses, [
+    { kw:["presion","manejo","perdida"], line:"Sufren con el balón: tu presión les roba posesiones; combínala con ataques rápidos tras cada recuperación." },
+    { kw:["lento","transicion","vuelta"], line:"Su vuelta es lenta: corre tras cada rebote y cada pérdida; el tiro temprano en transición es tu ventaja." },
+    { kw:["banca","profund","corta"], line:"Su rotación es corta: ritmo alto y presión sostenida para que su quinteto llegue fundido al último cuarto." },
+    { kw:["rebote"], line:"Ceden el rebote ofensivo: manda tres al cristal con disciplina de balance (dos se quedan)." }
+  ]));
+  var defense = [];
+  defense = defense.concat(aiScanLines(rep.off, [
+    { kw:["pick","p&r","pnr","cortina"], line:"Su ataque vive del pick and roll: define la cobertura (Drop si no castigan el pull-up; ICE en banda; Blitz solo como sorpresa) y repítela todo el partido." },
+    { kw:["transicion","corre","rapido"], line:"Corren mucho: balance defensivo primero — dos vuelven siempre y el balón se frena en el centro." },
+    { kw:["triple","esquina","tiro"], line:"Buscan el triple y la esquina: cierres bajo control y X-Out ensayado; la ayuda nunca sale del tirador de la esquina fuerte." },
+    { kw:["poste","interior","pintura"], line:"Juegan al interior: lucha la posición antes de la recepción y ten la ayuda baja lista sin regalar el perímetro." },
+    { kw:["motion","cortes","puerta"], line:"Se mueven sin balón (cortes y puertas atrás): comunicación en cada cortina y nada de mirar solo el balón." }
+  ]));
+  defense = defense.concat(aiScanLines(rep.pnrOff, [
+    { kw:["rechaza","rechazo"], line:"Su manejador rechaza la cortina: el defensor del balón debe defender los dos lados, con el grande listo para el ataque al centro." },
+    { kw:["pop"], line:"Su grande hace pop más que roll: el defensor del grande recupera en diagonal cerrando primero el tiro." },
+    { kw:["roll","continua","continuación"], line:"Su grande continúa fuerte al aro: el low man es responsable del roll y el resto hace X-Out detrás." }
+  ]));
+  defense = defense.concat(aiScanLines(rep.strengths, [
+    { kw:["rebote"], line:"Su rebote ofensivo es una fortaleza: box out de las cinco en cada tiro, sin excepciones." },
+    { kw:["profund","banca"], line:"Tienen banca profunda: no bajes la intensidad con tu segunda unidad; iguala su energía por tramos." }
+  ]));
+  if(top && (+top.threat || 0) >= 4) defense.unshift("La prioridad defensiva es " + top.name + " (amenaza " + top.threat + "/5): su defensora y la primera ayuda se preparan para ella en cada posesión.");
+  return { top:top, players:players, frenar:frenar, attack:attack, defense:defense };
+}
+function aiRenderRivalTool(root){
+  if(!state.scouting.length){
+    root.innerHTML = aiBackHTML() + '<div class="empty">Todavía no tienes informes en el Scouting Report. La estrategia se genera desde un informe real — sus jugadores evaluados, sus tendencias y sus debilidades — así que primero crea el informe del rival.'
+      + '<div style="margin-top:.7rem;"><button class="btn acc" type="button" data-ai="goto" data-to="scouting">Ir al Scouting Report</button></div></div>';
+    return;
+  }
+  if(!aiRivalId || !findScout(aiRivalId)) aiRivalId = state.scouting[0].id;
+  var rep = findScout(aiRivalId);
+  var S = aiRivalStrategy(rep);
+  var TL = activeLang();
+  var h = aiBackHTML()
+    + '<div class="card"><h3 class="ai-h">Estrategia contra un rival</h3>'
+    + '<p class="ai-sub">Elige un informe del Scouting Report. El asistente cruza lo que registraste — amenazas, fortalezas, debilidades y tendencias — y genera las claves del partido, listas para llevarlas al Game Plan.</p>'
+    + '<div class="ai-form"><div class="half"><label for="aiRivalSel">Informe del rival</label><select id="aiRivalSel">'
+    + state.scouting.map(function(r){ return '<option value="' + r.id + '"' + (r.id === rep.id ? " selected" : "") + '>' + esc(r.rival || "Rival sin nombre") + (r.fecha ? " · " + esc(fmtDate(r.fecha)) : "") + '</option>'; }).join("")
+    + '</select></div>'
+    + '<button class="btn" type="button" data-ai="open-scout" data-id="' + rep.id + '">Abrir el informe completo</button></div></div>'
+    + '<div class="ai-out">';
+  /* A quién frenar */
+  h += '<div class="ai-finding"><h4>A quién hay que frenar</h4>';
+  if(S.top){
+    h += '<p><b>' + esc(S.top.name) + '</b>' + (S.top.pos ? ' (' + esc(S.top.pos) + ')' : '') + ' — amenaza <b>' + S.top.threat + '/5</b>'
+      + (S.players.length > 1 ? '. Le siguen en amenaza: ' + S.players.slice(1, 3).map(function(p){ return esc(p.name) + ' (' + p.threat + '/5)'; }).join(", ") + '.' : '.') + '</p>';
+    if(S.top.strengths) h += '<div class="ai-quote"><b>Fortalezas que registraste</b>' + esc(S.top.strengths) + '</div>';
+    if(S.top.weaknesses) h += '<div class="ai-quote"><b>Debilidades que registraste</b>' + esc(S.top.weaknesses) + '</div>';
+    h += '<ul class="ai-list">' + S.frenar.map(function(l){ return '<li>' + esc(l) + '</li>'; }).join("") + '</ul>';
+  } else {
+    h += '<p>Este informe todavía no tiene jugadores evaluados, así que no se puede señalar una amenaza principal. Añade la evaluación individual en el Scouting Report y la estrategia se afina.</p>';
+  }
+  h += '</div>';
+  /* Cómo atacar */
+  h += '<div class="ai-finding"><h4>Cómo atacar sus debilidades</h4>';
+  if(rep.weaknesses) h += '<div class="ai-quote"><b>Debilidades del equipo que registraste</b>' + esc(rep.weaknesses) + '</div>';
+  if(rep.def) h += '<div class="ai-quote"><b>Su defensa, según tu informe</b>' + esc(rep.def) + '</div>';
+  if(rep.pnrDef) h += '<div class="ai-quote"><b>Cómo defienden el P&R, según tu informe</b>' + esc(rep.pnrDef) + '</div>';
+  if(S.attack.length) h += '<ul class="ai-list">' + S.attack.map(function(l){ return '<li>' + esc(l) + '</li>'; }).join("") + '</ul>';
+  else h += '<p>Tu informe no registra todavía su defensa ni sus debilidades con el detalle que el asistente necesita (tendencias defensivas, cómo defienden el P&R, debilidades del equipo). Completa esos campos en el Scouting Report y esta sección generará el plan de ataque.</p>';
+  h += '</div>';
+  /* Ajustes defensivos */
+  h += '<div class="ai-finding"><h4>Ajustes defensivos para este rival</h4>';
+  if(rep.off) h += '<div class="ai-quote"><b>Su ataque, según tu informe</b>' + esc(rep.off) + '</div>';
+  if(rep.pnrOff) h += '<div class="ai-quote"><b>Cómo juegan el P&R, según tu informe</b>' + esc(rep.pnrOff) + '</div>';
+  if(S.defense.length) h += '<ul class="ai-list">' + S.defense.map(function(l){ return '<li>' + esc(l) + '</li>'; }).join("") + '</ul>';
+  else h += '<p>Tu informe no registra todavía sus tendencias ofensivas ni cómo juegan el pick and roll. Sin esos campos, el asistente no recomienda ajustes específicos — no los va a inventar.</p>';
+  var defConcepts = [];
+  if(iqNorm(rep.off + " " + rep.pnrOff).indexOf("pick") >= 0 || iqNorm(rep.off).indexOf("cortina") >= 0) defConcepts = ["drop","ice"];
+  if(iqNorm(rep.off).indexOf("esquina") >= 0 || iqNorm(rep.off).indexOf("triple") >= 0) defConcepts.push("xout");
+  if(S.top && (+S.top.threat || 0) >= 5) defConcepts.push("boxone");
+  if(defConcepts.length) h += '<div class="ai-chips">' + defConcepts.map(aiIQBtn).join("") + '</div>';
+  h += '</div>';
+  /* Jugadas frecuentes + plan del coach */
+  if(rep.plays.length){
+    h += '<div class="ai-finding"><h4>Sus jugadas frecuentes — a preparar</h4><ul class="ai-list">'
+      + rep.plays.map(function(j){ return '<li><b>' + esc(j.name) + '</b>' + (j.desc ? ' — ' + esc(j.desc) : '') + '</li>'; }).join("") + '</ul>'
+      + '<p>Repásalas en la pizarra con tu equipo y decide la cobertura de cada una antes del partido, no durante.</p></div>';
+  }
+  if(rep.plan){
+    h += '<div class="ai-finding"><h4>Tu plan ya escrito en el informe</h4><div class="ai-quote">' + esc(rep.plan) + '</div></div>';
+  }
+  h += '<div class="ai-btnrow"><button class="btn acc" type="button" data-ai="to-gameplan">Llevar la estrategia al Game Plan</button>'
+    + '<button class="btn" type="button" data-ai="open-scout" data-id="' + rep.id + '">Completar el informe</button></div>'
+    + '<p class="hint">Al llevarla al Game Plan se rellenan el rival, la fecha, el enfoque (las claves de ataque) y el esquema defensivo con estas conclusiones, y se añaden las jugadas enlazadas del informe. Tu quinteto y tu rotación quedan como están.</p>';
+  h += '</div>';
+  root.innerHTML = h;
+}
+function aiSendToGamePlan(){
+  var rep = findScout(aiRivalId);
+  if(!rep) return;
+  var S = aiRivalStrategy(rep);
+  state.plan.rival = rep.rival || state.plan.rival || "";
+  if(rep.fecha) state.plan.fecha = rep.fecha;
+  if(S.attack.length) state.plan.enfoque = S.attack.join(" ");
+  if(!state.plan.defAdj || typeof state.plan.defAdj !== "object") state.plan.defAdj = { scheme:"", change:"" };
+  if(S.defense.length) state.plan.defAdj.scheme = S.defense.join(" ");
+  rep.plays.forEach(function(j){
+    if(j.playId && state.plan.plays.indexOf(j.playId) < 0) state.plan.plays.push(j.playId);
+  });
+  normPlan();
+  save();
+  showView("juego", "juego");
+  toast("Estrategia llevada al Game Plan contra " + (rep.rival || "el rival"));
+}
+
+/* ---------- Eventos del AI Assistant (delegados en #aiRoot) ---------- */
+var aiRootEl = document.getElementById("aiRoot");
+if(aiRootEl){
+  aiRootEl.addEventListener("click", function(e){
+    var b = e.target.closest("[data-ai]");
+    if(!b) return;
+    var act = b.getAttribute("data-ai");
+    if(act === "home"){ aiTool = "home"; renderAI(); window.scrollTo({ top:0 }); return; }
+    if(act === "tool"){ aiTool = b.getAttribute("data-id"); renderAI(); window.scrollTo({ top:0 }); return; }
+    if(act === "iq"){ aiOpenIQ(b.getAttribute("data-id")); return; }
+    if(act === "add-drill"){
+      var p = aiPoolFind(b.getAttribute("data-id"));
+      if(p) addBlockToPractice(drillCopy(p.x, uid("b")));
+      return;
+    }
+    if(act === "load-plan"){ aiLoadGenPlan(); return; }
+    if(act === "save-plan-tpl"){
+      if(!aiGenPlan) return;
+      var nm = "Práctica generada — " + (CATS[aiGenPlan.focus] ? CATS[aiGenPlan.focus].n : "General");
+      state.templates.push({ id:uid("t"), name:nm, duracion:aiGenPlan.total,
+        blocks: aiGenPlan.blocks.map(function(w){ return drillCopy(w.data, uid("b")); }) });
+      state.practiceSig = currentSig();
+      save();
+      toast("Plantilla «" + nm + "» guardada en Mi biblioteca");
+      return;
+    }
+    if(act === "regen"){
+      if(aiGenPlan){
+        aiGeneratePlan(aiGenPlan.total, aiGenPlan.focus, aiGenPlan.lvl);
+        var out = document.getElementById("aiPlanOut");
+        if(out) out.innerHTML = aiPlanHTML();
+      }
+      return;
+    }
+    if(act === "def-problem"){ aiDefProblem = b.getAttribute("data-id"); renderAI(); return; }
+    if(act === "goto"){ navigate(b.getAttribute("data-to")); return; }
+    if(act === "open-scout"){ openScouting(b.getAttribute("data-id")); return; }
+    if(act === "open-lib"){ openLibrary("ex"); return; }
+    if(act === "to-gameplan"){ aiSendToGamePlan(); return; }
+    if(act === "drill-save"){ aiSaveDrill(false); return; }
+    if(act === "drill-save-add"){ aiSaveDrill(true); return; }
+    if(act === "drill-new"){ aiDrillDraft = null; aiDrillSaved = false; renderAI(); window.scrollTo({ top:0 }); return; }
+  });
+  aiRootEl.addEventListener("submit", function(e){
+    if(e.target.id === "aiPlanForm"){
+      e.preventDefault();
+      var total = Math.max(20, Math.min(240, +document.getElementById("aiDur").value || 90));
+      aiGeneratePlan(total, document.getElementById("aiFocus").value, document.getElementById("aiLvl").value);
+      renderAI();
+      var out = document.getElementById("aiPlanOut");
+      if(out) out.scrollIntoView({ block:"start" });
+      return;
+    }
+    if(e.target.id === "aiDrillForm"){
+      e.preventDefault();
+      aiBuildDrillDraft();
+      if(!aiDrillDraft) return;
+      renderAI();
+      var pv = document.getElementById("aiDrillPreview");
+      if(pv) pv.scrollIntoView({ block:"start" });
+      return;
+    }
+  });
+  aiRootEl.addEventListener("change", function(e){
+    if(e.target.id === "aiRivalSel"){ aiRivalId = e.target.value; renderAI(); return; }
+    if(e.target.id === "aiGoalPreset"){ aiApplyGoalPreset(e.target.value); return; }
+  });
+}
 
 /* ================= Inicio ================= */
 document.getElementById("libCat").innerHTML = '<option value="todas">Todas las categorías</option>' + Object.keys(CATS).map(function(k){ return '<option value="'+k+'">'+CATS[k].n+'</option>'; }).join("");
