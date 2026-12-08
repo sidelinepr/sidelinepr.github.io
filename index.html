@@ -302,6 +302,52 @@
       .sit-presets{ display:flex; gap:.4rem; flex-wrap:wrap; margin-bottom:.6rem; align-items:center; }
       .sit-presets .flabel{ font-size:.8rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--faint); }
 
+      /* ---------- Rotation Manager: plan visual por cuartos ---------- */
+      .rotq-sub{ margin-top:1.4rem; }
+      .rotq-sub > h4{ font-size:1.2rem; font-weight:700; margin-bottom:.25rem; }
+      .rotq-sub > p{ color:var(--muted); font-size:.92rem; margin:0 0 .8rem; }
+      .rotq-actions{ display:flex; gap:.5rem; flex-wrap:wrap; margin:.8rem 0; }
+      .rotq-alerts{ border:1px solid var(--bad); background:rgba(251,113,133,.08); border-radius:var(--r-md); padding:.7rem .9rem; margin-bottom:.9rem; }
+      .rotq-alerts .ra-t{ font-weight:700; color:var(--bad); margin-bottom:.3rem; }
+      .rotq-alerts ul{ margin:0; padding-left:1.15rem; color:var(--txt); font-size:.93rem; }
+      .rotq-alerts li{ margin:.18rem 0; }
+      .rotq-okline{ border:1px solid var(--good); background:rgba(52,211,153,.08); border-radius:var(--r-md); padding:.7rem .9rem; margin-bottom:.9rem; font-weight:600; }
+      .rotq-period{ background:var(--panel); border:1px solid var(--line); border-radius:var(--r-lg); padding:.85rem .9rem; margin-bottom:.8rem; }
+      .rotq-period.bad{ border-color:var(--bad); }
+      .rotq-phead{ display:flex; gap:.7rem; align-items:center; flex-wrap:wrap; margin-bottom:.65rem; }
+      .rotq-pname{ font-family:"Barlow Condensed",sans-serif; font-size:1.5rem; font-weight:700; letter-spacing:.03em; text-transform:uppercase; line-height:1; }
+      .rotq-pmeta{ color:var(--muted); font-size:.9rem; font-weight:600; }
+      .rotq-phead .delta{ margin-left:auto; }
+      .rotq-seg{ background:var(--panel2); border:1px solid var(--line); border-radius:var(--r-md); padding:.65rem .75rem; margin-bottom:.55rem; }
+      .rotq-seg.bad{ border-color:var(--bad); background:rgba(251,113,133,.06); }
+      .rotq-seghead{ display:flex; gap:.55rem; align-items:center; flex-wrap:wrap; }
+      .rotq-segname{ font-weight:700; }
+      .rotq-segrange{ color:var(--faint); font-weight:600; font-size:.88rem; }
+      .rotq-seghead .spacer{ flex:1; }
+      .rotq-dur{ display:inline-flex; align-items:center; gap:.35rem; }
+      .rotq-dur input{ width:4.2rem; text-align:center; font-weight:700; }
+      .rotq-dur .unit{ color:var(--faint); font-weight:600; font-size:.88rem; }
+      .rotq-five{ display:flex; gap:.35rem; flex-wrap:wrap; margin-top:.55rem; }
+      .rotq-five .fq{ border:1px solid var(--line2); background:var(--panel); border-radius:99px; padding:.28rem .65rem; font-weight:600; font-size:.9rem; }
+      .rotq-five .fq.miss{ border-color:var(--bad); color:var(--bad); border-style:dashed; }
+      .rotq-segmsg{ color:var(--bad); font-weight:700; font-size:.9rem; margin-top:.5rem; }
+      .rotq-picker{ margin-top:.7rem; border-top:1px solid var(--line); padding-top:.7rem; }
+      .rotq-count{ font-weight:700; margin-bottom:.55rem; }
+      .rotq-count.bad{ color:var(--bad); }
+      .rotq-count.ok{ color:var(--good); }
+      .rotq-grid{ display:grid; gap:.5rem; grid-template-columns:repeat(2,1fr); }
+      @media (min-width:700px){ .rotq-grid{ grid-template-columns:repeat(3,1fr); } }
+      @media (min-width:1020px){ .rotq-grid{ grid-template-columns:repeat(4,1fr); } }
+      .rotq-pick{ display:flex; align-items:center; gap:.55rem; text-align:left; background:var(--panel); border:1px solid var(--line2); border-radius:var(--r-md); padding:.55rem .65rem; color:var(--txt); min-height:3.4rem; width:100%; }
+      .rotq-pick .pk-name{ font-weight:700; flex:1; min-width:0; line-height:1.15; }
+      .rotq-pick .pk-pos{ color:var(--faint); font-weight:600; font-size:.82rem; display:block; }
+      .rotq-pick .ck{ width:24px; height:24px; border-radius:7px; border:2px solid var(--line2); display:grid; place-items:center; color:transparent; flex:none; }
+      .rotq-pick[aria-pressed="true"]{ border-color:var(--acc); background:var(--acc-soft); }
+      .rotq-pick[aria-pressed="true"] .ck{ background:var(--acc-grad); border-color:var(--acc-deep); color:var(--ink); }
+      .rotq-mins-static{ font-weight:700; font-size:1.05rem; white-space:nowrap; }
+      .rotq-mins-static .fromq{ display:block; color:var(--faint); font-size:.74rem; font-weight:700; letter-spacing:.05em; text-transform:uppercase; }
+      .chip.luchip{ color:var(--acc2); border-color:var(--acc-deep); margin-left:.45rem; }
+
       /* ---------- Scouting Report ---------- */
       .scout-form{ display:grid; gap:.7rem; margin-bottom:1rem; }
       @media (min-width:760px){ .scout-form{ grid-template-columns:2fr 1fr auto; align-items:end; } }
@@ -2205,6 +2251,23 @@ function normPlan(){
   if(!(p.gameMins >= 10 && p.gameMins <= 60)) p.gameMins = 40;
   if(!p.rotation || typeof p.rotation !== "object") p.rotation = {};
   if(!p.restrictions || typeof p.restrictions !== "object") p.restrictions = {};
+  /* Plan visual por cuartos del Rotation Manager (aditivo): null = todavía
+     no se creó; la vista de totales manual sigue mandando. */
+  if(p.rotQ !== null && (typeof p.rotQ !== "object" || !Array.isArray(p.rotQ.periods))) p.rotQ = null;
+  if(p.rotQ){
+    p.rotQ.periods = p.rotQ.periods.filter(function(per){ return per && typeof per === "object" && Array.isArray(per.segs); });
+    p.rotQ.periods.forEach(function(per){
+      per.ot = !!per.ot;
+      per.segs.forEach(function(sg){
+        if(!sg || typeof sg !== "object"){ sg = {}; }
+        sg.mins = Math.max(0, n0(sg.mins));
+        if(!Array.isArray(sg.pids)) sg.pids = [];
+        sg.pids = sg.pids.map(function(x){ return String(x || ""); }).filter(Boolean);
+      });
+      per.segs = per.segs.filter(function(sg){ return sg && typeof sg === "object"; });
+    });
+    if(!p.rotQ.periods.length) p.rotQ = null;
+  }
   if(!Array.isArray(p.matchups)) p.matchups = [];
   p.matchups.forEach(function(m){
     if(typeof m.pid !== "string") m.pid = "";
@@ -3991,6 +4054,12 @@ function renderGPRotation(){
     + '<button class="ibtn" type="button" data-gpdur="5" aria-label="Aumentar la duración del partido 5 minutos">' + GP_PLUS + '</button></div></div></div>'
     + '</div>';
   if(!team || !team.players.length){ box.innerHTML = h + gpNoTeamHTML("la rotación") + '</div>'; return; }
+  h += gpRotQSectionHTML(team);
+  var hasQ = !!state.plan.rotQ;
+  if(hasQ){
+    h += '<div class="rotq-sub"><h4>Totales por ' + TL.singular + '</h4>'
+      + '<p>Estos totales se calculan solos desde el plan por cuartos de arriba; las restricciones se siguen editando aquí.</p></div>';
+  }
   h += sortedPlayers(team).map(function(p){
     var mins = +(state.plan.rotation[p.id] || 0);
     var res = state.plan.restrictions[p.id] || "";
@@ -4001,15 +4070,292 @@ function renderGPRotation(){
       + '<span class="rname">' + esc(numPrefix(p) + p.name)
       + (p.pos ? ' <span class="rpos">' + esc(p.pos) + '</span>' : '')
       + (gpIsStarter(p.id) ? '<span class="chip starterchip">Titular</span>' : '') + '</span>'
-      + '<span class="stepper"><button class="ibtn" type="button" data-rot="' + p.id + '" data-delta="-1" aria-label="Quitar un minuto a ' + esc(p.name) + '">' + GP_MINUS + '</button>'
-      + '<input class="rotnum" type="number" min="0" max="' + gm + '" step="1" value="' + mins + '" data-rotmin="' + p.id + '" aria-label="Minutos asignados a ' + esc(p.name) + '" />'
-      + '<button class="ibtn" type="button" data-rot="' + p.id + '" data-delta="1" aria-label="Añadir un minuto a ' + esc(p.name) + '">' + GP_PLUS + '</button></span>'
-      + '<span style="color:var(--faint);font-weight:600;font-size:.88rem;">min</span>'
+      + (hasQ
+          ? '<span class="rotq-mins-static">' + gpFmtMin(mins) + ' min<span class="fromq">del plan por cuartos</span></span>'
+          : '<span class="stepper"><button class="ibtn" type="button" data-rot="' + p.id + '" data-delta="-1" aria-label="Quitar un minuto a ' + esc(p.name) + '">' + GP_MINUS + '</button>'
+            + '<input class="rotnum" type="number" min="0" max="' + gm + '" step="1" value="' + mins + '" data-rotmin="' + p.id + '" aria-label="Minutos asignados a ' + esc(p.name) + '" />'
+            + '<button class="ibtn" type="button" data-rot="' + p.id + '" data-delta="1" aria-label="Añadir un minuto a ' + esc(p.name) + '">' + GP_PLUS + '</button></span>'
+            + '<span style="color:var(--faint);font-weight:600;font-size:.88rem;">min</span>')
       + '<input class="rres" type="text" maxlength="80" data-res="' + p.id + '" value="' + esc(res) + '" placeholder="Restricción (ej. máx 15 min por lesión)" aria-label="Restricción de ' + esc(p.name) + '" />'
       + (resOver ? '<span class="alertline">Alerta: ' + mins + ' min superan su restricción de ' + mx + ' min.</span>' : '')
       + '</div>';
   }).join("");
   box.innerHTML = h + '</div>';
+}
+
+/* ================= Rotation Manager: plan visual por cuartos =================
+   Los tramos y quintetos viven en state.plan.rotQ. Los minutos por jugadora
+   se calculan desde los tramos y alimentan state.plan.rotation, así que la
+   vista de totales de arriba se llena sola. Validación al instante: cada
+   periodo debe sumar 5 × sus minutos entre las jugadoras, cada tramo debe
+   tener exactamente 5 en cancha, nadie pasa del total del partido y las
+   restricciones (máximo de minutos y cuartos seguidos) se revisan aquí. */
+var rotqEdit = ""; /* "periodo:tramo" con el selector de quinteto abierto */
+
+function gpFmtMin(v){ return String(Math.round((+v || 0) * 100) / 100); }
+function gpQTarget(per){ return per.ot ? 5 : (state.plan.gameMins || 40) / 4; }
+function gpQGameTotal(){
+  var t = state.plan.gameMins || 40;
+  if(state.plan.rotQ) state.plan.rotQ.periods.forEach(function(per){ if(per.ot) t += 5; });
+  return t;
+}
+function gpStartersList(){
+  var out = [];
+  GP_POS.forEach(function(pos){
+    var pid = state.plan.starters[pos];
+    if(pid && gpPlayer(pid) && out.indexOf(pid) < 0) out.push(pid);
+  });
+  return out;
+}
+function gpDefaultFive(){
+  var st = gpStartersList();
+  if(st.length === 5) return st;
+  var team = gpTeam(), base = st.slice();
+  if(team) sortedPlayers(team).forEach(function(p){ if(base.length < 5 && base.indexOf(p.id) < 0) base.push(p.id); });
+  return base;
+}
+function gpCreateRotQ(){
+  var five = gpDefaultFive(), qm = (state.plan.gameMins || 40) / 4, periods = [];
+  for(var i = 0; i < 4; i++) periods.push({ ot:false, segs:[{ mins:qm, pids:five.slice() }] });
+  state.plan.rotQ = { periods:periods };
+  gpSyncRotationFromQ();
+}
+function gpRotQComputed(){
+  var out = {}, team = gpTeam();
+  if(!state.plan.rotQ) return out;
+  state.plan.rotQ.periods.forEach(function(per){
+    per.segs.forEach(function(sg){
+      sg.pids.forEach(function(pid){
+        if(team && !team.players.some(function(p){ return p.id === pid; })) return;
+        out[pid] = (out[pid] || 0) + (+sg.mins || 0);
+      });
+    });
+  });
+  return out;
+}
+function gpSyncRotationFromQ(){
+  var c = gpRotQComputed(), r = {};
+  Object.keys(c).forEach(function(k){ if(c[k] > 0) r[k] = Math.round(c[k] * 100) / 100; });
+  state.plan.rotation = r;
+}
+function gpRestrictionStreak(txt){
+  var m = String(txt || "").match(/(\d+)\s*(?:cuartos?|per[ií]odos?)?\s*seguidos?/i);
+  return m ? parseInt(m[1], 10) : null;
+}
+/* Máximo de minutos de la restricción sin confundir el número de la frase
+   de cuartos seguidos («no jugar 2 cuartos seguidos» no es un tope de 2 min). */
+function gpRestrictionMaxQ(txt){
+  var clean = String(txt || "").replace(/\d+\s*(?:cuartos?|per[ií]odos?)?\s*seguidos?/i, " ");
+  return gpRestrictionMax(clean);
+}
+function gpQPeriodName(per, idx){
+  if(per.ot){
+    var n = state.plan.rotQ.periods.slice(0, idx + 1).filter(function(x){ return x.ot; }).length;
+    return n > 1 ? "Prórroga " + n : "Prórroga";
+  }
+  return ["1.er cuarto", "2.º cuarto", "3.er cuarto", "4.º cuarto"][idx] || ("Periodo " + (idx + 1));
+}
+function rotqSeg(key){
+  if(!state.plan.rotQ || !key) return null;
+  var parts = String(key).split(":");
+  var per = state.plan.rotQ.periods[+parts[0]];
+  if(!per) return null;
+  var sg = per.segs[+parts[1]];
+  if(!sg) return null;
+  return { per:per, sg:sg, pi:+parts[0], si:+parts[1] };
+}
+/* Validación completa del plan: periodos, tramos, jugadoras y combinaciones. */
+function gpRotQValidate(){
+  var res = { periodDiff:[], segBad:[], player:[], combos:[] };
+  var plan = state.plan.rotQ; if(!plan) return res;
+  var team = gpTeam();
+  var computed = gpRotQComputed();
+  var gameTotal = gpQGameTotal();
+  plan.periods.forEach(function(per, pi){
+    var target = gpQTarget(per), sum = 0;
+    per.segs.forEach(function(sg, si){
+      sum += (+sg.mins || 0);
+      var valid = sg.pids.filter(function(pid){ return !!gpPlayer(pid); });
+      var uniq = valid.filter(function(v, i){ return valid.indexOf(v) === i; });
+      if(uniq.length !== 5) res.segBad.push({ pi:pi, si:si, n:uniq.length });
+    });
+    res.periodDiff.push({ pi:pi, target:target, sum:sum, diff:Math.round((sum - target) * 100) / 100 });
+  });
+  if(team){
+    team.players.forEach(function(p){
+      var mins = computed[p.id] || 0;
+      var txt = state.plan.restrictions[p.id] || "";
+      var mx = gpRestrictionMaxQ(txt);
+      if(mx !== null && mins > mx) res.player.push(esc(numPrefix(p) + p.name) + ": " + gpFmtMin(mins) + " min superan su restricción de " + gpFmtMin(mx) + " min.");
+      if(mins > gameTotal) res.player.push(esc(numPrefix(p) + p.name) + ": " + gpFmtMin(mins) + " min superan el total del partido (" + gpFmtMin(gameTotal) + " min).");
+      var lim = gpRestrictionStreak(txt);
+      if(lim !== null){
+        var run = 0, best = 0;
+        plan.periods.forEach(function(per){
+          var plays = per.segs.some(function(sg){ return sg.pids.indexOf(p.id) >= 0; });
+          run = plays ? run + 1 : 0;
+          if(run > best) best = run;
+        });
+        if(best > lim) res.player.push(esc(numPrefix(p) + p.name) + ": juega " + best + " cuartos seguidos y su restricción es de " + lim + ".");
+      }
+    });
+  }
+  var map = {};
+  plan.periods.forEach(function(per){
+    per.segs.forEach(function(sg){
+      var ids = sg.pids.filter(function(pid){ return !!gpPlayer(pid); })
+        .filter(function(v, i, a){ return a.indexOf(v) === i; }).slice().sort();
+      if(!ids.length) return;
+      var key = ids.join(",");
+      if(!map[key]) map[key] = { pids:ids, mins:0, segs:0 };
+      map[key].mins += (+sg.mins || 0); map[key].segs += 1;
+    });
+  });
+  res.combos = Object.keys(map).map(function(k){ return map[k]; })
+    .sort(function(a, b){ return b.mins - a.mins || b.segs - a.segs; });
+  return res;
+}
+/* Partido del Stats Center que corresponde a este plan (misma fecha o mismo
+   rival del equipo activo), para comparar las combinaciones planificadas
+   con los quintetos reales que se registraron. */
+function gpLinkedGame(){
+  var team = gpTeam(); if(!team || !Array.isArray(state.stats)) return null;
+  var games = state.stats.filter(function(g){ return g.teamId === team.id; });
+  if(state.plan.fecha){
+    var byDate = games.find(function(g){ return g.date === state.plan.fecha; });
+    if(byDate) return byDate;
+  }
+  var rv = (state.plan.rival || "").trim().toLowerCase();
+  if(rv) return games.find(function(g){ return (g.rival || "").trim().toLowerCase() === rv; }) || null;
+  return null;
+}
+function gpComboStatsChip(combo, game){
+  if(!game || !game.lineups || !game.lineups.length) return "";
+  var key = combo.pids.slice().sort().join(",");
+  var lu = game.lineups.find(function(x){ return (x.pids || []).slice().sort().join(",") === key; });
+  if(!lu) return "";
+  return '<span class="chip luchip">Stats Center: ' + gpFmtMin(n0(lu.min)) + ' min · ' + fmtPM(lu.pm) + '</span>';
+}
+function gpRotQPickerHTML(sg, key){
+  var team = gpTeam(); if(!team) return "";
+  var uniq = sg.pids.filter(function(pid){ return !!gpPlayer(pid); })
+    .filter(function(v, i, a){ return a.indexOf(v) === i; });
+  var n = uniq.length;
+  var h = '<div class="rotq-picker"><div class="rotq-count' + (n === 5 ? " ok" : " bad") + '">En cancha: ' + n + ' / 5 — toca un nombre para poner o sacar de este tramo.</div>'
+    + '<div class="rotq-grid">' + sortedPlayers(team).map(function(p){
+      var on = sg.pids.indexOf(p.id) >= 0;
+      return '<button class="rotq-pick" type="button" data-rotq-pick="' + key + '" data-pid="' + p.id + '" aria-pressed="' + (on ? "true" : "false") + '" aria-label="' + (on ? "Sacar a " : "Poner a ") + esc(p.name) + ' en este tramo">'
+        + avatarHTML(p, "sm")
+        + '<span class="pk-name">' + esc(numPrefix(p) + p.name)
+        + (p.pos ? '<span class="pk-pos">' + esc(p.pos) + (gpIsStarter(p.id) ? " · Titular" : "") + '</span>' : '')
+        + '</span><span class="ck">' + IC.check + '</span></button>';
+    }).join("") + '</div>';
+  if(gpStartersList().length === 5){
+    h += '<div class="rotq-actions"><button class="btn" type="button" data-rotq-starters="' + key + '">Usar el quinteto inicial en este tramo</button></div>';
+  }
+  return h + '</div>';
+}
+function gpRotQCombosHTML(v){
+  var TL = activeLang();
+  var game = gpLinkedGame();
+  var h = '<div class="rotq-sub"><h4>Combinaciones de quinteto</h4>'
+    + '<p>Cuánto juega junta cada combinación según este plan, ordenadas por minutos. '
+    + (game
+        ? 'Este partido ya está registrado en el Stats Center (vs ' + esc(game.rival || "rival") + (game.date ? ", " + esc(fmtDate(game.date)) : "") + '): las combinaciones que coinciden con un quinteto real muestran sus minutos juntos y su +/−.'
+        : 'Cuando registres este partido en el Stats Center, las combinaciones que coincidan con los quintetos reales mostrarán aquí sus minutos juntos y su +/−.')
+    + '</p>';
+  var combos = v.combos.filter(function(c){ return c.mins > 0; });
+  if(!combos.length) return h + '<div class="empty">Todavía no hay combinaciones con minutos: arma los quintetos de los tramos.</div></div>';
+  h += combos.slice(0, 8).map(function(c){
+    var names = c.pids.map(function(pid){ var pl = gpPlayer(pid); return pl ? esc(numPrefix(pl) + pl.name) : "—"; }).join(" · ");
+    return '<div class="lurow"><span class="lu-names">' + names + gpComboStatsChip(c, game) + '</span>'
+      + '<span class="lu-stat"><b>' + gpFmtMin(c.mins) + '</b><span>Min juntos</span></span>'
+      + '<span class="lu-stat"><b>' + c.segs + '</b><span>' + (c.segs === 1 ? "Tramo" : "Tramos") + '</span></span></div>';
+  }).join("");
+  return h + '</div>';
+}
+function gpRotQSectionHTML(team){
+  var TL = activeLang();
+  var plan = state.plan.rotQ;
+  var h = '<div class="rotq-sub"><h4>Plan por cuartos</h4>';
+  if(team.players.length < 5){
+    return h + '<p>Para planificar por cuartos necesitas al menos 5 ' + TL.plural + ' en el roster de Team Manager.</p></div>';
+  }
+  if(!plan){
+    return h + '<p>Planifica la rotación cuarto a cuarto: divide cada cuarto en tramos, toca los nombres del roster para armar cada quinteto y los minutos por ' + TL.singular + ' se calculan solos en los totales. El primer cuarto arranca con el quinteto inicial de tu Game Plan.</p>'
+      + '<div class="rotq-actions"><button class="btn acc" type="button" data-rotq-create>Crear el plan por cuartos</button></div></div>';
+  }
+  var v = gpRotQValidate();
+  h += '<p>Cada cuarto se reparte en tramos con exactamente 5 en cancha: en total, 5 × los minutos del cuarto entre todo el roster. Los totales por ' + TL.singular + ' se calculan solos desde estos tramos.</p>';
+  var alerts = [];
+  v.periodDiff.forEach(function(d){
+    if(Math.abs(d.diff) >= 0.01){
+      var nm = gpQPeriodName(plan.periods[d.pi], d.pi);
+      alerts.push(d.diff < 0
+        ? nm + ": faltan " + gpFmtMin(-d.diff) + " min por asignar (van " + gpFmtMin(d.sum) + " de " + gpFmtMin(d.target) + ")."
+        : nm + ": sobran " + gpFmtMin(d.diff) + " min (van " + gpFmtMin(d.sum) + " de " + gpFmtMin(d.target) + ").");
+    }
+  });
+  v.segBad.forEach(function(s){
+    alerts.push("Tramo " + (s.si + 1) + " del " + gpQPeriodName(plan.periods[s.pi], s.pi) + ": hay " + s.n + " en cancha y deben ser exactamente 5.");
+  });
+  alerts = alerts.concat(v.player);
+  if(alerts.length){
+    h += '<div class="rotq-alerts" role="alert"><div class="ra-t">Revisa el plan por cuartos</div><ul>'
+      + alerts.map(function(a){ return '<li>' + a + '</li>'; }).join("") + '</ul></div>';
+  } else {
+    h += '<div class="rotq-okline">Plan por cuartos completo y válido: cada cuarto suma sus minutos, con 5 en cancha en todo momento y sin violar restricciones.</div>';
+  }
+  h += plan.periods.map(function(per, pi){
+    var target = gpQTarget(per);
+    var sum = per.segs.reduce(function(s, sg){ return s + (+sg.mins || 0); }, 0);
+    var diff = Math.round((sum - target) * 100) / 100;
+    var perBad = Math.abs(diff) >= 0.01 || v.segBad.some(function(s){ return s.pi === pi; });
+    var status = Math.abs(diff) < 0.01
+      ? '<span class="delta ok">Completo</span>'
+      : (diff < 0 ? '<span class="delta under">Faltan ' + gpFmtMin(-diff) + ' min</span>' : '<span class="delta over">Sobran ' + gpFmtMin(diff) + ' min</span>');
+    var off = 0;
+    var segs = per.segs.map(function(sg, si){
+      var start = off; off += (+sg.mins || 0);
+      var badEntry = null;
+      v.segBad.forEach(function(s){ if(s.pi === pi && s.si === si) badEntry = s; });
+      var key = pi + ":" + si;
+      var open = rotqEdit === key;
+      var five = [0, 1, 2, 3, 4].map(function(i){
+        var pl = sg.pids[i] ? gpPlayer(sg.pids[i]) : null;
+        return pl ? '<span class="fq">' + esc(numPrefix(pl) + pl.name) + '</span>' : '<span class="fq miss">Sin asignar</span>';
+      }).join("");
+      return '<div class="rotq-seg' + (badEntry ? " bad" : "") + '">'
+        + '<div class="rotq-seghead"><span class="rotq-segname">Tramo ' + (si + 1) + '</span>'
+        + '<span class="rotq-segrange">min ' + gpFmtMin(start) + '–' + gpFmtMin(off) + ' del cuarto</span>'
+        + '<span class="spacer"></span>'
+        + '<span class="rotq-dur"><button class="ibtn" type="button" data-rotq-dur="' + key + '" data-delta="-1" aria-label="Quitar un minuto al tramo ' + (si + 1) + '">' + GP_MINUS + '</button>'
+        + '<input type="number" min="0" step="0.5" value="' + gpFmtMin(sg.mins) + '" data-rotq-mins="' + key + '" aria-label="Duración en minutos del tramo ' + (si + 1) + '" />'
+        + '<span class="unit">min</span>'
+        + '<button class="ibtn" type="button" data-rotq-dur="' + key + '" data-delta="1" aria-label="Añadir un minuto al tramo ' + (si + 1) + '">' + GP_PLUS + '</button></span>'
+        + '<button class="btn" type="button" data-rotq-edit="' + key + '" aria-expanded="' + (open ? "true" : "false") + '">' + (open ? "Cerrar quinteto" : "Editar quinteto") + '</button>'
+        + '<button class="btn" type="button" data-rotq-split="' + key + '">Dividir tramo</button>'
+        + '<button class="ibtn" type="button" data-rotq-segdel="' + key + '" aria-label="Eliminar el tramo ' + (si + 1) + '">' + IC.trash + '</button>'
+        + '</div>'
+        + '<div class="rotq-five">' + five + '</div>'
+        + (badEntry ? '<p class="rotq-segmsg">Este tramo tiene ' + badEntry.n + ' en cancha: deben ser exactamente 5. Edita el quinteto para corregirlo.</p>' : '')
+        + (open ? gpRotQPickerHTML(sg, key) : '')
+        + '</div>';
+    }).join("");
+    return '<div class="rotq-period' + (perBad ? " bad" : "") + '">'
+      + '<div class="rotq-phead"><span class="rotq-pname">' + gpQPeriodName(per, pi) + '</span>'
+      + '<span class="rotq-pmeta">' + gpFmtMin(sum) + ' de ' + gpFmtMin(target) + ' min · ' + gpFmtMin(5 * target) + ' min por repartir entre el roster</span>'
+      + status
+      + (per.ot ? '<button class="ibtn" type="button" data-rotq-otdel="' + pi + '" aria-label="Quitar esta prórroga">' + IC.trash + '</button>' : '')
+      + '</div>'
+      + (segs || '<div class="empty">Este periodo no tiene tramos. Añade el primero.</div>')
+      + '<div class="rotq-actions"><button class="btn" type="button" data-rotq-segadd="' + pi + '">' + GP_PLUS + ' Añadir tramo</button></div>'
+      + '</div>';
+  }).join("");
+  h += '<div class="rotq-actions"><button class="btn" type="button" data-rotq-ot>Añadir prórroga (5 min)</button>'
+    + '<button class="btn danger" type="button" data-rotq-del>Borrar plan por cuartos</button></div>'
+    + '</div>';
+  return h + gpRotQCombosHTML(v);
 }
 
 function renderGPMatchups(){
@@ -4136,6 +4482,95 @@ gpView.addEventListener("click", function(e){
     if(nv > 0) state.plan.rotation[pid] = nv; else delete state.plan.rotation[pid];
     save(); renderGPRotation(); return;
   }
+  if(e.target.closest("[data-rotq-create]")){
+    gpSyncRestrictions();
+    gpCreateRotQ();
+    save(); renderGPRotation();
+    toast("Plan por cuartos creado: divide los tramos y ajusta los quintetos");
+    return;
+  }
+  if(e.target.closest("[data-rotq-del]")){
+    gpSyncRestrictions();
+    confirmDlg("Borrar el plan por cuartos", "Se elimina la planificación por cuartos. Los totales por jugadora quedan como están y vuelven a editarse a mano; el quinteto inicial, los matchups y el resto del Game Plan no cambian.", "Borrar plan", function(){
+      state.plan.rotQ = null; rotqEdit = "";
+      save(); renderGPRotation();
+    });
+    return;
+  }
+  if(e.target.closest("[data-rotq-ot]")){
+    gpSyncRestrictions();
+    var lastPer = state.plan.rotQ.periods[state.plan.rotQ.periods.length - 1];
+    var lastSeg = lastPer && lastPer.segs.length ? lastPer.segs[lastPer.segs.length - 1] : null;
+    state.plan.rotQ.periods.push({ ot:true, segs:[{ mins:5, pids: lastSeg ? lastSeg.pids.slice() : gpDefaultFive() }] });
+    gpSyncRotationFromQ(); save(); renderGPRotation(); return;
+  }
+  var rqOtDel = e.target.closest("[data-rotq-otdel]");
+  if(rqOtDel){
+    gpSyncRestrictions();
+    state.plan.rotQ.periods.splice(+rqOtDel.getAttribute("data-rotq-otdel"), 1);
+    rotqEdit = "";
+    gpSyncRotationFromQ(); save(); renderGPRotation(); return;
+  }
+  var rqEdit = e.target.closest("[data-rotq-edit]");
+  if(rqEdit){
+    gpSyncRestrictions();
+    var ekey = rqEdit.getAttribute("data-rotq-edit");
+    rotqEdit = (rotqEdit === ekey) ? "" : ekey;
+    renderGPRotation(); return;
+  }
+  var rqPick = e.target.closest("[data-rotq-pick]");
+  if(rqPick){
+    gpSyncRestrictions();
+    var prPick = rotqSeg(rqPick.getAttribute("data-rotq-pick")); if(!prPick) return;
+    var pickId = rqPick.getAttribute("data-pid");
+    var pix = prPick.sg.pids.indexOf(pickId);
+    if(pix >= 0) prPick.sg.pids.splice(pix, 1); else prPick.sg.pids.push(pickId);
+    gpSyncRotationFromQ(); save(); renderGPRotation(); return;
+  }
+  var rqStarters = e.target.closest("[data-rotq-starters]");
+  if(rqStarters){
+    gpSyncRestrictions();
+    var prSt = rotqSeg(rqStarters.getAttribute("data-rotq-starters")); if(!prSt) return;
+    prSt.sg.pids = gpStartersList();
+    gpSyncRotationFromQ(); save(); renderGPRotation(); return;
+  }
+  var rqSplit = e.target.closest("[data-rotq-split]");
+  if(rqSplit){
+    gpSyncRestrictions();
+    var prSp = rotqSeg(rqSplit.getAttribute("data-rotq-split")); if(!prSp) return;
+    var half = Math.round((+prSp.sg.mins || 0) / 2 * 4) / 4;
+    var rest = Math.round(((+prSp.sg.mins || 0) - half) * 100) / 100;
+    prSp.per.segs.splice(prSp.si + 1, 0, { mins:rest, pids:prSp.sg.pids.slice() });
+    prSp.sg.mins = half;
+    gpSyncRotationFromQ(); save(); renderGPRotation(); return;
+  }
+  var rqSegDel = e.target.closest("[data-rotq-segdel]");
+  if(rqSegDel){
+    gpSyncRestrictions();
+    var prSd = rotqSeg(rqSegDel.getAttribute("data-rotq-segdel")); if(!prSd) return;
+    prSd.per.segs.splice(prSd.si, 1);
+    rotqEdit = "";
+    gpSyncRotationFromQ(); save(); renderGPRotation(); return;
+  }
+  var rqSegAdd = e.target.closest("[data-rotq-segadd]");
+  if(rqSegAdd){
+    gpSyncRestrictions();
+    var piAdd = +rqSegAdd.getAttribute("data-rotq-segadd");
+    var perAdd = state.plan.rotQ.periods[piAdd]; if(!perAdd) return;
+    var usedAdd = perAdd.segs.reduce(function(s, x){ return s + (+x.mins || 0); }, 0);
+    var leftAdd = Math.max(0, Math.round((gpQTarget(perAdd) - usedAdd) * 100) / 100);
+    var lastAdd = perAdd.segs.length ? perAdd.segs[perAdd.segs.length - 1] : null;
+    perAdd.segs.push({ mins: leftAdd > 0 ? leftAdd : 1, pids: lastAdd ? lastAdd.pids.slice() : gpDefaultFive() });
+    rotqEdit = piAdd + ":" + (perAdd.segs.length - 1);
+    gpSyncRotationFromQ(); save(); renderGPRotation(); return;
+  }
+  var rqDur = e.target.closest("[data-rotq-dur]");
+  if(rqDur){
+    gpSyncRestrictions();
+    var prDur = rotqSeg(rqDur.getAttribute("data-rotq-dur")); if(!prDur) return;
+    prDur.sg.mins = Math.max(0, Math.round(((+prDur.sg.mins || 0) + (+rqDur.getAttribute("data-delta") || 0)) * 100) / 100);
+    gpSyncRotationFromQ(); save(); renderGPRotation(); return;
+  }
   if(e.target.closest("[data-mu-add]")){
     state.plan.matchups.push({ id:uid("mu"), pid:"", rival:"", note:"" });
     save(); renderGPMatchups(); return;
@@ -4197,6 +4632,14 @@ gpView.addEventListener("change", function(e){
     v = isNaN(v) ? 0 : Math.max(0, Math.min(state.plan.gameMins || 40, v));
     if(v > 0) state.plan.rotation[rm] = v; else delete state.plan.rotation[rm];
     save(); renderGPRotation(); return;
+  }
+  var rqm = t.getAttribute("data-rotq-mins");
+  if(rqm){
+    gpSyncRestrictions();
+    var prMins = rotqSeg(rqm); if(!prMins) return;
+    var mv = parseFloat(t.value);
+    prMins.sg.mins = isNaN(mv) ? 0 : Math.max(0, Math.round(mv * 100) / 100);
+    gpSyncRotationFromQ(); save(); renderGPRotation(); return;
   }
   var rs = t.getAttribute("data-res");
   if(rs){
