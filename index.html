@@ -646,6 +646,17 @@
       .chip.st-inv{ color:#7dd3fc; border-color:#38bdf8; }
       .chip.st-sel{ color:var(--good); border-color:var(--good); }
       .chip.st-des{ color:var(--bad); border-color:var(--bad); }
+      /* Tryout & Combine: estaciones personalizables por evento */
+      .tc-stlist{ display:grid; gap:.55rem; }
+      .tc-strow{ display:grid; gap:.55rem; background:var(--panel2); border:1px solid var(--line); border-radius:var(--r-md); padding:.6rem .7rem; align-items:end; }
+      @media (min-width:900px){ .tc-strow{ grid-template-columns:1.7fr 1.5fr .55fr auto; } }
+      .tc-strow label{ margin-bottom:.25rem; }
+      .tc-strow .win{ display:flex; align-items:center; gap:.3rem; }
+      .tc-strow .win input{ width:100%; text-align:center; font-weight:700; }
+      .tc-strow .win .pct{ color:var(--faint); font-weight:700; }
+      .tc-strow .tc-stops{ display:flex; gap:.35rem; align-items:center; }
+      .tc-strow .tc-stops .ibtn{ width:2.5rem; height:2.5rem; min-height:2.5rem; }
+      .tc-sttype{ display:block; color:var(--faint); font-size:.72rem; font-weight:600; letter-spacing:.02em; text-transform:none; margin-top:.15rem; }
 
       /* ---------- Dashboard ---------- */
       .dash-head{ margin-bottom:1.1rem; }
@@ -1816,7 +1827,7 @@
       <section class="view" id="view-tryout">
         <div class="viewhead">
           <h2>Tryout &amp; Combine</h2>
-          <p>Evaluación de talento en pruebas: crea eventos de tryout o combine, registra las diez métricas de cada participante, configura la puntuación ponderada y obtén la clasificación final. Quien quede seleccionado puede pasar directo al roster de tu equipo activo.</p>
+          <p>Evaluación de talento en pruebas: crea eventos de tryout o combine, personaliza las estaciones de evaluación de cada evento, registra los resultados de cada participante, configura la puntuación ponderada y obtén la clasificación final. Quien quede seleccionado puede pasar directo al roster de tu equipo activo.</p>
         </div>
         <div id="tryoutRoot"></div>
       </section>
@@ -2543,18 +2554,50 @@ function filmOpenAt(vid, secs){
 /* Tryout & Combine: eventos de evaluación de talento con participantes,
    diez métricas, pesos configurables por evento y clasificación final.
    Migración aditiva: state.tryouts nace vacío; no toca datos previos. */
+/* Tipos de medición de una estación de tryout. «time» es el único en el que
+   gana el menor valor; en los demás gana el mayor. Las escalas fijan su
+   máximo (max) y las medidas su unidad. */
+var TRY_TYPES = {
+  time:   { label:"Tiempo (segundos) — menor gana",        kind:"time", unit:"seg",  hint:"Tiempo en segundos — menor es mejor" },
+  pct:    { label:"Porcentaje — mayor gana",               kind:"high", unit:"%",    hint:"Porcentaje de acierto — mayor es mejor" },
+  scale5: { label:"Escala 1–5 — mayor gana",               kind:"eval", max:5,  unit:"/ 5",  hint:"Evaluación del coach, de 1 a 5" },
+  scale10:{ label:"Escala 1–10 — mayor gana",              kind:"eval", max:10, unit:"/ 10", hint:"Evaluación del coach, de 1 a 10" },
+  inches: { label:"Medida en pulgadas — mayor gana",       kind:"high", unit:"pulg", hint:"Medida en pulgadas — mayor es mejor" },
+  cm:     { label:"Medida en centímetros — mayor gana",    kind:"high", unit:"cm",   hint:"Medida en centímetros — mayor es mejor" },
+  count:  { label:"Conteo / repeticiones — mayor gana",    kind:"high", unit:"reps", hint:"Cantidad de repeticiones — mayor es mejor" }
+};
+/* Plantilla base de estaciones: las diez métricas originales. Todo evento
+   nuevo nace con una copia editable de esta plantilla. */
 var TRY_METRICS = [
-  { key:"vel",    label:"Velocidad",              kind:"time", unit:"seg",  hint:"Tiempo en segundos — menor es mejor" },
-  { key:"ace",    label:"Aceleración",            kind:"time", unit:"seg",  hint:"Tiempo en segundos — menor es mejor" },
-  { key:"cod",    label:"Cambio de dirección",    kind:"time", unit:"seg",  hint:"Tiempo en segundos — menor es mejor" },
-  { key:"vert",   label:"Salto vertical",         kind:"high", unit:"pulg", hint:"Altura en pulgadas — mayor es mejor" },
-  { key:"mid",    label:"Tiro de media distancia",kind:"high", unit:"%",    hint:"Porcentaje de acierto — mayor es mejor" },
-  { key:"long",   label:"Tiro de larga distancia",kind:"high", unit:"%",    hint:"Porcentaje de acierto — mayor es mejor" },
-  { key:"handle", label:"Manejo de balón",        kind:"eval", unit:"/ 5",  hint:"Evaluación del coach, de 1 a 5" },
-  { key:"def",    label:"Defensa individual",     kind:"eval", unit:"/ 5",  hint:"Evaluación del coach, de 1 a 5" },
-  { key:"iq",     label:"Basketball IQ",          kind:"eval", unit:"/ 5",  hint:"Evaluación del coach, de 1 a 5" },
-  { key:"act",    label:"Actitud y comunicación", kind:"eval", unit:"/ 5",  hint:"Evaluación del coach, de 1 a 5" }
+  { key:"vel",    label:"Velocidad",              type:"time",   kind:"time", unit:"seg",  hint:"Tiempo en segundos — menor es mejor" },
+  { key:"ace",    label:"Aceleración",            type:"time",   kind:"time", unit:"seg",  hint:"Tiempo en segundos — menor es mejor" },
+  { key:"cod",    label:"Cambio de dirección",    type:"time",   kind:"time", unit:"seg",  hint:"Tiempo en segundos — menor es mejor" },
+  { key:"vert",   label:"Salto vertical",         type:"inches", kind:"high", unit:"pulg", hint:"Altura en pulgadas — mayor es mejor" },
+  { key:"mid",    label:"Tiro de media distancia",type:"pct",    kind:"high", unit:"%",    hint:"Porcentaje de acierto — mayor es mejor" },
+  { key:"long",   label:"Tiro de larga distancia",type:"pct",    kind:"high", unit:"%",    hint:"Porcentaje de acierto — mayor es mejor" },
+  { key:"handle", label:"Manejo de balón",        type:"scale5", kind:"eval", unit:"/ 5",  hint:"Evaluación del coach, de 1 a 5" },
+  { key:"def",    label:"Defensa individual",     type:"scale5", kind:"eval", unit:"/ 5",  hint:"Evaluación del coach, de 1 a 5" },
+  { key:"iq",     label:"Basketball IQ",          type:"scale5", kind:"eval", unit:"/ 5",  hint:"Evaluación del coach, de 1 a 5" },
+  { key:"act",    label:"Actitud y comunicación", type:"scale5", kind:"eval", unit:"/ 5",  hint:"Evaluación del coach, de 1 a 5" }
 ];
+/* Meta de medición de una estación (o de una métrica de la plantilla):
+   resuelve tipo → dirección de comparación, unidad, máximo y pista. */
+function tryStationMeta(s){
+  var t = (s && s.type && TRY_TYPES[s.type]) ? TRY_TYPES[s.type] : null;
+  if(t) return { kind:t.kind, unit:t.unit, max:t.max || null, hint:t.hint, typeLabel:t.label };
+  return { kind:(s && s.kind) || "high", unit:(s && s.unit) || "", max:null, hint:(s && s.hint) || "", typeLabel:"" };
+}
+function tryStationKey(s){ return s.id || s.key; }
+/* Estaciones efectivas del evento. Si el evento no las trae (datos previos
+   a esta ampliación), se derivan de la plantilla base con los pesos que el
+   evento ya tenía guardados en ev.weights — migración aditiva. */
+function evStations(ev){
+  if(Array.isArray(ev.stations) && ev.stations.length) return ev.stations;
+  return TRY_METRICS.map(function(m){
+    var w = ev.weights ? +ev.weights[m.key] : NaN;
+    return { id:m.key, label:m.label, type:m.type, weight:(w >= 0 && w <= 100) ? Math.round(w) : 10 };
+  });
+}
 var TRY_STATUS = {
   eval:{ label:"En evaluación" },
   inv:{ label:"Invitado/a" },
@@ -2571,7 +2614,7 @@ if(!state.academy.done || typeof state.academy.done !== "object") state.academy.
 if(!state.academy.best || typeof state.academy.best !== "object") state.academy.best = {};
 if(!Array.isArray(state.academy.clinics)) state.academy.clinics = [];
 if(!Array.isArray(state.tryouts)) state.tryouts = [];
-function normTryParticipant(p){
+function normTryParticipant(p, stations){
   if(typeof p.name !== "string") p.name = "";
   if(typeof p.pos !== "string" || ["PG","SG","SF","PF","C"].indexOf(p.pos) < 0) p.pos = "PG";
   if(p.age === undefined || p.age === null) p.age = "";
@@ -2581,9 +2624,11 @@ function normTryParticipant(p){
   if(p.peso === undefined || p.peso === null) p.peso = "";
   if(!TRY_STATUS[p.status]) p.status = "eval";
   if(!p.metrics || typeof p.metrics !== "object") p.metrics = {};
-  TRY_METRICS.forEach(function(m){
-    var v = p.metrics[m.key];
-    if(v === undefined || v === null || isNaN(+v)) p.metrics[m.key] = "";
+  var list = (Array.isArray(stations) && stations.length) ? stations : TRY_METRICS;
+  list.forEach(function(m){
+    var k = tryStationKey(m);
+    var v = p.metrics[k];
+    if(v === undefined || v === null || isNaN(+v)) p.metrics[k] = "";
   });
   if(typeof p.rosterPid !== "string") p.rosterPid = "";
   if(typeof p.rosterTeamId !== "string") p.rosterTeamId = "";
@@ -2593,28 +2638,47 @@ function normTryout(ev){
   if(typeof ev.name !== "string") ev.name = "";
   if(typeof ev.fecha !== "string") ev.fecha = "";
   if(!ev.weights || typeof ev.weights !== "object") ev.weights = {};
-  TRY_METRICS.forEach(function(m){
-    var w = +ev.weights[m.key];
-    if(!(w >= 0 && w <= 100)) ev.weights[m.key] = 10;
-  });
+  /* Estaciones del evento (aditivo): si no existen, nacen de la plantilla
+     base usando los pesos previos de ev.weights; si existen, se validan
+     sin tocar los valores ya registrados de los participantes. */
+  if(!Array.isArray(ev.stations) || !ev.stations.length){
+    ev.stations = evStations(ev);
+  } else {
+    var seen = {};
+    ev.stations = ev.stations.filter(function(s){ return s && typeof s === "object"; }).map(function(s){
+      if(typeof s.id !== "string" || !s.id || seen[s.id]) s.id = uid("st");
+      seen[s.id] = true;
+      if(typeof s.label !== "string" || !s.label.trim()) s.label = "Estación";
+      if(!TRY_TYPES[s.type]) s.type = "count";
+      var w = +s.weight;
+      s.weight = (w >= 0 && w <= 100) ? Math.round(w) : 0;
+      return s;
+    });
+    if(!ev.stations.length) ev.stations = evStations({ weights:{} });
+  }
+  /* ev.weights queda como espejo de las estaciones (compatibilidad). */
+  ev.weights = {};
+  ev.stations.forEach(function(s){ ev.weights[s.id] = s.weight; });
   if(!Array.isArray(ev.participants)) ev.participants = [];
-  ev.participants.forEach(normTryParticipant);
+  ev.participants.forEach(function(p){ normTryParticipant(p, ev.stations); });
   return ev;
 }
 state.tryouts.forEach(normTryout);
 function findTryout(id){ return state.tryouts.find(function(e){ return e.id === id; }) || null; }
 function tryWeightsTotal(ev){
-  return TRY_METRICS.reduce(function(s, m){ return s + (+ev.weights[m.key] || 0); }, 0);
+  return evStations(ev).reduce(function(s, st){ return s + (+st.weight || 0); }, 0);
 }
 function tryBest(ev, m){
+  var meta = tryStationMeta(m);
+  var key = tryStationKey(m);
   var best = null;
   ev.participants.forEach(function(p){
-    var v = p.metrics[m.key];
+    var v = p.metrics[key];
     if(v === "" || v == null || isNaN(+v)) return;
     v = +v;
-    if(m.kind === "time" && v <= 0) return;
+    if(meta.kind === "time" && v <= 0) return;
     if(best === null) best = v;
-    else best = m.kind === "time" ? Math.min(best, v) : Math.max(best, v);
+    else best = meta.kind === "time" ? Math.min(best, v) : Math.max(best, v);
   });
   return best;
 }
@@ -2624,14 +2688,16 @@ function tryBest(ev, m){
    calcula sobre las que sí tiene y se marca como parcial. */
 function tryScore(ev, p){
   var num = 0, den = 0, missing = 0;
-  TRY_METRICS.forEach(function(m){
-    var w = +ev.weights[m.key] || 0;
+  evStations(ev).forEach(function(m){
+    var meta = tryStationMeta(m);
+    var key = tryStationKey(m);
+    var w = +m.weight || 0;
     if(w <= 0) return;
-    var v = p.metrics[m.key];
-    if(v === "" || v == null || isNaN(+v) || (m.kind === "time" && +v <= 0)){ missing++; return; }
+    var v = p.metrics[key];
+    if(v === "" || v == null || isNaN(+v) || (meta.kind === "time" && +v <= 0)){ missing++; return; }
     var best = tryBest(ev, m);
     if(best === null || best === 0) return;
-    var norm = m.kind === "time" ? (best / +v) * 100 : (+v / best) * 100;
+    var norm = meta.kind === "time" ? (best / +v) * 100 : (+v / best) * 100;
     num += w * norm; den += w;
   });
   if(!den) return { score:null, partial:true };
@@ -9664,7 +9730,8 @@ var tryoutOpenId = null;
 function openTryout(id){ tryoutOpenId = id; showView("tryout", "tryout"); }
 function tryFmtVal(m, v){
   if(v === "" || v == null || isNaN(+v)) return "—";
-  return m.unit === "%" ? (+v) + "%" : (+v) + " " + m.unit;
+  var meta = tryStationMeta(m);
+  return meta.unit === "%" ? (+v) + "%" : (+v) + " " + meta.unit;
 }
 function tryMetaLine(p){
   var parts = [];
@@ -9726,20 +9793,38 @@ function renderTryoutDetail(root, ev){
     + '<div><label for="tryFecha">Fecha</label><input id="tryFecha" data-tfield="fecha" type="date" value="' + esc(ev.fecha) + '" /></div></div>'
     + '</div></div>';
 
-  /* Pesos configurables */
-  h += '<div class="tc-sec"><h3>Puntuación ponderada</h3>'
-    + '<p>Define cuánto pesa cada métrica en la puntuación final de este evento. Cada valor se normaliza contra el mejor del grupo (en los tiempos gana el menor) y se pondera con estos pesos.</p>'
-    + '<div class="card"><div class="tc-wgrid">'
-    + TRY_METRICS.map(function(m){
-        return '<div class="wg"><label for="tw-' + m.key + '">' + esc(m.label) + '</label>'
-          + '<div class="win"><input id="tw-' + m.key + '" data-tweight="' + m.key + '" type="number" min="0" max="100" step="1" value="' + (+ev.weights[m.key] || 0) + '" /><span class="pct">%</span></div></div>';
+  /* Estaciones personalizables y puntuación ponderada */
+  var stations = evStations(ev);
+  var typeOpts = function(sel){
+    return Object.keys(TRY_TYPES).map(function(k){
+      return '<option value="' + k + '"' + (sel === k ? " selected" : "") + '>' + esc(TRY_TYPES[k].label) + '</option>';
+    }).join("");
+  };
+  var wMsg = wOk ? "Los pesos suman 100: la puntuación final está completa."
+    : (total < 100 ? "Los pesos suman " + total + "% — faltan " + (100 - total) + " para llegar a 100."
+                   : "Los pesos suman " + total + "% — sobran " + (total - 100) + " sobre 100.");
+  h += '<div class="tc-sec"><h3>Estaciones y puntuación ponderada</h3>'
+    + '<p>Crea, renombra, reordena o elimina las estaciones de evaluación de este evento: cada una define su tipo de medición y su peso. Los cambios solo afectan a este evento. Cada valor se normaliza contra el mejor del grupo (en los tiempos gana el menor) y se pondera con estos pesos, que deben sumar 100.</p>'
+    + '<div class="card"><div class="tc-stlist">'
+    + stations.map(function(s, i){
+        return '<div class="tc-strow">'
+          + '<div><label for="tsn-' + s.id + '">Nombre de la estación</label><input id="tsn-' + s.id + '" data-stname="' + s.id + '" maxlength="50" value="' + esc(s.label) + '" /></div>'
+          + '<div><label for="tsty-' + s.id + '">Tipo de medición</label><select id="tsty-' + s.id + '" data-sttype="' + s.id + '">' + typeOpts(s.type) + '</select></div>'
+          + '<div><label for="tsw-' + s.id + '">Peso</label><div class="win"><input id="tsw-' + s.id + '" data-stweight="' + s.id + '" type="number" min="0" max="100" step="1" value="' + (+s.weight || 0) + '" /><span class="pct">%</span></div></div>'
+          + '<div class="tc-stops">'
+          + '<button class="ibtn" type="button" data-tact="st-up" data-sid="' + s.id + '" aria-label="Subir la estación ' + esc(s.label) + '"' + (i === 0 ? " disabled" : "") + '>' + IC.up + '</button>'
+          + '<button class="ibtn" type="button" data-tact="st-down" data-sid="' + s.id + '" aria-label="Bajar la estación ' + esc(s.label) + '"' + (i === stations.length - 1 ? " disabled" : "") + '>' + IC.down + '</button>'
+          + '<button class="ibtn" type="button" data-tact="st-del" data-sid="' + s.id + '" aria-label="Eliminar la estación ' + esc(s.label) + '">' + IC.trash + '</button>'
+          + '</div></div>';
       }).join("")
-    + '</div><div class="tc-wsum ' + (wOk ? "ok" : "bad") + '"><span class="wsum-num">' + total + '%</span>'
-    + '<span class="wsum-msg">' + (wOk ? "Los pesos suman 100: la puntuación final está completa." : "Los pesos suman " + total + "% — deben sumar 100 para que la puntuación sea la oficial del evento.") + '</span></div></div></div>';
+    + '</div>'
+    + '<button class="btn" type="button" data-tact="st-add" style="margin-top:.8rem;">' + IC.plus + ' Añadir estación</button>'
+    + '<div class="tc-wsum ' + (wOk ? "ok" : "bad") + '"><span class="wsum-num">' + total + '%</span>'
+    + '<span class="wsum-msg">' + wMsg + '</span></div></div></div>';
 
   /* Participantes */
   h += '<div class="tc-sec"><h3>Participantes y registro de evaluación</h3>'
-    + '<p>Registra las diez métricas de cada participante. La puntuación se recalcula al momento con los pesos de arriba.</p>'
+    + '<p>Registra el resultado de cada participante en las estaciones del evento. La puntuación se recalcula al momento con los pesos de arriba.</p>'
     + '<button class="btn acc" type="button" data-tact="addp" style="margin-bottom:1rem;">' + IC.plus + ' Añadir participante</button>';
   if(!ev.participants.length){
     h += '<div class="empty">Este evento todavía no tiene participantes. Añade la primera ficha con sus datos base y su registro de evaluación.</div>';
@@ -9747,8 +9832,8 @@ function renderTryoutDetail(root, ev){
     h += ev.participants.map(function(p){
       var r = tryScore(ev, p);
       var inRoster = tryInRoster(p);
-      var cells = TRY_METRICS.map(function(m){
-        var v = p.metrics[m.key];
+      var cells = stations.map(function(m){
+        var v = p.metrics[m.id];
         var has = v !== "" && v != null && !isNaN(+v);
         return '<div class="mg' + (has ? "" : " empty") + '"><b>' + (has ? esc(tryFmtVal(m, v)) : "—") + '</b><span>' + esc(m.label) + '</span></div>';
       }).join("");
@@ -9783,11 +9868,11 @@ function renderTryoutDetail(root, ev){
   } else {
     h += rank.map(function(r, i){
       var p = r.p;
-      var chips = TRY_METRICS.filter(function(m){
-        var v = p.metrics[m.key];
+      var chips = stations.filter(function(m){
+        var v = p.metrics[m.id];
         return v !== "" && v != null && !isNaN(+v);
       }).map(function(m){
-        return '<span class="chip">' + esc(m.label) + ': ' + esc(tryFmtVal(m, p.metrics[m.key])) + '</span>';
+        return '<span class="chip">' + esc(m.label) + ': ' + esc(tryFmtVal(m, p.metrics[m.id])) + '</span>';
       }).join("");
       return '<div class="tc-rank' + (i === 0 && r.score !== null ? " top1" : "") + '">'
         + '<span class="rk">' + (i + 1) + '</span>'
@@ -9803,24 +9888,29 @@ function renderTryoutDetail(root, ev){
 }
 function tryParticipantDialog(ev, p){
   var isNew = !p;
-  if(isNew) p = normTryParticipant({ id:uid("tp"), name:"", pos:"PG", age:"", pueblo:"", ft:"", "in":"", peso:"", status:"eval", metrics:{} });
+  if(isNew) p = normTryParticipant({ id:uid("tp"), name:"", pos:"PG", age:"", pueblo:"", ft:"", "in":"", peso:"", status:"eval", metrics:{} }, evStations(ev));
   var posOpts = POSITIONS.map(function(x){ return '<option' + (p.pos === x ? " selected" : "") + '>' + x + '</option>'; }).join("");
   var statusOpts = Object.keys(TRY_STATUS).map(function(k){
     return '<option value="' + k + '"' + (p.status === k ? " selected" : "") + '>' + TRY_STATUS[k].label + '</option>';
   }).join("");
-  var metricFields = TRY_METRICS.map(function(m){
-    var v = p.metrics[m.key];
+  var dlgStations = evStations(ev);
+  var metricFields = dlgStations.map(function(m){
+    var meta = tryStationMeta(m);
+    var v = p.metrics[m.id];
     var input;
-    if(m.kind === "eval"){
-      var opts = '<option value="">Sin evaluar</option>' + [1,2,3,4,5].map(function(n){
-        return '<option value="' + n + '"' + (+v === n ? " selected" : "") + '>' + n + ' / 5</option>';
+    if(meta.kind === "eval"){
+      var maxN = meta.max || 5;
+      var nums = [];
+      for(var n = 1; n <= maxN; n++) nums.push(n);
+      var opts = '<option value="">Sin evaluar</option>' + nums.map(function(n){
+        return '<option value="' + n + '"' + (+v === n ? " selected" : "") + '>' + n + ' ' + esc(meta.unit) + '</option>';
       }).join("");
-      input = '<select id="tfm-' + m.key + '">' + opts + '</select>';
+      input = '<select id="tfm-' + m.id + '">' + opts + '</select>';
     } else {
-      var step = m.kind === "time" ? ' step="0.01" min="0"' : (m.key === "vert" ? ' step="0.5" min="0" max="60"' : ' step="1" min="0" max="100"');
-      input = '<input id="tfm-' + m.key + '" type="number" inputmode="decimal"' + step + ' value="' + (v === "" || v == null ? "" : esc(v)) + '" placeholder="' + esc(m.unit) + '" />';
+      var step = meta.kind === "time" ? ' step="0.01" min="0"' : (m.type === "inches" || m.type === "cm" ? ' step="0.5" min="0"' : (m.type === "pct" ? ' step="1" min="0" max="100"' : ' step="1" min="0"'));
+      input = '<input id="tfm-' + m.id + '" type="number" inputmode="decimal"' + step + ' value="' + (v === "" || v == null ? "" : esc(v)) + '" placeholder="' + esc(meta.unit) + '" />';
     }
-    return '<div><label for="tfm-' + m.key + '">' + esc(m.label) + ' (' + esc(m.unit) + ')</label>' + input + '<p class="hint" style="margin:.25rem 0 0;">' + esc(m.hint) + '</p></div>';
+    return '<div><label for="tfm-' + m.id + '">' + esc(m.label) + ' (' + esc(meta.unit) + ')</label>' + input + '<p class="hint" style="margin:.25rem 0 0;">' + esc(meta.hint) + '</p></div>';
   }).join("");
   showDialog({
     title: isNew ? "Añadir participante" : "Ficha de " + p.name,
@@ -9852,16 +9942,18 @@ function tryParticipantDialog(ev, p){
       p.ft = numOrBlank("tfFt", 3, 8);
       p["in"] = numOrBlank("tfIn", 0, 11);
       p.peso = numOrBlank("tfPeso", 50, 400);
-      TRY_METRICS.forEach(function(m){
-        var raw = document.getElementById("tfm-" + m.key).value;
-        if(raw === ""){ p.metrics[m.key] = ""; return; }
+      dlgStations.forEach(function(m){
+        var meta = tryStationMeta(m);
+        var el = document.getElementById("tfm-" + m.id);
+        if(!el) return;
+        var raw = el.value;
+        if(raw === ""){ p.metrics[m.id] = ""; return; }
         var n = +raw;
-        if(isNaN(n)){ p.metrics[m.key] = ""; return; }
-        if(m.kind === "eval") n = Math.max(1, Math.min(5, Math.round(n)));
-        else if(m.key === "mid" || m.key === "long") n = Math.max(0, Math.min(100, n));
-        else if(m.key === "vert") n = Math.max(0, Math.min(60, n));
+        if(isNaN(n)){ p.metrics[m.id] = ""; return; }
+        if(meta.kind === "eval") n = Math.max(1, Math.min(meta.max || 5, Math.round(n)));
+        else if(m.type === "pct") n = Math.max(0, Math.min(100, n));
         else n = Math.max(0, n);
-        p.metrics[m.key] = n;
+        p.metrics[m.id] = n;
       });
       if(isNew) ev.participants.push(p);
       save(); renderTryout();
@@ -9888,7 +9980,8 @@ function tryAddToRoster(ev, p){
 function buildTryoutSheet(ev){
   var rank = tryRanking(ev);
   var total = tryWeightsTotal(ev);
-  var weightsLine = TRY_METRICS.map(function(m){ return esc(m.label) + " " + (+ev.weights[m.key] || 0) + "%"; }).join(" · ");
+  var sheetStations = evStations(ev);
+  var weightsLine = sheetStations.map(function(m){ return esc(m.label) + " " + (+m.weight || 0) + "%"; }).join(" · ");
   var rankRows = rank.length ? rank.map(function(r, i){
     var p = r.p;
     return '<tr><td><b>' + (i + 1) + '</b></td><td><b>' + esc(p.name) + '</b></td><td>' + esc(p.pos || "—") + '</td>'
@@ -9900,11 +9993,11 @@ function buildTryoutSheet(ev){
   var rankHTML = rank.length
     ? '<div class="ps-sec"><h3>Clasificación final</h3><table><thead><tr><th>#</th><th>Participante</th><th>Pos</th><th>Edad</th><th>Pueblo</th><th>Estatura</th><th>Peso</th><th>Puntuación</th><th>Estado</th></tr></thead><tbody>' + rankRows + '</tbody></table></div>'
     : '<div class="ps-sec"><h3>Clasificación final</h3><p class="none">Sin participantes registrados.</p></div>';
-  var mHead = TRY_METRICS.map(function(m){ return '<th>' + esc(m.label) + '</th>'; }).join("");
+  var mHead = sheetStations.map(function(m){ return '<th>' + esc(m.label) + '</th>'; }).join("");
   var mRows = rank.map(function(r){
     var p = r.p;
-    return '<tr><td><b>' + esc(p.name) + '</b></td>' + TRY_METRICS.map(function(m){
-      return '<td>' + esc(tryFmtVal(m, p.metrics[m.key])) + '</td>';
+    return '<tr><td><b>' + esc(p.name) + '</b></td>' + sheetStations.map(function(m){
+      return '<td>' + esc(tryFmtVal(m, p.metrics[m.id])) + '</td>';
     }).join("") + '</tr>';
   }).join("");
   var metricsHTML = rank.length
@@ -9962,6 +10055,35 @@ document.getElementById("tryoutRoot").addEventListener("click", function(e){
     return;
   }
   if(act === "export"){ exportTryoutPDF(ev.id); return; }
+  if(act === "st-add"){
+    ev.stations = evStations(ev);
+    ev.stations.push({ id:uid("st"), label:"Nueva estación", type:"count", weight:0 });
+    normTryout(ev); save(); renderTryout();
+    toast("Estación añadida: renómbrala, elige su tipo y asígnale un peso");
+    return;
+  }
+  if(act === "st-up" || act === "st-down"){
+    var sts = evStations(ev);
+    var idx = sts.findIndex(function(s){ return s.id === b.getAttribute("data-sid"); });
+    var swap = act === "st-up" ? idx - 1 : idx + 1;
+    if(idx >= 0 && swap >= 0 && swap < sts.length){
+      var tmp = sts[idx]; sts[idx] = sts[swap]; sts[swap] = tmp;
+      ev.stations = sts; save(); renderTryout();
+    }
+    return;
+  }
+  if(act === "st-del"){
+    var sts2 = evStations(ev);
+    var st = sts2.find(function(s){ return s.id === b.getAttribute("data-sid"); });
+    if(!st) return;
+    confirmDlg("Eliminar estación", "La estación «" + st.label + "» se quitará de este evento junto con los resultados registrados en ella. Las demás estaciones y eventos no se afectan.", "Eliminar", function(){
+      ev.stations = evStations(ev).filter(function(s){ return s.id !== st.id; });
+      ev.participants.forEach(function(p){ if(p.metrics) delete p.metrics[st.id]; });
+      normTryout(ev); save(); renderTryout();
+      toast("Estación eliminada del evento");
+    });
+    return;
+  }
   if(act === "addp"){ tryParticipantDialog(ev, null); return; }
   if(act === "editp"){
     var p = ev.participants.find(function(x){ return x.id === b.getAttribute("data-pid"); });
@@ -9990,11 +10112,31 @@ document.getElementById("tryoutRoot").addEventListener("change", function(e){
   var tf = e.target.getAttribute("data-tfield");
   if(tf === "name"){ ev.name = e.target.value; save(); return; }
   if(tf === "fecha"){ ev.fecha = e.target.value; save(); return; }
-  var tw = e.target.getAttribute("data-tweight");
+  var sn = e.target.getAttribute("data-stname");
+  if(sn){
+    var stN = evStations(ev).find(function(s){ return s.id === sn; });
+    if(stN){
+      var nm = e.target.value.trim();
+      stN.label = nm || stN.label;
+      save(); renderTryout();
+    }
+    return;
+  }
+  var sty = e.target.getAttribute("data-sttype");
+  if(sty){
+    var stT = evStations(ev).find(function(s){ return s.id === sty; });
+    if(stT && TRY_TYPES[e.target.value]){ stT.type = e.target.value; save(); renderTryout(); }
+    return;
+  }
+  var tw = e.target.getAttribute("data-stweight");
   if(tw){
-    var w = +e.target.value;
-    ev.weights[tw] = isNaN(w) ? 0 : Math.max(0, Math.min(100, Math.round(w)));
-    save(); renderTryout();
+    var stW = evStations(ev).find(function(s){ return s.id === tw; });
+    if(stW){
+      var w = +e.target.value;
+      stW.weight = isNaN(w) ? 0 : Math.max(0, Math.min(100, Math.round(w)));
+      ev.weights[stW.id] = stW.weight;
+      save(); renderTryout();
+    }
     return;
   }
   var ts = e.target.getAttribute("data-tstatus");
