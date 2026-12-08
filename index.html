@@ -1033,6 +1033,44 @@
       .iq-result .iq-newbest{ color:var(--good); font-weight:700; margin-bottom:.6rem; }
       .iq-resultbtns{ display:flex; gap:.6rem; justify-content:center; flex-wrap:wrap; margin-top:1rem; }
 
+      /* ---------- Game Simulator ---------- */
+      .gs-board{ background:var(--panel); border:1px solid var(--line); border-radius:var(--r-lg); padding:1rem 1.1rem; margin-bottom:1rem; }
+      .gs-score{ display:flex; align-items:center; gap:1rem; flex-wrap:wrap; }
+      .gs-team{ display:flex; flex-direction:column; }
+      .gs-team .gs-tname{ color:var(--muted); font-size:.82rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; }
+      .gs-team .gs-tpts{ font-family:"Barlow Condensed",sans-serif; font-size:2.6rem; font-weight:700; line-height:1; }
+      .gs-team.me .gs-tpts{ color:var(--acc); }
+      .gs-vs{ font-family:"Barlow Condensed",sans-serif; font-size:1.3rem; color:var(--faint); font-weight:700; }
+      .gs-clock{ margin-left:auto; text-align:right; }
+      .gs-clock .gs-q{ color:var(--muted); font-size:.85rem; font-weight:700; letter-spacing:.05em; text-transform:uppercase; }
+      .gs-clock .gs-time{ font-family:"Barlow Condensed",sans-serif; font-size:2.6rem; font-weight:700; line-height:1; color:var(--acc2); }
+      .gs-clock .gs-time.low{ color:var(--bad); }
+      .gs-meta{ display:flex; gap:.45rem; flex-wrap:wrap; margin-top:.8rem; }
+      .gs-rival{ border:1px dashed var(--line2); border-radius:var(--r-md); padding:.6rem .85rem; color:var(--muted); font-size:.93rem; margin-top:.8rem; }
+      .gs-rival strong{ color:var(--txt); }
+      .gs-sit{ font-size:1.12rem; line-height:1.5; margin:0 0 .4rem; }
+      .gs-chain{ display:inline-flex; align-items:center; gap:.4rem; color:var(--acc2); font-weight:700; font-size:.88rem; letter-spacing:.04em; text-transform:uppercase; margin-bottom:.5rem; }
+      .gs-timerwrap{ margin:.4rem 0 .9rem; }
+      .gs-timernum{ font-family:"Barlow Condensed",sans-serif; font-size:1.5rem; font-weight:700; color:var(--acc2); }
+      .gs-timernum.low{ color:var(--bad); }
+      .gs-vtag{ display:inline-flex; align-items:center; gap:.45rem; font-weight:700; font-size:1.02rem; }
+      .gs-vtag.opt{ color:var(--good); }
+      .gs-vtag.acc{ color:var(--acc2); }
+      .gs-vtag.risk{ color:var(--bad); }
+      .gs-vtag svg{ width:20px; height:20px; flex:none; }
+      .gs-cols{ display:grid; gap:.8rem; margin-top:.8rem; }
+      @media (min-width:760px){ .gs-cols{ grid-template-columns:1fr 1fr; } }
+      .gs-col h4{ margin:0 0 .45rem; font-size:.95rem; letter-spacing:.04em; text-transform:uppercase; display:flex; align-items:center; gap:.45rem; }
+      .gs-col h4 svg{ width:17px; height:17px; flex:none; }
+      .gs-col.good h4{ color:var(--good); }
+      .gs-col.bad h4{ color:var(--bad); }
+      .gs-fail{ border:1px solid var(--line); border-radius:var(--r-md); padding:.85rem .95rem; background:var(--panel2); margin-bottom:.7rem; }
+      .gs-fail .gs-ftitle{ font-weight:700; margin-bottom:.25rem; }
+      .gs-fail p{ margin:0 0 .55rem; color:var(--muted); font-size:.94rem; }
+      .gs-links{ display:flex; gap:.5rem; flex-wrap:wrap; }
+      .gs-hist{ display:flex; gap:1.2rem; flex-wrap:wrap; color:var(--muted); font-size:.93rem; margin-top:.9rem; }
+      .gs-hist strong{ color:var(--txt); }
+
       /* ---------- Coaching Academy ---------- */
       #view-academy .btn svg{ width:18px; height:18px; flex:none; }
       #view-academy .ibtn svg{ width:20px; height:20px; }
@@ -1618,6 +1656,10 @@
           <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a5 5 0 0 1 5 5c0 2-1 3.2-1.9 4.3-.7.8-1.1 1.4-1.1 2.7h-4c0-1.3-.4-1.9-1.1-2.7C8 11.2 7 10 7 8a5 5 0 0 1 5-5Z"/><path d="M10 18.5h4M10.8 21h2.4"/></svg>
           <span>Basketball IQ</span>
         </button>
+        <button class="side-item" type="button" data-nav="simulador">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9.5V13l2.5 1.7M9.5 2.5h5M12 2.5V5"/></svg>
+          <span>Game Simulator</span>
+        </button>
         <button class="side-item" type="button" data-nav="deflab">
           <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 2.8v5.4c0 4.6-3 7.6-7 9.3-4-1.7-7-4.7-7-9.3V5.8z"/><path d="M9 11.5l2.2 2.2L15.5 9.5"/></svg>
           <span>Defensive Lab</span>
@@ -2093,6 +2135,15 @@
           <p>Enciclopedia interactiva de terminología y conceptos de baloncesto: definición, representación animada en la cancha, propósito, ventajas, desventajas, su aplicación en el partido y ejercicios para enseñar cada concepto, enlazados con tu Drill Library. Incluye exámenes por nivel de dificultad — básico, intermedio y avanzado — para evaluar tu conocimiento.</p>
         </div>
         <div id="iqRoot"></div>
+      </section>
+
+      <!-- ============ GAME SIMULATOR ============ -->
+      <section class="view" id="view-simulador">
+        <div class="viewhead">
+          <h2>Game Simulator</h2>
+          <p>Entrenamiento de decisiones para el coach: escenarios reales de partido bajo reglas FIBA — marcador, reloj, posesión, faltas y la característica del rival que importa. Escoges entre alternativas tácticas reales y cada decisión trae su fundamento: ventajas, riesgos y qué suele pasar. Tres niveles de dificultad, con tu progreso y tu mejor marca guardados por nivel.</p>
+        </div>
+        <div id="gsRoot"></div>
       </section>
 
       <!-- ============ DEFENSIVE LAB ============ -->
@@ -2891,6 +2942,18 @@ if(!state.iqBestByLevel || typeof state.iqBestByLevel !== "object") state.iqBest
   if(b !== null && (typeof b !== "object" || isNaN(+b.pct))) state.iqBestByLevel[k] = null;
   if(state.iqBestByLevel[k] === undefined) state.iqBestByLevel[k] = null;
 });
+/* Game Simulator: mejor marca por nivel e historial de decisiones del
+   coach. Migración aditiva: no toca datos previos. */
+if(!state.simBest || typeof state.simBest !== "object") state.simBest = {};
+["basico", "intermedio", "avanzado"].forEach(function(k){
+  var b = state.simBest[k];
+  if(b !== null && b !== undefined && (typeof b !== "object" || isNaN(+b.pct))) state.simBest[k] = null;
+  if(state.simBest[k] === undefined) state.simBest[k] = null;
+});
+if(!state.simHist || typeof state.simHist !== "object") state.simHist = { rounds:0, decisions:0, opt:0, acc:0, risk:0 };
+["rounds", "decisions", "opt", "acc", "risk"].forEach(function(k){
+  if(isNaN(+state.simHist[k]) || +state.simHist[k] < 0) state.simHist[k] = 0;
+});
 /* Coaching Academy: lecciones completadas, mejor resultado por curso y
    clínicas propias del coach. Migración aditiva: no toca datos previos. */
 if(!state.academy || typeof state.academy !== "object") state.academy = { done:{}, best:{}, clinics:[] };
@@ -3463,7 +3526,7 @@ function deleteMyPlay(id){
 
 /* ================= Navegación (menú lateral) ================= */
 var currentNav = "inicio";
-var VIEW_TO_NAV = { inicio:"inicio", plan:"plan", analytics:"analytics", biblio:"biblio", pizarra:"pizarra", cal:"cal", season:"season", juego:"juego", scouting:"scouting", especiales:"especiales", envivo:"envivo", stats:"stats", lineups:"lineups", informe:"informe", film:"film", desarrollo:"desarrollo", tryout:"tryout", iq:"iq", deflab:"deflab", offlab:"offlab", academy:"academy", ai:"ai", equipos:"equipos-roster" };
+var VIEW_TO_NAV = { inicio:"inicio", plan:"plan", analytics:"analytics", biblio:"biblio", pizarra:"pizarra", cal:"cal", season:"season", juego:"juego", scouting:"scouting", especiales:"especiales", envivo:"envivo", stats:"stats", lineups:"lineups", informe:"informe", film:"film", desarrollo:"desarrollo", tryout:"tryout", iq:"iq", simulador:"simulador", deflab:"deflab", offlab:"offlab", academy:"academy", ai:"ai", equipos:"equipos-roster" };
 function setActiveNav(navId){
   currentNav = navId;
   document.querySelectorAll(".side-item").forEach(function(b){
@@ -3504,6 +3567,8 @@ function showView(name, navId){
   if(name === "desarrollo") renderDev();
   if(name === "tryout") renderTryout();
   if(name === "iq") renderIQ();
+  if(name === "simulador") renderSim();
+  if(name !== "simulador" && typeof gsStopTimer === "function") gsStopTimer();
   if(name === "deflab") renderDefLab();
   if(name === "offlab") renderOffLab();
   if(name === "academy") renderAcademy();
@@ -3539,6 +3604,7 @@ function navigate(navId){
   if(navId === "desarrollo"){ showView("desarrollo","desarrollo"); return; }
   if(navId === "tryout"){ tryoutOpenId = null; showView("tryout","tryout"); return; }
   if(navId === "iq"){ iqOpenId = null; iqMode = "home"; showView("iq","iq"); return; }
+  if(navId === "simulador"){ gsMode = "home"; gsRun = null; showView("simulador","simulador"); return; }
   if(navId === "deflab"){ dlOpenId = null; showView("deflab","deflab"); return; }
   if(navId === "offlab"){ olOpenId = null; olSolId = null; showView("offlab","offlab"); return; }
   if(navId === "academy"){ acCourseId = null; acLessonId = null; acMode = "home"; acQuiz = null; showView("academy","academy"); return; }
@@ -17498,6 +17564,682 @@ document.addEventListener("click", function(e){
     aiTool = "plan";
     showView("ai", "ai");
     toast("Práctica enfocada en " + CATS[cat].n + " generada — revísala y cárgala en el Planificador");
+    return;
+  }
+});
+
+/* ================= Game Simulator =================
+   Entrenamiento de decisiones del coach: escenarios de partido bajo
+   reglas FIBA con marcador, reloj, posesión, faltas y la característica
+   del rival que importa. Cada escenario ofrece 3-4 alternativas reales;
+   al escoger, el simulador fundamenta la decisión (ventajas, riesgos y
+   qué suele pasar) y la valora: óptima / aceptable / riesgosa. Algunos
+   escenarios encadenan una segunda decisión según la primera. Niveles:
+   Básico, Intermedio y Avanzado (con contrarreloj de lectura rápida).
+   La mejor marca por nivel vive en state.simBest y el historial en
+   state.simHist; la navegación del módulo vive en memoria (gsMode). */
+var GS_LEVELS = {
+  basico:     { n:"Básico",     secs:0,  desc:"Situaciones claras de cierre: última posesión, arriba por 3, la estrella en faltas. Para construir el criterio base." },
+  intermedio: { n:"Intermedio", secs:0,  desc:"Con matices de faltas y reloj: el bonus, la falta intencional con su segunda jugada, el 2 por 1 y la prórroga." },
+  avanzado:   { n:"Avanzado",   secs:20, desc:"Escenarios combinados y contrarreloj: 20 segundos por decisión, como en el banco. Faltas, reloj y rival se cruzan a la vez." }
+};
+var GS_PER_ROUND = 5;
+var GS_SCEN = [
+/* ---------------- BÁSICO ---------------- */
+{ id:"b-ult8", level:"basico", title:"Abajo por 2, saque lateral y 8 segundos",
+  board:{ us:68, them:70, q:"4º cuarto", clock:"0:08", poss:"Tuya — saque lateral en campo ofensivo", tf:"Faltas de equipo — tú: 3 · rival: 4", to:"Tiempos — tú: 1 · rival: 1", foulNote:"" },
+  rival:"Defienden individual y cambian en todas las cortinas lejos del balón; su pívot protege el aro.",
+  sit:"Pierdes por 2 y sacas de banda en campo ofensivo con 8 segundos. Tu base (1) es tu mejor anotadora y tu pívot (5) sella muy bien dentro. Necesitas una canasta para empatar o ganar.",
+  lesson:"Abajo por 2 con tiempo para una acción completa, manda el tiro de 2 de alto porcentaje; el triple es la lectura si la defensa se hunde, no el plan.",
+  ssId:"ult-8", iqId:"",
+  opts:[
+    { t:"Jugada para el 2: cortina para que tu base ataque el aro y tu pívot sellando dentro; el triple queda como segunda lectura si la defensa se hunde.", v:"opt",
+      why:"Abajo por 2, el tiro de mayor porcentaje es el cercano: empatas y, si hay contacto, puedes ganar con el tiro libre. Dejar el triple como lectura — no como plan — castiga a la defensa si colapsa sobre la penetración.",
+      pros:["Tiro de alto porcentaje para empatar","Si hay contacto, la canasta y el libre ganan el partido","La defensa hundida deja el triple abierto como segunda lectura"],
+      cons:["Si fallas sin rebote ofensivo, dependes de la falta inmediata y de los libres del rival","Anotar muy rápido le devuelve al rival unos segundos para responder"],
+      next:{ sit:"Tu base anota el 2 y empata el partido con 3.1 segundos. El rival saca de fondo y no le quedan tiempos muertos. ¿Cómo defiendes la última posesión?",
+        opts:[
+          { t:"Presión contenida sobre el saque y defensa individual sin falta: obligar a recibir lejos del aro y a tirar desde lejos, protegiendo primero la pintura.", v:"opt",
+            why:"Con 3.1 segundos el rival solo puede recibir y tirar: si la recepción es lejos y el tiro es largo y disputado, su porcentaje se desploma. Defender sin falta es clave: cualquier contacto en el tiro le regala el partido desde la línea.",
+            pros:["La recepción lejos del aro mata el porcentaje del tiro","Sin faltas: el partido no se pierde en la línea"], cons:["Una recepción limpia en carrera puede producir un tiro mejor de lo deseado"] },
+          { t:"Zona 2-3 compacta: proteges la pintura y aceptas un tiro exterior disputado.", v:"acc",
+            why:"Es segura contra la penetración, pero con 3.1 segundos el rival no iba a penetrar: la zona puede dejar exactamente el tiro que buscan, un triple o un tiro largo sin la presión de una defensora encima.",
+            pros:["Nadie anota fácil bajo el aro"], cons:["El tiro exterior puede salir más limpio que contra individual"] },
+          { t:"Trampa a todo campo buscando el robo que gane el partido.", v:"risk",
+            why:"Con 3.1 segundos, si la trampa se rompe hay un pase por encima y un tiro cómodo; y el contacto típico de la trampa sobre un tiro vale el partido en la línea. El robo es un premio demasiado improbable para el riesgo.",
+            pros:["Si sale, el robo decide el partido"], cons:["Pase por encima = tiro abierto","Falta sobre el tiro = derrota sin jugar"] }
+        ] } },
+    { t:"Triple directo para ganar: doble cortina para tu mejor tiradora saliendo a la esquina.", v:"acc",
+      why:"Buscar el partido en un tiro es legítimo y tu tiradora es buena, pero el porcentaje del triple disputado es mucho menor que el del 2 cercano, y si falla casi no hay tiempo de rebote ofensivo ni de falta posterior: te juegas todo a una carta más débil.",
+      pros:["Si entra, ganas sin prórroga","La defensa espera el 2: puede salir libre"], cons:["Porcentaje claramente menor que el ataque al aro","Sin plan B si falla"] },
+    { t:"Aislamiento de tu estrella desde arriba: que gaste el reloj y se cree el tiro al final.", v:"risk",
+      why:"Con solo 8 segundos, gastar 5 en el aislamiento deja un tiro forzado sobre la ayuda y elimina toda segunda opción: ni rebote ofensivo, ni lectura, ni falta posterior. Es la decisión que más partidos pierde en este escenario.",
+      pros:["El balón queda en tus mejores manos"], cons:["Tiro forzado y de bajo porcentaje","Sin rebote ni segunda lectura posibles"] }
+  ] },
+{ id:"b-arriba3", level:"basico", title:"Arriba por 3 y el rival saca con 12 segundos",
+  board:{ us:74, them:71, q:"4º cuarto", clock:"0:12", poss:"Rival — saque de fondo tras tu canasta", tf:"Faltas de equipo — tú: 2 · rival: 4", to:"Tiempos — tú: 1 · rival: 0", foulNote:"" },
+  rival:"Su tiradora (2) lleva 5 triples esta noche; su base es rápida pero tira 58% en tiros libres.",
+  sit:"Ganas por 3. El rival saca de fondo con 12 segundos y sin tiempos muertos. Si defiendes el triple, como mínimo te vas a la prórroga.",
+  lesson:"Arriba por 3, la falta intencional se da sobre el jugador con balón, jugando al balón, antes de cualquier movimiento de tiro y cuando el reloj ya corrió: nunca sobre la tiradora armando el triple.",
+  ssId:"reloj-falta3", iqId:"",
+  opts:[
+    { t:"Falta intencional calculada: deja que la base reciba, acompáñala y haz la falta jugando al balón cuando cruce media cancha, antes de que arme ninguna acción.", v:"opt",
+      why:"Con 12 segundos, la falta demasiado pronto deja tiempo al ciclo completo del rival (libres, rebote, otra posesión). El momento correcto es tras la recepción y con el reloj ya bajando, sobre la jugadora con balón y antes de que exista movimiento de tiro: el rival solo puede sumar de 2 en 2 desde la línea y el reloj queda de tu lado.",
+      pros:["El triple desaparece de la ecuación","El rival suma, como máximo, de 2 en 2 contra el reloj"], cons:["Exige disciplina: la falta debe ser jugando al balón, nunca sobre una tiradora en gesto de tiro (serían 3 libres)"] },
+    { t:"Defender sin falta: cambiar en todas las cortinas, tu mejor defensora pegada a la tiradora y conceder el 2 si penetran.", v:"acc",
+      why:"Es la escuela clásica y funciona si la comunicación es perfecta, pero un solo error en un cambio o una ayuda de más deja el triple del empate. Con 12 segundos hay margen para que el rival ejecute su jugada completa.",
+      pros:["Sin riesgo de regalar puntos en la línea","Concedes el 2, nunca el 3 si se ejecuta bien"], cons:["Un error de comunicación = triple del empate"] },
+    { t:"Presión a todo campo con trampa en la primera recepción para buscar la pérdida.", v:"risk",
+      why:"La trampa con 12 segundos regala pases por encima de la presión y triples abiertos en transición; y cualquier contacto sobre el tiro vale 3 tiros libres. La presión aquí trabaja para el rival.",
+      pros:["Una pérdida rival cierra el partido"], cons:["El pase por encima produce el triple que defiendes","Riesgo alto de falta sobre el tiro"] }
+  ] },
+{ id:"b-racha", level:"basico", title:"Racha rival de 8-0 contra su presión",
+  board:{ us:45, them:47, q:"3er cuarto", clock:"4:36", poss:"Rival — acaban de anotar tras otra pérdida tuya", tf:"Faltas de equipo — tú: 2 · rival: 3", to:"Tiempos (2ª mitad) — tú: 1 · rival: 2", foulNote:"" },
+  rival:"La racha nace de su presión 2-2-1: tu equipo perdió 3 balones seguidos en la salida.",
+  sit:"El rival anotó 8 puntos seguidos en menos de dos minutos, todos tras pérdidas tuyas contra su presión. Tu equipo juega acelerado y cada saque es un problema.",
+  lesson:"Una racha con causa identificable — la salida contra la presión — se corta con tiempo muerto y un ajuste concreto; el tiempo guardado no vale nada con el partido roto.",
+  ssId:"presion-221", iqId:"press221",
+  opts:[
+    { t:"Pide el tiempo ya: rompe el ritmo, reordena la salida de presión con tu formación anti-press y deja una instrucción concreta — quién recibe, quién es la seguridad y por dónde se rompe.", v:"opt",
+      why:"Los tiempos muertos existen para esto. La racha no viene del talento rival: viene de un problema concreto, la salida contra la presión, y eso se corrige en el banquillo, no gritando desde la banda. Guardar el tiempo «para el final» no sirve si el partido se rompe en el tercer cuarto.",
+      pros:["Corta el ritmo y la confianza del rival","El ajuste llega completo a las cinco jugadoras"], cons:["Te quedas sin tiempos para el cierre: hay que administrar el resto del partido"] },
+    { t:"Sin tiempo: dos sustituciones y cambias a tu mejor manejadora a recibir el saque, con la segunda receptora en el medio.", v:"acc",
+      why:"Ataca la causa sin gastar el tiempo, pero el mensaje llega a cuentagotas entre jugadas y el equipo sigue acelerado: el ajuste de la salida necesita a las cinco sincronizadas, y eso es difícil de lograr sobre la marcha.",
+      pros:["Conservas el tiempo para el cierre","La mejor manejadora toca el primer balón"], cons:["El equipo sigue jugando con la ansiedad de la racha"] },
+    { t:"Sigue igual y guarda el tiempo para el final: «ya se les acabará la racha».", v:"risk",
+      why:"Las rachas contra presión no se acaban solas: el rival seguirá presionando mientras le funcione, y cada pérdida alimenta la siguiente. Cuando por fin pidas el tiempo, la desventaja puede ser de dos dígitos.",
+      pros:["Conservas todos tus recursos"], cons:["La causa sigue intacta: la racha crece"] }
+  ] },
+{ id:"b-estrella4", level:"basico", title:"Tu estrella con 4 faltas en el tercer cuarto",
+  board:{ us:52, them:50, q:"3er cuarto", clock:"3:48", poss:"Tuya", tf:"Faltas de equipo — tú: 3 · rival: 2", to:"Tiempos — tú: 2 · rival: 2", foulNote:"Tu mejor jugadora (3) suma 4 faltas personales: con la quinta queda descalificada (FIBA)." },
+  rival:"Su alera (3) ataca fuerte el aro y busca el contacto en cada penetración.",
+  sit:"Tu mejor jugadora acaba de cometer su cuarta falta con 3:48 por jugar del tercer cuarto. El partido está por 2 y quedan casi 14 minutos.",
+  lesson:"Con 4 faltas en el tercer cuarto, la jugadora se gestiona con calendario de regreso, no con esperanza: su partido es el cierre.",
+  ssId:"", iqId:"",
+  opts:[
+    { t:"Siéntala ahora y planifica su regreso: descansa lo que queda del tercero y vuelve con unos 6 minutos del cuarto final, con la instrucción clara de defender con el pecho y sin bajar las manos.", v:"opt",
+      why:"Su valor está en el cierre, no en estos tres minutos. Sentarla con un plan de regreso protege tu activo más importante sin regalar el partido: el equipo juega este tramo con las demás y ella vuelve fresca para decidir.",
+      pros:["Llega viva y fresca al cierre","El equipo aprende a jugar el tramo sin ella"], cons:["El rival puede aprovechar el tramo para abrir brecha"] },
+    { t:"Déjala en cancha, pero escóndela: la cambias a defender a la rival menos peligrosa y bajas el ritmo para acortar el partido.", v:"acc",
+      why:"Puede funcionar un rato, pero es una solución frágil: en cuanto el rival detecte el escondite, forzará el cambio en cortina para atacarla directamente, y entonces decidirás bajo presión.",
+      pros:["Tu mejor jugadora sigue produciendo en ataque"], cons:["El rival elegirá cuándo atacarla"],
+      next:{ sit:"Tal como temías: el rival detectó el escondite y forzó el cambio para atacarla dos posesiones seguidas. De momento aguantó sin falta, pero cada posesión es una ruleta. Quedan 1:50 del tercer cuarto.",
+        opts:[
+          { t:"La sientas en el siguiente balón muerto: el rival ya encontró el camino y tu plan de esconderla caducó.", v:"opt",
+            why:"El escondite solo funciona mientras el rival no lo ataca. Con el camino encontrado, cada posesión adicional es jugar con la descalificación: mejor salir por tu decisión que por la quinta falta.",
+            pros:["Conservas a tu estrella para el cierre"], cons:["Pierdes su producción en el tramo final del cuarto"] },
+          { t:"Pasas a zona 2-3 dos o tres posesiones para romper el emparejamiento sin sentarla.", v:"acc",
+            why:"La zona rompe el ataque dirigido contra ella y puede comprar el resto del cuarto, pero concede tiros exteriores y tu rebote defensivo sufre: es un parche de minutos, no una solución.",
+            pros:["Rompes el emparejamiento sin sentarla"], cons:["La zona concede tiros y rebote ofensivo"] },
+          { t:"Mantienes el plan y confías en que aguante hasta el final del cuarto.", v:"risk",
+            why:"El rival ya demostró que la atacará en cada posesión: confiar es aceptar que la quinta falta decida por ti, probablemente en el peor momento.",
+            pros:["Ninguna, salvo no tocar nada"], cons:["La descalificación es cuestión de posesiones"] }
+        ] } },
+    { t:"Déjala defendiendo igual a la mejor rival: «que juegue con cabeza».", v:"risk",
+      why:"Su rival vive de buscar el contacto: la quinta falta es cuestión de tiempo, y perderla en el tercer cuarto te deja sin cierre. «Jugar con cabeza» no es un plan cuando el rival diseña contra ella.",
+      pros:["No cambias nada del plan defensivo"], cons:["La quinta falta llega casi seguro antes del cierre"] }
+  ] },
+{ id:"b-saque15", level:"basico", title:"Defiendes +1: saque rival bajo tu aro con 1.5 segundos",
+  board:{ us:66, them:65, q:"4º cuarto", clock:"0:01.5", poss:"Rival — saque de fondo bajo tu aro (BLOB)", tf:"Faltas de equipo — tú: 4 · rival: 3", to:"Tiempos — tú: 0 · rival: 0", foulNote:"" },
+  rival:"Su saque busca a la pívot (5) sellando dentro de la caja o el tiro rápido de la esquina.",
+  sit:"Ganas por 1. Saque de fondo del rival bajo tu aro con 1.5 segundos: solo cabe un toque o un «catch and shoot» inmediato.",
+  lesson:"Con 1.5 segundos, el saque solo produce un toque: protege el aro primero y la esquina después, y hazle la vida imposible a la sacadora.",
+  ssId:"blob-box", iqId:"boxset",
+  opts:[
+    { t:"Tu jugadora más larga sobre la sacadora y, dentro, cambios en todo protegiendo primero el aro y luego la esquina.", v:"opt",
+      why:"Con 1.5 segundos no hay segundo pase ni drible: la defensa debe quitar la única canasta de alto porcentaje (el toque bajo el aro) y disputar el tiro exterior. Presionar a la sacadora le quita visión y ángulos, y cambiar dentro evita que una cortina libere a la pívot.",
+      pros:["El aro queda protegido por diseño","La sacadora pierde ángulos de pase"], cons:["Un cambio mal comunicado puede dejar una tiradora sola en la esquina"] },
+    { t:"Zona compacta bajo el aro: las cinco protegiendo la pintura y aceptando un tiro exterior muy disputado.", v:"acc",
+      why:"Protege lo más valioso, pero una caja bien ejecutada puede sellar a tu defensora zonal y liberar el toque dentro, o sacar el tiro de esquina más limpio de lo previsto.",
+      pros:["Cinco cuerpos en la pintura"], cons:["La esquina y el sello dentro quedan a una cortina de distancia"] },
+    { t:"Individual persiguiendo a cada jugadora, sin ayudas: «cada una con la suya».", v:"risk",
+      why:"Es exactamente lo que el saque quiere: una sola cortina dentro de la caja libera a la pívot bajo el aro para el toque ganador. Sin ayuda en el aro, defiendes el pase y no la canasta.",
+      pros:["Nadie queda «sin marca» en el papel"], cons:["Una cortina = bandeja del partido"] }
+  ] },
+{ id:"b-empate24", level:"basico", title:"Empate y última posesión: 24 segundos",
+  board:{ us:70, them:70, q:"4º cuarto", clock:"0:24", poss:"Tuya — tras tu tiempo muerto", tf:"Faltas de equipo — tú: 3 · rival: 3", to:"Tiempos — tú: 0 · rival: 1", foulNote:"" },
+  rival:"Defienden individual sin ayudas largas; su mejor defensora marca a tu base.",
+  sit:"Empate y posesión tuya con 24 segundos. Puedes quedarte con el último tiro del partido.",
+  lesson:"La última posesión se inicia con margen de ejecución (7-8 segundos), no al límite del reloj ni regalando una posesión completa al rival.",
+  ssId:"ult-8", iqId:"",
+  opts:[
+    { t:"Gasta el reloj hasta los 7-8 segundos e inicia tu mejor acción: si anotas, al rival le quedan 3-4 segundos y un tiempo; si fallas, aún puede haber rebote ofensivo.", v:"opt",
+      why:"Iniciar con 7-8 segundos da tiempo a ejecutar la acción completa y a un posible rebote ofensivo, sin regalar al rival una posesión cómoda. Es el equilibrio entre quedarte el último tiro y que ese tiro sea de calidad.",
+      pros:["Acción completa con opción de rebote","El rival responde, como mucho, a la desesperada"], cons:["Exige disciplina de reloj: iniciar tarde convierte el plan en tiro forzado"] },
+    { t:"Ataca rápido, en los primeros 6 segundos, si la defensa no está colocada tras el tiempo.", v:"acc",
+      why:"Una canasta rápida puede salir, pero devuelve la posesión con unos 18 segundos y el partido en manos del rival, que además tiene un tiempo para diseñar. Cambias «último tiro» por «penúltima posesión».",
+      pros:["Puedes anotar antes de que la defensa se organice"], cons:["El rival se queda la última posesión con tiempo de sobra"] },
+    { t:"Aguanta el balón hasta los 2 segundos y que tu estrella se cree el tiro sobre la ayuda.", v:"risk",
+      why:"El tiro forzado al límite sale con malos porcentajes, sin opción de rebote ni de segunda lectura. Reservar todo el reloj para un solo gesto es confundir «último tiro» con «buen tiro».",
+      pros:["El rival no toca el balón"], cons:["Tiro forzado, sin rebote ni plan B"] }
+  ] },
+/* ---------------- INTERMEDIO ---------------- */
+{ id:"i-falta3", level:"intermedio", title:"Arriba por 3: la falta intencional con matices",
+  board:{ us:78, them:75, q:"4º cuarto", clock:"0:06.8", poss:"Rival — su base recibe en campo trasero", tf:"Faltas de equipo — tú: 3 · rival: 4", to:"Tiempos — tú: 0 · rival: 0", foulNote:"Su base tira 61% en libres; su tiradora, 88%." },
+  rival:"Si les dejas armar la jugada, es para su tiradora saliendo de una doble cortina.",
+  sit:"Ganas por 3 con 6.8 segundos y el rival recibe en su campo. No quedan tiempos de ningún lado.",
+  lesson:"La falta arriba por 3 se da pronto, lejos del aro y sobre el peor tirador disponible — y el plan incluye quién recibe tu saque después de los libres.",
+  ssId:"reloj-falta3", iqId:"",
+  opts:[
+    { t:"Falta inmediata sobre la base al recibir, lejos del aro y antes de que cruce media cancha.", v:"opt",
+      why:"Con 6.8 segundos y sin tiempos rivales, la falta sobre la peor tiradora convierte el triple potencial en un máximo de 2 puntos desde la línea, y el reloj pasa a ser tuyo. Cada segundo que dejas correr sin falta es un segundo que el rival usa para armar su triple.",
+      pros:["El triple desaparece de la ecuación","La falta cae sobre la tiradora del 61%"], cons:["Si anota los dos, tu saque posterior pasa a ser la jugada del partido"],
+      next:{ sit:"La base anota los dos libres: ganas por 1 con 5.2 segundos y sacas de fondo contra su presión a todo campo. Harán falta inmediata a quien reciba. ¿Quién es tu receptora?",
+        opts:[
+          { t:"Tu mejor tiradora de libres (87%), aunque esté marcada: diseña su salida con doble cortina y deja una segunda receptora larga como escape.", v:"opt",
+            why:"Si la falta es inevitable, que caiga sobre tu 87%: es la diferencia entre cerrar el partido en la línea o devolvérselo al rival. La doble cortina existe para que la marcada reciba; la receptora larga evita el robo del saque.",
+            pros:["La falta rival cae sobre tu mejor porcentaje"], cons:["La defensa cargará todo sobre ella: la segunda opción debe estar realmente abierta"] },
+          { t:"Tu pívot, que se abre hacia media cancha: recibe fácil y sin marca.", v:"acc",
+            why:"Recibir, recibe; el problema es el después: tira 55% en libres y el rival hará la falta en cuanto toque el balón. Cambias el problema del saque por el problema de la línea.",
+            pros:["Recepción casi garantizada"], cons:["La falta cae sobre tu 55% en libres"] },
+          { t:"Tu base: es la receptora natural de todos los saques.", v:"risk",
+            why:"Lleva 1 de 6 en tiros libres esta noche. La costumbre no es un criterio: en este escenario la receptora se elige por su porcentaje en la línea, no por su posición.",
+            pros:["Es la salida que el equipo conoce"], cons:["La falta cae sobre tu peor tiradora disponible"] }
+        ] } },
+    { t:"Defiende el triple sin falta: cambios en todo y la tiradora negada por tu mejor defensora.", v:"acc",
+      why:"Es defendible, pero dejas vivo el único tiro que te empata: basta un cambio mal comunicado en la doble cortina para que su tiradora reciba con espacio. La falta temprana elimina ese riesgo de raíz.",
+      pros:["No regalas puntos en la línea"], cons:["Un solo error de comunicación = triple del empate"] },
+    { t:"Espera a hacer la falta cuando su tiradora reciba ya en campo ofensivo.", v:"risk",
+      why:"Es la versión que pierde partidos: la falta sobre una tiradora que ya inició el movimiento de tiro son 3 tiros libres, y si llega un instante tarde puede ser canasta y falta. La falta útil es sobre la base, lejos y pronto.",
+      pros:["Ninguna real"], cons:["3 libres o canasta y falta: el empate o la derrota"] }
+  ] },
+{ id:"i-presion", level:"intermedio", title:"Abajo por 2: te comen la salida con la 2-2-1",
+  board:{ us:59, them:61, q:"4º cuarto", clock:"1:12", poss:"Tuya — saque de fondo tras su canasta", tf:"Faltas de equipo — tú: 2 · rival: 3", to:"Tiempos — tú: 1 · rival: 1", foulNote:"" },
+  rival:"Presión 2-2-1 que ya te costó 4 pérdidas en el cuarto; su trampa nace en la esquina.",
+  sit:"Pierdes por 2 con 1:12. Cada saque tuyo es una aventura: la receptora recibe en la esquina y la trampa la cierra contra la banda.",
+  lesson:"Contra la presión, el balón se mueve por el medio y por el aire; la esquina y la banda juegan para la defensa.",
+  ssId:"presion-221", iqId:"press221",
+  opts:[
+    { t:"Rompe por el medio: la receptora finta la esquina y corta al centro, tu segunda jugadora ocupa el medio de la cancha y, si saltan dos, pase largo a la que queda libre.", v:"opt",
+      why:"La 2-2-1 se rompe atacando su centro: el pase al medio deja a toda la presión corriendo hacia atrás y convierte la salida en un 3 contra 2. La esquina es la trampa; el medio es la salida.",
+      pros:["Atacas el hueco estructural de la 2-2-1","Cada ruptura castiga la presión y la hace dudar"], cons:["Exige sincronía: el corte al medio debe llegar a la vez que el saque"] },
+    { t:"Saque largo por encima de la presión hacia tu jugadora más rápida en campo ofensivo.", v:"acc",
+      why:"Funciona como sorpresa y una vez puede darte una bandeja, pero es un pase de alto riesgo: si lo interceptan es canasta fácil en contra, y el rival ajustará la seguridad en la siguiente.",
+      pros:["Puede terminar en bandeja y cambiar el ánimo"], cons:["La intercepción es canasta segura del rival"] },
+    { t:"Sigue sacando a la esquina y que tu base suba el balón dribleando pegada a la banda.", v:"risk",
+      why:"La banda es la sexta defensora de la 2-2-1: el drible en la esquina es exactamente la trampa que el sistema diseña. Repetir la salida que ya costó 4 pérdidas no es confianza, es insistencia.",
+      pros:["Es la salida que el equipo conoce"], cons:["Trampa segura y reloj corriendo en tu contra"] }
+  ] },
+{ id:"i-bonus", level:"intermedio", title:"El rival está en bonus y tú no",
+  board:{ us:63, them:64, q:"4º cuarto", clock:"5:40", poss:"Tuya", tf:"Faltas de equipo — tú: 2 · rival: 5 (en bonus: toda falta defensiva suya son 2 libres)", to:"Tiempos — tú: 2 · rival: 2", foulNote:"" },
+  rival:"Su defensa llega tarde a las penetraciones: ya cometió 5 faltas de equipo en el cuarto.",
+  sit:"Abajo por 1 con 5:40. Desde ya, cada falta defensiva del rival — en cualquier punto de la cancha — son 2 tiros libres para tu equipo.",
+  lesson:"El bonus rival se ataca con el plan, no con un aviso: penetración y contacto convierten cada falta en 2 puntos durante todo el cuarto.",
+  ssId:"", iqId:"",
+  opts:[
+    { t:"Cambia el plan de ataque: penetraciones, cortes y balón dentro buscando el contacto; el triple pasa a ser la consecuencia de la ayuda, no la primera opción.", v:"opt",
+      why:"Con el rival en bonus, cada penetración tiene triple premio: canasta, falta con libres, o una defensa que se abre por miedo a la falta. Es la ventaja matemática más grande del cuarto y dura 5:40 completos: se explota con estructura, no con suerte.",
+      pros:["Cada falta rival vale 2 puntos sin reloj","Su defensa se ablanda: nadie quiere la sexta"], cons:["Exige cambiar el plan a mitad del cuarto: hay que comunicarlo en un balón muerto"] },
+    { t:"Mantén tu ofensiva normal, pero avisa al equipo: «si hay contacto, son libres».", v:"acc",
+      why:"El aviso ayuda, pero sin cambiar la estructura el equipo seguirá tomando los tiros de siempre — muchos exteriores — y el bonus pasará de largo. Las ventajas de faltas se cobran diseñando contactos, no recordándolos.",
+      pros:["No desordenas tu ofensiva"], cons:["La mayoría de tus tiros seguirán sin producir falta"] },
+    { t:"Sube el ritmo con tiros exteriores rápidos: «hay que remontar ya».", v:"risk",
+      why:"Abajo por 1 no hay ninguna prisa: los triples rápidos ignoran el bonus, devuelven posesiones al rival y le regalan el reloj. Es jugar contra tu propia ventaja.",
+      pros:["Un par de triples seguidos cambian el marcador"], cons:["Desperdicias la ventaja del bonus posesión a posesión"] }
+  ] },
+{ id:"i-pivot4", level:"intermedio", title:"Tu pívot con 4 faltas y todo pasa por ella",
+  board:{ us:55, them:57, q:"4º cuarto", clock:"6:20", poss:"Rival", tf:"Faltas de equipo — tú: 3 · rival: 4", to:"Tiempos — tú: 2 · rival: 2", foulNote:"Tu pívot (5) tiene 4 faltas personales y es tu mejor protectora del aro." },
+  rival:"Su pívot lleva 14 puntos, casi todos recibiendo de espaldas al aro.",
+  sit:"Abajo por 2 en el cuarto final. Si tu 5 defiende sola el poste bajo, la quinta falta es cuestión de tiempo; sin ella, su pívot se hace un festín.",
+  lesson:"Proteger a una jugadora con 4 faltas es un esquema — frenteo y ayuda pre-rotada —, no una consigna de «ten cuidado».",
+  ssId:"", iqId:"lowman",
+  opts:[
+    { t:"Frentea el poste con ayuda del lado débil pre-rotada: niegas la recepción y, si el balón entra, la ayuda llega antes del giro.", v:"opt",
+      why:"El frenteo con ayuda cambia el problema: ya no es tu 5 contra la suya en contacto permanente (el escenario de la quinta falta), es negar la entrada y llegar con dos cuerpos. Tu 5 defiende posición, sin agarrar ni empujar.",
+      pros:["Tu 5 deja de acumular contacto en cada posesión","La recepción de su pívot se vuelve incómoda o imposible"], cons:["El pase por encima del frenteo exige que la ayuda llegue puntual: un retraso es bandeja"],
+      next:{ sit:"El rival ajusta: su pívot sale al poste alto y juega de pasadora, buscando el pase interior a la cortadora. Tu 5 la siguió fuera. ¿Mantienes el plan?",
+        opts:[
+          { t:"Tu 5 la acompaña al poste alto sin saltar a los amagos, y la ayuda del lado débil sube un paso a la línea del pase interior.", v:"opt",
+            why:"En el poste alto su pívot anota menos y pasa bajo presión: si tu 5 contiene sin falta y la línea interior está tapada, el ajuste rival pierde fuerza. La clave es no regalar ni la falta tonta en el amago ni el pase de vuelta dentro.",
+            pros:["Su pívot queda lejos del aro","El pase interior, su nueva arma, queda tapado"], cons:["Tu aro queda protegido por la ayuda: el rebote exige cierre colectivo"] },
+          { t:"Pasas a zona 2-3 ahora que ya no recibe abajo.", v:"acc",
+            why:"Es razonable para proteger a tu 5, pero su pívot en el medio de la zona (poste alto) es justo el punto blando de la 2-3: desde ahí pasa y tira cómoda si la zona no se ajusta.",
+            pros:["Tu 5 deja de defender en contacto"], cons:["El poste alto contra zona es su mejor posición de pase"] },
+          { t:"Tu 5 la persigue hasta el perímetro en cada acción, negándole también el tiro exterior.", v:"risk",
+            why:"Abandonas el aro para defender el tiro que menos daño hace, y cada desplazamiento largo de tu 5 es una ocasión de falta en movimiento. Defiendes todo y proteges nada.",
+            pros:["Ningún tiro suyo queda sin contestar"], cons:["El aro queda vacío y tu 5 suma riesgo de falta"] }
+        ] } },
+    { t:"Pasa a zona 2-3 unos minutos para esconderla bajo el aro.", v:"acc",
+      why:"La protege del contacto directo, pero su pívot puede sellar en el corazón de la zona y tu rebote defensivo sufre con ella escondida: es un parche útil por minutos, no la solución del cuarto.",
+      pros:["Tu 5 sale del duelo directo"], cons:["La zona concede tiros exteriores y segundo rebote"] },
+    { t:"Déjala en individual «jugando con el pecho» y confía en su experiencia.", v:"risk",
+      why:"Su pívot busca exactamente ese duelo: recibirá de espaldas diez veces más y cada recepción es contacto. La experiencia no cambia la aritmética de una quinta falta buscada por diseño rival.",
+      pros:["Tu defensa no cambia de estructura"], cons:["La quinta falta es cuestión de posesiones"] }
+  ] },
+{ id:"i-2x1", level:"intermedio", title:"Cierre del segundo cuarto: el 2 por 1",
+  board:{ us:34, them:33, q:"2º cuarto", clock:"0:38", poss:"Tuya", tf:"Faltas de equipo — tú: 2 · rival: 2", to:"Tiempos (1ª mitad) — tú: 1 · rival: 2", foulNote:"" },
+  rival:"Defensa individual colocada; no presionan la salida.",
+  sit:"Ganas por 1 con 38 segundos del segundo cuarto y el balón. Si atacas rápido y bien, puedes quedarte con dos posesiones contra una del rival antes del descanso: el «2 por 1».",
+  lesson:"El 2 por 1 es una acción rápida de calidad, no un tiro apresurado: la matemática solo funciona si el primer tiro es bueno.",
+  ssId:"reloj-2414", iqId:"",
+  opts:[
+    { t:"Ataca en los primeros 8-10 segundos con tu acción rápida de siempre, buscando un tiro de calidad: así garantizas la última posesión del cuarto pase lo que pase.", v:"opt",
+      why:"El 2 por 1 no es tirar rápido y mal: es ejecutar tu acción rápida habitual. Con el tiro tomado antes de que queden ~28 segundos, el rival consume su posesión y el balón vuelve a ti con tiempo para cerrar el cuarto.",
+      pros:["Dos posesiones contra una en el cierre del cuarto","El primer tiro sigue siendo de calidad"], cons:["Exige que el equipo reconozca la situación sin que pidas tiempo"] },
+    { t:"Juega la posesión larga y quédate con un solo tiro de calidad al final del cuarto.", v:"acc",
+      why:"Es lo seguro y lo de siempre, pero regalas una posesión neta: en un partido que va por 1, una posesión extra antes del descanso vale exactamente eso, un punto de margen esperado.",
+      pros:["Un solo tiro, bien construido"], cons:["Regalas la posesión extra que el reloj te ofrecía"] },
+    { t:"Tiro en los primeros 3 segundos: el primero que se libere, que dispare.", v:"risk",
+      why:"El 2 por 1 muere si el tiro es malo: un lanzamiento apresurado produce rebote largo y contraataque rival, y puedes perder hasta la última posesión. Rapidez sin calidad destruye la ventaja que buscabas.",
+      pros:["La posesión extra queda garantizada en el papel"], cons:["El tiro malo le regala al rival su posesión y el momento"] }
+  ] },
+{ id:"i-ot", level:"intermedio", title:"Prórroga: las faltas de equipo vienen arrastradas",
+  board:{ us:80, them:80, q:"Prórroga", clock:"3:15", poss:"Rival", tf:"Faltas de equipo — tú: 4 (arrastradas del 4º cuarto) · rival: 2", to:"Tiempos — tú: 1 · rival: 1", foulNote:"En FIBA, las faltas de equipo del 4º cuarto se mantienen en la prórroga: tu próxima falta defensiva ya es bonus para el rival." },
+  rival:"Su base penetra y busca el contacto en cada acción.",
+  sit:"Empate en la prórroga. Cualquier falta defensiva tuya lejos del tiro manda al rival a la línea por 2 tiros libres.",
+  lesson:"Las faltas de equipo del cuarto se arrastran a la prórroga: el plan defensivo de la prórroga se escribe contando faltas, no solo emparejamientos.",
+  ssId:"cierre-def", iqId:"",
+  opts:[
+    { t:"Baja la agresividad con plan: drop en el pick and roll, defender con el pecho, nada de manos en la penetración y ayudas que llegan con el cuerpo, no con los brazos.", v:"opt",
+      why:"En prórroga y con el bonus en contra, cada falta «de esfuerzo» regala 2 puntos sin que corra el reloj. Contener, forzar tiros disputados de media distancia y cerrar el rebote es la defensa que este marcador pide.",
+      pros:["El rival tiene que anotar jugando, no en la línea","Proteges también a tus jugadoras cargadas de faltas"], cons:["Concedes algo de espacio al pull-up: es el precio correcto"] },
+    { t:"Mantén tu defensa habitual, pero prohíbe las faltas lejos del aro: solo se permite contacto en el tiro.", v:"acc",
+      why:"La consigna ayuda, pero sin cambiar la cobertura el equipo seguirá llegando a las mismas situaciones de contacto — muestras altas, alcances en la penetración — y la consigna se olvidará en la tercera posesión.",
+      pros:["No desarmas tu identidad defensiva"], cons:["La estructura sigue produciendo las faltas que quieres evitar"] },
+    { t:"Sube la presión: «la prórroga se gana defendiendo duro».", v:"risk",
+      why:"Presionar con el bonus en contra convierte cada alcance en 2 tiros libres: la prórroga se pierde en la línea sin que el rival tenga que anotar una sola canasta. Dureza no es lo mismo que contacto.",
+      pros:["Puedes forzar una pérdida que decida"], cons:["Cada falta es un regalo de 2 puntos"] }
+  ] },
+/* ---------------- AVANZADO ---------------- */
+{ id:"a-menos4", level:"avanzado", title:"Abajo por 4, 32 segundos, sin tiempos",
+  board:{ us:71, them:75, q:"4º cuarto", clock:"0:32", poss:"Tuya", tf:"Faltas de equipo — tú: 4 · rival: 3", to:"Tiempos — tú: 0 · rival: 1", foulNote:"" },
+  rival:"Defienden el triple sin hacer falta y protegen el aro con su pívot; tras anotar, no presionan el saque.",
+  sit:"Pierdes por 4 con 32 segundos, sin tiempos muertos y con el balón. La remontada, si existe, es aritmética: necesitas dos posesiones y que el reloj se detenga.",
+  lesson:"Abajo por 4 sin tiempos, la remontada es aritmética: tiro rápido (idealmente triple), falta inmediata y repetir el ciclo.",
+  ssId:"ult-8", iqId:"",
+  opts:[
+    { t:"Triple rápido diseñado en los primeros 6-8 segundos y, pase lo que pase, falta inmediata tras la canasta o sobre el rebote rival.", v:"opt",
+      why:"Necesitas dos posesiones y reloj detenido: el triple rápido abre el camino más corto (a 1 punto si entra) y la falta inmediata detiene el reloj tras cualquier desenlace. Un 2 rápido también puede servir si llega en 4 segundos, pero el triple acorta la remontada a un solo ciclo de libres.",
+      pros:["El camino más corto a empatar o ganar","La falta inmediata conserva el reloj"], cons:["Si el triple falla y no hay rebote, dependes de los libres del rival"],
+      next:{ sit:"¡Entra el triple! Abajo por 1 con 24 segundos y saca el rival. Su peor tiradora de libres (52%) es la pívot, que se esconde atrás; su base (85%) es quien recibe siempre.",
+        opts:[
+          { t:"Presión al saque durante 4-5 segundos buscando el robo y, si reciben, falta inmediata sobre quien tenga el balón.", v:"opt",
+            why:"Con 24 segundos no puedes defender la posesión completa: el robo es el premio y la falta es el plan. Presionar unos segundos busca el error sin regalar la bandeja, y la falta sobre la receptora — quien sea — detiene el reloj con tu equipo a un triple de ganar.",
+            pros:["El robo te da el partido; la falta te da otra posesión"], cons:["Si la falta cae sobre la base (85%), lo normal es que anote los dos"] },
+          { t:"Espera a que la pívot toque el balón en la pelea del saque para hacerle la falta a ella.", v:"acc",
+            why:"La idea es buena — la falta sobre la del 52% — pero esperar a una jugadora que se esconde puede costarte 8-10 segundos de reloj, y una falta sin balón mal ejecutada puede ser antideportiva. El reloj manda sobre el porcentaje.",
+            pros:["Si sale, la falta cae sobre el 52%"], cons:["Esperar consume el reloj que no tienes"] },
+          { t:"Defiende sin falta y confía en lograr la parada.", v:"risk",
+            why:"Con 24 segundos el rival gasta el reloj hasta el final y te deja 3-4 segundos necesitando un triple tras recorrer toda la cancha. La parada perfecta es el camino menos probable de los tres.",
+            pros:["Una parada te da el balón con opciones"], cons:["El rival decide el reloj: te quedan migajas"] }
+        ] } },
+    { t:"Dos rápido al aro en 4-5 segundos y presión total al saque rival.", v:"acc",
+      why:"Es el camino largo pero real: quedas a 2, necesitas la pérdida o dos libres fallados y otra posesión perfecta. Cada eslabón extra multiplica lo improbable, aunque el 2 sea más seguro que el triple.",
+      pros:["El tiro de 2 es de mayor porcentaje"], cons:["Necesitas dos ciclos perfectos en vez de uno"] },
+    { t:"Posesión paciente buscando «el mejor tiro posible», sin prisa por el reloj.", v:"risk",
+      why:"Con 32 segundos, una posesión de 15 segundos mata la remontada aunque termine en canasta: te deja a 2 con 15 segundos y sin tiempos. En este escenario, la paciencia es la derrota con buena técnica.",
+      pros:["El tiro será de calidad"], cons:["El reloj, tu verdadero rival, gana"] }
+  ] },
+{ id:"a-saque-to", level:"avanzado", title:"El rival adelanta el saque con su tiempo: 9 segundos",
+  board:{ us:69, them:67, q:"4º cuarto", clock:"0:09", poss:"Rival — saque en campo ofensivo tras su tiempo muerto (en los últimos 2 min puede adelantar el saque)", tf:"Faltas de equipo — tú: 3 · rival: 3", to:"Tiempos — tú: 1 · rival: 0", foulNote:"" },
+  rival:"Su estrella (3) promedia 22 puntos; la jugada tras tiempo (ATO) buscará su tiro o su penetración.",
+  sit:"Ganas por 2. El rival usó su último tiempo y adelantó el saque a campo ofensivo con 9 segundos: su jugada está diseñada y practicada para este momento.",
+  lesson:"Contra el ATO de los últimos 2 minutos, niega la primera opción y cambia todo: la segunda lectura con 5 segundos ya es tu defensa ganando.",
+  ssId:"ato-pinza", iqId:"switchall",
+  opts:[
+    { t:"Cambia en todas las cortinas del saque, niega la primera recepción de su estrella con tu mejor defensora y protege el aro con tu grande: concedes el pase atrás, nunca el corte.", v:"opt",
+      why:"Tras el tiempo muerto, la primera opción está diseñada: negarla obliga a la segunda lectura con el reloj ya corriendo. Cambiar todo elimina los desajustes de las cortinas sin regalar el aro, y el pase atrás — lejos y con 5 segundos — es la victoria defensiva.",
+      pros:["La jugada diseñada muere en su primera opción","Sin desajustes: cada cambio es entre jugadoras preparadas"], cons:["Un cambio puede dejar a tu grande contra su base en el perímetro: hay que contener 2 dribles"] },
+    { t:"Zona 2-3 en el saque: proteges el aro y disputas el tiro exterior entre las cinco.", v:"acc",
+      why:"Es segura contra cortes, pero el ATO rival se diseñó sabiendo tu defensa habitual; contra zona, su tiradora buscará la esquina y el hueco entre zonas con 9 segundos de sobra para encontrarlo.",
+      pros:["El aro queda poblado"], cons:["La esquina y los huecos de la zona son el objetivo del ATO"] },
+    { t:"Trampa sobre la receptora en cuanto toque el balón, buscando la pérdida que cierre el partido.", v:"risk",
+      why:"Con 9 segundos la trampa rota tarde: el pase fuera de la trampa es un tiro abierto o una bandeja, y el contacto en la trampa sobre el tiro vale el empate en la línea. La agresividad aquí castiga más de lo que premia.",
+      pros:["La pérdida cierra el partido"], cons:["El pase fuera de la trampa es tiro abierto"] }
+  ] },
+{ id:"a-estrella", level:"avanzado", title:"Tu única creadora, con 4 faltas y abajo por 5",
+  board:{ us:58, them:63, q:"4º cuarto", clock:"5:30", poss:"Tuya", tf:"Faltas de equipo — tú: 3 · rival: 3", to:"Tiempos — tú: 2 · rival: 2", foulNote:"Tu base (1) tiene 4 faltas personales: es tu única creadora y lleva 18 puntos." },
+  rival:"La ataca en cada cortina para sacarle la quinta falta; su ofensiva pasa por ese pick and roll.",
+  sit:"Abajo por 5 con 5:30. Sin tu base no hay creación ofensiva; con ella defendiendo el pick and roll rival, la quinta falta es cuestión de posesiones.",
+  lesson:"Con la creadora en peligro de descalificación, el ajuste es del esquema — quién defiende qué —, no de la jugadora ni de su «cuidado».",
+  ssId:"", iqId:"switchall",
+  opts:[
+    { t:"La mantienes, pero reestructuras el esquema: en defensa marca a la jugadora que menos cortinas pone y tu equipo cambia las asignaciones para que nunca defienda el pick and roll; en ataque juega por tramos con descansos en los balones muertos.", v:"opt",
+      why:"Sentarla 5:30 abajo por 5 es rendir el partido; dejarla igual es perderla. La solución avanzada es esquemática: que el rival no pueda elegirla como objetivo. El rival ataca asignaciones, no personas: cambia la asignación y el problema se mueve.",
+      pros:["Tu creadora decide el cierre en ataque","El rival pierde su palanca táctica"], cons:["Exige comunicación: las demás deben asumir su duelo en el P&R"] },
+    { t:"Siéntala 2 minutos y confía en que la desventaja no crezca: vuelve con 3:30 para el cierre.", v:"acc",
+      why:"Es la gestión clásica y puede salir bien, pero abajo por 5 sin tu única creadora, esos 2 minutos pueden convertirse en 9-11 puntos de desventaja: el «cierre» al que vuelve quizá ya no exista.",
+      pros:["Llega al tramo final sin riesgo de quinta"], cons:["La brecha puede crecer más allá de lo remontable"] },
+    { t:"Déjala defendiendo el pick and roll rival «con inteligencia».", v:"risk",
+      why:"El rival pondrá la cortina sobre ella en cada posesión precisamente para esto. «Con inteligencia» no sobrevive a diez exposiciones seguidas: la quinta falta llega, y llega diseñada por el rival.",
+      pros:["Tu esquema no cambia"], cons:["La quinta falta es el plan del rival, no un accidente"] }
+  ] },
+{ id:"a-zona131", level:"avanzado", title:"Cambiaron a 1-3-1 y llevas 3 posesiones sin anotar",
+  board:{ us:61, them:60, q:"4º cuarto", clock:"3:20", poss:"Tuya", tf:"Faltas de equipo — tú: 2 · rival: 3", to:"Tiempos — tú: 2 · rival: 2", foulNote:"" },
+  rival:"Su zona 1-3-1 tapa el perímetro con la punta y el defensor de abajo corre de esquina a esquina.",
+  sit:"Ganas por 1 con 3:20. El rival cambió a zona 1-3-1 y tu equipo lleva tres posesiones seguidas sin anotar, todas terminadas en tiros exteriores disputados.",
+  lesson:"Cada zona tiene huecos por diseño: contra la 1-3-1 son el poste alto y las esquinas, no el perímetro que ya estás atacando.",
+  ssId:"", iqId:"zona131",
+  opts:[
+    { t:"Ataca la estructura: tu mejor pasadora al poste alto (el hueco de la 1-3-1), esquinas ocupadas y tu grande sellando al defensor de abajo; el tiro nace de dentro hacia fuera.", v:"opt",
+      why:"La 1-3-1 concede el poste alto y las esquinas por diseño: ocuparlos obliga al defensor de abajo a elegir entre la esquina y el aro, y toda la zona se desarma desde ahí. El tiro exterior que buscas aparecerá, pero como consecuencia, no como plan.",
+      pros:["Atacas los huecos reales del sistema","El defensor de abajo queda en 2 contra 1 permanente"], cons:["Necesitas una posesión de paciencia para colocarlo todo"] },
+    { t:"Más paciencia: mueve el balón de lado a lado hasta que aparezca el triple abierto.", v:"acc",
+      why:"El movimiento de balón es correcto contra cualquier zona, pero el perímetro es justo lo que la 1-3-1 mejor defiende con su punta larga: puedes mover el balón 20 segundos y terminar en el mismo tiro disputado de las últimas tres posesiones.",
+      pros:["No fuerzas penetraciones contra la zona"], cons:["El tiro final probablemente sea el mismo que viene fallando"] },
+    { t:"Aclarado para tu estrella contra la punta de la zona: que la ataque en 1 contra 1.", v:"risk",
+      why:"El aclarado contra zona le regala a la defensa su escenario ideal: la punta contiene y las alas cargan sobre el balón con tres defensoras. Contra zona no se ataca a una defensora, se ataca la estructura.",
+      pros:["Tu mejor jugadora decide"], cons:["Tres defensoras la esperan: es el plan de la zona"] }
+  ] },
+{ id:"a-32", level:"avanzado", title:"Empate, 3.2 segundos y saque en tu campo trasero",
+  board:{ us:72, them:72, q:"4º cuarto", clock:"0:03.2", poss:"Tuya — saque de fondo en tu propio campo, sin tiempos", tf:"Faltas de equipo — tú: 3 · rival: 4", to:"Tiempos — tú: 0 · rival: 0", foulNote:"" },
+  rival:"Presionan el saque con su jugadora más larga sobre la sacadora y el resto pegadas a las tuyas.",
+  sit:"Empate, 3.2 segundos, sin tiempos y sacas desde tu propio fondo. El tiro ganador tiene que nacer de este saque.",
+  lesson:"Con 3 segundos desde tu fondo, el partido se gana con el pase largo practicado, no con el drible heroico.",
+  ssId:"ult-3", iqId:"",
+  opts:[
+    { t:"Pase largo diseñado: tu jugadora más rápida sale hacia media cancha con un paso de ventaja, recepción en carrera y continuación al aro; la segunda opción corta por el centro como escape.", v:"opt",
+      why:"Con 3.2 segundos desde tu fondo, avanzar dribleando deja un tiro desde medio campo. El pase largo con recepción en movimiento es la única vía de llegar a un tiro de porcentaje razonable, y es exactamente la jugada que se entrena para este momento.",
+      pros:["El único camino a un tiro cercano al aro","La recepción en carrera castiga la presión pegada"], cons:["Si el pase sale desviado, la posesión se pierde sin tiro"] },
+    { t:"Dásela a tu base en campo trasero y que ataque a toda velocidad.", v:"acc",
+      why:"Llegará a lanzar desde 8-9 metros, forzada y en carrera: ese tiro entra a veces y se celebra mucho, pero su porcentaje real es bajo comparado con la recepción en media cancha del pase largo.",
+      pros:["Tu mejor manejadora decide el tiro"], cons:["El tiro será largo y forzado casi siempre"] },
+    { t:"Pase corto y seguro a la esquina de tu campo: primero asegurar la posesión.", v:"risk",
+      why:"Asegurar la posesión para tirar desde tu propio campo es regalar el final: ese lanzamiento no tiene porcentaje real y ni siquiera garantiza llegar al aro. En 3.2 segundos, «seguro» y «útil» son cosas opuestas.",
+      pros:["La posesión no se pierde en el saque"], cons:["El tiro desde tu campo es un regalo"] }
+  ] },
+{ id:"a-pr", level:"avanzado", title:"Su base zurda destroza tu P&R y tu 5 tiene 4 faltas",
+  board:{ us:66, them:65, q:"4º cuarto", clock:"2:10", poss:"Rival", tf:"Faltas de equipo — tú: 4 (la próxima es bonus) · rival: 3", to:"Tiempos — tú: 1 · rival: 1", foulNote:"Tu pívot (5) tiene 4 faltas personales." },
+  rival:"Su base zurda anota o asiste en casi todo: ataca el pick and roll hacia su mano izquierda y ya te hizo 9 puntos en el cuarto.",
+  sit:"Ganas por 1 con 2:10. Cada posesión rival es el mismo pick and roll: su base ataca su izquierda, tu 5 sale a la ayuda y el contacto — y la quinta falta, y el bonus — están en cada jugada.",
+  lesson:"Cuando el reloj, las faltas y la mano dominante se cruzan, la cobertura se elige protegiendo a tu jugadora y negando la mano fuerte, no por costumbre.",
+  ssId:"", iqId:"ice",
+  opts:[
+    { t:"«Ice» con tu 5 en drop profundo: niegas el centro y la mandas a su mano derecha, con tu 5 contenida lejos del contacto y la ayuda del lado débil tapando el roll.", v:"opt",
+      why:"Combinas tres protecciones en una cobertura: la zurda ataca con su mano mala, tu 5 defiende sin salir a la trampa (sin riesgo de quinta falta ni de bonus) y el tiro que concedes es el pull-up disputado hacia su derecha, el de menor porcentaje de su repertorio.",
+      pros:["Niega su mano fuerte y protege a tu 5 a la vez","El tiro concedido es el peor de su menú"], cons:["El roll queda a cargo de la ayuda: la rotación debe ser puntual"] },
+    { t:"Blitz puntual: atrapa a la base en el pick and roll para sacarle el balón de las manos.", v:"acc",
+      why:"Como sorpresa de una posesión puede funcionar, pero con el bonus en contra y tu 5 con 4 faltas, cada trampa que llega un paso tarde es falta y 2 libres — o la descalificación de tu 5. Es dinamita con la mecha corta: úsala, si acaso, una vez.",
+      pros:["Le quitas el balón a la jugadora caliente"], cons:["Cada trampa tardía es bonus o quinta falta"] },
+    { t:"Mantén tu cobertura de siempre: la muestra alta (hedge) de tu 5 en cada pick and roll.", v:"risk",
+      why:"La muestra alta de tu 5 contra una base que busca el contacto es la quinta falta y el bonus en la misma jugada, repetida en cada posesión. La costumbre no es un argumento cuando el contexto cambió por completo.",
+      pros:["El equipo no aprende nada nuevo a 2 minutos del final"], cons:["Quinta falta y bonus en la misma acción"] }
+  ] }
+];
+var gsMode = "home";
+var gsRun = null;
+var gsTimer = null;
+var gsTimeLeft = 0;
+function gsStopTimer(){ if(gsTimer){ clearInterval(gsTimer); gsTimer = null; } }
+function gsFind(id){ return GS_SCEN.find(function(s){ return s.id === id; }) || null; }
+function gsShuffle(arr){ var a = arr.slice(); for(var i = a.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function gsStart(level){
+  var pool = GS_SCEN.filter(function(s){ return s.level === level; });
+  var list = gsShuffle(pool).slice(0, Math.min(GS_PER_ROUND, pool.length));
+  gsRun = { level:level, list:list, idx:0, node:null, chainStep:0, decisions:[] };
+  gsMode = "play";
+  renderSim();
+  window.scrollTo({ top:0 });
+}
+function gsNode(){
+  if(!gsRun) return null;
+  return gsRun.node || gsRun.list[gsRun.idx];
+}
+function gsPts(v){ return v === "opt" ? 1 : (v === "acc" ? 0.5 : 0); }
+function gsRecord(v, pickedText, timedOut){
+  var scen = gsRun.list[gsRun.idx];
+  var node = gsNode();
+  var best = node.opts.find(function(o){ return o.v === "opt"; }) || node.opts[0];
+  gsRun.decisions.push({ scenId:scen.id, title:scen.title, v:v, timedOut:!!timedOut,
+    picked:pickedText || "", best:best.t, lesson:scen.lesson, iqId:scen.iqId || "", ssId:scen.ssId || "" });
+  gsRun.lastFb = { node:node, v:v, timedOut:!!timedOut, picked:pickedText || "" };
+}
+function gsAnswer(i){
+  if(!gsRun || gsMode !== "play") return;
+  gsStopTimer();
+  var node = gsNode();
+  var opt = node.opts[i];
+  if(!opt) return;
+  gsRun.pendingNext = opt.next || null;
+  gsRecord(opt.v, opt.t, false);
+  gsMode = "fb";
+  renderSim();
+  window.scrollTo({ top:0 });
+}
+function gsTimeoutAnswer(){
+  if(!gsRun || gsMode !== "play") return;
+  gsStopTimer();
+  gsRun.pendingNext = null;
+  gsRecord("risk", "", true);
+  gsMode = "fb";
+  renderSim();
+  window.scrollTo({ top:0 });
+}
+function gsNext(){
+  if(!gsRun) return;
+  if(gsRun.pendingNext){
+    gsRun.node = gsRun.pendingNext;
+    gsRun.pendingNext = null;
+    gsRun.chainStep++;
+    gsMode = "play";
+    renderSim();
+    window.scrollTo({ top:0 });
+    return;
+  }
+  gsRun.node = null;
+  gsRun.chainStep = 0;
+  gsRun.idx++;
+  if(gsRun.idx >= gsRun.list.length){ gsFinish(); return; }
+  gsMode = "play";
+  renderSim();
+  window.scrollTo({ top:0 });
+}
+function gsFinish(){
+  gsStopTimer();
+  var d = gsRun.decisions;
+  var pts = d.reduce(function(a, x){ return a + gsPts(x.v); }, 0);
+  var pct = d.length ? Math.round((pts / d.length) * 100) : 0;
+  var counts = { opt:0, acc:0, risk:0 };
+  d.forEach(function(x){ counts[x.v]++; });
+  var lvl = gsRun.level;
+  var today = new Date();
+  var fecha = today.getFullYear() + "-" + String(today.getMonth() + 1).padStart(2, "0") + "-" + String(today.getDate()).padStart(2, "0");
+  var prev = state.simBest[lvl];
+  var isBest = !prev || pct > prev.pct;
+  state.simBest[lvl] = { pct: isBest ? pct : prev.pct, ok: isBest ? counts.opt : prev.ok, total: isBest ? d.length : prev.total,
+    rounds: (prev && prev.rounds ? prev.rounds : 0) + 1, fecha: isBest ? fecha : prev.fecha };
+  state.simHist.rounds++;
+  state.simHist.decisions += d.length;
+  state.simHist.opt += counts.opt;
+  state.simHist.acc += counts.acc;
+  state.simHist.risk += counts.risk;
+  save();
+  gsRun.result = { pct:pct, counts:counts, total:d.length, isBest:isBest };
+  gsMode = "result";
+  renderSim();
+  window.scrollTo({ top:0 });
+}
+function gsStartTimer(secs){
+  gsStopTimer();
+  gsTimeLeft = secs;
+  var numEl = document.getElementById("gsTimerNum");
+  var barEl = document.getElementById("gsTimerBar");
+  if(numEl) numEl.textContent = Math.ceil(gsTimeLeft) + " s";
+  gsTimer = setInterval(function(){
+    gsTimeLeft = Math.max(0, gsTimeLeft - 0.1);
+    var n = document.getElementById("gsTimerNum");
+    var b = document.getElementById("gsTimerBar");
+    if(!n || !b){ gsStopTimer(); return; }
+    n.textContent = Math.ceil(gsTimeLeft) + " s";
+    n.classList.toggle("low", gsTimeLeft <= 5);
+    b.style.width = (gsTimeLeft / secs * 100) + "%";
+    if(gsTimeLeft <= 0){ gsTimeoutAnswer(); }
+  }, 100);
+}
+var GS_ICONS = {
+  check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>',
+  mid:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 2.8 20h18.4z"/><path d="M12 10v4.2M12 17.2v.3"/></svg>',
+  cross:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+  clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>',
+  go:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+  back:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>'
+};
+function gsVerdict(v){
+  if(v === "opt") return { cls:"opt", icon:GS_ICONS.check, label:"Decisión óptima" };
+  if(v === "acc") return { cls:"acc", icon:GS_ICONS.mid, label:"Decisión aceptable" };
+  return { cls:"risk", icon:GS_ICONS.cross, label:"Decisión riesgosa" };
+}
+function renderSim(){
+  var root = document.getElementById("gsRoot");
+  if(!root) return;
+  gsStopTimer();
+  if(gsMode === "play" && gsRun){ gsRenderPlay(root); return; }
+  if(gsMode === "fb" && gsRun){ gsRenderFeedback(root); return; }
+  if(gsMode === "result" && gsRun){ gsRenderResult(root); return; }
+  gsRenderHome(root);
+}
+function gsRenderHome(root){
+  var html = '<div class="iq-levels-head"><h3>Elige tu nivel</h3>'
+    + '<p>Cada ronda trae ' + GS_PER_ROUND + ' escenarios del nivel, en orden aleatorio. Algunas decisiones encadenan una segunda: el partido sigue según lo que escojas. Tu mejor marca y tu progreso quedan guardados por nivel.</p></div>'
+    + '<div class="iq-levels">';
+  ["basico", "intermedio", "avanzado"].forEach(function(k){
+    var L = GS_LEVELS[k];
+    var b = state.simBest ? state.simBest[k] : null;
+    var n = GS_SCEN.filter(function(s){ return s.level === k; }).length;
+    html += '<div class="iq-level"><div class="iq-lvname">' + esc(L.n) + '</div>'
+      + '<p class="iq-lvdesc">' + esc(L.desc) + '</p>'
+      + '<p class="iq-lvdesc">' + n + ' escenarios en el banco' + (L.secs ? ' · ' + L.secs + ' s por decisión' : '') + '</p>'
+      + (b
+          ? '<div class="iq-lvbest"><span class="iq-lvnum">' + b.pct + '%</span><span>mejor marca · ' + b.ok + ' óptimas de ' + b.total + ' decisiones · ' + (b.rounds || 1) + (b.rounds === 1 ? ' ronda' : ' rondas') + (b.fecha ? ' · ' + esc(b.fecha) : '') + '</span></div>'
+          : '<div class="iq-lvbest"><span>Sin rondas todavía en este nivel.</span></div>')
+      + '<button class="btn acc" type="button" data-gs="start" data-level="' + k + '">Jugar ronda ' + GS_ICONS.go + '</button></div>';
+  });
+  html += '</div>';
+  var h = state.simHist || { rounds:0, decisions:0, opt:0, acc:0, risk:0 };
+  if(h.rounds > 0){
+    html += '<div class="card"><h3 style="font-size:1.3rem;margin-bottom:.35rem;">Tu progreso como decisor</h3>'
+      + '<div class="gs-hist"><span><strong>' + h.rounds + '</strong> ' + (h.rounds === 1 ? 'ronda jugada' : 'rondas jugadas') + '</span>'
+      + '<span><strong>' + h.decisions + '</strong> decisiones</span>'
+      + '<span><strong>' + h.opt + '</strong> óptimas</span>'
+      + '<span><strong>' + h.acc + '</strong> aceptables</span>'
+      + '<span><strong>' + h.risk + '</strong> riesgosas</span></div>'
+      + '<p class="hint" style="margin-top:.6rem;">El criterio se entrena como el tiro: repetición con fundamento. Repite un nivel y compara tus decisiones con tu marca anterior.</p></div>';
+  }
+  html += '<div class="card"><h3 style="font-size:1.3rem;margin-bottom:.35rem;">Cómo funciona</h3>'
+    + '<p style="margin:0;color:var(--muted);">Lee el marcador completo — marcador, cuarto y reloj, posesión, faltas de equipo y de jugadoras clave, tiempos disponibles y la característica del rival — y escoge una de las alternativas. El simulador valora tu decisión y la fundamenta: ventajas, riesgos y qué suele pasar. Al final de la ronda, el resumen recoge tus aciertos y las lecciones de los escenarios fallados, con enlace a la ficha del Basketball IQ Center o de Special Situations que los explica.</p></div>';
+  root.innerHTML = html;
+}
+function gsBoardHTML(scen){
+  var b = scen.board;
+  var lowClock = /0:0|0:1\.5|0:03/.test(b.clock);
+  var html = '<div class="gs-board"><div class="gs-score">'
+    + '<div class="gs-team me"><span class="gs-tname">Tu equipo</span><span class="gs-tpts">' + b.us + '</span></div>'
+    + '<span class="gs-vs">—</span>'
+    + '<div class="gs-team"><span class="gs-tname">Rival</span><span class="gs-tpts">' + b.them + '</span></div>'
+    + '<div class="gs-clock"><div class="gs-q">' + esc(b.q) + '</div><div class="gs-time' + (lowClock ? ' low' : '') + '">' + esc(b.clock) + '</div></div>'
+    + '</div><div class="gs-meta">'
+    + '<span class="chip">Posesión: ' + esc(b.poss) + '</span>'
+    + '<span class="chip">' + esc(b.tf) + '</span>'
+    + '<span class="chip">' + esc(b.to) + '</span>'
+    + (b.foulNote ? '<span class="chip"><span class="dot" style="background:var(--bad)"></span>' + esc(b.foulNote) + '</span>' : '')
+    + '</div>'
+    + '<div class="gs-rival"><strong>El rival:</strong> ' + esc(scen.rival) + '</div></div>';
+  return html;
+}
+function gsRenderPlay(root){
+  var scen = gsRun.list[gsRun.idx];
+  var node = gsNode();
+  var L = GS_LEVELS[gsRun.level];
+  var html = '<div class="iq-topbar"><span class="chip"><span class="dot" style="background:var(--acc)"></span>' + esc(L.n) + '</span>'
+    + '<span class="chip">Escenario ' + (gsRun.idx + 1) + ' de ' + gsRun.list.length + '</span>'
+    + (gsRun.chainStep ? '<span class="chip"><span class="dot" style="background:var(--acc2)"></span>Decisión encadenada</span>' : '')
+    + '<span style="flex:1"></span>'
+    + '<button class="btn ghost sm" type="button" data-gs="quit">Abandonar ronda</button></div>'
+    + '<div class="iq-quizbar"><div style="width:' + Math.round(((gsRun.idx) / gsRun.list.length) * 100) + '%"></div></div>'
+    + gsBoardHTML(scen)
+    + '<div class="card">'
+    + (gsRun.chainStep ? '<div class="gs-chain">El partido sigue — segunda decisión</div>' : '')
+    + '<h3 style="font-size:1.5rem;margin-bottom:.5rem;">' + esc(scen.title) + '</h3>'
+    + '<p class="gs-sit">' + esc(node.sit || scen.sit) + '</p>'
+    + (L.secs ? '<div class="gs-timerwrap"><div style="display:flex;align-items:baseline;gap:.6rem;"><span class="gs-timernum" id="gsTimerNum">' + L.secs + ' s</span><span class="hint" style="margin:0;">para decidir — lectura rápida, como en el banco</span></div><div class="iq-quizbar" style="margin:.45rem 0 0;"><div id="gsTimerBar" style="width:100%"></div></div></div>' : '')
+    + '<div class="iq-opts">'
+    + node.opts.map(function(o, i){
+        return '<button class="iq-opt" type="button" data-gs="pick" data-i="' + i + '"><span class="iq-letter">' + "ABCD".charAt(i) + '</span><span>' + esc(o.t) + '</span></button>';
+      }).join("")
+    + '</div></div>';
+  root.innerHTML = html;
+  if(L.secs) gsStartTimer(L.secs);
+}
+function gsRenderFeedback(root){
+  var fb = gsRun.lastFb;
+  var node = fb.node;
+  var scen = gsRun.list[gsRun.idx];
+  var vd = gsVerdict(fb.v);
+  var pickedOpt = fb.timedOut ? null : node.opts.find(function(o){ return o.t === fb.picked; });
+  var bestOpt = node.opts.find(function(o){ return o.v === "opt"; }) || node.opts[0];
+  var shown = pickedOpt || bestOpt;
+  var isLast = !gsRun.pendingNext && gsRun.idx >= gsRun.list.length - 1;
+  var html = gsBoardHTML(scen)
+    + '<div class="card"><span class="gs-vtag ' + vd.cls + '">' + vd.icon + (fb.timedOut ? 'Sin decisión — se acabó el tiempo' : vd.label) + '</span>'
+    + (fb.timedOut
+        ? '<p style="margin:.7rem 0 0;">En el banco, no decidir también es una decisión: el rival ejecuta la suya. Esta era la lectura correcta:</p><p style="margin:.4rem 0 0;color:var(--muted);"><strong style="color:var(--txt);">La lectura óptima:</strong> ' + esc(bestOpt.t) + '</p>'
+        : '<p style="margin:.7rem 0 0;"><strong>Tu decisión:</strong> ' + esc(fb.picked) + '</p>')
+    + '<div class="iq-feedback ' + (fb.v === "opt" ? "ok" : "no") + '" style="margin-top:1rem;"><div class="iq-fb-title">' + (fb.v === "opt" ? GS_ICONS.check : GS_ICONS.mid) + ' El fundamento</div>'
+    + '<p>' + esc(shown.why) + '</p></div>'
+    + '<div class="gs-cols">'
+    + '<div class="gs-col good"><h4>' + GS_ICONS.check + ' Ventajas</h4><ul class="iq-list good">' + shown.pros.map(function(p){ return '<li>' + GS_ICONS.check.replace("<svg", '<svg aria-hidden="true"') + '<span>' + esc(p) + '</span></li>'; }).join("") + '</ul></div>'
+    + '<div class="gs-col bad"><h4>' + GS_ICONS.mid + ' Riesgos</h4><ul class="iq-list bad">' + shown.cons.map(function(p){ return '<li>' + GS_ICONS.mid.replace("<svg", '<svg aria-hidden="true"') + '<span>' + esc(p) + '</span></li>'; }).join("") + '</ul></div>'
+    + '</div>'
+    + (!fb.timedOut && fb.v !== "opt" ? '<div class="iq-feedback" style="margin-top:1rem;"><div class="iq-fb-title" style="color:var(--good);">' + GS_ICONS.check + ' La lectura óptima</div><p><strong style="color:var(--txt);">' + esc(bestOpt.t) + '</strong></p><p style="margin-top:.4rem;">' + esc(bestOpt.why) + '</p></div>' : '')
+    + '<p style="margin:1rem 0 0;color:var(--muted);"><strong style="color:var(--txt);">La lección:</strong> ' + esc(scen.lesson) + '</p>'
+    + '<div style="margin-top:1.1rem;display:flex;gap:.6rem;flex-wrap:wrap;">'
+    + '<button class="btn acc" type="button" data-gs="next">' + (gsRun.pendingNext ? 'Sigue el partido: segunda decisión' : (isLast ? 'Ver el resumen de la ronda' : 'Siguiente escenario')) + ' ' + GS_ICONS.go + '</button>'
+    + '</div></div>';
+  root.innerHTML = html;
+}
+function gsRenderResult(root){
+  var r = gsRun.result;
+  var L = GS_LEVELS[gsRun.level];
+  var fails = [];
+  var seen = {};
+  gsRun.decisions.forEach(function(d){
+    if(d.v === "risk" && !seen[d.scenId]){ seen[d.scenId] = true; fails.push(d); }
+  });
+  var html = '<div class="card iq-result"><div class="iq-score">' + r.pct + '%</div>'
+    + '<div class="iq-scorelbl">Ronda de nivel ' + esc(L.n) + ' · ' + r.total + ' decisiones: <strong>' + r.counts.opt + ' óptimas</strong>, ' + r.counts.acc + ' aceptables y ' + r.counts.risk + ' riesgosas.</div>'
+    + (r.isBest ? '<div class="iq-newbest">Nueva mejor marca en ' + esc(L.n) + '.</div>' : '')
+    + '<div class="iq-resultbtns">'
+    + '<button class="btn acc" type="button" data-gs="again">Jugar otra ronda de ' + esc(L.n) + '</button>'
+    + '<button class="btn" type="button" data-gs="home">Cambiar de nivel</button>'
+    + '</div></div>';
+  if(fails.length){
+    html += '<h3 style="font-size:1.45rem;margin:1.3rem 0 .35rem;">Lecciones de los escenarios fallados</h3>'
+      + '<p style="color:var(--muted);margin:0 0 .9rem;">Donde la decisión fue riesgosa, esto es lo que hay que llevarse — y dónde repasarlo.</p>';
+    fails.forEach(function(d){
+      var iq = d.iqId ? iqFind(d.iqId) : null;
+      var ss = d.ssId ? ssFind(d.ssId) : null;
+      html += '<div class="gs-fail"><div class="gs-ftitle">' + esc(d.title) + '</div>'
+        + '<p><strong style="color:var(--txt);">Lección:</strong> ' + esc(d.lesson) + '</p>'
+        + ((iq || ss) ? '<div class="gs-links">'
+            + (iq ? '<button class="btn sm" type="button" data-gs="iq" data-id="' + esc(iq.id) + '">Ficha en el IQ Center: ' + esc(iq.name) + '</button>' : '')
+            + (ss ? '<button class="btn sm" type="button" data-gs="ss" data-id="' + esc(ss.id) + '">Ver en Special Situations: ' + esc(ss.name) + '</button>' : '')
+            + '</div>' : '')
+        + '</div>';
+    });
+  } else {
+    html += '<div class="card" style="margin-top:1.2rem;"><h3 style="font-size:1.3rem;margin-bottom:.35rem;">Ronda limpia</h3>'
+      + '<p style="margin:0;color:var(--muted);">Ninguna decisión riesgosa en toda la ronda. Si el nivel te quedó cómodo, el siguiente te espera con matices nuevos — y en Avanzado, con el reloj encima.</p></div>';
+  }
+  root.innerHTML = html;
+}
+document.getElementById("view-simulador").addEventListener("click", function(e){
+  var b = e.target.closest("[data-gs]");
+  if(!b) return;
+  var act = b.getAttribute("data-gs");
+  if(act === "start"){ gsStart(b.getAttribute("data-level")); return; }
+  if(act === "pick"){ gsAnswer(parseInt(b.getAttribute("data-i"), 10)); return; }
+  if(act === "next"){ gsNext(); return; }
+  if(act === "again"){ if(gsRun) gsStart(gsRun.level); return; }
+  if(act === "home"){ gsMode = "home"; gsRun = null; renderSim(); window.scrollTo({ top:0 }); return; }
+  if(act === "quit"){ gsStopTimer(); gsMode = "home"; gsRun = null; renderSim(); window.scrollTo({ top:0 }); return; }
+  if(act === "iq"){
+    var c = iqFind(b.getAttribute("data-id"));
+    if(c){ gsStopTimer(); iqOpenId = c.id; iqMode = "home"; iqQuiz = null; showView("iq", "iq"); }
+    return;
+  }
+  if(act === "ss"){
+    var s = ssFind(b.getAttribute("data-id"));
+    if(s){ gsStopTimer(); ssOpenId = s.id; showView("especiales", "especiales"); }
     return;
   }
 });
