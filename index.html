@@ -1335,6 +1335,48 @@
       .sp-form{ display:grid; gap:.75rem; }
       @media (min-width:640px){ .sp-form .sp-two{ display:grid; grid-template-columns:1fr 1fr; gap:.75rem; } }
       @media (prefers-reduced-motion: reduce){ .sp-prog div, .sp-lb-f{ transition:none; } }
+      /* ---------- Special Situations ---------- */
+      .ss-cathead{ display:flex; align-items:center; gap:.55rem; margin:1.5rem 0 .7rem; }
+      .ss-cathead:first-of-type{ margin-top:.4rem; }
+      .ss-cathead .dot{ width:.62rem; height:.62rem; border-radius:50%; background:var(--c,#888); flex:none; }
+      .ss-cathead h3{ font-size:1.45rem; font-weight:700; }
+      .ss-cathead .ss-count{ color:var(--faint); font-size:.88rem; font-weight:600; }
+      .ss-grid{ display:grid; gap:.8rem; }
+      @media (min-width:700px){ .ss-grid{ grid-template-columns:1fr 1fr; } }
+      .ss-card{ text-align:left; background:var(--panel); border:1px solid var(--line); border-radius:var(--r-lg); padding:.95rem 1rem; color:var(--txt); display:flex; flex-direction:column; gap:.4rem; min-height:3rem; }
+      .ss-card:hover{ border-color:var(--acc); }
+      .ss-card .ss-cname{ font-family:"Barlow Condensed",sans-serif; font-size:1.4rem; font-weight:700; letter-spacing:.03em; text-transform:uppercase; line-height:1.05; }
+      .ss-card .ss-cctx{ color:var(--acc2); font-size:.86rem; font-weight:700; letter-spacing:.03em; }
+      .ss-card .ss-cshort{ color:var(--muted); font-size:.93rem; margin:0; }
+      .ss-card .ss-cgo{ color:var(--acc); font-weight:700; font-size:.9rem; display:inline-flex; align-items:center; gap:.35rem; margin-top:auto; }
+      .ss-card .ss-cgo svg{ width:17px; height:17px; }
+      .ss-head{ display:flex; gap:.7rem; align-items:flex-end; flex-wrap:wrap; margin:.8rem 0 .6rem; }
+      .ss-head h3{ font-size:1.9rem; font-weight:700; line-height:1.05; flex:1 1 240px; }
+      .ss-ctxrow{ display:flex; gap:.45rem; flex-wrap:wrap; margin-bottom:1rem; }
+      .ss-ctxrow .chip{ text-transform:none; letter-spacing:.01em; font-size:.85rem; }
+      .ss-ctxrow .chip svg{ width:15px; height:15px; }
+      .ss-diag-card{ padding:0; overflow:hidden; margin-bottom:1rem; }
+      .ss-diag-cap{ color:var(--muted); font-size:.9rem; padding:.6rem .9rem .85rem; margin:0; }
+      .ss-cols{ display:grid; gap:.8rem; }
+      @media (min-width:820px){ .ss-cols{ grid-template-columns:1fr 1fr; } .ss-cols .ss-wide{ grid-column:1/-1; } }
+      .ss-sec h3{ font-size:1.3rem; font-weight:700; margin-bottom:.5rem; display:flex; align-items:center; gap:.5rem; }
+      .ss-sec h3 svg{ width:20px; height:20px; color:var(--acc); flex:none; }
+      .ss-sec p{ color:var(--muted); font-size:.95rem; margin:0 0 .55rem; }
+      .ss-sec p:last-child{ margin-bottom:0; }
+      .ss-sec p b{ color:var(--txt); }
+      .ss-alt{ border:1px solid var(--line); border-radius:var(--r-md); background:var(--panel2); padding:.7rem .8rem; margin-bottom:.6rem; }
+      .ss-alt:last-child{ margin-bottom:0; }
+      .ss-alt .ss-altname{ font-weight:700; font-size:1rem; }
+      .ss-alt .ss-altwhen{ color:var(--acc2); font-size:.88rem; font-weight:700; margin:.15rem 0 .3rem; }
+      .ss-alt p{ margin:0; }
+      .ss-drill{ border-top:1px solid var(--line); padding:.65rem 0 .15rem; }
+      .ss-drill:first-of-type{ border-top:none; padding-top:.1rem; }
+      .ss-drill .ss-dname{ font-weight:700; }
+      .ss-drill p{ margin:.2rem 0 .45rem; }
+      .ss-drillbtns{ display:flex; gap:.45rem; flex-wrap:wrap; margin-top:.45rem; }
+      .ss-actions{ display:flex; gap:.55rem; flex-wrap:wrap; margin-top:1rem; }
+      .ss-actions .btn{ min-height:3rem; }
+      @media (prefers-reduced-motion: reduce){ .ss-card{ transition:none; } }
     </style>
   <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -1409,6 +1451,10 @@
         <button class="side-item" type="button" data-nav="scouting">
           <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>
           <span>Scouting Report</span>
+        </button>
+        <button class="side-item" type="button" data-nav="especiales">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9.5V13l2.5 1.7M9.5 2.5h5"/></svg>
+          <span>Special Situations</span>
         </button>
         <button class="side-item" type="button" data-nav="juego">
           <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
@@ -1821,6 +1867,15 @@
         <div id="planPicker"></div>
         <div class="grid plays" id="planPlays" style="margin-top:1rem;"></div>
         <div class="empty" id="planEmpty" hidden>Todavía no elegiste jugadas para este plan. Marca las que quieras en la lista de arriba.</div>
+      </section>
+
+      <!-- ============ SPECIAL SITUATIONS ============ -->
+      <section class="view" id="view-especiales">
+        <div class="viewhead">
+          <h2>Special Situations</h2>
+          <p>La biblioteca de situaciones que deciden partidos: saques BLOB y SLOB, jugadas tras tiempo muerto (ATO), últimos segundos, manejo del reloj, rompimiento de presión y cierres. Cada situación trae su contexto, la explicación, el diagrama animado en la pizarra, las alternativas tácticas B y C, y los ejercicios de tu Drill Library para entrenarla. Con un toque pasa al Playbook o a las situaciones especiales de tu Game Plan.</p>
+        </div>
+        <div id="ssRoot"></div>
       </section>
 
       <!-- ============ LIVE GAME ASSISTANT ============ -->
@@ -3233,7 +3288,7 @@ function deleteMyPlay(id){
 
 /* ================= Navegación (menú lateral) ================= */
 var currentNav = "inicio";
-var VIEW_TO_NAV = { inicio:"inicio", plan:"plan", biblio:"biblio", pizarra:"pizarra", cal:"cal", season:"season", juego:"juego", scouting:"scouting", envivo:"envivo", stats:"stats", informe:"informe", film:"film", desarrollo:"desarrollo", tryout:"tryout", iq:"iq", academy:"academy", ai:"ai", equipos:"equipos-roster" };
+var VIEW_TO_NAV = { inicio:"inicio", plan:"plan", biblio:"biblio", pizarra:"pizarra", cal:"cal", season:"season", juego:"juego", scouting:"scouting", especiales:"especiales", envivo:"envivo", stats:"stats", informe:"informe", film:"film", desarrollo:"desarrollo", tryout:"tryout", iq:"iq", academy:"academy", ai:"ai", equipos:"equipos-roster" };
 function setActiveNav(navId){
   currentNav = navId;
   document.querySelectorAll(".side-item").forEach(function(b){
@@ -3258,11 +3313,12 @@ function showView(name, navId){
   if(name === "equipos" && !navId && ["equipos-mis","equipos-roster","equipos-asist"].indexOf(currentNav) >= 0) nid = currentNav;
   setActiveNav(nid);
   document.querySelectorAll("section.view").forEach(function(s){ s.classList.toggle("on", s.id==="view-"+name); });
-  if(name !== "biblio" && name !== "juego" && name !== "iq") killAnimators();
+  if(name !== "biblio" && name !== "juego" && name !== "iq" && name !== "especiales") killAnimators();
   if(name === "inicio") renderDashboard();
   if(name === "biblio") renderLibrary();
   if(name === "juego") renderPlan();
   if(name === "scouting") renderScouting();
+  if(name === "especiales") renderSpecial();
   if(name === "envivo") renderLive();
   if(name === "stats") renderStats();
   if(name === "informe") renderPGR();
@@ -3294,6 +3350,7 @@ function navigate(navId){
     if(el) el.scrollIntoView({ block:"start" });
   }, 60); return; }
   if(navId === "scouting"){ scoutOpenId = null; showView("scouting","scouting"); return; }
+  if(navId === "especiales"){ ssOpenId = null; showView("especiales","especiales"); return; }
   if(navId === "envivo"){ liveOpenId = null; liveMode = "list"; showView("envivo","envivo"); return; }
   if(navId === "stats"){ statsOpenId = null; resetShotUI(null); showView("stats","stats"); return; }
   if(navId === "informe"){ pgrOpenId = null; showView("informe","informe"); return; }
@@ -11237,6 +11294,590 @@ document.getElementById("iqRoot").addEventListener("click", function(e){
     }
     renderIQ();
     window.scrollTo({ top:0 });
+    return;
+  }
+});
+
+/* ================= Special Situations =================
+   Biblioteca de situaciones de partido: BLOB, SLOB, ATO, últimos segundos,
+   manejo del reloj, rompimiento de presión y cierres. Contenido fijo (como
+   el IQ Center); los diagramas usan el mismo motor de pizarra (PlayAnimator,
+   tokens y pasos S/A) y dos diagramas reutilizan las fichas del IQ Center
+   (Box Set y Line/Stack). Cada situación puede guardarse como jugada propia
+   en una carpeta del Playbook (state.plays, marcada con ssId) y enviarse a
+   las situaciones especiales del Game Plan actual (state.plan.situations),
+   como hacen el Scouting y el AI Assistant. Sin estado nuevo persistente:
+   la navegación del módulo vive en memoria (ssOpenId). */
+var SS_CATS = [
+  { key:"blob", n:"BLOB — Saque bajo el canasto", c:"#2dd4bf" },
+  { key:"slob", n:"SLOB — Saque lateral", c:"#f472b6" },
+  { key:"ato", n:"ATO — Tras tiempo muerto", c:"#ff6b1a" },
+  { key:"ultimos", n:"Últimos segundos", c:"#fbbf24" },
+  { key:"reloj", n:"Manejo del reloj", c:"#60a5fa" },
+  { key:"presion", n:"Rompimiento de presión", c:"#fb4d6d" },
+  { key:"cierres", n:"Cierres de partido", c:"#a78bfa" }
+];
+function ssCat(key){ return SS_CATS.find(function(c){ return c.key === key; }) || SS_CATS[0]; }
+
+var SS_SITS = [
+{ id:"blob-box", cat:"blob", name:"BLOB — Box Set", playCat:"saque-canasto", iqId:"boxset",
+  ctx:"Saque de fondo en campo ofensivo · cualquier momento · ideal tras tiempo muerto o al final de un cuarto",
+  short:"La caja clásica: cuatro alrededor de la pintura que se cortinan entre sí; primera lectura al aro, segunda a la esquina.",
+  explain:[
+    "Cuatro atacantes forman la caja alrededor de la pintura — dos en los postes bajos y dos en los codos — y quien saca se coloca bajo el aro con 5 segundos para entrar el balón. Al arrancar, los de la caja se cortinan entre sí: el cortador del poste bajo sale al aro usando la pantalla del codo contrario, la del otro lado se abre a la esquina y los bloqueadores quedan como tercera opción sellando dentro o abriéndose al codo.",
+    "La lectura manda: si la defensa persigue las cortinas, anota el cortador; si cambia todo dentro de la caja, el anotador es el bloqueador que sella al defensor pequeño. Si las dos primeras lecturas no salen, el pase de seguridad va arriba, lejos del aro, y se juega la posesión con el reloj de tiro que corresponda."
+  ],
+  alts:[
+    { n:"Opción B — Sello del bloqueador", w:"Cuándo: la defensa cambia (switch) en las cortinas de la caja.", d:"El bloqueador no sigue su recorrido: sella al defensor pequeño que le quedó emparejado y pide el balón de espaldas al aro, a un pase del sacador. Es la respuesta automática a cualquier BLOB contra cambio total." },
+    { n:"Opción C — Entrada segura y jugar", w:"Cuándo: solo necesitas posesionar el balón (ventaja corta, poco reloj de partido) o la defensa niega todo.", d:"La mejor receptora se abre bien arriba, casi a media cancha, recibe lejos de la trampa del saque y el equipo juega su ofensiva normal. Un BLOB no siempre tiene que terminar en tiro: a veces su trabajo es solo entregar la posesión limpia." }
+  ],
+  drills:[
+    { n:"Saques: lateral y bajo el canasto", d:"El bloque base de saques del equipo: la caja caminada primero y ejecutada después, tres veces por lado, con las dos lecturas.", lib:["saque"] },
+    { n:"La caja: tres salidas 5 contra 0", d:"Desde la caja se encadenan las salidas base — cortador al aro, tiradora a la esquina y bloqueador que sella — hasta que cada jugadora domina las tres.", lib:["saque","blob"] }
+  ],
+  diagram: iqFind("boxset").diagram },
+{ id:"blob-screen", cat:"blob", name:"BLOB — Pantalla para la tiradora", playCat:"saque-canasto", iqId:"boxset",
+  ctx:"Saque de fondo en campo ofensivo · necesitas un triple o un tiro rápido · tu mejor tiradora en cancha",
+  short:"Variante de la caja: la grande cruza a poner la pantalla y la tiradora sale rizándola a la esquina para el catch and shoot.",
+  explain:[
+    "Sale de la misma caja, pero la acción está diseñada para una sola protagonista: la tiradora (2) arranca del poste bajo y su compañera grande (5) cruza la pintura a ponerle la pantalla sobre su defensora. La tiradora riza pegada a la pantalla — hombro con hombro — y sale a la esquina, ya cuadrada, para recibir y tirar en un tiempo.",
+    "Las demás venden la jugada: la del otro poste bajo corta duro al aro (si su defensora ayuda sobre la tiradora, el pase es suyo) y la del codo contrario se abre como seguridad. El sacador mira primero la esquina; si la defensora de la tiradora pasa la pantalla por fuera para anticipar, la tiradora riza al aro en la siguiente repetición — esa es la lectura que castiga el ajuste."
+  ],
+  alts:[
+    { n:"Opción B — Rizo al aro", w:"Cuándo: la defensora de la tiradora se abre por fuera para esquivar la pantalla o la persigue muy pegada.", d:"La tiradora cambia el recorrido en el último paso y riza hacia el aro por detrás de la pantalla; la grande, tras pantallar, sella a la defensora fuera de la pintura. Pase del sacador por encima, a la mano alejada." },
+    { n:"Opción C — La grande se abre (pop)", w:"Cuándo: la defensa carga dos defensoras sobre la tiradora en la esquina.", d:"Tras poner la pantalla, la grande se abre al codo o a la línea de tres corta y recibe el segundo pase para el tiro o para atacar el closeout. La esquina ocupada por dos defensoras siempre deja a alguien libre: suele ser la bloqueadora." }
+  ],
+  drills:[
+    { n:"Saques: lateral y bajo el canasto", d:"El bloque base de saques: esta variante se monta sobre la misma caja del Box Set, caminando primero el recorrido de la tiradora.", lib:["saque"] },
+    { n:"Manejo de balón y tiro en movimiento", d:"La tiradora practica recibir en movimiento, cuadrarse en un tiempo y tirar: exactamente el gesto que cierra esta jugada en la esquina.", lib:["tiro"] }
+  ],
+  diagram:{ court:"half",
+    tokens:[T("S","S","off"),T("1","1","off"),T("2","2","off"),T("4","4","off"),T("5","5","off"),T("X2","X2","def"),T("X5","X5","def")],
+    steps:[
+      S({"S":[75,5],"1":[61,29],"2":[89,29],"4":[61,46],"5":[89,46],"X2":[94,33],"X5":[94,49]},"S"),
+      S({"S":[75,5],"1":[66,24],"2":[124,18],"4":[112,58],"5":[82,33],"X2":[108,24],"X5":[88,40]},"S",
+        [A("screen",88,44,83,35), A("cut",90,30,121,19), A("cut",62,31,65,26), A("cut",62,44,109,56)]),
+      S({"S":[75,5],"1":[66,24],"2":[128,15],"4":[112,58],"5":[82,33],"X2":[112,22],"X5":[88,40]},"2",
+        [A("pass",77,7,125,16)])
+    ] } },
+{ id:"slob-stack", cat:"slob", name:"SLOB — Line / Stack", playCat:"saque-lateral", iqId:"stack",
+  ctx:"Saque lateral en campo ofensivo · posesión segura o tiro diseñado · la defensa no sabe quién es la primera opción",
+  short:"Los cuatro en línea frente al sacador: salen en cadena en direcciones distintas y la línea misma es la pantalla.",
+  explain:[
+    "Los cuatro atacantes se colocan en una línea vertical (stack), hombro con hombro, cerca de la banda y frente a quien saca. Al arrancar, cada uno sale en una dirección distinta y en cadena: la primera corta al aro usando los cuerpos de la línea, la segunda se abre arriba, la tercera a la esquina y la cuarta queda de seguridad. La defensa no puede anticipar porque la línea esconde quién es la opción principal hasta el último paso.",
+    "Es el SLOB de cabecera para dos trabajos distintos: asegurar la posesión cuando el partido pide calma, y buscar tiro cuando la cadena se diseña al revés — la primera salida como señuelo y la tercera como tiradora. El orden de la cadena se decide en el tiempo muerto, no en la banda."
+  ],
+  alts:[
+    { n:"Opción B — Cadena invertida (la tercera es la tiradora)", w:"Cuándo: la defensa ya vio el stack una vez y persigue a la primera que sale.", d:"Las dos primeras salidas se venden como señuelos duros — corte al aro y apertura arriba — y la tercera de la línea, que la defensa ya relajó, sale a la esquina o al ala para el tiro. Misma formación, distinto final: por eso el stack se repite sin quemarse." },
+    { n:"Opción C — Seguridad atrás y posesión larga", w:"Cuándo: ventaja en el marcador y el reloj de partido es tu aliado.", d:"La última de la línea se abre hacia atrás, casi a media cancha, y recibe el pase de seguridad lejos de cualquier trampa. Desde ahí el equipo gasta reloj con su ofensiva de control, con las mejores tiradoras de libres tocando el balón." }
+  ],
+  drills:[
+    { n:"Saques: lateral y bajo el canasto", d:"El bloque base de saques del equipo incluye este SLOB: la línea en cadena, caminada en orden y luego ejecutada con conteo de 5 segundos.", lib:["saque"] },
+    { n:"La línea en cadena 5 contra 0", d:"Se practican las salidas en orden — aro, arriba, esquina y seguridad — rotando posiciones en el stack hasta dominar las cuatro.", lib:["saque","slob"] }
+  ],
+  diagram: iqFind("stack").diagram },
+{ id:"slob-elevator", cat:"slob", name:"SLOB — Elevator Doors", playCat:"saque-lateral", iqId:"elevator",
+  ctx:"Saque lateral (también sirve de fondo) · necesitas el tiro de tu mejor tiradora · tras tiempo muerto",
+  short:"Dos bloqueadoras dejan un hueco, la tiradora sprinta entre ellas y las puertas se cierran dejando fuera a su defensora.",
+  explain:[
+    "Dos compañeras se colocan lado a lado cerca del codo o de la línea de tres, dejando entre ellas un hueco del ancho de un cuerpo. La tiradora parte de debajo del aro o de la esquina, sprinta y pasa justo por ese hueco rozando los hombros; en cuanto cruza, las dos bloqueadoras se juntan — cierran las puertas — y su defensora, que viene persiguiéndola, choca con la pared ya formada.",
+    "La tiradora recibe arriba, sola, para el tiro. El detalle que lo decide todo es el tiempo: si las puertas cierran tarde, la defensora pasa con ella; si cierran pronto, hay falta en movimiento. La tiradora manda con su último paso: las puertas cierran cuando ella ya está del otro lado."
+  ],
+  alts:[
+    { n:"Opción B — Rizo si la defensora esquiva por fuera", w:"Cuándo: la defensora, esperando las puertas, se abre por fuera de las bloqueadoras para atajar.", d:"La tiradora lee la salida ancha y riza hacia el aro por detrás de las puertas; la bloqueadora del lado del aro sella a la defensora y el pase va dentro. La misma amenaza del tiro fabrica la bandeja." },
+    { n:"Opción C — Puertas como señuelo, tiro del otro lado", w:"Cuándo: un tercer defensor rival se queda arriba esperando a la tiradora a la salida.", d:"La acción se vende completa hacia las puertas y el sacador pasa al lado contrario, donde la segunda tiradora se abrió aprovechando que la defensa cargó dos cuerpos sobre el ascensor. Castiga el ajuste sin cambiar la formación." }
+  ],
+  drills:[
+    { n:"Saques: lateral y bajo el canasto", d:"El bloque base de saques: las puertas se montan primero sin defensa, cerrando al último paso de la tiradora, y luego con persecución real.", lib:["saque"] },
+    { n:"Manejo de balón y tiro en movimiento", d:"Recepción tras sprint, pies ya orientados y tiro en un tiempo: el gesto exacto que la tiradora ejecuta al salir de las puertas.", lib:["tiro"] }
+  ],
+  diagram: iqFind("elevator").diagram },
+{ id:"ato-pinza", cat:"ato", name:"ATO — Doble cortina y tiro en los primeros segundos", playCat:"ofensiva",
+  ctx:"Primera posesión tras un tiempo muerto · media cancha · buscas anotar antes de que la defensa se rearme",
+  short:"La tiradora cruza por una doble cortina escalonada y recibe en el ala para tirar; el grande continúa como segunda lectura.",
+  explain:[
+    "Un ATO (after timeout) funciona porque la defensa sale del tiempo pensando en lo hablado, no en lo que viene: la jugada debe buscar el tiro en los primeros segundos, con una sola acción clara. Aquí la tiradora (2) arranca de la esquina contraria y cruza toda la pintura por una doble cortina escalonada de las dos grandes (4 y 5), que se colocan en diagonal para que la persecución tenga que pasar dos cuerpos.",
+    "La tiradora recibe en el ala, ya cuadrada, y tira o ataca el closeout. Detrás de la acción, la segunda grande continúa al aro: si la defensa cambia en la doble cortina, el pase interior a la que sella es la anotación. Todo lo demás es decoración con propósito: la del lado fuerte se abre a la esquina para que su defensora no pueda ayudar."
+  ],
+  alts:[
+    { n:"Opción B — Sello tras el cambio", w:"Cuándo: la defensa cambia (switch) en la doble cortina para no perseguir.", d:"La grande que puso la segunda cortina sella al defensor pequeño que le quedó y pide el balón dentro; la tiradora, en vez de tirar, mete el pase interior. El cambio que salva el tiro regala la pintura." },
+    { n:"Opción C — Rechazo y ataque por el medio", w:"Cuándo: la defensora de la tiradora se pasa de largo anticipando la cortina.", d:"La tiradora rechaza la doble cortina y corta por el medio hacia el aro; la armadora la premia con el pase adelantado o ataca ella el espacio que deja la defensa corriendo hacia la cortina. Se anuncia con una señal distinta para que las grandes liberen el carril." }
+  ],
+  drills:[
+    { n:"5 contra 0 — ofensiva por conceptos", d:"La secuencia del ATO se recorre sin defensa hasta automatizarla: pase, corte, cortinas a tiempo y cada repetición termina en tiro.", lib:["ofensiva"] },
+    { n:"Manejo de balón y tiro en movimiento", d:"La recepción en el ala tras la doble cortina: pies orientados, un tiempo y tiro, que es como debe llegar el balón en el ATO.", lib:["tiro"] }
+  ],
+  diagram:{ court:"half",
+    tokens:[T("1","1","off"),T("2","2","off"),T("3","3","off"),T("4","4","off"),T("5","5","off"),T("X2","X2","def")],
+    steps:[
+      S({"1":[75,105],"2":[28,26],"3":[122,72],"4":[58,52],"5":[92,52],"X2":[34,32]},"1"),
+      S({"1":[75,105],"2":[66,40],"3":[124,60],"4":[63,50],"5":[79,50],"X2":[48,38]},"1",
+        [A("cut",30,28,63,39), A("screen",59,52,62,50), A("screen",91,52,81,50), A("cut",123,70,124,62)]),
+      S({"1":[75,105],"2":[24,74],"3":[126,58],"4":[63,50],"5":[80,28],"X2":[40,58]},"2",
+        [A("pass",73,102,27,77), A("cut",80,48,80,31), A("cut",27,42,25,71)])
+    ] } },
+{ id:"ult-3", cat:"ultimos", name:"3 segundos o menos — Catch and shoot", playCat:"saque-lateral",
+  ctx:"Reloj de partido: 3 s o menos · necesitas tiro en el saque · la jugada es una sola: recibir y tirar",
+  short:"Sin drible posible: pantalla, salida a espacio y recepción ya cuadrada. El tiro sale antes de que suene la bocina.",
+  explain:[
+    "Con 3 segundos o menos no existe el drible productivo ni el pase extra: la jugada es recibir y tirar (catch and shoot) en un solo movimiento. La tiradora sale de una pantalla colocada en su camino hacia el espacio de tiro — aquí, desde el stack corto hacia el ala alta — y debe recibir con los pies ya orientados al aro, girando en el aire o con un paso de caída (hop) que la deje cuadrada sin consumir tiempo.",
+    "El pase es la mitad de la jugada: va al hombro alejado de la defensora y llega con la tiradora ya en su gesto. Quien saca cuenta en silencio: si la primera opción no está libre al segundo pase de ojos, el balón va a la segunda receptora arriba, cuyo tiro forzado vale más que un saque perdido. Con menos de 0.3 segundos, directamente, solo el toque (tip) o el tiro en el aire tienen sentido."
+  ],
+  alts:[
+    { n:"Opción B — Segunda receptora arriba", w:"Cuándo: la defensa niega a la tiradora con un cambio o una ayuda arriba.", d:"La armadora, que fingió ser seguridad, se convierte en la tiradora: recibe arriba, un paso de caída y tiro de tres. Es un tiro peor, pero es un tiro: con 3 segundos, cualquier lanzamiento organizado supera al saque que no sale." },
+    { n:"Opción C — Lob al aro si defienden el perímetro", w:"Cuándo: la defensa se pega a todas las tiradoras y deja el aro con un solo defensor bajo.", d:"La grande corta desde el codo al aro y el sacador lanza el lob por encima de la ayuda. Solo se usa con pasadora alta y grande que gane el salto: es la lectura contra la negación total, no la primera opción." }
+  ],
+  drills:[
+    { n:"Saques: lateral y bajo el canasto", d:"Los saques de cierre se entrenan con reloj real: recepción y tiro antes de la cuenta de 3, con la segunda receptora activa.", lib:["saque"] },
+    { n:"Cierre: tiros libres y enfriamiento", d:"El bloque de cierre trabaja el tiro bajo la rutina de partido y con fatiga: el mismo pulso que exige el catch and shoot final.", lib:["cierre"] }
+  ],
+  diagram:{ court:"half",
+    tokens:[T("S","S","off"),T("1","1","off"),T("2","2","off"),T("3","3","off"),T("5","5","off"),T("X2","X2","def")],
+    steps:[
+      S({"S":[146,64],"1":[70,95],"2":[104,44],"3":[30,24],"5":[112,52],"X2":[98,40]},"S"),
+      S({"S":[146,64],"1":[70,95],"2":[126,78],"3":[18,16],"5":[108,47],"X2":[112,58]},"S",
+        [A("screen",111,51,109,48), A("cut",105,45,124,75), A("cut",29,25,19,17)]),
+      S({"S":[146,64],"1":[70,95],"2":[130,84],"3":[18,16],"5":[108,47],"X2":[118,66]},"2",
+        [A("pass",143,65,131,81)])
+    ] } },
+{ id:"ult-8", cat:"ultimos", name:"Entre 4 y 8 segundos — Una acción con drible", playCat:"ofensiva",
+  ctx:"Reloj de partido: 4–8 s · saque en tu campo o media cancha · hay tiempo para UNA acción, no para un sistema",
+  short:"Recepción en movimiento, una pantalla alta y una decisión: pull-up, continuación o esquina. Nada más cabe en 8 segundos.",
+  explain:[
+    "Entre 4 y 8 segundos cabe exactamente una acción con drible: recibir en movimiento, usar una pantalla y decidir. Aquí el balón entra a la armadora (1) cerca de media cancha, ya corriendo hacia el aro, y la grande (5) llega en tránsito a poner la pantalla alta. La armadora ataca el espacio: pull-up en la línea de tiros libres si la defensora pasa por debajo o se queda atrás, continuación de la grande si hay cambio, o la esquina si la ayuda sale del tirador.",
+    "Lo que mata estas posesiones es dudar: cada jugadora conoce su lectura antes del saque y el primer gesto es hacia el aro. Si la pantalla no crea nada en dos dribles, el balón va a la esquina y el tiro sale igual: un tiro forzado a tiempo puntúa en el marcador; una posesión que muere con el balón en las manos, no."
+  ],
+  alts:[
+    { n:"Opción B — Mano a mano (handoff) con la tiradora", w:"Cuándo: la defensa niega la recepción de la armadora o la presiona de espaldas.", d:"El balón entra a la grande arriba y la tiradora llega en carrera a recoger el mano a mano, ya en velocidad, con su defensora un paso atrás. Misma cuenta de segundos, pero el drible lo inicia quien mejor tira tras bote." },
+    { n:"Opción C — Aclarado (iso) para tu mejor 1 contra 1", w:"Cuándo: tienes un emparejamiento claramente favorable y la defensa rival ayuda poco.", d:"Se vacía un lado entero (cuatro abiertas, lejos) y tu mejor jugadora de 1 contra 1 ataca con 5 segundos de drible como máximo, con la orden de terminar en tiro o falta recibida. Sin pantallas que traigan ayudas: la claridad es la jugada." }
+  ],
+  drills:[
+    { n:"Transición 3 contra 2 / 2 contra 1", d:"Decidir en menos de cuatro segundos atacando en movimiento: la misma velocidad de lectura que exige la acción de 4–8 segundos.", lib:["transicion"] },
+    { n:"Manejo de balón y tiro en movimiento", d:"Pull-up tras cambio de mano y tiro tras recepción: las dos terminaciones de esta posesión, en rotación continua.", lib:["tiro"] }
+  ],
+  diagram:{ court:"half",
+    tokens:[T("S","S","off"),T("1","1","off"),T("2","2","off"),T("3","3","off"),T("5","5","off")],
+    steps:[
+      S({"S":[146,118],"1":[110,120],"2":[20,22],"3":[128,42],"5":[95,128]},"S"),
+      S({"S":[146,118],"1":[88,100],"2":[20,22],"3":[128,42],"5":[82,88]},"1",
+        [A("pass",143,117,112,119), A("dribble",107,118,91,102), A("cut",96,126,84,91)]),
+      S({"S":[146,118],"1":[70,55],"2":[20,20],"3":[130,38],"5":[78,30]},"1",
+        [A("dribble",86,97,72,59), A("cut",81,85,78,33)])
+    ] } },
+{ id:"ult-to", cat:"ultimos", name:"La regla de oro — El tiempo se pide ANTES", playCat:"cierre",
+  ctx:"Últimos segundos · te queda un tiempo muerto · antes de sacar o de cruzar media cancha",
+  short:"El tiempo muerto vale el doble pedido a tiempo: paras el caos, dibujas la jugada y, en los últimos 2 minutos, eliges dónde sacar.",
+  explain:[
+    "La regla de oro de los cierres: si te queda un tiempo muerto y viene una posesión decisiva, se pide ANTES — antes de sacar de fondo tras la canasta rival, antes de cruzar media cancha a la desesperada, antes de que tu jugadora quede atrapada contra la banda. Pedido a tiempo, el tiempo muerto hace tres trabajos: detiene el caos, te deja dibujar la jugada con el equipo mirando la pizarra y coloca el balón donde tú eliges.",
+    "En FIBA hay un detalle que decide partidos: en los últimos 2 minutos del cuarto cuarto o de la prórroga, si pides el tiempo con el balón en tu campo defensivo, puedes elegir que el saque se haga en campo ofensivo, desde la línea de saque frente a la mesa. Es la diferencia entre recorrer toda la cancha en 8 segundos o empezar la jugada ya en posición de tiro. El tiempo que se guarda «por si acaso» y nunca se usa no aparece en el marcador: los partidos se pierden con tiempos sin gastar."
+  ],
+  alts:[
+    { n:"Opción B — Gastarlo tras la canasta rival, no antes", w:"Cuándo: el rival anota y tu equipo tiende a sacar rápido y desordenado.", d:"El tiempo se pide justo tras la canasta recibida, con el balón muerto: mismo efecto de orden, pero además cortas el impulso emocional del rival y su presión tras canasta antes de que se monte." },
+    { n:"Opción C — No pedirlo: atacar a la defensa desordenada", w:"Cuándo: tu equipo ya va en transición con ventaja numérica o la defensa rival está cruzada en los emparejamientos.", d:"La excepción a la regla: si la posesión ya nace con ventaja — contraataque, defensa sin emparejar — pedir el tiempo regala al rival lo que no tiene: orden. La regla de oro manda pensar antes; no manda pedirlo siempre." }
+  ],
+  drills:[
+    { n:"Cierre: tiros libres y enfriamiento", d:"El bloque de cierre incluye el resumen del coach: el momento de practicar en frío cómo se gasta un tiempo y qué se dice en él.", lib:["cierre"] },
+    { n:"Saques: lateral y bajo el canasto", d:"Lo que el tiempo compra es un saque diseñado: el SLOB y el BLOB del equipo deben estar tan entrenados que baste nombrarlos en el tiempo.", lib:["saque"] }
+  ],
+  diagram:{ court:"full",
+    tokens:[T("1","1","off"),T("2","2","off"),T("3","3","off"),T("X1","X1","def")],
+    steps:[
+      S({"1":[75,238],"2":[30,220],"3":[120,215],"X1":[75,228]},"1"),
+      S({"1":[42,192],"2":[30,182],"3":[54,184],"X1":[90,215]},"1",
+        [A("cut",73,235,45,195), A("cut",118,213,57,186)]),
+      S({"1":[144,66],"2":[110,60],"3":[75,42],"X1":[104,66]},"1",
+        [A("cut",44,190,141,69), A("cut",32,180,108,62), A("cut",55,182,77,45)])
+    ] } },
+{ id:"reloj-falta3", cat:"reloj", name:"Arriba por 3 — Cuándo hacer la falta y cuándo no", playCat:"defensiva",
+  ctx:"Defiendes · arriba por 3 · menos de 10 s · el rival saca o sube el balón buscando el triple del empate",
+  short:"La falta intencional arriba por 3 quita el triple del empate, pero mal hecha lo regala: se hace tarde, abajo y sobre el drible, nunca sobre el tiro.",
+  explain:[
+    "La lógica es matemática: arriba por 3, un triple rival empata; dos tiros libres, no. Por eso muchos staffs ordenan la falta intencional cuando el reloj baja de unos 6–7 segundos y el balón está lejos del aro: la falta se hace sobre el drible o justo en la recepción, con el defensor llegando bajo control y agarrando balón y cuerpo sin gesto de tiro posible — falta sobre el suelo, dos tiros libres (si el rival está en bonus) y el partido sigue siendo tuyo salvo rebote ofensivo tras el segundo libre fallado a propósito.",
+    "Los riesgos son reales y hay que nombrarlos: si la falta llega mientras el rival ya está en movimiento de tiro, son tres tiros libres y el empate gratis; si el defensor no juega el balón, la falta puede ser antideportiva (en FIBA: dos tiros y posesión, el peor escenario); y tras los libres, tu equipo debe cerrar el rebote del segundo tiro, que el rival fallará a propósito buscando la posesión. La falta tampoco se hace si quedan 10+ segundos — el rival anotaría los libres y aún tendría posesión tras tu saque — ni si tu defensora llega tarde y descontrolada: entonces se defiende el triple con las manos arriba y sin falta."
+  ],
+  alts:[
+    { n:"Opción B — No hacer falta: defender el triple", w:"Cuándo: quedan más de 8–10 s, tu equipo no tiene la falta ensayada o el rival trae a su mejor tiradora en racha.", d:"Se cambia todo en las cortinas, se persigue por encima y se contesta el tiro con la mano alta sin saltar sobre la tiradora. Aceptas el riesgo del triple a cambio de no regalar libres ni rebotes ofensivos tras el fallo provocado." },
+    { n:"Opción C — Falta en el saque, antes de que organicen", w:"Cuándo: el rival saca de banda lejos del aro y su receptora recibe de espaldas o botando hacia atrás.", d:"La falta se hace en la primera recepción, con el balón a 20 metros del aro y cero posibilidad de gesto de tiro: es el momento más seguro de toda la secuencia, y deja el reloj donde estaba para los tiros libres." }
+  ],
+  drills:[
+    { n:"Defensa de ayuda y rotaciones", d:"Cambiar todo y contestar sin falta exige la misma disciplina de ayudas y cierres que se trabaja en este bloque defensivo.", lib:["defensa"] },
+    { n:"Cierre: tiros libres y enfriamiento", d:"Tras la falta viene el rebote del segundo libre: el bloque de cierre entrena la rutina de libres y el box-out bajo presión de reloj.", lib:["cierre"] }
+  ],
+  diagram:{ court:"half",
+    tokens:[T("R1","R1","opp"),T("R2","R2","opp"),T("X1","X1","def"),T("X2","X2","def"),T("X3","X3","def"),T("X5","X5","def")],
+    steps:[
+      S({"R1":[146,70],"R2":[110,66],"X2":[103,61],"X1":[75,100],"X3":[38,52],"X5":[75,32]},"R1"),
+      S({"R1":[146,70],"R2":[108,64],"X2":[105,60],"X1":[75,100],"X3":[38,52],"X5":[75,32]},"R2",
+        [A("pass",143,69,111,65), A("cut",102,60,104,60)]),
+      S({"R1":[146,70],"R2":[106,60],"X2":[106,59],"X1":[75,100],"X3":[38,52],"X5":[75,32]},"R2",
+        [A("dribble",109,63,107,61)])
+    ] } },
+{ id:"reloj-proteger", cat:"reloj", name:"Proteger la ventaja sin dejar de atacar", playCat:"ofensiva",
+  ctx:"Atacas · arriba por 4–8 · últimos 2 minutos · el reloj es tuyo, pero la pasividad es del rival",
+  short:"Cinco abiertas, el balón en tus mejores manos y una orden clara: se gasta reloj atacando, no escondiendo el balón.",
+  explain:[
+    "Proteger una ventaja no es dejar de jugar: los equipos que se esconden en una esquina acaban tirando forzados con 2 segundos de posesión o perdiendo el balón contra la presión. La versión correcta es ofensiva de control con intención: cinco abiertas para estirar la defensa, el balón circulando entre tus mejores decisiones y tus mejores tiradoras de libres, y una regla de oro interna — se ataca cualquier bandeja o tiro abierto claro que la defensa regale, aunque queden 15 segundos de posesión.",
+    "La gestión fina: cada posesión debe consumir su reloj sin regalar contraataques; tras anotar o perder, el balance defensivo es inmediato (dos atrás siempre). Y el balón vive lejos de las esquinas y de la banda de media cancha, donde viven las trampas: si la presión sube, el pase del medio y la salida por el centro, nunca el drible hacia la esquina."
+  ],
+  alts:[
+    { n:"Opción B — Aclarado para tu mejor jugadora", w:"Cuándo: la defensa presiona todo el campo y el circulación se atasca.", d:"Se vacía un lado y tu mejor 1 contra 1 ataca desde arriba con espacio: o termina en bandeja/tiro claro, o la ayuda rival le regala la esquina. La ventaja se protege anotando, no sobreviviendo." },
+    { n:"Opción C — Jugar por la falta: balón a tus libres", w:"Cuándo: el rival ya está en bonus y necesita hacer falta para parar el reloj.", d:"El balón se concentra en tus dos mejores tiradoras de tiros libres y las demás se abren como receptoras seguras; cada falta rival es un punto casi seguro y reloj detenido a tu favor. Se evita que reciba quien peor tira, aunque sea tu mejor jugadora con balón." }
+  ],
+  drills:[
+    { n:"5 contra 0 — ofensiva por conceptos", d:"La ofensiva de control se automatiza sin defensa: espacios, circulación y la regla de atacar lo que la defensa regale.", lib:["ofensiva"] },
+    { n:"Cierre: tiros libres y enfriamiento", d:"Si el plan es vivir en la línea, los libres se entrenan con rutina de partido y fatiga, como en este bloque de cierre.", lib:["cierre"] }
+  ],
+  diagram:{ court:"half",
+    tokens:[T("1","1","off"),T("2","2","off"),T("3","3","off"),T("4","4","off"),T("5","5","off"),T("X1","X1","def")],
+    steps:[
+      S({"1":[75,100],"2":[18,60],"3":[132,60],"4":[25,20],"5":[125,20],"X1":[75,92]},"1"),
+      S({"1":[75,100],"2":[18,60],"3":[130,55],"4":[25,20],"5":[125,22],"X1":[95,80]},"3",
+        [A("pass",77,97,128,58), A("pass",130,57,126,25)]),
+      S({"1":[75,88],"2":[18,60],"3":[128,52],"4":[25,20],"5":[125,22],"X1":[80,78]},"1",
+        [A("pass",124,25,80,85), A("dribble",76,90,75,80)])
+    ] } },
+{ id:"reloj-2414", cat:"reloj", name:"El reloj de tiro en los cierres — 24 y 14", playCat:"cierre",
+  ctx:"Cualquier cierre · cada saque y cada rebote ofensivo reinicia el reloj de forma distinta · saberlo es una jugada más",
+  short:"En FIBA: 24 con posesión nueva, 14 si conservas el balón en campo ofensivo. Llamar la jugada correcta depende de ese número.",
+  explain:[
+    "El reloj de tiro decide qué jugada cabe en cada posesión del cierre, y en FIBA sus reinicios son exactos: 24 segundos nuevos cuando cambia la posesión o cuando el saque es en tu campo defensivo; 14 segundos cuando tu equipo conserva el balón en campo ofensivo tras un rebote ofensivo en el que el balón tocó el aro, tras una falta o violación del rival con saque en campo ofensivo, o si el juego se detiene por una causa ajena al equipo que controlaba. Si el balón no tocó el aro y lo recuperas, no hay reinicio: queda lo que había.",
+    "La aplicación práctica: con 14 no cabe el sistema completo, cabe una acción — por eso los equipos tienen una jugada corta de 14 (pantalla alta inmediata o saque diseñado). Con 24 tras rebote defensivo y ventaja en el marcador, la posesión se estira al máximo sin dejar de atacar. Y en defensa, saber que el rival juega con 14 tras su rebote ofensivo cambia la consigna: presión al balón desde el saque, sin falta, porque el reloj ya defiende contigo."
+  ],
+  alts:[
+    { n:"Opción B — Jugada corta de 14 tras rebote ofensivo", w:"Cuándo: tu grande baja el rebote ofensivo y el reloj queda en 14 con la defensa desordenada.", d:"Nada de rearmar el sistema: la grande sale a la pantalla alta inmediata o sella dentro si su defensora quedó detrás del rebote. La defensa está en su peor momento justo tras perder el rebote: se ataca ahí." },
+    { n:"Opción C — En defensa: gastar su 14 sin falta", w:"Cuándo: el rival conserva el balón con 14 tras rebote ofensivo o saque en campo ofensivo.", d:"Se defiende la acción corta conocida (su ATO o su pantalla alta) con presión sobre el balón y cambios decididos, confiando en que 14 segundos no alcanzan para su segunda opción. La única orden prohibida: hacer falta y regalarle un reloj nuevo." }
+  ],
+  drills:[
+    { n:"Transición 3 contra 2 / 2 contra 1", d:"Atacar antes de que la defensa se plante, en menos de cuatro segundos: el hábito que convierte un reloj de 14 en una ventaja.", lib:["transicion"] },
+    { n:"Saques: lateral y bajo el canasto", d:"Los saques en campo ofensivo tras falta rival son posesiones de 14: el SLOB y el BLOB del equipo son su jugada corta natural.", lib:["saque"] }
+  ],
+  diagram:{ court:"half",
+    tokens:[T("1","1","off"),T("2","2","off"),T("5","5","off"),T("X5","X5","def")],
+    steps:[
+      S({"5":[70,24],"1":[75,95],"2":[125,35],"X5":[80,32]},"5"),
+      S({"5":[70,24],"1":[78,88],"2":[128,30],"X5":[80,32]},"1",
+        [A("pass",71,27,77,85), A("cut",126,34,128,31)]),
+      S({"5":[80,66],"1":[72,58],"2":[128,30],"X5":[82,55]},"1",
+        [A("cut",70,26,79,63), A("dribble",77,85,73,61)])
+    ] } },
+{ id:"presion-1211", cat:"presion", name:"Rompepresión cancha completa — vs 1-2-1-1", playCat:"presion",
+  ctx:"El rival presiona 1-2-1-1 tras canasta o saque de fondo · tu aro es el de abajo en el diagrama · objetivo: el pase del medio",
+  short:"Dos receptoras, la del medio como destino y la profunda como castigo: contra la 1-2-1-1 se rompe por el centro, nunca por la banda.",
+  explain:[
+    "Contra la 1-2-1-1, la formación de salida coloca a dos receptoras a la altura del tiro libre extendido, una jugadora en el medio — el corazón del rompepresión — y una profunda que estira la última línea. El saque entra a un lado, pero la jugada real es el segundo pase: la receptora devuelve la mirada al medio y la jugadora central recibe de frente, gira y ataca con ventaja numérica, porque la presión ya comprometió a tres defensoras detrás del balón.",
+    "Las dos reglas que no se negocian: el pase del medio rompe la presión (un pase al centro deja a la defensa corriendo hacia atrás), y nadie pica — dribla — en la esquina: ni en la esquina de fondo tras el saque ni contra la banda a la altura de media cancha, que es donde la 1-2-1-1 monta su trampa con la línea como defensora extra. Si el medio está negado, el balón vuelve a la sacadora, que entra como receptora libre detrás del balón."
+  ],
+  alts:[
+    { n:"Opción B — Pase largo a la profunda", w:"Cuándo: la última defensora de la 1-2-1-1 se adelanta a cazar el pase del medio.", d:"La jugadora profunda, que fingía ser solo un estiramiento, corta a la espalda de la última línea y recibe el pase largo de la sacadora o de la primera receptora. Una vez castigado, el rival baja su última línea y el pase del medio vuelve a existir." },
+    { n:"Opción C — Devolver a la sacadora y subir en orden", w:"Cuándo: el medio está negado y las receptoras están marcadas al hombre.", d:"La sacadora, tras pasar, entra a la cancha como la jugadora libre — su defensora suele quedarse mirando el saque — recibe la devolución detrás del balón y sube dribbling por el centro con el equipo ya reordenado en carriles." }
+  ],
+  drills:[
+    { n:"Presión toda la cancha 2-2-1", d:"El bloque de presión del equipo se entrena desde las dos caras: montar la presión y romperla con pase del medio.", lib:["presion"] },
+    { n:"Transición 3 contra 2 / 2 contra 1", d:"Tras romper la primera línea, la posesión se convierte en transición con ventaja: carriles abiertos y pase adelantado.", lib:["transicion"] }
+  ],
+  diagram:{ court:"full",
+    tokens:[T("S","S","off"),T("1","1","off"),T("2","2","off"),T("3","3","off"),T("4","4","off"),T("5","5","off"),T("X1","X1","def"),T("X2","X2","def"),T("X3","X3","def"),T("X4","X4","def"),T("X5","X5","def")],
+    steps:[
+      S({"S":[75,274],"1":[58,240],"2":[92,240],"3":[75,196],"4":[128,205],"5":[75,95],"X1":[75,232],"X2":[45,190],"X3":[105,190],"X4":[75,150],"X5":[75,45]},"S"),
+      S({"S":[75,274],"1":[56,238],"2":[120,225],"3":[75,190],"4":[128,205],"5":[75,95],"X1":[64,234],"X2":[45,190],"X3":[105,190],"X4":[75,150],"X5":[75,45]},"1",
+        [A("pass",74,271,58,241), A("cut",91,238,118,226), A("cut",75,194,75,191)]),
+      S({"S":[75,258],"1":[56,238],"2":[120,225],"3":[75,178],"4":[132,150],"5":[75,80],"X1":[64,234],"X2":[55,195],"X3":[100,185],"X4":[80,160],"X5":[75,45]},"3",
+        [A("pass",58,236,73,183), A("cut",129,203,131,154), A("cut",75,93,75,83)]),
+      S({"S":[75,258],"1":[56,238],"2":[120,225],"3":[75,178],"4":[134,138],"5":[75,38],"X1":[64,234],"X2":[55,195],"X3":[100,185],"X4":[95,150],"X5":[75,48]},"4",
+        [A("pass",76,175,132,141), A("cut",75,78,75,41)])
+    ] } },
+{ id:"presion-221", cat:"presion", name:"Rompepresión cancha completa — vs 2-2-1", playCat:"presion",
+  ctx:"El rival presiona 2-2-1 · trampa contra la banda tras dejar subir el balón · tu salida: ancho, medio y devolución a la sacadora",
+  short:"La 2-2-1 se rompe con receptoras anchas, el flash al medio detrás de la primera línea y la sacadora como válvula de escape.",
+  explain:[
+    "La 2-2-1 deja recibir el saque y subir unos metros: su trampa se cierra contra la banda entre la primera y la segunda línea. La salida correcta nace ancha: dos receptoras abiertas pegadas a las bandas para estirar la primera línea, una jugadora que flashea al medio justo detrás de esa primera línea y la sacadora entrando detrás del balón como válvula permanente.",
+    "Si el balón entra a un lado y la trampa asoma, no se pelea con drible contra la banda: se devuelve a la sacadora o se cambia de lado por el medio, y la presión queda corriendo de banda a banda hasta que llega tarde. La jugadora del medio, al recibir de frente, convierte la salida en ataque: dos pases más y la 2-2-1 está defendiendo un 3 contra 2 en su aro."
+  ],
+  alts:[
+    { n:"Opción B — Drible por el medio si se abren de más", w:"Cuándo: las dos primeras defensoras se separan tanto marcando a las receptoras anchas que el centro queda libre.", d:"La receptora ataca dribbling por el centro de la primera línea sin esperar el pase del medio: contra la 2-2-1, el hueco entre las dos de arriba es una invitación si están demasiado abiertas. Un solo drible decidido, no un paseo: al llegar a la segunda línea, el pase sale antes de la trampa." },
+    { n:"Opción C — Pase adelantado a la banda contraria", w:"Cuándo: la segunda línea carga todo el peso hacia el lado del balón.", d:"La receptora, antes de que la trampa cierre, lanza el pase diagonal a la compañera de la banda contraria que subió libre. La 2-2-1 defiende un lado por vez: el cambio de lado en el aire es su castigo estructural." }
+  ],
+  drills:[
+    { n:"Presión toda la cancha 2-2-1", d:"Este bloque monta la 2-2-1 con su trampa en la banda: entrenarla es también aprender dónde están sus huecos para romperla.", lib:["presion"] },
+    { n:"Transición 3 contra 2 / 2 contra 1", d:"Rota la presión, la salida se convierte en ventaja numérica: el ejercicio de transición entrena exactamente esa conversión.", lib:["transicion"] }
+  ],
+  diagram:{ court:"full",
+    tokens:[T("S","S","off"),T("1","1","off"),T("2","2","off"),T("3","3","off"),T("4","4","off"),T("5","5","off"),T("X1","X1","def"),T("X2","X2","def"),T("X3","X3","def"),T("X4","X4","def"),T("X5","X5","def")],
+    steps:[
+      S({"S":[75,274],"1":[40,238],"2":[110,238],"3":[75,205],"4":[20,150],"5":[130,120],"X1":[55,230],"X2":[95,230],"X3":[45,180],"X4":[105,180],"X5":[75,40]},"S"),
+      S({"S":[80,255],"1":[40,238],"2":[108,232],"3":[75,205],"4":[20,150],"5":[130,120],"X1":[60,228],"X2":[100,224],"X3":[45,180],"X4":[100,190],"X5":[75,40]},"2",
+        [A("pass",74,271,107,240), A("cut",75,272,79,257)]),
+      S({"S":[80,255],"1":[40,238],"2":[104,228],"3":[75,198],"4":[20,145],"5":[130,120],"X1":[60,228],"X2":[98,220],"X3":[50,185],"X4":[95,195],"X5":[75,40]},"3",
+        [A("pass",106,230,78,201), A("cut",75,203,75,199)]),
+      S({"S":[80,255],"1":[40,238],"2":[104,228],"3":[75,190],"4":[22,132],"5":[128,105],"X1":[60,228],"X2":[98,220],"X3":[45,170],"X4":[95,195],"X5":[75,45]},"4",
+        [A("pass",74,193,24,136), A("cut",129,118,128,108)])
+    ] } },
+{ id:"presion-media", cat:"presion", name:"Rompepresión de media cancha — Salir de la trampa", playCat:"presion",
+  ctx:"Te atrapan contra la banda a la altura de media cancha · el balón ya cruzó · prohibido picar en la esquina",
+  short:"Pivote, finta y pase al medio: la trampa de media cancha se castiga con el pase que la deja a dos defensoras detrás del balón.",
+  explain:[
+    "La trampa de media cancha se monta en el peor sitio para el ataque: contra la banda, con la línea de centro como segunda defensora — quien recibe el pase de vuelta atrás comete violación de campo atrás. La salida no es dribbling: es pivote y pase. La atrapada protege el balón alto, pivota alejándose de la trampa, finta el pase de banda para mover a la interceptora y mete el pase al medio, donde la compañera flashea hacia el balón.",
+    "La regla que se grita desde el banco: no picar en la esquina. Las esquinas de la media cancha — banda y línea central — son trampas prefabricadas: quien dribla hacia ahí se defiende solo contra cuatro líneas (dos defensoras y dos líneas). Al recibir el pase del medio, el ataque juega 4 contra 3 unos segundos: se ataca sin frenar, porque la presión castigada una vez se monta con menos fe la siguiente."
+  ],
+  alts:[
+    { n:"Opción B — Pase de vuelta y cambio de lado por arriba", w:"Cuándo: el medio está negado por la interceptora y la trampa aún no cerró del todo.", d:"La atrapada devuelve el balón a la compañera que quedó detrás — fuera del alcance de la trampa — y el balón cambia de lado por arriba en dos pases, lejos de la banda. La presión debe recorrer toda la cancha para volver a montar: suele llegar tarde." },
+    { n:"Opción C — Pedir el tiempo antes de la trampa", w:"Cuándo: ves la trampa formarse y tu jugadora va directa a la esquina con el drible.", d:"El tiempo muerto pedido ANTES de que la trampa cierre vale una posesión: tras el tiempo, el saque se organiza con receptoras abiertas y el medio ocupado. Es la aplicación directa de la regla de oro a la presión de media cancha." }
+  ],
+  drills:[
+    { n:"Presión toda la cancha 2-2-1", d:"La trampa contra la banda es el corazón de este bloque: salir de ella se entrena en el mismo montaje, cambiando los roles.", lib:["presion"] },
+    { n:"Transición 3 contra 2 / 2 contra 1", d:"Tras el pase del medio, la ventaja es 4 contra 3 en caída: el ejercicio de transición entrena atacar sin frenar en esa ventaja.", lib:["transicion"] }
+  ],
+  diagram:{ court:"half",
+    tokens:[T("1","1","off"),T("2","2","off"),T("3","3","off"),T("4","4","off"),T("X1","X1","def"),T("X2","X2","def"),T("X3","X3","def")],
+    steps:[
+      S({"1":[132,124],"2":[75,100],"3":[22,60],"4":[120,45],"X1":[126,118],"X2":[138,112],"X3":[80,82]},"1"),
+      S({"1":[132,124],"2":[78,92],"3":[22,60],"4":[120,45],"X1":[126,118],"X2":[138,112],"X3":[82,86]},"2",
+        [A("cut",76,98,78,93), A("pass",130,121,81,94)]),
+      S({"1":[132,124],"2":[75,70],"3":[24,52],"4":[122,40],"X1":[126,118],"X2":[138,112],"X3":[80,80]},"4",
+        [A("dribble",79,90,76,73), A("pass",76,68,120,42)])
+    ] } },
+{ id:"cierre-def", cat:"cierres", name:"Defensa de la última posesión", playCat:"defensiva",
+  ctx:"Defiendes · arriba por 2 (o empate) · última posesión rival · un triple te empata o te gana según el marcador",
+  short:"Sin falta con ventaja de 2, cambio en todo en la última acción y contestar sin saltar: la última defensa se decide antes del saque.",
+  explain:[
+    "La última defensa se gana en la consigna, no en el esfuerzo: tres órdenes y ninguna más. Primera: con ventaja de 2, prohibido hacer falta — un 2+1 o dos libres regalan lo que el rival no puede fabricar solo; se contesta con la mano alta y el cuerpo vertical, sin saltar sobre la tiradora. Segunda: en la última acción se cambia todo (switch) en cada cortina, aceptando el emparejamiento que salga, porque un triple abierto por una ayuda tardía es peor que cualquier mismatch de 4 segundos. Tercera: el aro se protege sin regalar la esquina — la ayuda del lado débil llega hasta la pintura y vuelve, porque el triple de esquina es el tiro que el rival diseñó.",
+    "El diagrama muestra la acción típica: pantalla alta del grande rival y el cambio limpio de tus dos defensoras, con la del balón quedándose sobre la continuación y la nueva defensora contestando el pull-up con ventaja de altura y sin falta. Si el rival ataca el aro buscando el empate a 2, la ayuda interior llega a la carga — círculo de no semicírculo en mente — y el resto cierra el rebote: la posesión no termina en el tiro, termina en tu rebote."
+  ],
+  alts:[
+    { n:"Opción B — Falta si vas arriba por 3 (nunca por 2)", w:"Cuándo: la ventaja es de 3 y el reloj baja de 6–7 segundos con el balón lejos del aro.", d:"Es la situación espejo de esta misma biblioteca: la falta sobre el drible quita el triple del empate. Con ventaja de 2 jamás: los libres empatan sin esfuerzo rival. La frontera entre las dos consignas es el marcador, y se confirma en el tiempo muerto, no de memoria." },
+    { n:"Opción C — Zona 2-3 de una sola posesión", w:"Cuándo: el rival tiene una tiradora que te ha castigado en individual toda la noche y su ATO es para ella.", d:"Sales del tiempo en una zona que no has mostrado en todo el partido: su jugada diseñada contra individual muere, y la zona solo debe sobrevivir una posesión de 10–14 segundos. Se anuncia como sorpresa de un solo uso, con el rebote cerrado por las dos grandes." }
+  ],
+  drills:[
+    { n:"Defensa de ayuda y rotaciones", d:"Cambiar todo, ayudar al aro y cerrar el rebote en cadena: las tres órdenes de la última defensa viven en este bloque.", lib:["defensa"] },
+    { n:"Cierre: tiros libres y enfriamiento", d:"El cierre de práctica incluye el resumen del coach: el ensayo en frío de las consignas que luego se gritan en la última posesión.", lib:["cierre"] }
+  ],
+  diagram:{ court:"half",
+    tokens:[T("R1","R1","opp"),T("R2","R2","opp"),T("R5","R5","opp"),T("X1","X1","def"),T("X2","X2","def"),T("X4","X4","def"),T("X5","X5","def")],
+    steps:[
+      S({"R1":[75,108],"R5":[60,84],"R2":[130,30],"X1":[75,99],"X5":[64,75],"X2":[122,38],"X4":[95,42]},"R1"),
+      S({"R1":[80,95],"R5":[68,84],"R2":[130,30],"X1":[70,80],"X5":[74,90],"X2":[122,38],"X4":[95,42]},"R1",
+        [A("screen",61,83,66,84), A("dribble",76,105,79,97), A("cut",65,74,72,87), A("cut",74,97,71,82)]),
+      S({"R1":[90,78],"R5":[72,40],"R2":[130,30],"X1":[73,48],"X5":[84,72],"X2":[122,38],"X4":[95,42]},"R1",
+        [A("dribble",81,93,88,80), A("cut",69,82,72,43), A("cut",72,88,75,51)])
+    ] } },
+{ id:"cierre-to", cat:"cierres", name:"El último tiempo muerto — Qué pedir", playCat:"cierre",
+  ctx:"Tu último tiempo · partido en un puño · 60 segundos para decir lo que decide el juego, ni una palabra más",
+  short:"Marcador, reloj y faltas verificados; una jugada, una consigna defensiva y el plan para los dos resultados del tiro. Todo lo demás sobra.",
+  explain:[
+    "Un último tiempo muerto no es una charla: es una lista de verificación ejecutada en orden. Primero, los datos, verificados con la mesa y no de memoria: marcador exacto, reloj de partido y de tiro, faltas de equipo (¿están en bonus?), tiempos que quedan a cada equipo y quién saca y desde dónde. Segundo, UNA jugada: la mejor del equipo para esa situación, nombrada por su nombre, con la primera opción y la seguridad — el diagrama la muestra como SLOB de stack con salida a la esquina.",
+    "Tercero, la defensa que viene después, para los dos resultados: si anotamos, ¿presión o repliegue? ¿Falta si vamos arriba por 3? Si fallamos, ¿rebote ofensivo con cuántas y falta inmediata a quién — a la peor tiradora de libres rival, nombrada por número? Y la última frase del tiempo es siempre la misma idea: cada jugadora repite su primer trabajo al salir. El tiempo que intenta corregir todo el partido no corrige nada: el que decide la siguiente posesión, la gana."
+  ],
+  alts:[
+    { n:"Opción B — Tiempo corto táctico: solo la jugada", w:"Cuándo: el equipo ya conoce las consignas de cierre porque las entrenó toda la temporada.", d:"Si la defensa posterior y las faltas están automatizadas, el tiempo entero es para la jugada: se dibuja dos veces, la repiten las cinco en voz alta y se sale. La brevedad también es una consigna: menos información, mejor ejecución." },
+    { n:"Opción C — Tiempo emocional: bajar pulsaciones", w:"Cuándo: el equipo llega al tiempo acelerado tras una racha rival, con errores de prisa.", d:"A veces lo que decide no es la jugada sino el pulso: agua, respiración, una sola frase de identidad («somos el equipo que defiende la última») y la jugada más simple del playbook. Un equipo sereno ejecuta una jugada normal mejor que un equipo alterado la jugada perfecta." }
+  ],
+  drills:[
+    { n:"Cierre: tiros libres y enfriamiento", d:"El resumen del coach al cerrar la práctica es el ensayo semanal de este tiempo: datos, una idea y la consigna de salida.", lib:["cierre"] },
+    { n:"Saques: lateral y bajo el canasto", d:"La jugada que se nombra en el último tiempo debe salir de este bloque: SLOB y BLOB entrenados hasta poder llamarlos por su nombre.", lib:["saque"] }
+  ],
+  diagram:{ court:"half",
+    tokens:[T("S","S","off"),T("1","1","off"),T("2","2","off"),T("4","4","off"),T("5","5","off")],
+    steps:[
+      S({"S":[146,66],"1":[108,66],"2":[108,58],"4":[108,74],"5":[70,40]},"S"),
+      S({"S":[146,66],"1":[100,95],"2":[128,24],"4":[84,30],"5":[76,44]},"S",
+        [A("cut",107,59,126,26), A("cut",107,67,101,93), A("screen",71,41,74,43), A("cut",107,73,86,32)]),
+      S({"S":[146,66],"1":[100,95],"2":[130,20],"4":[84,30],"5":[76,44]},"2",
+        [A("pass",143,65,131,23)])
+    ] } }
+];
+
+var ssOpenId = null;
+function ssFind(id){ return SS_SITS.find(function(s){ return s.id === id; }) || null; }
+function ssPlayFor(sit){ return state.plays.find(function(p){ return p.ssId === sit.id; }) || null; }
+function ssInGamePlan(sit){
+  var pl = ssPlayFor(sit);
+  if(!pl) return false;
+  return state.plan.situations.some(function(s){ return s.playId === pl.id; });
+}
+/* Crea (o reutiliza) la jugada propia de una situación en el Playbook. */
+function ssEnsurePlay(sit, folderId){
+  var pl = ssPlayFor(sit);
+  if(pl){ if(folderId !== undefined) pl.folderId = folderId; return pl; }
+  var d = sit.diagram;
+  pl = { id:uid("p"), name:sit.name, cat:sit.playCat, lvl:"Intermedio",
+    desc:sit.ctx + " — " + sit.short,
+    tokens:JSON.parse(JSON.stringify(d.tokens)), steps:JSON.parse(JSON.stringify(d.steps)),
+    court:d.court || "half", fav:false, tags:["Situaciones especiales", ssCat(sit.cat).n],
+    folderId:folderId || "", ssId:sit.id };
+  normPlay(pl);
+  state.plays.push(pl);
+  return pl;
+}
+function ssSaveToPlaybook(sit){
+  var existing = ssPlayFor(sit);
+  var folderOpts = '<option value="">Sin carpeta</option>'
+    + state.folders.map(function(f){ return '<option value="' + f.id + '"' + (existing && existing.folderId === f.id ? " selected" : "") + '>' + esc(f.name) + '</option>'; }).join("")
+    + '<option value="__new">+ Nueva carpeta…</option>';
+  showDialog({
+    title:"Guardar en el Playbook",
+    bodyHTML:'<div class="dlgform">'
+      + '<p class="dlgtext" style="margin:0;">«' + esc(sit.name) + '»'
+      + (existing ? ' ya está en tu Playbook como jugada tuya' : ' se guardará como jugada tuya, con su diagrama animado') + '. Elige la carpeta donde quieres ' + (existing ? 'dejarla' : 'guardarla') + '.</p>'
+      + '<div><label for="ssFolder">Carpeta / playbook</label><select id="ssFolder">' + folderOpts + '</select></div>'
+      + '<div id="ssNewWrap" hidden><label for="ssNewFolder">Nombre de la carpeta nueva</label><input id="ssNewFolder" maxlength="50" placeholder="Ej. Situaciones especiales" /></div>'
+      + '</div>',
+    buttons:[ { label:"Cancelar" }, { label: existing ? "Mover de carpeta" : "Guardar jugada", cls:"acc", onClick:function(){
+      var fid = document.getElementById("ssFolder").value;
+      if(fid === "__new"){
+        var nn = document.getElementById("ssNewFolder").value.trim();
+        if(!nn){ toast("Escribe el nombre de la carpeta nueva"); return false; }
+        var nf = { id:uid("pb"), name:nn };
+        state.folders.push(nf);
+        fid = nf.id;
+      }
+      var pl = ssEnsurePlay(sit, fid);
+      save(); refreshPlaySelects();
+      if(document.getElementById("view-biblio").classList.contains("on")) renderLibrary();
+      renderSpecial();
+      toast("«" + pl.name + "» en tu Playbook" + (fid && folderName(fid) ? " · carpeta «" + folderName(fid) + "»" : ""));
+    } } ],
+    onOpen:function(){
+      var sel = document.getElementById("ssFolder");
+      sel.addEventListener("change", function(){
+        document.getElementById("ssNewWrap").hidden = this.value !== "__new";
+      });
+    }
+  });
+}
+function ssSendToGamePlan(sit){
+  var pl = ssEnsurePlay(sit);
+  if(ssInGamePlan(sit)){
+    save();
+    toast("«" + sit.name + "» ya está en las situaciones especiales de tu Game Plan");
+    return;
+  }
+  state.plan.situations.push({ id:uid("sit"), name:sit.name, playId:pl.id });
+  save();
+  renderSpecial();
+  toast("«" + sit.name + "» añadida a las situaciones especiales del Game Plan" + (state.plan.rival ? " contra " + state.plan.rival : ""));
+}
+
+var SS_ICONS = {
+  back:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>',
+  go:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+  book:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V6a2 2 0 0 1 2-2h13v13H6a2 2 0 0 0-2 2Zm0 0a2 2 0 0 0 2 2h13"/></svg>',
+  alt:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3 4 7l4 4M4 7h16M16 21l4-4-4-4M20 17H4"/></svg>',
+  clock:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>',
+  flag:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4h12l-2.5 4L17 12H5"/></svg>'
+};
+function renderSpecial(){
+  var root = document.getElementById("ssRoot");
+  if(!root) return;
+  killAnimators();
+  var sit = ssOpenId ? ssFind(ssOpenId) : null;
+  if(sit){ ssRenderDetail(root, sit); return; }
+  var html = "";
+  SS_CATS.forEach(function(cat){
+    var list = SS_SITS.filter(function(s){ return s.cat === cat.key; });
+    if(!list.length) return;
+    html += '<div class="ss-cathead"><span class="dot" style="--c:' + cat.c + ';background:' + cat.c + '"></span><h3>' + esc(cat.n) + '</h3><span class="ss-count">' + list.length + (list.length === 1 ? ' situación' : ' situaciones') + '</span></div><div class="ss-grid">';
+    list.forEach(function(s){
+      var saved = !!ssPlayFor(s), inGP = ssInGamePlan(s);
+      html += '<button class="ss-card" type="button" data-ss="open" data-id="' + s.id + '">'
+        + '<span class="ss-cname">' + esc(s.name) + '</span>'
+        + '<span class="ss-cctx">' + esc(s.ctx) + '</span>'
+        + '<p class="ss-cshort">' + esc(s.short) + '</p>'
+        + '<span class="ss-cgo">Ver situación y diagrama ' + SS_ICONS.go + '</span>'
+        + (saved || inGP ? '<span style="display:flex;gap:.4rem;flex-wrap:wrap;">'
+            + (saved ? '<span class="chip"><span class="dot" style="background:var(--good)"></span>En tu Playbook</span>' : '')
+            + (inGP ? '<span class="chip"><span class="dot" style="background:var(--acc)"></span>En tu Game Plan</span>' : '')
+            + '</span>' : '')
+        + '</button>';
+    });
+    html += '</div>';
+  });
+  root.innerHTML = html;
+}
+function ssRenderDetail(root, sit){
+  var cat = ssCat(sit.cat);
+  var saved = ssPlayFor(sit), inGP = ssInGamePlan(sit);
+  var d = sit.diagram;
+  var playLike = { tokens:d.tokens, steps:d.steps, court:d.court || "half" };
+  var multi = playLike.steps.length > 1;
+  var html = '<button class="btn ghost" type="button" data-ss="back">' + SS_ICONS.back + ' Volver a la biblioteca</button>'
+    + '<div class="ss-head"><h3>' + esc(sit.name) + '</h3>'
+    + '<span class="chip" style="--c:' + cat.c + '"><span class="dot"></span>' + esc(cat.n) + '</span></div>'
+    + '<div class="ss-ctxrow"><span class="chip">' + SS_ICONS.clock + ' ' + esc(sit.ctx) + '</span></div>'
+    + '<div class="card ss-diag-card"><div class="boardwrap"><svg preserveAspectRatio="xMidYMid meet" aria-label="Diagrama animado de ' + esc(sit.name) + '"></svg></div>'
+    + (multi
+      ? '<div class="pctrl"><button class="playbtn" type="button" data-ss="play" aria-label="Reproducir animación">' + IC.play + '</button>'
+        + '<span class="stepind"></span><span class="stepdots"></span><span class="sp"></span>'
+        + '<button class="ibtn" type="button" data-ss="replay" aria-label="Repetir animación">' + IC.replay + '</button></div>'
+      : '<div class="pctrl"><span class="stepind">Formación de la situación</span></div>')
+    + '<p class="ss-diag-cap">Diagrama animado en la pizarra: reproduce para ver la acción paso a paso, con el mismo motor de la Pizarra táctica.</p></div>'
+    + '<div class="ss-cols">'
+    + '<div class="card ss-sec"><h3>' + SS_ICONS.book + ' La situación</h3>'
+    + sit.explain.map(function(p){ return '<p>' + esc(p) + '</p>'; }).join("") + '</div>'
+    + '<div class="card ss-sec"><h3>' + SS_ICONS.alt + ' Alternativas tácticas</h3>'
+    + sit.alts.map(function(a){
+        return '<div class="ss-alt"><div class="ss-altname">' + esc(a.n) + '</div>'
+          + '<div class="ss-altwhen">' + esc(a.w) + '</div><p>' + esc(a.d) + '</p></div>';
+      }).join("") + '</div>'
+    + '<div class="card ss-sec ss-wide"><h3>' + SS_ICONS.flag + ' Ejercicios relacionados — Drill Library</h3>'
+    + '<p>Ejercicios de tu biblioteca para entrenar esta situación. Si el ejercicio existe en tu Drill Library, ábrelo o añádelo directo a la práctica actual.</p>';
+  sit.drills.forEach(function(dr){
+    var m = (typeof iqLibMatch === "function") ? iqLibMatch(dr) : null;
+    html += '<div class="ss-drill"><div class="ss-dname">' + esc(dr.n) + '</div><p>' + esc(dr.d) + '</p>';
+    if(m){
+      html += '<span class="chip"><span class="dot" style="background:var(--good)"></span>En tu Drill Library · ' + esc(m.src) + ': ' + esc(m.x.name) + '</span>'
+        + '<div class="ss-drillbtns">'
+        + '<button class="btn sm" type="button" data-ss="open-drill" data-exid="' + esc(m.x.id) + '">Ver ejercicio</button>'
+        + '<button class="btn sm acc" type="button" data-ss="add-drill" data-exid="' + esc(m.x.id) + '">Añadir a la práctica actual</button>'
+        + '</div>';
+    }
+    html += '</div>';
+  });
+  html += '</div></div>'
+    + '<div class="ss-actions">'
+    + '<button class="btn acc" type="button" data-ss="toplaybook">' + IC.save + (saved ? ' Guardada en el Playbook — cambiar carpeta' : ' Guardar en el Playbook') + '</button>'
+    + '<button class="btn" type="button" data-ss="togameplan">' + SS_ICONS.flag + (inGP ? ' Ya está en tu Game Plan' : ' Enviar al Game Plan') + '</button>'
+    + (sit.iqId && iqFind(sit.iqId) ? '<button class="btn" type="button" data-ss="iq">Ver la ficha en el IQ Center: ' + esc(iqFind(sit.iqId).name) + '</button>' : '')
+    + '</div>'
+    + '<p class="hint">Al enviarla al Game Plan, la situación entra en «Situaciones especiales» del plan actual con su jugada enlazada y su diagrama, lista para el día del partido y para la hoja en PDF.</p>';
+  root.innerHTML = html;
+  var svg = root.querySelector(".ss-diag-card svg");
+  if(svg && multi){
+    var anim = new PlayAnimator(svg, playLike, {
+      btn: root.querySelector('[data-ss="play"]'),
+      label: root.querySelector(".stepind"),
+      dots: root.querySelector(".stepdots"),
+      replay: root.querySelector('[data-ss="replay"]')
+    });
+    registerAnimator(anim);
+    root.querySelector('[data-ss="play"]').addEventListener("click", function(){ anim.play(); });
+    root.querySelector('[data-ss="replay"]').addEventListener("click", function(){ anim.replay(); });
+  } else if(svg){
+    mountStaticBoard(svg, playLike);
+  }
+}
+document.getElementById("view-especiales").addEventListener("click", function(e){
+  var b = e.target.closest("[data-ss]");
+  if(!b) return;
+  var act = b.getAttribute("data-ss");
+  if(act === "open"){ ssOpenId = b.getAttribute("data-id"); renderSpecial(); window.scrollTo({ top:0 }); return; }
+  if(act === "back"){ ssOpenId = null; renderSpecial(); window.scrollTo({ top:0 }); return; }
+  var sit = ssOpenId ? ssFind(ssOpenId) : null;
+  if(act === "toplaybook" && sit){ ssSaveToPlaybook(sit); return; }
+  if(act === "togameplan" && sit){ ssSendToGamePlan(sit); return; }
+  if(act === "iq" && sit && sit.iqId){
+    iqOpenId = sit.iqId; iqMode = "home"; iqQuiz = null;
+    showView("iq", "iq");
+    return;
+  }
+  if(act === "open-drill"){
+    var entO = (typeof aiPoolFind === "function") ? aiPoolFind(b.getAttribute("data-exid")) : null;
+    if(entO) openHowTo(entO.x);
+    return;
+  }
+  if(act === "add-drill"){
+    var entA = (typeof aiPoolFind === "function") ? aiPoolFind(b.getAttribute("data-exid")) : null;
+    if(!entA) return;
+    addBlockToPractice(drillCopy(entA.x, uid("b")));
     return;
   }
 });
