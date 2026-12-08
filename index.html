@@ -112,7 +112,7 @@
       }
       .block .ops .ibtn{ width:2.2rem; height:2.2rem; min-height:2.2rem; }
       .addform{ display:grid; gap:.7rem; margin-top:1rem; }
-      @media (min-width:760px){ .addform{ grid-template-columns:2fr 1.2fr 1.2fr .8fr auto; align-items:end; } .addform .btn{ height:2.6rem; } }
+      @media (min-width:900px){ .addform{ grid-template-columns:2fr 1.7fr 1fr 1fr .7fr auto; align-items:end; } .addform .btn{ height:2.6rem; } }
 
       /* ---------- Biblioteca ---------- */
       .filters{ display:flex; gap:.5rem; flex-wrap:wrap; margin-bottom:1rem; align-items:center; }
@@ -197,6 +197,33 @@
       .pickrow .ck{ width:24px; height:24px; border-radius:7px; border:2px solid var(--line2); display:grid; place-items:center; color:transparent; flex:none; }
       .pickrow[aria-pressed="true"] .ck{ background:var(--acc-grad); border-color:var(--acc-deep); color:var(--ink); }
 
+      /* ---------- Mi biblioteca y diálogos ---------- */
+      .plan-actions{ display:flex; gap:.5rem; flex-wrap:wrap; margin-bottom:1rem; }
+      .bdesc{ color:var(--muted); font-size:.88rem; margin:.3rem 0 0; }
+      .librow{ display:flex; gap:.6rem; align-items:center; flex-wrap:wrap; margin-top:1rem; }
+      .chip.mine{ background:var(--acc-grad); border-color:var(--acc-deep); color:var(--ink); }
+      .pfoot .sp{ flex:1; }
+      .modal{ position:fixed; inset:0; z-index:120; display:flex; align-items:flex-end; justify-content:center; }
+      .modal[hidden]{ display:none; }
+      .modal-back{ position:absolute; inset:0; background:rgba(3,6,8,.72); }
+      .modal-panel{ position:relative; background:var(--panel); border:1px solid var(--line2); border-radius:18px 18px 0 0; width:100%; max-width:640px; max-height:88vh; overflow:auto; padding:1rem; padding-bottom:max(1rem, env(safe-area-inset-bottom)); }
+      @media (min-width:700px){ .modal{ align-items:center; padding:1rem; } .modal-panel{ border-radius:18px; } }
+      .modal-panel.small{ max-width:440px; }
+      .modal-panel.small > h3{ font-size:1.5rem; font-weight:700; margin-bottom:.4rem; }
+      .modal-head{ display:flex; align-items:center; gap:.6rem; margin-bottom:.8rem; }
+      .modal-head h3{ font-size:1.5rem; font-weight:700; flex:1; }
+      .libtools{ display:grid; gap:.55rem; margin-bottom:.6rem; }
+      @media (min-width:560px){ .libtools{ grid-template-columns:1fr auto; } }
+      .libtabs{ display:flex; gap:.45rem; flex-wrap:wrap; margin-bottom:.8rem; }
+      .libitem{ display:flex; gap:.6rem; align-items:center; background:var(--panel2); border:1px solid var(--line); border-radius:var(--r-md); padding:.65rem .75rem; margin-bottom:.5rem; flex-wrap:wrap; }
+      .libitem .libmain{ flex:1; min-width:180px; }
+      .libitem .libname{ font-weight:700; }
+      .libitem .libmeta{ display:flex; gap:.4rem; flex-wrap:wrap; margin-top:.3rem; align-items:center; color:var(--muted); font-size:.85rem; }
+      .libitem .libdesc{ color:var(--muted); font-size:.88rem; margin-top:.3rem; }
+      .dlgtext{ color:var(--muted); margin:.2rem 0 .8rem; }
+      .dlg-btns{ display:flex; gap:.5rem; justify-content:flex-end; margin-top:1rem; flex-wrap:wrap; }
+      .dlglist{ margin-top:.4rem; }
+
       .toast{ position:fixed; left:50%; bottom:1.2rem; transform:translateX(-50%) translateY(20px); background:var(--panel3); color:var(--txt); border:1px solid var(--acc); border-radius:99px; padding:.6rem 1.1rem; font-weight:600; opacity:0; pointer-events:none; transition:all .25s ease; z-index:99; max-width:92vw; text-align:center; }
       .toast.on{ opacity:1; transform:translateX(-50%) translateY(0); }
       footer{ max-width:1180px; margin:0 auto; padding:0 1rem 2rem; color:var(--faint); font-size:.85rem; display:flex; gap:.5rem; align-items:center; }
@@ -250,6 +277,20 @@
           <h2>Planificador de práctica</h2>
           <p>Arma la sesión por bloques. Ajusta la duración total de la práctica y los minutos de cada bloque; el total se actualiza al momento.</p>
         </div>
+        <div class="plan-actions">
+          <button class="btn acc" type="button" id="newPracticeBtn">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+            Nueva práctica
+          </button>
+          <button class="btn" type="button" id="saveTemplateBtn">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4.2L6 21z"/></svg>
+            Guardar práctica como plantilla
+          </button>
+          <button class="btn" type="button" id="libBtnPlan">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V6a2 2 0 0 1 2-2h13v13H6a2 2 0 0 0-2 2Zm0 0a2 2 0 0 0 2 2h13"/></svg>
+            Mi biblioteca
+          </button>
+        </div>
         <div class="card totalbar-card">
           <div class="totalrow">
             <span class="totalnum" id="totalNum">0</span>
@@ -272,10 +313,21 @@
           </div>
         </div>
         <div id="blockList"></div>
+        <div class="librow">
+          <button class="btn" type="button" id="addFromLibBtn">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V6a2 2 0 0 1 2-2h13v13H6a2 2 0 0 0-2 2Zm0 0a2 2 0 0 0 2 2h13"/></svg>
+            Añadir desde mi biblioteca
+          </button>
+          <span style="color:var(--faint);font-size:.9rem;">Elige un ejercicio o una jugada que ya guardaste, o crea un bloque nuevo abajo.</span>
+        </div>
         <form class="card addform" id="addBlockForm">
           <div>
             <label for="nbName">Nombre del bloque</label>
             <input id="nbName" required maxlength="60" placeholder="Ej. Defensa en zona 2-3" />
+          </div>
+          <div>
+            <label for="nbDesc">Descripción (opcional)</label>
+            <input id="nbDesc" maxlength="140" placeholder="Ej. Énfasis en la comunicación" />
           </div>
           <div>
             <label for="nbCat">Categoría</label>
@@ -305,6 +357,10 @@
         <div class="filters">
           <select id="fCat" aria-label="Filtrar por categoría"></select>
           <div id="fLvl" role="group" aria-label="Filtrar por nivel"></div>
+          <button class="btn" type="button" id="libBtnBiblio" style="margin-left:auto;">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V6a2 2 0 0 1 2-2h13v13H6a2 2 0 0 0-2 2Zm0 0a2 2 0 0 0 2 2h13"/></svg>
+            Mi biblioteca
+          </button>
         </div>
         <div class="grid plays" id="playGrid"></div>
         <div class="empty" id="playEmpty" hidden>Ninguna jugada coincide con esos filtros.</div>
@@ -346,7 +402,7 @@
             <label for="spLvl">Nivel</label>
             <select id="spLvl"></select>
           </div>
-          <button class="btn acc" type="submit">Guardar en la biblioteca</button>
+          <button class="btn acc" type="submit">Guardar jugada</button>
         </form>
       </section>
 
@@ -422,6 +478,39 @@
     <footer>
       <span>Sideline</span><span class="dotsep"></span><span>Versión piloto</span><span class="dotsep"></span><span>Los datos se guardan en este navegador</span>
     </footer>
+    <!-- ============ MI BIBLIOTECA (panel) ============ -->
+    <div class="modal" id="libModal" hidden>
+      <div class="modal-back" data-close="1"></div>
+      <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="libTitle">
+        <div class="modal-head">
+          <h3 id="libTitle">Mi biblioteca</h3>
+          <button class="ibtn" type="button" data-close="1" aria-label="Cerrar Mi biblioteca">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+        </div>
+        <div class="libtools">
+          <input id="libSearch" type="search" placeholder="Buscar en mi biblioteca…" aria-label="Buscar en mi biblioteca" />
+          <select id="libCat" aria-label="Filtrar mi biblioteca por categoría"></select>
+        </div>
+        <div class="libtabs" role="group" aria-label="Tipo de elemento">
+          <button class="fchip" type="button" data-ltab="ex" aria-pressed="true">Ejercicios</button>
+          <button class="fchip" type="button" data-ltab="plays" aria-pressed="false">Jugadas</button>
+          <button class="fchip" type="button" data-ltab="tpl" aria-pressed="false">Plantillas</button>
+        </div>
+        <div id="libList"></div>
+      </div>
+    </div>
+
+    <!-- ============ Diálogo (confirmar / nombrar) ============ -->
+    <div class="modal" id="dlgModal" hidden>
+      <div class="modal-back"></div>
+      <div class="modal-panel small" role="dialog" aria-modal="true" aria-labelledby="dlgTitle">
+        <h3 id="dlgTitle"></h3>
+        <div id="dlgBody"></div>
+        <div class="dlg-btns" id="dlgBtns"></div>
+      </div>
+    </div>
+
     <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -562,6 +651,14 @@ function save(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); }catc
 state = loadState();
 if(!state.board) state.board = defaultBoard();
 if(!(state.duracion >= 5 && state.duracion <= 300)) state.duracion = 90;
+/* Biblioteca personal del coach: se añade sin tocar lo ya guardado */
+if(!Array.isArray(state.myBlocks)) state.myBlocks = [];
+if(!Array.isArray(state.templates)) state.templates = [];
+if(typeof state.practiceSig !== "string") state.practiceSig = null;
+var DEFAULT_PLAY_IDS = {};
+DEFAULT_PLAYS.forEach(function(p){ DEFAULT_PLAY_IDS[p.id] = true; });
+function isMinePlay(p){ return !DEFAULT_PLAY_IDS[p.id]; }
+function currentSig(){ return JSON.stringify({ d: state.duracion || 90, b: state.blocks }); }
 
 function uid(p){ return p + Date.now().toString(36) + Math.random().toString(36).slice(2,6); }
 function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g, function(ch){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]; }); }
@@ -583,6 +680,8 @@ var IC = {
   minus:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14"/></svg>',
   plus:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
   check:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></svg>',
+  save:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4.2L6 21z"/></svg>',
+  lib:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V6a2 2 0 0 1 2-2h13v13H6a2 2 0 0 0-2 2Zm0 0a2 2 0 0 0 2 2h13"/></svg>',
   move:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M3 12h18M12 3l-2.5 2.5M12 3l2.5 2.5M12 21l-2.5-2.5M12 21l2.5-2.5M3 12l2.5-2.5M3 12l2.5 2.5M21 12l-2.5-2.5M21 12l-2.5 2.5"/></svg>',
   cut:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20L18 6M12 5h6v6"/></svg>',
   pass:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20L18 6" stroke-dasharray="3.5 3"/><path d="M12 5h6v6"/></svg>',
@@ -779,9 +878,11 @@ function catChip(catKey){
 }
 function playCardHTML(play, inPlan){
   var multi = play.steps.length > 1;
+  var mine = isMinePlay(play);
   return '<article class="playcard" data-play="'+play.id+'">'
     + '<div class="phead"><h3>'+esc(play.name)+'</h3>'
-    + '<div class="prow">'+catChip(play.cat)+'<span class="chip lvl">'+esc(play.lvl)+'</span></div>'
+    + '<div class="prow">'+catChip(play.cat)+'<span class="chip lvl">'+esc(play.lvl)+'</span>'
+    + (mine ? '<span class="chip mine">Mía</span>' : '<span class="chip">Ejemplo</span>') + '</div>'
     + (play.desc ? '<p class="pdesc">'+esc(play.desc)+'</p>' : '')
     + '</div>'
     + '<div class="boardwrap"><svg viewBox="0 0 150 140" preserveAspectRatio="xMidYMid meet" aria-label="Mini pizarra de '+esc(play.name)+'"></svg></div>'
@@ -790,13 +891,18 @@ function playCardHTML(play, inPlan){
         + '<span class="stepind"></span><span class="stepdots"></span><span class="sp"></span>'
         + '<button class="ibtn" type="button" data-act="replay" aria-label="Repetir">'+IC.replay+'</button></div>'
       : '<div class="pctrl"><span class="stepind">Jugada de un solo paso</span></div>')
-    + '<div class="pfoot"><button class="btn" type="button" data-act="open">'+IC.board+' Abrir en la pizarra</button></div>'
+    + '<div class="pfoot"><button class="btn" type="button" data-act="open">'+IC.board+' Abrir en la pizarra</button>'
+    + (mine ? '<span class="sp"></span><button class="ibtn" type="button" data-act="delplay" aria-label="Eliminar esta jugada de mi biblioteca">'+IC.trash+'</button>' : '')
+    + '</div>'
     + '</article>';
 }
 function mountPlayCard(cardEl, play){
   var svg = cardEl.querySelector("svg");
+  cardEl.querySelector('[data-act="open"]').addEventListener("click", function(){ openInBoard(play.id); });
+  var del = cardEl.querySelector('[data-act="delplay"]');
+  if(del) del.addEventListener("click", function(){ deleteMyPlay(play.id); });
   var btn = cardEl.querySelector('[data-act="play"]');
-  if(!btn){ cardEl.querySelector('[data-act="open"]').addEventListener("click", function(){ openInBoard(play.id); }); return; }
+  if(!btn) return;
   var anim = new PlayAnimator(svg, play, {
     btn: btn,
     label: cardEl.querySelector(".stepind"),
@@ -806,7 +912,19 @@ function mountPlayCard(cardEl, play){
   registerAnimator(anim);
   btn.addEventListener("click", function(){ anim.play(); });
   cardEl.querySelector('[data-act="replay"]').addEventListener("click", function(){ anim.replay(); });
-  cardEl.querySelector('[data-act="open"]').addEventListener("click", function(){ openInBoard(play.id); });
+}
+function deleteMyPlay(id){
+  var play = state.plays.find(function(p){ return p.id===id; });
+  if(!play || !isMinePlay(play)) return;
+  confirmDlg("Eliminar jugada", "«" + play.name + "» se eliminará de tu biblioteca. Esta acción no se puede deshacer.", "Eliminar", function(){
+    state.plays = state.plays.filter(function(p){ return p.id !== id; });
+    state.plan.plays = state.plan.plays.filter(function(x){ return x !== id; });
+    save();
+    if(document.getElementById("view-biblio").classList.contains("on")) renderLibrary();
+    if(document.getElementById("view-juego").classList.contains("on")) renderPlan();
+    renderLibraryPanel();
+    toast("Jugada eliminada de tu biblioteca");
+  });
 }
 
 /* ================= Navegación ================= */
@@ -851,6 +969,7 @@ function renderPlanner(){
       + '<div class="bar"></div>'
       + '<div class="main">'
       +   '<input class="bname" data-f="name" data-i="'+i+'" value="'+esc(b.name)+'" maxlength="60" aria-label="Nombre del bloque" />'
+      +   (b.desc ? '<p class="bdesc">'+esc(b.desc)+'</p>' : '')
       +   '<div class="meta">'
       +     '<select data-f="cat" data-i="'+i+'" aria-label="Categoría">'+catOptions(b.cat)+'</select>'
       +     '<select data-f="lvl" data-i="'+i+'" aria-label="Nivel">'+lvlOptions(b.lvl)+'</select>'
@@ -864,6 +983,7 @@ function renderPlanner(){
       + '<div class="ops">'
       +   '<button class="ibtn" type="button" data-act="up" data-i="'+i+'" aria-label="Subir bloque" '+(i===0?"disabled":"")+'>'+IC.up+'</button>'
       +   '<button class="ibtn" type="button" data-act="down" data-i="'+i+'" aria-label="Bajar bloque" '+(i===state.blocks.length-1?"disabled":"")+'>'+IC.down+'</button>'
+      +   '<button class="ibtn" type="button" data-act="save" data-i="'+i+'" aria-label="Guardar en mi biblioteca" title="Guardar en mi biblioteca">'+IC.save+'</button>'
       +   '<button class="ibtn" type="button" data-act="del" data-i="'+i+'" aria-label="Eliminar bloque">'+IC.trash+'</button>'
       + '</div></div>';
   }).join("");
@@ -873,6 +993,13 @@ document.getElementById("blockList").addEventListener("click", function(e){
   var i = +btn.getAttribute("data-i"), act = btn.getAttribute("data-act"), arr = state.blocks;
   if(act==="inc") arr[i].min = Math.min(120, (+arr[i].min||0) + 5);
   if(act==="dec") arr[i].min = Math.max(5, (+arr[i].min||0) - 5);
+  if(act==="save"){
+    var b = arr[i];
+    var dup = state.myBlocks.some(function(x){ return x.name===b.name && x.cat===b.cat && (+x.min||0)===(+b.min||0); });
+    if(dup){ toast("«" + b.name + "» ya está en tu biblioteca"); return; }
+    state.myBlocks.push({ id:uid("x"), name:b.name, cat:b.cat, lvl:b.lvl, min:+b.min||10, desc:b.desc||"" });
+    save(); toast("«" + b.name + "» guardado en Mi biblioteca"); return;
+  }
   if(act==="del"){ arr.splice(i,1); toast("Bloque eliminado"); }
   if(act==="up" && i>0){ var t=arr[i-1]; arr[i-1]=arr[i]; arr[i]=t; }
   if(act==="down" && i<arr.length-1){ var t2=arr[i+1]; arr[i+1]=arr[i]; arr[i]=t2; }
@@ -890,8 +1017,10 @@ document.getElementById("addBlockForm").addEventListener("submit", function(e){
   e.preventDefault();
   var name = document.getElementById("nbName").value.trim(); if(!name) return;
   state.blocks.push({ id:uid("b"), name:name, cat:document.getElementById("nbCat").value,
-    lvl:document.getElementById("nbLvl").value, min:Math.max(1, +document.getElementById("nbMin").value || 10) });
+    lvl:document.getElementById("nbLvl").value, min:Math.max(1, +document.getElementById("nbMin").value || 10),
+    desc:document.getElementById("nbDesc").value.trim() });
   document.getElementById("nbName").value = "";
+  document.getElementById("nbDesc").value = "";
   save(); renderPlanner(); toast("Bloque añadido a la práctica");
 });
 
@@ -1140,7 +1269,7 @@ document.getElementById("savePlayForm").addEventListener("submit", function(e){
   if(state.plan.plays.indexOf(play.id) < 0){ /* no se añade sola al plan */ }
   save();
   document.getElementById("spName").value = "";
-  toast("«" + name + "» guardada en la biblioteca");
+  toast("«" + name + "» guardada en Mi biblioteca");
 });
 function openInBoard(playId){
   var play = state.plays.find(function(p){ return p.id===playId; });
@@ -1313,7 +1442,208 @@ document.getElementById("planPicker").addEventListener("click", function(e){
   });
 });
 
+/* ================= Diálogo genérico (confirmar / nombrar) ================= */
+function closeDlg(){ document.getElementById("dlgModal").hidden = true; }
+function showDialog(opts){
+  var m = document.getElementById("dlgModal");
+  document.getElementById("dlgTitle").textContent = opts.title || "";
+  document.getElementById("dlgBody").innerHTML = opts.bodyHTML || "";
+  var btns = document.getElementById("dlgBtns");
+  btns.innerHTML = "";
+  (opts.buttons || [{ label:"Cerrar" }]).forEach(function(bd){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "btn" + (bd.cls ? " " + bd.cls : "");
+    b.textContent = bd.label;
+    b.addEventListener("click", function(){
+      var keep = bd.onClick ? bd.onClick() : undefined;
+      if(keep !== false) closeDlg();
+    });
+    btns.appendChild(b);
+  });
+  m.hidden = false;
+  if(opts.onOpen) opts.onOpen();
+}
+function confirmDlg(title, text, okLabel, onOk){
+  showDialog({ title:title, bodyHTML:'<p class="dlgtext">'+esc(text)+'</p>',
+    buttons:[ { label:"Cancelar" }, { label:okLabel, cls:"acc danger-ok", onClick:onOk } ] });
+}
+
+/* ================= Mi biblioteca ================= */
+var libTab = "ex", libQuery = "", libCatF = "todas";
+function myPlays(){ return state.plays.filter(isMinePlay); }
+function openLibrary(tab){
+  if(tab) libTab = tab;
+  renderLibraryPanel();
+  document.getElementById("libModal").hidden = false;
+}
+function closeLibrary(){ document.getElementById("libModal").hidden = true; }
+function libMatch(name, cat){
+  return (libCatF === "todas" || cat === libCatF) &&
+         (!libQuery || String(name).toLowerCase().indexOf(libQuery) >= 0);
+}
+function renderLibraryPanel(){
+  document.querySelectorAll("#libModal [data-ltab]").forEach(function(b){
+    var t = b.getAttribute("data-ltab");
+    var n = t === "ex" ? state.myBlocks.length : t === "plays" ? myPlays().length : state.templates.length;
+    b.textContent = (t === "ex" ? "Ejercicios" : t === "plays" ? "Jugadas" : "Plantillas") + " (" + n + ")";
+    b.setAttribute("aria-pressed", t === libTab ? "true" : "false");
+  });
+  var list = document.getElementById("libList"), html = "";
+  if(libTab === "ex"){
+    var exs = state.myBlocks.filter(function(x){ return libMatch(x.name, x.cat); });
+    html = exs.length ? exs.map(function(x){
+      return '<div class="libitem"><div class="libmain"><div class="libname">'+esc(x.name)+'</div>'
+        + '<div class="libmeta">'+catChip(x.cat)+'<span class="chip lvl">'+esc(x.lvl||"Intermedio")+'</span><span>'+(+x.min||10)+' min</span></div>'
+        + (x.desc ? '<div class="libdesc">'+esc(x.desc)+'</div>' : '')
+        + '</div>'
+        + '<button class="btn" type="button" data-add-ex="'+x.id+'">'+IC.plus+' A la práctica</button>'
+        + '<button class="ibtn" type="button" data-del-ex="'+x.id+'" aria-label="Eliminar ejercicio de mi biblioteca">'+IC.trash+'</button></div>';
+    }).join("") : '<div class="empty">No tienes ejercicios guardados que coincidan. Guarda uno con el botón de marcador en cualquier bloque del Planificador.</div>';
+  } else if(libTab === "plays"){
+    var pls = myPlays().filter(function(p){ return libMatch(p.name, p.cat); });
+    html = pls.length ? pls.map(function(p){
+      return '<div class="libitem"><div class="libmain"><div class="libname">'+esc(p.name)+'</div>'
+        + '<div class="libmeta">'+catChip(p.cat)+'<span class="chip lvl">'+esc(p.lvl)+'</span><span class="chip mine">Mía</span><span>'+p.steps.length+(p.steps.length===1 ? " paso" : " pasos")+'</span></div>'
+        + (p.desc ? '<div class="libdesc">'+esc(p.desc)+'</div>' : '')
+        + '</div>'
+        + '<button class="btn" type="button" data-open-play="'+p.id+'">'+IC.board+' Abrir en la pizarra</button>'
+        + '<button class="btn" type="button" data-add-play="'+p.id+'">'+IC.plus+' A la práctica</button>'
+        + '<button class="ibtn" type="button" data-del-play="'+p.id+'" aria-label="Eliminar jugada de mi biblioteca">'+IC.trash+'</button></div>';
+    }).join("") : '<div class="empty">No tienes jugadas guardadas que coincidan. Crea una en la Pizarra y toca «Guardar jugada».</div>';
+  } else {
+    var tps = state.templates.filter(function(t){ return !libQuery || t.name.toLowerCase().indexOf(libQuery) >= 0; });
+    html = tps.length ? tps.map(function(t){
+      var mins = t.blocks.reduce(function(s,b){ return s + (+b.min||0); }, 0);
+      return '<div class="libitem"><div class="libmain"><div class="libname">'+esc(t.name)+'</div>'
+        + '<div class="libmeta"><span>'+t.blocks.length+(t.blocks.length===1 ? " bloque" : " bloques")+'</span><span>·</span><span>'+mins+' min en bloques</span><span>·</span><span>Práctica de '+(t.duracion||90)+' min</span></div>'
+        + '</div>'
+        + '<button class="btn" type="button" data-use-tpl="'+t.id+'">Usar plantilla</button>'
+        + '<button class="ibtn" type="button" data-del-tpl="'+t.id+'" aria-label="Eliminar plantilla">'+IC.trash+'</button></div>';
+    }).join("") : '<div class="empty">No tienes plantillas guardadas. Arma una práctica y toca «Guardar práctica como plantilla» en el Planificador.</div>';
+  }
+  list.innerHTML = html;
+}
+function addBlockToPractice(nb){
+  state.blocks.push(nb);
+  save(); renderPlanner();
+  toast("«" + nb.name + "» añadido a la práctica");
+}
+document.getElementById("libList").addEventListener("click", function(e){
+  var b = e.target.closest("[data-add-ex],[data-del-ex],[data-open-play],[data-add-play],[data-del-play],[data-use-tpl],[data-del-tpl]");
+  if(!b) return;
+  if(b.hasAttribute("data-add-ex")){
+    var x = state.myBlocks.find(function(v){ return v.id === b.getAttribute("data-add-ex"); });
+    if(x) addBlockToPractice({ id:uid("b"), name:x.name, cat:x.cat, lvl:x.lvl || "Intermedio", min:+x.min || 10, desc:x.desc || "" });
+  }
+  if(b.hasAttribute("data-del-ex")){
+    var xid = b.getAttribute("data-del-ex");
+    var x2 = state.myBlocks.find(function(v){ return v.id === xid; });
+    confirmDlg("Eliminar ejercicio", "«" + (x2 ? x2.name : "") + "» se eliminará de tu biblioteca.", "Eliminar", function(){
+      state.myBlocks = state.myBlocks.filter(function(v){ return v.id !== xid; });
+      save(); renderLibraryPanel(); toast("Ejercicio eliminado");
+    });
+  }
+  if(b.hasAttribute("data-open-play")){
+    closeLibrary();
+    openInBoard(b.getAttribute("data-open-play"));
+  }
+  if(b.hasAttribute("data-add-play")){
+    var p = state.plays.find(function(v){ return v.id === b.getAttribute("data-add-play"); });
+    if(p) addBlockToPractice({ id:uid("b"), name:p.name, cat:p.cat, lvl:p.lvl, min:+p.min || 10, desc:p.desc || "" });
+  }
+  if(b.hasAttribute("data-del-play")) deleteMyPlay(b.getAttribute("data-del-play"));
+  if(b.hasAttribute("data-use-tpl")){
+    var tid = b.getAttribute("data-use-tpl");
+    var dirty = state.blocks.length > 0 && state.practiceSig !== currentSig();
+    if(dirty){
+      confirmDlg("Práctica sin guardar", "La práctica actual tiene bloques que no has guardado como plantilla. Si cargas la plantilla, se pierde tal como está.", "Cargar de todos modos", function(){ loadTemplate(tid); closeLibrary(); });
+    } else { loadTemplate(tid); closeLibrary(); }
+  }
+  if(b.hasAttribute("data-del-tpl")){
+    var tid2 = b.getAttribute("data-del-tpl");
+    var t2 = state.templates.find(function(v){ return v.id === tid2; });
+    confirmDlg("Eliminar plantilla", "«" + (t2 ? t2.name : "") + "» se eliminará de tu biblioteca.", "Eliminar", function(){
+      state.templates = state.templates.filter(function(v){ return v.id !== tid2; });
+      save(); renderLibraryPanel(); toast("Plantilla eliminada");
+    });
+  }
+});
+document.querySelectorAll("#libModal [data-ltab]").forEach(function(b){
+  b.addEventListener("click", function(){ libTab = b.getAttribute("data-ltab"); renderLibraryPanel(); });
+});
+document.getElementById("libSearch").addEventListener("input", function(){
+  libQuery = this.value.trim().toLowerCase(); renderLibraryPanel();
+});
+document.getElementById("libCat").addEventListener("change", function(){
+  libCatF = this.value; renderLibraryPanel();
+});
+document.getElementById("libModal").addEventListener("click", function(e){
+  if(e.target.closest("[data-close]")) closeLibrary();
+});
+document.getElementById("libBtnPlan").addEventListener("click", function(){ openLibrary(); });
+document.getElementById("libBtnBiblio").addEventListener("click", function(){ openLibrary("plays"); });
+document.getElementById("addFromLibBtn").addEventListener("click", function(){ openLibrary("ex"); });
+
+/* ================= Nueva práctica y plantillas ================= */
+function startBlankPractice(){
+  state.blocks = [];
+  state.duracion = 90;
+  state.practiceSig = currentSig();
+  save(); renderPlanner();
+  toast("Nueva práctica en blanco");
+}
+function loadTemplate(id){
+  var t = state.templates.find(function(v){ return v.id === id; });
+  if(!t) return;
+  state.blocks = t.blocks.map(function(b){
+    return { id:uid("b"), name:b.name, cat:b.cat, lvl:b.lvl || "Intermedio", min:+b.min || 10, desc:b.desc || "" };
+  });
+  state.duracion = (t.duracion >= 5 && t.duracion <= 300) ? t.duracion : 90;
+  state.practiceSig = currentSig();
+  save(); renderPlanner();
+  toast("Plantilla «" + t.name + "» cargada");
+}
+function startChooser(){
+  var body = '<p class="dlgtext">Empieza en blanco o carga una plantilla guardada con todos sus bloques y su duración.</p>'
+    + '<button class="btn acc" type="button" id="npBlank" style="width:100%;">Práctica en blanco</button>'
+    + (state.templates.length
+      ? '<div class="dlglist">' + state.templates.map(function(t){
+          return '<button class="pickrow" type="button" data-np-tpl="'+t.id+'"><span class="pn">'+esc(t.name)+'</span><span class="st">'+t.blocks.length+' bloques · '+(t.duracion||90)+' min</span></button>';
+        }).join("") + '</div>'
+      : '<p class="dlgtext" style="margin-top:.8rem;">Todavía no tienes plantillas guardadas.</p>');
+  showDialog({ title:"Nueva práctica", bodyHTML:body, buttons:[{ label:"Cancelar" }], onOpen:function(){
+    document.getElementById("npBlank").addEventListener("click", function(){ closeDlg(); startBlankPractice(); });
+    document.querySelectorAll("[data-np-tpl]").forEach(function(b){
+      b.addEventListener("click", function(){ closeDlg(); loadTemplate(b.getAttribute("data-np-tpl")); });
+    });
+  }});
+}
+document.getElementById("newPracticeBtn").addEventListener("click", function(){
+  var dirty = state.blocks.length > 0 && state.practiceSig !== currentSig();
+  if(dirty){
+    confirmDlg("Práctica sin guardar", "La práctica actual tiene bloques que no has guardado como plantilla. Si empiezas una nueva, se pierde tal como está.", "Empezar de todos modos", startChooser);
+  } else startChooser();
+});
+document.getElementById("saveTemplateBtn").addEventListener("click", function(){
+  if(!state.blocks.length){ toast("Añade bloques antes de guardar la plantilla"); return; }
+  showDialog({ title:"Guardar práctica como plantilla",
+    bodyHTML:'<label for="tplName">Nombre de la plantilla</label><input id="tplName" maxlength="60" placeholder="Ej. Práctica defensiva completa" style="width:100%;" />'
+      + '<p class="dlgtext" style="margin-top:.6rem;">Se guardan los '+state.blocks.length+' bloques y la duración de '+(state.duracion||90)+' min.</p>',
+    buttons:[ { label:"Cancelar" }, { label:"Guardar plantilla", cls:"acc", onClick:function(){
+      var n = document.getElementById("tplName").value.trim();
+      if(!n){ toast("Escribe un nombre para la plantilla"); return false; }
+      state.templates.push({ id:uid("t"), name:n, duracion:state.duracion || 90, blocks:JSON.parse(JSON.stringify(state.blocks)) });
+      state.practiceSig = currentSig();
+      save();
+      toast("Plantilla «" + n + "» guardada en Mi biblioteca");
+    } } ],
+    onOpen:function(){ var i = document.getElementById("tplName"); if(i) i.focus(); }
+  });
+});
+
 /* ================= Inicio ================= */
+document.getElementById("libCat").innerHTML = '<option value="todas">Todas las categorías</option>' + Object.keys(CATS).map(function(k){ return '<option value="'+k+'">'+CATS[k].n+'</option>'; }).join("");
 document.getElementById("nbCat").innerHTML = catOptions("ofensiva");
 document.getElementById("nbLvl").innerHTML = lvlOptions("Intermedio");
 document.getElementById("spCat").innerHTML = catOptions("ofensiva");
