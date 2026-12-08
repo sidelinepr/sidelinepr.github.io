@@ -52,6 +52,12 @@
       .tab[aria-selected="true"]{ color:var(--txt); border-bottom-color:var(--acc); }
       .tab[aria-selected="true"] svg{ color:var(--acc); }
       @media (min-width:760px){ .tab{ flex-direction:row; justify-content:center; gap:.45rem; font-size:.92rem; } }
+      @media (max-width:759px){
+        nav.tabs{ gap:.1rem; }
+        .tab{ min-width:0; font-size:.64rem; padding:.45rem .05rem .5rem; }
+        .tab span{ line-height:1.15; text-align:center; }
+        .tab svg{ width:19px; height:19px; }
+      }
 
       main{ max-width:1180px; margin:0 auto; padding:1.1rem 1rem 3rem; }
       section.view{ display:none; }
@@ -197,6 +203,32 @@
       .pickrow .ck{ width:24px; height:24px; border-radius:7px; border:2px solid var(--line2); display:grid; place-items:center; color:transparent; flex:none; }
       .pickrow[aria-pressed="true"] .ck{ background:var(--acc-grad); border-color:var(--acc-deep); color:var(--ink); }
 
+      /* ---------- Dashboard ---------- */
+      .dash-head{ margin-bottom:1.1rem; }
+      .dash-head h2{ font-size:2.2rem; font-weight:700; line-height:1; }
+      .dash-head p{ margin:.3rem 0 0; color:var(--muted); font-size:.98rem; }
+      .dash-grid{ display:grid; gap:1rem; }
+      @media (min-width:760px){ .dash-grid{ grid-template-columns:1fr 1fr; } }
+      .dash-card{ background:var(--panel); border:1px solid var(--line); border-radius:var(--r-lg); padding:1rem; cursor:pointer; display:flex; flex-direction:column; gap:.55rem; }
+      .dash-card:hover{ border-color:var(--line2); }
+      .dash-chead{ display:flex; align-items:center; gap:.55rem; }
+      .dash-ic{ width:34px; height:34px; border-radius:9px; display:grid; place-items:center; flex:none; }
+      .dash-ic svg{ width:19px; height:19px; }
+      .dash-clabel{ font-size:.76rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); }
+      .dash-big{ font-family:"Barlow Condensed",sans-serif; font-size:1.9rem; font-weight:700; line-height:1.05; overflow-wrap:anywhere; }
+      .dash-big small{ font-size:1.05rem; color:var(--muted); font-weight:600; font-family:"Barlow",sans-serif; }
+      .dash-sub{ color:var(--muted); font-size:.93rem; margin:0; }
+      .dash-stats{ display:flex; gap:1.2rem; flex-wrap:wrap; }
+      .dash-stat b{ display:block; font-family:"Barlow Condensed",sans-serif; font-size:1.8rem; line-height:1; color:var(--txt); }
+      .dash-stat span{ font-size:.76rem; font-weight:600; letter-spacing:.05em; text-transform:uppercase; color:var(--faint); }
+      .dash-card .btn{ align-self:flex-start; margin-top:auto; }
+      .dash-quick{ margin-top:1.3rem; }
+      .dash-quick h3{ font-size:1.3rem; margin-bottom:.6rem; }
+      .quickrow{ display:flex; gap:.5rem; flex-wrap:wrap; }
+      .quickbtn{ display:inline-flex; align-items:center; gap:.45rem; border:1px solid var(--line2); background:var(--panel); color:var(--txt); border-radius:99px; padding:.5rem .9rem; font-weight:600; font-size:.92rem; min-height:2.6rem; }
+      .quickbtn:hover{ border-color:var(--acc); color:var(--acc2); }
+      .quickbtn svg{ width:18px; height:18px; }
+
       /* ---------- Team Manager ---------- */
       .tm-teambar{ display:flex; gap:.8rem; flex-wrap:wrap; align-items:flex-end; margin-bottom:1rem; }
       .tm-teambar .tsel{ flex:1 1 230px; }
@@ -315,7 +347,11 @@
           <div class="brandsub">Plataforma para coaches<br />de baloncesto</div>
         </div>
         <nav class="tabs" role="tablist" aria-label="Secciones de Sideline">
-          <button class="tab" role="tab" data-view="plan" aria-selected="true">
+          <button class="tab" role="tab" data-view="inicio" aria-selected="true">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg>
+            <span>Inicio</span>
+          </button>
+          <button class="tab" role="tab" data-view="plan" aria-selected="false">
             <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 3.5V6h6V3.5M8.5 11h7M8.5 15h4"/></svg>
             <span>Práctica</span>
           </button>
@@ -344,8 +380,13 @@
     </header>
 
     <main>
+      <!-- ============ INICIO / DASHBOARD ============ -->
+      <section class="view on" id="view-inicio">
+        <div id="dashRoot"></div>
+      </section>
+
       <!-- ============ PLANIFICADOR ============ -->
-      <section class="view on" id="view-plan">
+      <section class="view" id="view-plan">
         <div class="viewhead">
           <h2>Planificador de práctica</h2>
           <p>Arma la sesión por bloques. Ajusta la duración total de la práctica y los minutos de cada bloque; el total se actualiza al momento.</p>
@@ -1061,6 +1102,7 @@ function showView(name){
   document.querySelectorAll(".tab").forEach(function(t){ t.setAttribute("aria-selected", t.getAttribute("data-view")===name ? "true" : "false"); });
   document.querySelectorAll("section.view").forEach(function(s){ s.classList.toggle("on", s.id==="view-"+name); });
   if(name !== "biblio" && name !== "juego") killAnimators();
+  if(name === "inicio") renderDashboard();
   if(name === "biblio") renderLibrary();
   if(name === "juego") renderPlan();
   if(name === "pizarra") renderBoard();
@@ -1069,6 +1111,152 @@ function showView(name){
 }
 document.querySelectorAll(".tab").forEach(function(t){
   t.addEventListener("click", function(){ showView(t.getAttribute("data-view")); });
+});
+
+/* ================= Dashboard (Inicio) ================= */
+var DICON = {
+  plan:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 3.5V6h6V3.5M8.5 11h7M8.5 15h4"/></svg>',
+  cal:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
+  team:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+  lib:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V6a2 2 0 0 1 2-2h13v13H6a2 2 0 0 0-2 2Zm0 0a2 2 0 0 0 2 2h13"/></svg>',
+  game:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>',
+  board:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M12 18v2M8 22l4-2 4 2M7 13.5c2-2 3-4.5 5-4.5M14.5 8.5l2 2"/></svg>',
+  plays:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V6a2 2 0 0 1 2-2h13v13H6a2 2 0 0 0-2 2Zm0 0a2 2 0 0 0 2 2h13"/></svg>'
+};
+function dashCard(go, color, bg, icon, label, big, sub, btnLabel, btnCls){
+  return '<article class="dash-card" data-go="'+go+'">'
+    + '<div class="dash-chead"><span class="dash-ic" style="color:'+color+';background:'+bg+'">'+icon+'</span>'
+    + '<span class="dash-clabel">'+label+'</span></div>'
+    + '<div class="dash-big">'+big+'</div>'
+    + (sub ? '<p class="dash-sub">'+sub+'</p>' : '')
+    + '<button class="btn'+(btnCls ? " "+btnCls : "")+'" type="button">'+btnLabel+'</button></article>';
+}
+function dashWeekRange(){
+  var now = new Date();
+  var back = (now.getDay() + 6) % 7;
+  var mon = new Date(now.getFullYear(), now.getMonth(), now.getDate() - back);
+  var sun = new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + 6);
+  return [ dstr(mon.getFullYear(), mon.getMonth(), mon.getDate()), dstr(sun.getFullYear(), sun.getMonth(), sun.getDate()) ];
+}
+function renderDashboard(){
+  var root = document.getElementById("dashRoot");
+  if(!root) return;
+  var now = new Date();
+  var greet = now.getHours() < 12 ? "Buenos días" : (now.getHours() < 19 ? "Buenas tardes" : "Buenas noches");
+  var dateLine = DOWS[(now.getDay()+6)%7] + " " + now.getDate() + " de " + MONTHS[now.getMonth()] + " de " + now.getFullYear();
+  dateLine = dateLine.charAt(0).toUpperCase() + dateLine.slice(1);
+
+  /* --- Próxima práctica (Planificador) --- */
+  var totalMin = state.blocks.reduce(function(s,b){ return s + (+b.min||0); }, 0);
+  var dur = state.duracion || 90;
+  var practiceCard;
+  if(state.blocks.length){
+    var diff = dur - totalMin;
+    var dTxt = diff > 0 ? "Faltan " + diff + " min para completar la duración" : (diff < 0 ? "Sobran " + (-diff) + " min sobre la duración" : "La duración cuadra exacta");
+    practiceCard = dashCard("plan", "#03fafb", "rgba(3,250,251,.13)", DICON.plan, "Próxima práctica",
+      totalMin + ' <small>de ' + dur + ' min en bloques</small>',
+      state.blocks.length + (state.blocks.length === 1 ? " bloque" : " bloques") + " en la sesión · " + dTxt,
+      "Ir a practicar", "acc");
+  } else {
+    practiceCard = dashCard("plan", "#03fafb", "rgba(3,250,251,.13)", DICON.plan, "Próxima práctica",
+      "Sin práctica armada",
+      "Todavía no tienes bloques en el Planificador. Arma la primera sesión por bloques.",
+      "Crear práctica");
+  }
+
+  /* --- Próximo evento (Calendario) --- */
+  var tStr = todayStr();
+  var upcoming = state.events.filter(function(e){ return e.date >= tStr; }).slice()
+    .sort(function(a,b){ return a.date < b.date ? -1 : (a.date > b.date ? 1 : 0); });
+  var wr = dashWeekRange();
+  var weekCount = state.events.filter(function(e){ return e.date >= wr[0] && e.date <= wr[1]; }).length;
+  var eventCard;
+  if(upcoming.length){
+    var ev = upcoming[0];
+    eventCard = dashCard("cal", "#38bdf8", "rgba(56,189,248,.14)", DICON.cal, "Próximo evento",
+      esc(ev.title),
+      (ev.date === tStr ? "Hoy" : fmtDate(ev.date)) + (ev.time ? " · " + esc(ev.time) : "")
+        + " · " + weekCount + (weekCount === 1 ? " evento" : " eventos") + " esta semana",
+      "Ver calendario");
+  } else {
+    eventCard = dashCard("cal", "#38bdf8", "rgba(56,189,248,.14)", DICON.cal, "Próximo evento",
+      "Sin eventos próximos",
+      "No hay prácticas ni juegos próximos en el Calendario. Añade el siguiente.",
+      "Añadir evento");
+  }
+
+  /* --- Equipo activo (Team Manager) --- */
+  var team = activeTeam();
+  var teamCard;
+  if(team){
+    var tot = 0, ok = 0;
+    team.players.forEach(function(p){ var s = attStats(team, p.id); tot += s.total; ok += s.p + s.t; });
+    var pct = tot ? Math.round(ok / tot * 100) : null;
+    teamCard = dashCard("equipos", "#34d399", "rgba(52,211,153,.13)", DICON.team, "Equipo activo",
+      esc(team.name),
+      (team.cat ? esc(team.cat) + " · " : "") + team.players.length + (team.players.length === 1 ? " jugadora" : " jugadoras") + " en el roster"
+        + (pct !== null ? " · Asistencia general " + pct + "%" : " · Sin registros de asistencia todavía"),
+      "Ver equipo");
+  } else {
+    teamCard = dashCard("equipos", "#34d399", "rgba(52,211,153,.13)", DICON.team, "Equipo activo",
+      "Sin equipo todavía",
+      "Crea tu primer equipo para llevar su roster, asistencia y disponibilidad.",
+      "Crear equipo");
+  }
+
+  /* --- Mi biblioteca --- */
+  var nEx = state.myBlocks.length, nPl = myPlays().length, nTp = state.templates.length;
+  var libCard = '<article class="dash-card" data-go="lib">'
+    + '<div class="dash-chead"><span class="dash-ic" style="color:#fbbf24;background:rgba(251,191,36,.13)">'+DICON.lib+'</span>'
+    + '<span class="dash-clabel">Mi biblioteca</span></div>'
+    + '<div class="dash-stats">'
+    + '<div class="dash-stat"><b>'+nEx+'</b><span>Ejercicios</span></div>'
+    + '<div class="dash-stat"><b>'+nPl+'</b><span>Jugadas</span></div>'
+    + '<div class="dash-stat"><b>'+nTp+'</b><span>Plantillas</span></div>'
+    + '</div>'
+    + '<p class="dash-sub">'+(nEx + nPl + nTp === 0
+        ? "Todavía no guardaste nada. Guarda bloques, jugadas y prácticas completas para reusarlos."
+        : "Todo lo que guardaste, listo para reusar en tu próxima práctica.")+'</p>'
+    + '<button class="btn" type="button">Abrir mi biblioteca</button></article>';
+
+  /* --- Plan de juego --- */
+  var planCard;
+  if(state.plan && state.plan.rival){
+    planCard = dashCard("juego", "#f472b6", "rgba(244,114,182,.13)", DICON.game, "Plan de juego",
+      "vs " + esc(state.plan.rival),
+      (state.plan.fecha ? fmtDate(state.plan.fecha) : "Fecha por definir")
+        + " · " + state.plan.plays.length + (state.plan.plays.length === 1 ? " jugada" : " jugadas") + " en el plan",
+      "Ver plan de juego");
+  } else {
+    planCard = dashCard("juego", "#f472b6", "rgba(244,114,182,.13)", DICON.game, "Plan de juego",
+      "Sin partido definido",
+      "Define el rival y la fecha del próximo partido y elige las jugadas del plan.",
+      "Crear plan de juego");
+  }
+
+  /* --- Accesos rápidos --- */
+  var QUICK = [
+    { go:"plan", label:"Planificador", icon:DICON.plan },
+    { go:"equipos", label:"Equipos", icon:DICON.team },
+    { go:"biblio", label:"Jugadas", icon:DICON.plays },
+    { go:"pizarra", label:"Pizarra", icon:DICON.board },
+    { go:"cal", label:"Calendario", icon:DICON.cal },
+    { go:"juego", label:"Plan de juego", icon:DICON.game },
+    { go:"lib", label:"Mi biblioteca", icon:DICON.lib }
+  ];
+  var quick = QUICK.map(function(q){
+    return '<button class="quickbtn" type="button" data-go="'+q.go+'">'+q.icon+esc(q.label)+'</button>';
+  }).join("");
+
+  root.innerHTML = '<div class="dash-head"><h2>'+greet+'</h2><p>'+esc(dateLine)+'</p></div>'
+    + '<div class="dash-grid">' + practiceCard + eventCard + teamCard + libCard + planCard + '</div>'
+    + '<div class="dash-quick"><h3>Accesos rápidos</h3><div class="quickrow">' + quick + '</div></div>';
+}
+document.getElementById("dashRoot").addEventListener("click", function(e){
+  var t = e.target.closest("[data-go]"); if(!t) return;
+  var go = t.getAttribute("data-go");
+  if(go === "lib") openLibrary();
+  else showView(go);
 });
 
 /* ================= Planificador ================= */
@@ -2236,6 +2424,7 @@ document.getElementById("nbLvl").innerHTML = lvlOptions("Intermedio");
 document.getElementById("spCat").innerHTML = catOptions("ofensiva");
 document.getElementById("spLvl").innerHTML = lvlOptions("Intermedio");
 renderToolbar();
+renderDashboard();
 renderPlanner();
 renderCalendar();
 renderBoard();
