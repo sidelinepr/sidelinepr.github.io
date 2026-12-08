@@ -82,6 +82,18 @@
       .totalrow .count{ margin-left:auto; color:var(--faint); font-size:.9rem; }
       .timebar{ display:flex; height:20px; border-radius:7px; overflow:hidden; margin-top:.7rem; background:var(--bg2); border:1px solid var(--line); }
       .timebar div{ height:100%; min-width:3px; transition:width .3s ease; }
+      .timebar.over{ border-color:var(--bad); }
+      .totalrow .ofdur{ display:block; color:var(--faint); font-size:.85rem; font-weight:600; }
+      .delta{ font-weight:700; font-size:.95rem; white-space:nowrap; }
+      .delta.under{ color:var(--acc2); }
+      .delta.ok{ color:var(--good); }
+      .delta.over{ color:var(--bad); }
+      .durrow{ display:flex; gap:.8rem 1.2rem; flex-wrap:wrap; align-items:flex-end; margin-top:1rem; padding-top:1rem; border-top:1px solid var(--line); }
+      .durstep{ display:flex; align-items:center; gap:.35rem; }
+      .durstep input{ width:5.4rem; text-align:center; font-weight:700; font-size:1.1rem; }
+      .durstep .unit{ color:var(--faint); font-weight:600; font-size:.9rem; }
+      #fitBtn{ margin-left:auto; }
+      @media (max-width:600px){ #fitBtn{ margin-left:0; width:100%; } }
       .block{ display:flex; gap:.7rem; align-items:flex-start; background:var(--panel); border:1px solid var(--line); border-radius:var(--r-md); padding:.8rem; margin-bottom:.6rem; }
       .block .bar{ width:6px; align-self:stretch; border-radius:4px; background:var(--c); flex:none; }
       .block .main{ flex:1; min-width:0; }
@@ -115,7 +127,7 @@
       .playcard h3{ font-size:1.35rem; font-weight:600; line-height:1.05; }
       .playcard .prow{ display:flex; gap:.4rem; margin-top:.45rem; flex-wrap:wrap; }
       .playcard .pdesc{ color:var(--muted); font-size:.9rem; margin:.5rem 0 0; }
-      .boardwrap{ position:relative; background:#08141a; }
+      .boardwrap{ position:relative; background:#22333b; }
       .boardwrap svg{ display:block; width:100%; height:auto; }
       .pctrl{ display:flex; align-items:center; gap:.55rem; padding:.6rem .8rem; background:var(--panel2); border-top:1px solid var(--line); }
       .playbtn{ width:2.9rem; height:2.9rem; border-radius:50%; background:var(--acc-grad); border:none; color:var(--ink); display:grid; place-items:center; flex:none; }
@@ -236,15 +248,28 @@
       <section class="view on" id="view-plan">
         <div class="viewhead">
           <h2>Planificador de práctica</h2>
-          <p>Arma la sesión por bloques. Ajusta los minutos y el total se actualiza al momento.</p>
+          <p>Arma la sesión por bloques. Ajusta la duración total de la práctica y los minutos de cada bloque; el total se actualiza al momento.</p>
         </div>
         <div class="card totalbar-card">
           <div class="totalrow">
             <span class="totalnum" id="totalNum">0</span>
-            <span class="lbl">minutos de práctica</span>
+            <span class="lbl">minutos en bloques<span class="ofdur" id="totalOf">de 90 min de práctica</span></span>
+            <span class="delta under" id="durDelta"></span>
             <span class="count" id="blockCount"></span>
           </div>
           <div class="timebar" id="timeBar" aria-hidden="true"></div>
+          <div class="durrow">
+            <div>
+              <label for="durInput">Duración de la práctica</label>
+              <div class="durstep">
+                <button class="ibtn" type="button" id="durDec" aria-label="Reducir la duración 5 minutos"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14"/></svg></button>
+                <input id="durInput" type="number" min="5" max="300" step="5" value="90" inputmode="numeric" />
+                <span class="unit">min</span>
+                <button class="ibtn" type="button" id="durInc" aria-label="Aumentar la duración 5 minutos"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+              </div>
+            </div>
+            <button class="btn" type="button" id="fitBtn">Ajustar bloques a la duración</button>
+          </div>
         </div>
         <div id="blockList"></div>
         <form class="card addform" id="addBlockForm">
@@ -531,11 +556,12 @@ function loadState(){
   }catch(e){}
   return { blocks:JSON.parse(JSON.stringify(DEFAULT_BLOCKS)), plays:JSON.parse(JSON.stringify(DEFAULT_PLAYS)),
            events:JSON.parse(JSON.stringify(DEFAULT_EVENTS)), plan:JSON.parse(JSON.stringify(DEFAULT_PLAN)),
-           board:defaultBoard() };
+           board:defaultBoard(), duracion:90 };
 }
 function save(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); }catch(e){} }
 state = loadState();
 if(!state.board) state.board = defaultBoard();
+if(!(state.duracion >= 5 && state.duracion <= 300)) state.duracion = 90;
 
 function uid(p){ return p + Date.now().toString(36) + Math.random().toString(36).slice(2,6); }
 function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g, function(ch){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]; }); }
@@ -576,16 +602,16 @@ function el(tag, attrs, parent){
 }
 function courtMarkup(uidp){
   return ''
-  + '<rect x="0" y="0" width="150" height="140" fill="#0a1b21"/>'
-  + '<rect x="0" y="0" width="150" height="140" fill="none" stroke="#eaf6f7" stroke-width="1.4"/>'
-  + '<rect x="50.5" y="0" width="49" height="58" fill="rgba(3,250,251,.10)" stroke="#eaf6f7" stroke-width="1.2"/>'
-  + '<circle cx="75" cy="58" r="18" fill="none" stroke="#eaf6f7" stroke-width="1.2"/>'
-  + '<path d="M9 0 L9 30.2 A67.5 67.5 0 0 0 141 30.2 L141 0" fill="none" stroke="#eaf6f7" stroke-width="1.2"/>'
-  + '<path d="M62.5 16 A12.5 12.5 0 0 0 87.5 16" fill="none" stroke="#eaf6f7" stroke-width="1.1"/>'
-  + '<rect x="60" y="3.5" width="30" height="4.5" fill="none" stroke="#eaf6f7" stroke-width="1.2"/>'
-  + '<circle cx="75" cy="16" r="2.6" fill="none" stroke="#03fafb" stroke-width="1.6"/>'
-  + '<path d="M57 140 A18 18 0 0 1 93 140" fill="none" stroke="#eaf6f7" stroke-width="1.2"/>'
-  + '<defs><marker id="ah-'+uidp+'" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.2" markerHeight="5.2" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#a5f3fc"/></marker></defs>';
+  + '<rect x="0" y="0" width="150" height="140" fill="#2b3f47"/>'
+  + '<rect x="0" y="0" width="150" height="140" fill="none" stroke="#ece5d8" stroke-width="1.4"/>'
+  + '<rect x="50.5" y="0" width="49" height="58" fill="rgba(0,178,188,.15)" stroke="#ece5d8" stroke-width="1.2"/>'
+  + '<circle cx="75" cy="58" r="18" fill="none" stroke="#ece5d8" stroke-width="1.2"/>'
+  + '<path d="M9 0 L9 30.2 A67.5 67.5 0 0 0 141 30.2 L141 0" fill="none" stroke="#ece5d8" stroke-width="1.2"/>'
+  + '<path d="M62.5 16 A12.5 12.5 0 0 0 87.5 16" fill="none" stroke="#ece5d8" stroke-width="1.1"/>'
+  + '<rect x="60" y="3.5" width="30" height="4.5" fill="none" stroke="#ece5d8" stroke-width="1.2"/>'
+  + '<circle cx="75" cy="16" r="2.6" fill="none" stroke="#00b2bc" stroke-width="1.6"/>'
+  + '<path d="M57 140 A18 18 0 0 1 93 140" fill="none" stroke="#ece5d8" stroke-width="1.2"/>'
+  + '<defs><marker id="ah-'+uidp+'" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.2" markerHeight="5.2" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#d8e2da"/></marker></defs>';
 }
 function arrowPath(a){
   if(a.type === "dribble"){
@@ -602,7 +628,7 @@ function arrowPath(a){
 }
 function drawArrow(g, a, uidp){
   var grp = el("g", { "class":"arrow" }, g);
-  var col = a.type==="pass" ? "#a5f3fc" : "#ffffff";
+  var col = a.type==="pass" ? "#8fd0d4" : "#ece5d8";
   if(a.type === "screen"){
     el("line", { x1:a.x1, y1:a.y1, x2:a.x2, y2:a.y2, stroke:col, "stroke-width":1.7, "stroke-linecap":"round" }, grp);
     var dx=a.x2-a.x1, dy=a.y2-a.y1, len=Math.hypot(dx,dy)||1, px=-dy/len, py=dx/len;
@@ -615,9 +641,9 @@ function drawArrow(g, a, uidp){
   return grp;
 }
 var KIND_STYLE = {
-  off:{ fill:"#f7fbfc", stroke:"#03fafb", txt:"#0a2126" },
-  def:{ fill:"#03fafb", stroke:"#05333a", txt:"#032227" },
-  opp:{ fill:"#3d4852", stroke:"#8fa3ae", txt:"#e9f2f5" }
+  off:{ fill:"#f2e8d5", stroke:"#00b2bc", txt:"#26343b" },
+  def:{ fill:"#e0a458", stroke:"#7c4f1c", txt:"#38220d" },
+  opp:{ fill:"#54646c", stroke:"#bcc7c1", txt:"#f4f1e8" }
 };
 function buildTokens(svg, tokens, radius){
   var layer = el("g", { "class":"token-layer" }, svg);
@@ -631,7 +657,7 @@ function buildTokens(svg, tokens, radius){
     tx.textContent = tk.label;
     map[tk.id] = g;
   });
-  var ball = el("circle", { r:radius*0.42, fill:"#ffffff", stroke:"#03fafb", "stroke-width":1.1, "class":"balldot" }, layer);
+  var ball = el("circle", { r:radius*0.42, fill:"#d97e45", stroke:"#7c3f16", "stroke-width":1.1, "class":"balldot" }, layer);
   return { layer:layer, map:map, ball:ball };
 }
 function placeTokens(built, pos, ballId, radius){
@@ -804,12 +830,22 @@ function lvlOptions(sel){ return LEVELS.map(function(l){ return '<option'+(l===s
 function renderPlanner(){
   var list = document.getElementById("blockList");
   var total = state.blocks.reduce(function(s,b){ return s + (+b.min||0); }, 0);
+  var dur = state.duracion || 90;
   document.getElementById("totalNum").textContent = total;
+  document.getElementById("totalOf").textContent = "de " + dur + " min de práctica";
+  var delta = document.getElementById("durDelta"), diff = dur - total;
+  if(diff > 0){ delta.textContent = "Faltan " + diff + " min"; delta.className = "delta under"; }
+  else if(diff < 0){ delta.textContent = "Sobran " + (-diff) + " min"; delta.className = "delta over"; }
+  else { delta.textContent = "Duración exacta"; delta.className = "delta ok"; }
   document.getElementById("blockCount").textContent = state.blocks.length + (state.blocks.length===1 ? " bloque" : " bloques");
-  document.getElementById("timeBar").innerHTML = state.blocks.map(function(b){
-    var w = total ? (b.min/total*100) : 0;
+  var bar = document.getElementById("timeBar");
+  bar.classList.toggle("over", diff < 0);
+  bar.innerHTML = state.blocks.map(function(b){
+    var w = dur ? (b.min/dur*100) : 0;
     return '<div style="width:'+w+'%;background:'+(CATS[b.cat]?CATS[b.cat].c:"#888")+'" title="'+esc(b.name)+' — '+b.min+' min"></div>';
   }).join("");
+  var di = document.getElementById("durInput");
+  if(di && document.activeElement !== di) di.value = dur;
   list.innerHTML = state.blocks.map(function(b, i){
     return '<div class="block" style="--c:'+(CATS[b.cat]?CATS[b.cat].c:"#888")+'">'
       + '<div class="bar"></div>'
@@ -857,6 +893,44 @@ document.getElementById("addBlockForm").addEventListener("submit", function(e){
     lvl:document.getElementById("nbLvl").value, min:Math.max(1, +document.getElementById("nbMin").value || 10) });
   document.getElementById("nbName").value = "";
   save(); renderPlanner(); toast("Bloque añadido a la práctica");
+});
+
+/* Duración total de la práctica (editable, se guarda con el resto) */
+function setDuration(v){
+  v = Math.round(+v);
+  if(!isFinite(v)) v = state.duracion || 90;
+  state.duracion = Math.max(5, Math.min(300, v));
+  save(); renderPlanner();
+}
+document.getElementById("durInc").addEventListener("click", function(){ setDuration((state.duracion || 90) + 5); });
+document.getElementById("durDec").addEventListener("click", function(){ setDuration((state.duracion || 90) - 5); });
+document.getElementById("durInput").addEventListener("change", function(){ setDuration(this.value); });
+document.getElementById("fitBtn").addEventListener("click", function(){
+  var target = state.duracion || 90, n = state.blocks.length;
+  if(!n){ toast("Añade bloques primero"); return; }
+  var total = state.blocks.reduce(function(s,b){ return s + (+b.min||0); }, 0);
+  if(total === target){ toast("Los bloques ya suman " + target + " min"); return; }
+  var scaled;
+  if(total > 0){
+    scaled = state.blocks.map(function(b){ return Math.max(1, Math.round((+b.min||0) * target / total)); });
+  } else {
+    scaled = state.blocks.map(function(){ return 1; });
+  }
+  var sum = scaled.reduce(function(s,x){ return s + x; }, 0), diff = target - sum, i, idx;
+  while(diff > 0){
+    idx = 0;
+    for(i=1;i<n;i++) if(scaled[i] > scaled[idx]) idx = i;
+    scaled[idx]++; diff--;
+  }
+  while(diff < 0){
+    idx = -1;
+    for(i=0;i<n;i++) if(scaled[i] > 1 && (idx < 0 || scaled[i] > scaled[idx])) idx = i;
+    if(idx < 0) break;
+    scaled[idx]--; diff++;
+  }
+  state.blocks.forEach(function(b, i){ b.min = scaled[i]; });
+  save(); renderPlanner();
+  toast("Bloques ajustados a " + target + " min");
 });
 
 /* ================= Biblioteca ================= */
