@@ -156,6 +156,19 @@
       .pctrl .sp{ flex:1; }
       .pfoot{ padding:.7rem .8rem; display:flex; gap:.5rem; border-top:1px solid var(--line); }
       .empty{ color:var(--muted); text-align:center; padding:2rem 1rem; border:1px dashed var(--line2); border-radius:var(--r-lg); }
+      .pfoot{ flex-wrap:wrap; }
+      .chip.tagchip{ text-transform:none; letter-spacing:.01em; }
+      .starbtn{ width:2.2rem; height:2.2rem; min-height:2.2rem; margin-left:auto; }
+      .starbtn[aria-pressed="true"]{ border-color:#fbbf24; }
+      .btn.sm{ min-height:2.2rem; padding:.35rem .7rem; font-size:.88rem; }
+      .puntos{ margin:.2rem 0 0; padding-left:1.15rem; color:var(--muted); font-size:.9rem; }
+      .puntos li{ margin:.1rem 0; }
+      .folderbar{ display:flex; align-items:center; gap:.8rem; flex-wrap:wrap; background:var(--panel); border:1px solid var(--acc-deep); border-radius:var(--r-lg); padding:.85rem 1rem; margin-bottom:1rem; }
+      .folderbar[hidden]{ display:none; }
+      .folderbar .fb-name{ font-family:"Barlow Condensed",sans-serif; font-size:1.5rem; font-weight:700; line-height:1.05; text-transform:uppercase; letter-spacing:.03em; }
+      .folderbar .fb-sub{ color:var(--muted); font-size:.9rem; }
+      .folderbar .btn{ margin-left:auto; }
+      @media (max-width:560px){ .folderbar .btn{ margin-left:0; } }
 
       /* ---------- Pizarra ---------- */
       .toolbar{ display:flex; gap:.45rem; flex-wrap:wrap; margin-bottom:.7rem; }
@@ -346,7 +359,7 @@
       .modal-head{ display:flex; align-items:center; gap:.6rem; margin-bottom:.8rem; }
       .modal-head h3{ font-size:1.5rem; font-weight:700; flex:1; }
       .libtools{ display:grid; gap:.55rem; margin-bottom:.6rem; }
-      @media (min-width:560px){ .libtools{ grid-template-columns:1fr auto; } }
+      @media (min-width:560px){ .libtools{ grid-template-columns:1fr auto auto; } }
       .libtabs{ display:flex; gap:.45rem; flex-wrap:wrap; margin-bottom:.8rem; }
       .libitem{ display:flex; gap:.6rem; align-items:center; background:var(--panel2); border:1px solid var(--line); border-radius:var(--r-md); padding:.65rem .75rem; margin-bottom:.5rem; flex-wrap:wrap; }
       .libitem .libmain{ flex:1; min-width:180px; }
@@ -585,6 +598,10 @@
             <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V6a2 2 0 0 1 2-2h13v13H6a2 2 0 0 0-2 2Zm0 0a2 2 0 0 0 2 2h13"/></svg>
             Añadir desde mi biblioteca
           </button>
+          <button class="btn" type="button" id="addPlaybookBtn">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+            Añadir un playbook completo
+          </button>
           <span style="color:var(--faint);font-size:.9rem;">Elige un ejercicio o una jugada que ya guardaste, o crea un bloque nuevo abajo.</span>
         </div>
         <form class="card addform" id="addBlockForm">
@@ -601,7 +618,7 @@
             <select id="nbCat"></select>
           </div>
           <div>
-            <label for="nbLvl">Nivel</label>
+            <label for="nbLvl">Dificultad</label>
             <select id="nbLvl"></select>
           </div>
           <div>
@@ -620,6 +637,27 @@
             <label for="nbPlay">Diagrama — jugada enlazada (opcional)</label>
             <select id="nbPlay"></select>
           </div>
+          <div>
+            <label for="nbVideo">Enlace de video (opcional)</label>
+            <input id="nbVideo" type="url" maxlength="300" placeholder="https://youtube.com/…" />
+          </div>
+          <div>
+            <label>Jugadores (opcional)</label>
+            <div class="hrow">
+              <input id="nbJugMin" type="number" min="1" max="30" placeholder="Mín" aria-label="Cantidad mínima de jugadores" />
+              <span>a</span>
+              <input id="nbJugMax" type="number" min="1" max="30" placeholder="Máx" aria-label="Cantidad máxima de jugadores" />
+              <span>jug.</span>
+            </div>
+          </div>
+          <div>
+            <label for="nbProg">Progresiones (opcional)</label>
+            <textarea id="nbProg" maxlength="600" placeholder="Cómo se avanza el ejercicio, del básico al avanzado"></textarea>
+          </div>
+          <div>
+            <label for="nbPuntos">Puntos de enseñanza (opcional, uno por línea)</label>
+            <textarea id="nbPuntos" maxlength="600" placeholder="Claves de coaching del ejercicio"></textarea>
+          </div>
           <button class="btn acc" type="submit">
             <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
             Añadir bloque
@@ -631,16 +669,27 @@
       <section class="view" id="view-biblio">
         <div class="viewhead">
           <h2>Biblioteca de jugadas</h2>
-          <p>Filtra por categoría y nivel. Toca Play en cualquier tarjeta para ver la jugada animada paso a paso.</p>
+          <p>Organiza tus jugadas en carpetas (playbooks por equipo), márcalas como favoritas y etiquétalas. Toca Play en cualquier tarjeta para ver la jugada animada paso a paso.</p>
         </div>
         <div class="filters">
           <select id="fCat" aria-label="Filtrar por categoría"></select>
           <div id="fLvl" role="group" aria-label="Filtrar por nivel"></div>
+          <select id="fFolder" aria-label="Filtrar por carpeta o playbook"></select>
+          <select id="fTag" aria-label="Filtrar por etiqueta"></select>
+          <button class="fchip" type="button" id="fFav" aria-pressed="false">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" style="width:16px;height:16px;vertical-align:-3px;"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9l-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/></svg>
+            Favoritas
+          </button>
+          <button class="btn" type="button" id="foldersBtn">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+            Carpetas
+          </button>
           <button class="btn" type="button" id="libBtnBiblio" style="margin-left:auto;">
             <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V6a2 2 0 0 1 2-2h13v13H6a2 2 0 0 0-2 2Zm0 0a2 2 0 0 0 2 2h13"/></svg>
             Mi biblioteca
           </button>
         </div>
+        <div id="folderBar" class="folderbar" hidden></div>
         <div class="grid plays" id="playGrid"></div>
         <div class="empty" id="playEmpty" hidden>Ninguna jugada coincide con esos filtros.</div>
       </section>
@@ -804,6 +853,7 @@
         <div class="libtools">
           <input id="libSearch" type="search" placeholder="Buscar en mi biblioteca…" aria-label="Buscar en mi biblioteca" />
           <select id="libCat" aria-label="Filtrar mi biblioteca por categoría"></select>
+          <select id="libDiff" aria-label="Filtrar mi biblioteca por dificultad"></select>
         </div>
         <div class="libtabs" role="group" aria-label="Tipo de elemento">
           <button class="fchip" type="button" data-ltab="ex" aria-pressed="true">Ejercicios</button>
@@ -1038,6 +1088,19 @@ state.teams.forEach(function(t){
   if(!t.att || typeof t.att !== "object") t.att = {};
   if(!Array.isArray(t.games)) t.games = [];
 });
+/* Carpetas (playbooks) de la biblioteca de jugadas + favoritas y etiquetas.
+   Migración aditiva: las jugadas ya guardadas reciben los campos vacíos. */
+if(!Array.isArray(state.folders)) state.folders = [];
+function normPlay(p){
+  if(typeof p.fav !== "boolean") p.fav = false;
+  if(!Array.isArray(p.tags)) p.tags = [];
+  if(typeof p.folderId !== "string") p.folderId = "";
+  return p;
+}
+state.plays.forEach(normPlay);
+function findFolder(id){ return state.folders.find(function(f){ return f.id === id; }) || null; }
+function folderName(id){ var f = findFolder(id); return f ? f.name : ""; }
+function playsInFolder(id){ return state.plays.filter(function(p){ return p.folderId === id; }); }
 /* Campos nuevos por bloque: objetivo, materiales y jugada enlazada (diagrama).
    Migración aditiva: los bloques ya guardados reciben los campos vacíos. */
 function normBlock(b){
@@ -1045,6 +1108,11 @@ function normBlock(b){
   if(typeof b.materiales !== "string") b.materiales = "";
   if(typeof b.playId !== "string") b.playId = "";
   if(typeof b.desc !== "string") b.desc = "";
+  if(typeof b.video !== "string") b.video = "";
+  if(b.jugMin === undefined || b.jugMin === null) b.jugMin = "";
+  if(b.jugMax === undefined || b.jugMax === null) b.jugMax = "";
+  if(typeof b.progresiones !== "string") b.progresiones = "";
+  if(typeof b.puntos !== "string") b.puntos = "";
   return b;
 }
 state.blocks.forEach(normBlock);
@@ -1096,6 +1164,9 @@ var IC = {
   minus:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14"/></svg>',
   plus:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
   check:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></svg>',
+  star:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9l-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/></svg>',
+  starF:'<svg class="ic" viewBox="0 0 24 24" fill="#fbbf24" stroke="#fbbf24" stroke-width="1.9" stroke-linejoin="round"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9l-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/></svg>',
+  tag:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8z"/><circle cx="7" cy="7" r="1.3" fill="currentColor" stroke="none"/></svg>',
   save:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4.2L6 21z"/></svg>',
   copy:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
   target:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>',
@@ -1301,7 +1372,11 @@ function playCardHTML(play, inPlan){
   return '<article class="playcard" data-play="'+play.id+'">'
     + '<div class="phead"><h3>'+esc(play.name)+'</h3>'
     + '<div class="prow">'+catChip(play.cat)+'<span class="chip lvl">'+esc(play.lvl)+'</span>'
-    + (mine ? '<span class="chip mine">Mía</span>' : '<span class="chip">Ejemplo</span>') + '</div>'
+    + (mine ? '<span class="chip mine">Mía</span>' : '<span class="chip">Ejemplo</span>')
+    + (play.folderId && folderName(play.folderId) ? '<span class="chip">'+esc(folderName(play.folderId))+'</span>' : '')
+    + (play.tags || []).map(function(t){ return '<span class="chip tagchip">#'+esc(t)+'</span>'; }).join("")
+    + '<button class="ibtn starbtn" type="button" data-act="fav" aria-pressed="'+(play.fav ? "true" : "false")+'" aria-label="'+(play.fav ? "Quitar de favoritas" : "Marcar como favorita")+'" title="Favorita">'+(play.fav ? IC.starF : IC.star)+'</button>'
+    + '</div>'
     + (play.desc ? '<p class="pdesc">'+esc(play.desc)+'</p>' : '')
     + '</div>'
     + '<div class="boardwrap"><svg viewBox="0 0 150 140" preserveAspectRatio="xMidYMid meet" aria-label="Mini pizarra de '+esc(play.name)+'"></svg></div>'
@@ -1311,7 +1386,9 @@ function playCardHTML(play, inPlan){
         + '<button class="ibtn" type="button" data-act="replay" aria-label="Repetir">'+IC.replay+'</button></div>'
       : '<div class="pctrl"><span class="stepind">Jugada de un solo paso</span></div>')
     + '<div class="pfoot"><button class="btn" type="button" data-act="open">'+IC.board+' Abrir en la pizarra</button>'
-    + (mine ? '<span class="sp"></span><button class="ibtn" type="button" data-act="delplay" aria-label="Eliminar esta jugada de mi biblioteca">'+IC.trash+'</button>' : '')
+    + (mine
+        ? '<button class="btn" type="button" data-act="meta">'+IC.tag+' Etiquetas y carpeta</button><span class="sp"></span><button class="ibtn" type="button" data-act="delplay" aria-label="Eliminar esta jugada de mi biblioteca">'+IC.trash+'</button>'
+        : '<button class="btn" type="button" data-act="meta">'+IC.copy+' Copiar a carpeta</button>')
     + '</div>'
     + '</article>';
 }
@@ -1320,6 +1397,10 @@ function mountPlayCard(cardEl, play){
   cardEl.querySelector('[data-act="open"]').addEventListener("click", function(){ openInBoard(play.id); });
   var del = cardEl.querySelector('[data-act="delplay"]');
   if(del) del.addEventListener("click", function(){ deleteMyPlay(play.id); });
+  var fav = cardEl.querySelector('[data-act="fav"]');
+  if(fav) fav.addEventListener("click", function(){ toggleFav(play.id); });
+  var meta = cardEl.querySelector('[data-act="meta"]');
+  if(meta) meta.addEventListener("click", function(){ playMetaDialog(play); });
   var btn = cardEl.querySelector('[data-act="play"]');
   if(!btn) return;
   var anim = new PlayAnimator(svg, play, {
@@ -1644,6 +1725,7 @@ function renderPlanner(){
             + (b.objetivo ? '<span class="bline"><b>Objetivo:</b> '+esc(b.objetivo)+'</span>' : '')
             + (b.materiales ? '<span class="bline"><b>Materiales:</b> '+esc(b.materiales)+'</span>' : '')
             + '</div>' : '')
+      +   drillExtrasHTML(b)
       +   (play ? '<div class="bdiagram"><svg viewBox="0 0 150 140" preserveAspectRatio="xMidYMid meet" data-diagram="'+play.id+'" aria-label="Diagrama de '+esc(play.name)+'"></svg><div class="bdcap">Diagrama · '+esc(play.name)+'</div></div>' : '')
       +   '<div class="meta">'
       +     '<select data-f="cat" data-i="'+i+'" aria-label="Categoría">'+catOptions(b.cat)+'</select>'
@@ -1658,7 +1740,7 @@ function renderPlanner(){
       + '<div class="ops">'
       +   '<button class="ibtn" type="button" data-act="up" data-i="'+i+'" aria-label="Subir bloque" '+(i===0?"disabled":"")+'>'+IC.up+'</button>'
       +   '<button class="ibtn" type="button" data-act="down" data-i="'+i+'" aria-label="Bajar bloque" '+(i===state.blocks.length-1?"disabled":"")+'>'+IC.down+'</button>'
-      +   '<button class="ibtn" type="button" data-act="edit" data-i="'+i+'" aria-label="Editar objetivo, materiales y diagrama" title="Objetivo, materiales y diagrama">'+IC.edit+'</button>'
+      +   '<button class="ibtn" type="button" data-act="edit" data-i="'+i+'" aria-label="Editar datos del ejercicio" title="Editar datos del ejercicio">'+IC.edit+'</button>'
       +   '<button class="ibtn" type="button" data-act="save" data-i="'+i+'" aria-label="Guardar en mi biblioteca" title="Guardar en mi biblioteca">'+IC.save+'</button>'
       +   '<button class="ibtn" type="button" data-act="del" data-i="'+i+'" aria-label="Eliminar bloque">'+IC.trash+'</button>'
       + '</div></div>';
@@ -1675,10 +1757,9 @@ document.getElementById("blockList").addEventListener("click", function(e){
   if(act==="edit"){ editBlockDetails(i); return; }
   if(act==="save"){
     var b = arr[i];
-    var dup = state.myBlocks.some(function(x){ return x.name===b.cat && x.cat===b.cat && (+x.min||0)===(+b.min||0); });
+    var dup = state.myBlocks.some(function(x){ return x.name===b.name && x.cat===b.cat && (+x.min||0)===(+b.min||0); });
     if(dup){ toast("«" + b.name + "» ya está en tu biblioteca"); return; }
-    state.myBlocks.push({ id:uid("x"), name:b.name, cat:b.cat, lvl:b.lvl, min:+b.min||10, desc:b.desc||"",
-      objetivo:b.objetivo||"", materiales:b.materiales||"", playId:b.playId||"" });
+    state.myBlocks.push(drillCopy(b, uid("x")));
     save(); toast("«" + b.name + "» guardado en Mi biblioteca"); return;
   }
   if(act==="del"){ arr.splice(i,1); toast("Bloque eliminado"); }
@@ -1694,40 +1775,38 @@ document.getElementById("blockList").addEventListener("change", function(e){
   if(f==="lvl") state.blocks[i].lvl = e.target.value;
   save(); renderPlanner();
 });
-/* Editar objetivo, materiales y diagrama enlazado de un bloque */
+/* Editar todos los datos del ejercicio del bloque (mismo formulario que Mi biblioteca) */
 function editBlockDetails(i){
   var b = state.blocks[i]; if(!b) return;
-  showDialog({
-    title:"Detalles del bloque",
-    bodyHTML:'<div class="dlgform">'
-      + '<p class="dlgtext" style="margin:0;">«'+esc(b.name)+'»</p>'
-      + '<div><label for="ebObj">Objetivo del bloque</label><textarea id="ebObj" maxlength="200" placeholder="Qué se busca lograr en este bloque">'+esc(b.objetivo||"")+'</textarea></div>'
-      + '<div><label for="ebMat">Materiales necesarios</label><input id="ebMat" maxlength="140" placeholder="Ej. 8 conos, 6 balones, pecheras" value="'+esc(b.materiales||"")+'" /></div>'
-      + '<div><label for="ebPlay">Diagrama — jugada enlazada</label><select id="ebPlay">'+playOptions(b.playId||"")+'</select>'
-      + '<p class="hint" style="margin:.35rem 0 0;">Si el bloque enlaza una jugada de la biblioteca, su mini-pizarra se muestra en el bloque, en el modo de ejecución y en el PDF.</p></div>'
-      + '</div>',
-    buttons:[ { label:"Cancelar" }, { label:"Guardar detalles", cls:"acc", onClick:function(){
-      b.objetivo = document.getElementById("ebObj").value.trim();
-      b.materiales = document.getElementById("ebMat").value.trim();
-      b.playId = document.getElementById("ebPlay").value || "";
-      save(); renderPlanner(); toast("Detalles del bloque guardados");
-    } } ]
-  });
+  editDrillDialog(b, function(){ renderPlanner(); });
 }
 document.getElementById("addBlockForm").addEventListener("submit", function(e){
   e.preventDefault();
   var name = document.getElementById("nbName").value.trim(); if(!name) return;
+  var jmn = document.getElementById("nbJugMin").value, jmx = document.getElementById("nbJugMax").value;
+  var jugMin = jmn === "" ? "" : Math.max(1, Math.min(30, +jmn || 1));
+  var jugMax = jmx === "" ? "" : Math.max(1, Math.min(30, +jmx || 1));
+  if(jugMin !== "" && jugMax !== "" && jugMax < jugMin){ var swp = jugMin; jugMin = jugMax; jugMax = swp; }
   state.blocks.push({ id:uid("b"), name:name, cat:document.getElementById("nbCat").value,
     lvl:document.getElementById("nbLvl").value, min:Math.max(1, +document.getElementById("nbMin").value || 10),
     desc:document.getElementById("nbDesc").value.trim(),
     objetivo:document.getElementById("nbObj").value.trim(),
     materiales:document.getElementById("nbMat").value.trim(),
-    playId:document.getElementById("nbPlay").value || "" });
+    playId:document.getElementById("nbPlay").value || "",
+    video:document.getElementById("nbVideo").value.trim(),
+    jugMin:jugMin, jugMax:jugMax,
+    progresiones:document.getElementById("nbProg").value.trim(),
+    puntos:document.getElementById("nbPuntos").value.trim() });
   document.getElementById("nbName").value = "";
   document.getElementById("nbDesc").value = "";
   document.getElementById("nbObj").value = "";
   document.getElementById("nbMat").value = "";
   document.getElementById("nbPlay").value = "";
+  document.getElementById("nbVideo").value = "";
+  document.getElementById("nbJugMin").value = "";
+  document.getElementById("nbJugMax").value = "";
+  document.getElementById("nbProg").value = "";
+  document.getElementById("nbPuntos").value = "";
   save(); renderPlanner(); toast("Bloque añadido a la práctica");
 });
 
@@ -1771,6 +1850,7 @@ document.getElementById("fitBtn").addEventListener("click", function(){
 
 /* ================= Biblioteca ================= */
 var filterLvl = "Todos";
+var filterFolder = "todas", filterTag = "todas", filterFav = false;
 function renderLibrary(){
   var fc = document.getElementById("fCat");
   if(!fc.options.length){
@@ -1785,16 +1865,49 @@ function renderLibrary(){
       renderLibrary();
     });
     fc.addEventListener("change", renderLibrary);
+    document.getElementById("fFolder").addEventListener("change", function(){ filterFolder = this.value; renderLibrary(); });
+    document.getElementById("fTag").addEventListener("change", function(){ filterTag = this.value; renderLibrary(); });
+    document.getElementById("fFav").addEventListener("click", function(){
+      filterFav = !filterFav;
+      this.setAttribute("aria-pressed", filterFav ? "true" : "false");
+      renderLibrary();
+    });
   }
   killAnimators();
   var cat = fc.value;
+  /* Carpetas y etiquetas: las opciones se reconstruyen en cada render */
+  var ff = document.getElementById("fFolder");
+  ff.innerHTML = '<option value="todas">Todas las carpetas</option><option value="ninguna">Sin carpeta</option>'
+    + state.folders.map(function(f){ return '<option value="'+f.id+'">'+esc(f.name)+'</option>'; }).join("");
+  if(filterFolder !== "todas" && filterFolder !== "ninguna" && !findFolder(filterFolder)) filterFolder = "todas";
+  ff.value = filterFolder;
+  var allTags = [];
+  state.plays.forEach(function(p){ (p.tags || []).forEach(function(t){ if(allTags.indexOf(t) < 0) allTags.push(t); }); });
+  allTags.sort();
+  var ft = document.getElementById("fTag");
+  ft.innerHTML = '<option value="todas">Todas las etiquetas</option>'
+    + allTags.map(function(t){ return '<option value="'+esc(t)+'">'+esc(t)+'</option>'; }).join("");
+  if(filterTag !== "todas" && allTags.indexOf(filterTag) < 0) filterTag = "todas";
+  ft.value = filterTag;
   var plays = state.plays.filter(function(p){
-    return (cat==="todas" || p.cat===cat) && (filterLvl==="Todos" || p.lvl===filterLvl);
+    return (cat==="todas" || p.cat===cat) && (filterLvl==="Todos" || p.lvl===filterLvl)
+      && (filterFolder==="todas" || (filterFolder==="ninguna" ? !p.folderId : p.folderId===filterFolder))
+      && (!filterFav || p.fav)
+      && (filterTag==="todas" || (p.tags || []).indexOf(filterTag) >= 0);
   });
   var grid = document.getElementById("playGrid");
   grid.innerHTML = plays.map(function(p){ return playCardHTML(p, false); }).join("");
   document.getElementById("playEmpty").hidden = plays.length > 0;
   Array.prototype.forEach.call(grid.children, function(card, i){ mountPlayCard(card, plays[i]); });
+  /* Vista de colección: la carpeta abierta como playbook */
+  var fb = document.getElementById("folderBar");
+  if(filterFolder !== "todas" && filterFolder !== "ninguna" && findFolder(filterFolder)){
+    var fol = findFolder(filterFolder), cnt = playsInFolder(fol.id).length;
+    fb.innerHTML = '<div class="fb-main"><div class="fb-name">'+esc(fol.name)+'</div>'
+      + '<div class="fb-sub">Playbook abierto como colección · '+cnt+(cnt===1 ? " jugada" : " jugadas")+' en orden</div></div>'
+      + '<button class="btn acc" type="button" data-addpb="'+fol.id+'">'+IC.plus+' Añadir playbook completo a la práctica</button>';
+    fb.hidden = false;
+  } else { fb.hidden = true; fb.innerHTML = ""; }
 }
 
 /* ================= Pizarra grande ================= */
@@ -1972,6 +2085,7 @@ document.getElementById("savePlayForm").addEventListener("submit", function(e){
   var play = { id:uid("p"), name:name, cat:document.getElementById("spCat").value,
     lvl:document.getElementById("spLvl").value, desc:"Jugada creada en la pizarra.",
     tokens:JSON.parse(JSON.stringify(board.tokens)), steps:JSON.parse(JSON.stringify(board.steps)) };
+  normPlay(play);
   state.plays.push(play);
   if(state.plan.plays.indexOf(play.id) < 0){ /* no se añade sola al plan */ }
   save();
@@ -2177,8 +2291,271 @@ function confirmDlg(title, text, okLabel, onOk){
     buttons:[ { label:"Cancelar" }, { label:okLabel, cls:"acc danger-ok", onClick:onOk } ] });
 }
 
+/* ================= Ejercicios enriquecidos y Playbooks ================= */
+/* Copia completa de un ejercicio/bloque con todos sus campos (viaja a la
+   práctica, a Mi biblioteca y a las plantillas sin perder datos). */
+function drillCopy(x, newId){
+  return { id:newId, name:x.name, cat:x.cat, lvl:x.lvl || "Intermedio", min:+x.min || 10, desc:x.desc || "",
+    objetivo:x.objetivo || "", materiales:x.materiales || "", playId:x.playId || "",
+    video:x.video || "",
+    jugMin:(x.jugMin === "" || x.jugMin == null) ? "" : x.jugMin,
+    jugMax:(x.jugMax === "" || x.jugMax == null) ? "" : x.jugMax,
+    progresiones:x.progresiones || "", puntos:x.puntos || "" };
+}
+function jugStr(x){
+  var a = x.jugMin, b = x.jugMax, hasA = a !== "" && a != null, hasB = b !== "" && b != null;
+  if(hasA && hasB) return a + "–" + b + " jugadoras";
+  if(hasA) return "Desde " + a + " jugadoras";
+  if(hasB) return "Hasta " + b + " jugadoras";
+  return "";
+}
+function puntosArr(t){
+  return String(t || "").split(/\n+/).map(function(s){ return s.trim(); }).filter(Boolean);
+}
+function drillExtrasHTML(x){
+  var js = jugStr(x), pts = puntosArr(x.puntos);
+  var hasVideo = /^https?:\/\//i.test(x.video || "");
+  if(!js && !x.progresiones && !pts.length && !hasVideo) return "";
+  var h = '<div class="bextra">';
+  if(js) h += '<span class="bline"><b>Jugadores:</b> ' + esc(js) + '</span>';
+  if(x.progresiones) h += '<span class="bline"><b>Progresiones:</b> ' + esc(x.progresiones) + '</span>';
+  if(pts.length) h += '<span class="bline"><b>Puntos de enseñanza:</b></span><ul class="puntos">'
+    + pts.map(function(p){ return '<li>' + esc(p) + '</li>'; }).join("") + '</ul>';
+  if(hasVideo) h += '<span style="margin-top:.35rem;"><a class="btn sm" href="' + esc(x.video) + '" target="_blank" rel="noopener noreferrer">' + IC.play + ' Ver video</a></span>';
+  return h + '</div>';
+}
+/* Formulario completo del ejercicio: lo comparten los bloques del Planificador
+   y los ejercicios de Mi biblioteca. */
+function drillFieldsHTML(x){
+  return '<div class="dlgform">'
+    + '<div><label for="dfName">Nombre del ejercicio</label><input id="dfName" maxlength="60" value="' + esc(x.name || "") + '" /></div>'
+    + '<div><label for="dfDesc">Descripción (opcional)</label><input id="dfDesc" maxlength="200" value="' + esc(x.desc || "") + '" /></div>'
+    + '<div class="frow"><div><label for="dfCat">Categoría</label><select id="dfCat">' + catOptions(x.cat) + '</select></div>'
+    + '<div><label for="dfLvl">Dificultad</label><select id="dfLvl">' + lvlOptions(x.lvl || "Intermedio") + '</select></div></div>'
+    + '<div class="frow"><div><label for="dfMin">Minutos</label><input id="dfMin" type="number" min="1" max="120" value="' + (+x.min || 10) + '" /></div>'
+    + '<div><label>Cantidad de jugadores</label><div class="hrow"><input id="dfJugMin" type="number" min="1" max="30" placeholder="Mín" aria-label="Jugadores mínimo" value="' + (x.jugMin === "" || x.jugMin == null ? "" : x.jugMin) + '" /><span>a</span><input id="dfJugMax" type="number" min="1" max="30" placeholder="Máx" aria-label="Jugadores máximo" value="' + (x.jugMax === "" || x.jugMax == null ? "" : x.jugMax) + '" /><span>jug.</span></div></div></div>'
+    + '<div><label for="dfVideo">Enlace de video (opcional)</label><input id="dfVideo" type="url" maxlength="300" placeholder="https://youtube.com/…" value="' + esc(x.video || "") + '" /></div>'
+    + '<div><label for="dfObj">Objetivo</label><input id="dfObj" maxlength="200" value="' + esc(x.objetivo || "") + '" /></div>'
+    + '<div><label for="dfMat">Materiales</label><input id="dfMat" maxlength="200" placeholder="Ej. 8 conos, 6 balones" value="' + esc(x.materiales || "") + '" /></div>'
+    + '<div><label for="dfProg">Progresiones — cómo se avanza el ejercicio</label><textarea id="dfProg" maxlength="600" placeholder="Del básico al avanzado: qué cambia en cada nivel del ejercicio">' + esc(x.progresiones || "") + '</textarea></div>'
+    + '<div><label for="dfPuntos">Puntos de enseñanza — una clave por línea</label><textarea id="dfPuntos" maxlength="600" placeholder="Ej. Hablar en cada pantalla&#10;Pie de pivote firme antes del pase">' + esc(x.puntos || "") + '</textarea></div>'
+    + '<div><label for="dfPlay">Diagrama — jugada enlazada</label><select id="dfPlay">' + playOptions(x.playId || "") + '</select></div>'
+    + '</div>';
+}
+function readDrillFields(x){
+  x.name = document.getElementById("dfName").value.trim();
+  x.desc = document.getElementById("dfDesc").value.trim();
+  x.cat = document.getElementById("dfCat").value;
+  x.lvl = document.getElementById("dfLvl").value;
+  x.min = Math.max(1, Math.min(120, +document.getElementById("dfMin").value || 10));
+  var jmn = document.getElementById("dfJugMin").value, jmx = document.getElementById("dfJugMax").value;
+  x.jugMin = jmn === "" ? "" : Math.max(1, Math.min(30, +jmn || 1));
+  x.jugMax = jmx === "" ? "" : Math.max(1, Math.min(30, +jmx || 1));
+  if(x.jugMin !== "" && x.jugMax !== "" && x.jugMax < x.jugMin){ var t = x.jugMin; x.jugMin = x.jugMax; x.jugMax = t; }
+  x.video = document.getElementById("dfVideo").value.trim();
+  x.objetivo = document.getElementById("dfObj").value.trim();
+  x.materiales = document.getElementById("dfMat").value.trim();
+  x.progresiones = document.getElementById("dfProg").value.trim();
+  x.puntos = document.getElementById("dfPuntos").value.trim();
+  x.playId = document.getElementById("dfPlay").value || "";
+  return x;
+}
+function editDrillDialog(item, onSaved){
+  showDialog({
+    title:"Editar ejercicio",
+    bodyHTML: drillFieldsHTML(item),
+    buttons:[ { label:"Cancelar" }, { label:"Guardar ejercicio", cls:"acc", onClick:function(){
+      if(!document.getElementById("dfName").value.trim()){ toast("Escribe el nombre del ejercicio"); return false; }
+      readDrillFields(item);
+      save();
+      if(onSaved) onSaved();
+      toast("Ejercicio «" + item.name + "» actualizado");
+    } } ]
+  });
+}
+
+/* ---------- Playbooks: favoritas, etiquetas y carpetas ---------- */
+function parseTags(str){
+  var out = [], seen = {};
+  String(str || "").split(",").forEach(function(t){
+    t = t.trim();
+    if(!t) return;
+    var k = t.toLowerCase();
+    if(seen[k]) return;
+    seen[k] = 1;
+    out.push(t);
+  });
+  return out.slice(0, 8);
+}
+function refreshPlayViews(){
+  if(document.getElementById("view-biblio").classList.contains("on")) renderLibrary();
+  if(document.getElementById("view-juego").classList.contains("on")) renderPlan();
+  renderLibraryPanel();
+}
+function toggleFav(id){
+  var p = findPlay(id); if(!p) return;
+  p.fav = !p.fav;
+  save();
+  refreshPlayViews();
+  toast(p.fav ? "«" + p.name + "» marcada como favorita" : "«" + p.name + "» ya no es favorita");
+}
+function playMetaDialog(play){
+  var mine = isMinePlay(play);
+  var folderOpts = '<option value="">Sin carpeta</option>'
+    + state.folders.map(function(f){ return '<option value="' + f.id + '"' + (play.folderId === f.id ? " selected" : "") + '>' + esc(f.name) + '</option>'; }).join("")
+    + '<option value="__new">+ Nueva carpeta…</option>';
+  showDialog({
+    title: mine ? "Etiquetas y carpeta" : "Copiar a mi playbook",
+    bodyHTML: '<div class="dlgform">'
+      + '<p class="dlgtext" style="margin:0;">«' + esc(play.name) + '»'
+      + (mine ? '' : ' es una jugada de ejemplo y no se edita: la copia queda como jugada tuya, editable, con las etiquetas y la carpeta que elijas aquí.') + '</p>'
+      + '<div><label for="pmTags">Etiquetas (separadas por comas)</label><input id="pmTags" maxlength="200" placeholder="Ej. contra zona, final de partido" value="' + esc((play.tags || []).join(", ")) + '" /></div>'
+      + '<div><label for="pmFolder">Carpeta / playbook</label><select id="pmFolder">' + folderOpts + '</select></div>'
+      + '<div id="pmNewWrap" hidden><label for="pmNewFolder">Nombre de la carpeta nueva</label><input id="pmNewFolder" maxlength="50" placeholder="Ej. Playbook Senior Femenino" /></div>'
+      + '</div>',
+    buttons:[ { label:"Cancelar" }, { label: mine ? "Guardar" : "Copiar jugada", cls:"acc", onClick:function(){
+      var fid = document.getElementById("pmFolder").value;
+      if(fid === "__new"){
+        var nn = document.getElementById("pmNewFolder").value.trim();
+        if(!nn){ toast("Escribe el nombre de la carpeta nueva"); return false; }
+        var nf = { id:uid("pb"), name:nn };
+        state.folders.push(nf);
+        fid = nf.id;
+      }
+      var tags = parseTags(document.getElementById("pmTags").value);
+      if(mine){
+        play.tags = tags; play.folderId = fid;
+        save(); refreshPlayViews();
+        toast("«" + play.name + "» actualizada");
+      } else {
+        var copy = JSON.parse(JSON.stringify(play));
+        copy.id = uid("p"); copy.fav = false; copy.tags = tags; copy.folderId = fid;
+        state.plays.push(copy);
+        save(); refreshPlayViews(); refreshPlaySelects();
+        toast("«" + play.name + "» copiada a tu playbook como jugada tuya");
+      }
+    } } ],
+    onOpen:function(){
+      var sel = document.getElementById("pmFolder");
+      sel.addEventListener("change", function(){
+        document.getElementById("pmNewWrap").hidden = this.value !== "__new";
+      });
+    }
+  });
+}
+function addPlaybookToPractice(fid){
+  var f = findFolder(fid); if(!f) return;
+  var pls = playsInFolder(fid);
+  if(!pls.length){ toast("Este playbook todavía no tiene jugadas"); return; }
+  pls.forEach(function(p){
+    state.blocks.push({ id:uid("b"), name:p.name, cat:p.cat, lvl:p.lvl, min:10, desc:p.desc || "",
+      objetivo:"", materiales:"", playId:p.id, video:"", jugMin:"", jugMax:"", progresiones:"", puntos:"" });
+  });
+  save(); renderPlanner();
+  toast("Playbook «" + f.name + "» añadido: " + pls.length + (pls.length === 1 ? " jugada" : " jugadas") + " a la práctica");
+}
+function openPlaybookPicker(){
+  if(!state.folders.length){
+    showDialog({ title:"Añadir un playbook completo",
+      bodyHTML:'<p class="dlgtext">Todavía no tienes carpetas (playbooks). Créalas en la Biblioteca de jugadas con el botón «Carpetas» y asigna jugadas con «Etiquetas y carpeta» en cada tarjeta.</p>',
+      buttons:[ { label:"Entendido", cls:"acc" } ] });
+    return;
+  }
+  var body = '<p class="dlgtext">Cada jugada del playbook entra a la práctica como un bloque, en orden, con su diagrama enlazado.</p><div class="dlglist">'
+    + state.folders.map(function(f){
+        var n = playsInFolder(f.id).length;
+        return '<div class="pickrow" style="cursor:default;"><span class="pn">' + esc(f.name) + '</span>'
+          + '<span class="st">' + n + (n === 1 ? " jugada" : " jugadas") + '</span>'
+          + '<button class="btn" type="button" data-pbadd="' + f.id + '"' + (n ? "" : " disabled") + '>Añadir</button></div>';
+      }).join("") + '</div>';
+  showDialog({ title:"Añadir un playbook completo", bodyHTML:body, buttons:[ { label:"Cerrar" } ], onOpen:function(){
+    document.querySelectorAll("[data-pbadd]").forEach(function(b){
+      b.addEventListener("click", function(){
+        addPlaybookToPractice(b.getAttribute("data-pbadd"));
+        closeDlg();
+      });
+    });
+  }});
+}
+function openFoldersDialog(){
+  var teamPicks = state.teams.length
+    ? '<div class="sesschips" style="margin:.45rem 0 0;"><span class="flabel">Usar un equipo:</span>'
+      + state.teams.map(function(t){
+          return '<button class="fchip" type="button" data-teamname="' + esc(t.name + (t.cat ? " " + t.cat : "")) + '">' + esc(t.name) + (t.cat ? " · " + esc(t.cat) : "") + '</button>';
+        }).join("") + '</div>'
+    : '';
+  var list = state.folders.length ? state.folders.map(function(f){
+    var n = playsInFolder(f.id).length;
+    return '<div class="libitem"><div class="libmain"><div class="libname">' + esc(f.name) + '</div>'
+      + '<div class="libmeta"><span>' + n + (n === 1 ? " jugada" : " jugadas") + '</span></div></div>'
+      + '<button class="btn" type="button" data-fadd="' + f.id + '">Añadir a la práctica</button>'
+      + '<button class="ibtn" type="button" data-fren="' + f.id + '" aria-label="Renombrar carpeta ' + esc(f.name) + '">' + IC.edit + '</button>'
+      + '<button class="ibtn" type="button" data-fdel="' + f.id + '" aria-label="Eliminar carpeta ' + esc(f.name) + '">' + IC.trash + '</button></div>';
+  }).join("") : '<div class="empty">Todavía no tienes carpetas. Crea la primera arriba: puede llevar el nombre de uno de tus equipos o ser libre, como «Playbook Senior Femenino».</div>';
+  showDialog({
+    title:"Carpetas / Playbooks",
+    bodyHTML: '<div class="dlgform"><div><label for="nfName">Nombre de la carpeta nueva</label>'
+      + '<input id="nfName" maxlength="50" placeholder="Ej. Playbook Senior Femenino" />' + teamPicks + '</div>'
+      + '<button class="btn acc" type="button" id="nfCreate">Crear carpeta</button></div>'
+      + '<div class="dlglist" style="margin-top:1rem;">' + list + '</div>',
+    buttons:[ { label:"Cerrar" } ],
+    onOpen:function(){
+      document.querySelectorAll("[data-teamname]").forEach(function(b){
+        b.addEventListener("click", function(){ document.getElementById("nfName").value = b.getAttribute("data-teamname"); });
+      });
+      document.getElementById("nfCreate").addEventListener("click", function(){
+        var n = document.getElementById("nfName").value.trim();
+        if(!n){ toast("Escribe el nombre de la carpeta"); return; }
+        state.folders.push({ id:uid("pb"), name:n });
+        save();
+        openFoldersDialog();
+        if(document.getElementById("view-biblio").classList.contains("on")) renderLibrary();
+        toast("Carpeta «" + n + "» creada");
+      });
+      document.querySelectorAll("[data-fadd]").forEach(function(b){
+        b.addEventListener("click", function(){
+          addPlaybookToPractice(b.getAttribute("data-fadd"));
+          closeDlg();
+        });
+      });
+      document.querySelectorAll("[data-fren]").forEach(function(b){
+        b.addEventListener("click", function(){
+          var f = findFolder(b.getAttribute("data-fren")); if(!f) return;
+          showDialog({ title:"Renombrar carpeta",
+            bodyHTML:'<label for="rfName">Nombre de la carpeta</label><input id="rfName" maxlength="50" value="' + esc(f.name) + '" style="width:100%;" />',
+            buttons:[ { label:"Cancelar" }, { label:"Guardar", cls:"acc", onClick:function(){
+              var n = document.getElementById("rfName").value.trim();
+              if(!n){ toast("Escribe el nombre de la carpeta"); return false; }
+              f.name = n;
+              save();
+              if(document.getElementById("view-biblio").classList.contains("on")) renderLibrary();
+              toast("Carpeta renombrada a «" + n + "»");
+            } } ],
+            onOpen:function(){ var i = document.getElementById("rfName"); if(i){ i.focus(); i.select(); } }
+          });
+        });
+      });
+      document.querySelectorAll("[data-fdel]").forEach(function(b){
+        b.addEventListener("click", function(){
+          var f = findFolder(b.getAttribute("data-fdel")); if(!f) return;
+          var n = playsInFolder(f.id).length;
+          confirmDlg("Eliminar carpeta", "«" + f.name + "» se eliminará." + (n ? " Sus " + n + (n === 1 ? " jugada queda" : " jugadas quedan") + " sin carpeta; no se borra ninguna." : ""), "Eliminar", function(){
+            playsInFolder(f.id).forEach(function(p){ p.folderId = ""; });
+            state.folders = state.folders.filter(function(x){ return x.id !== f.id; });
+            if(typeof filterFolder !== "undefined" && filterFolder === f.id) filterFolder = "todas";
+            save();
+            if(document.getElementById("view-biblio").classList.contains("on")) renderLibrary();
+            toast("Carpeta «" + f.name + "» eliminada");
+            setTimeout(openFoldersDialog, 0);
+          });
+        });
+      });
+    }
+  });
+}
+
 /* ================= Mi biblioteca ================= */
-var libTab = "ex", libQuery = "", libCatF = "todas";
+var libTab = "ex", libQuery = "", libCatF = "todas", libDiffF = "todas";
 function myPlays(){ return state.plays.filter(isMinePlay); }
 function openLibrary(tab){
   if(tab) libTab = tab;
@@ -2186,8 +2563,9 @@ function openLibrary(tab){
   document.getElementById("libModal").hidden = false;
 }
 function closeLibrary(){ document.getElementById("libModal").hidden = true; }
-function libMatch(name, cat){
+function libMatch(name, cat, lvl){
   return (libCatF === "todas" || cat === libCatF) &&
+         (libDiffF === "todas" || (lvl || "Intermedio") === libDiffF) &&
          (!libQuery || String(name).toLowerCase().indexOf(libQuery) >= 0);
 }
 function renderLibraryPanel(){
@@ -2199,17 +2577,19 @@ function renderLibraryPanel(){
   });
   var list = document.getElementById("libList"), html = "";
   if(libTab === "ex"){
-    var exs = state.myBlocks.filter(function(x){ return libMatch(x.name, x.cat); });
+    var exs = state.myBlocks.filter(function(x){ return libMatch(x.name, x.cat, x.lvl); });
     html = exs.length ? exs.map(function(x){
       return '<div class="libitem"><div class="libmain"><div class="libname">'+esc(x.name)+'</div>'
         + '<div class="libmeta">'+catChip(x.cat)+'<span class="chip lvl">'+esc(x.lvl||"Intermedio")+'</span><span>'+(+x.min||10)+' min</span></div>'
         + (x.desc ? '<div class="libdesc">'+esc(x.desc)+'</div>' : '')
+        + drillExtrasHTML(x)
         + '</div>'
         + '<button class="btn" type="button" data-add-ex="'+x.id+'">'+IC.plus+' A la práctica</button>'
+        + '<button class="ibtn" type="button" data-edit-ex="'+x.id+'" aria-label="Editar ejercicio '+esc(x.name)+'">'+IC.edit+'</button>'
         + '<button class="ibtn" type="button" data-del-ex="'+x.id+'" aria-label="Eliminar ejercicio de mi biblioteca">'+IC.trash+'</button></div>';
     }).join("") : '<div class="empty">No tienes ejercicios guardados que coincidan. Guarda uno con el botón de marcador en cualquier bloque del Planificador.</div>';
   } else if(libTab === "plays"){
-    var pls = myPlays().filter(function(p){ return libMatch(p.name, p.cat); });
+    var pls = myPlays().filter(function(p){ return libMatch(p.name, p.cat, p.lvl); });
     html = pls.length ? pls.map(function(p){
       return '<div class="libitem"><div class="libmain"><div class="libname">'+esc(p.name)+'</div>'
         + '<div class="libmeta">'+catChip(p.cat)+'<span class="chip lvl">'+esc(p.lvl)+'</span><span class="chip mine">Mía</span><span>'+p.steps.length+(p.steps.length===1 ? " paso" : " pasos")+'</span></div>'
@@ -2239,12 +2619,15 @@ function addBlockToPractice(nb){
   toast("«" + nb.name + "» añadido a la práctica");
 }
 document.getElementById("libList").addEventListener("click", function(e){
-  var b = e.target.closest("[data-add-ex],[data-del-ex],[data-open-play],[data-add-play],[data-del-play],[data-use-tpl],[data-del-tpl],[data-dup-tpl]");
+  var b = e.target.closest("[data-add-ex],[data-edit-ex],[data-del-ex],[data-open-play],[data-add-play],[data-del-play],[data-use-tpl],[data-del-tpl],[data-dup-tpl]");
   if(!b) return;
   if(b.hasAttribute("data-add-ex")){
     var x = state.myBlocks.find(function(v){ return v.id === b.getAttribute("data-add-ex"); });
-    if(x) addBlockToPractice({ id:uid("b"), name:x.name, cat:x.cat, lvl:x.lvl || "Intermedio", min:+x.min || 10, desc:x.desc || "",
-      objetivo:x.objetivo || "", materiales:x.materiales || "", playId:x.playId || "" });
+    if(x) addBlockToPractice(drillCopy(x, uid("b")));
+  }
+  if(b.hasAttribute("data-edit-ex")){
+    var xe = state.myBlocks.find(function(v){ return v.id === b.getAttribute("data-edit-ex"); });
+    if(xe) editDrillDialog(xe, function(){ renderLibraryPanel(); });
   }
   if(b.hasAttribute("data-dup-tpl")){
     var td = state.templates.find(function(v){ return v.id === b.getAttribute("data-dup-tpl"); });
@@ -2269,7 +2652,7 @@ document.getElementById("libList").addEventListener("click", function(e){
   if(b.hasAttribute("data-add-play")){
     var p = state.plays.find(function(v){ return v.id === b.getAttribute("data-add-play"); });
     if(p) addBlockToPractice({ id:uid("b"), name:p.name, cat:p.cat, lvl:p.lvl, min:+p.min || 10, desc:p.desc || "",
-      objetivo:"", materiales:"", playId:p.id });
+      objetivo:"", materiales:"", playId:p.id, video:"", jugMin:"", jugMax:"", progresiones:"", puntos:"" });
   }
   if(b.hasAttribute("data-del-play")) deleteMyPlay(b.getAttribute("data-del-play"));
   if(b.hasAttribute("data-use-tpl")){
@@ -2315,10 +2698,7 @@ function startBlankPractice(){
 function loadTemplate(id){
   var t = state.templates.find(function(v){ return v.id === id; });
   if(!t) return;
-  state.blocks = t.blocks.map(function(b){
-    return { id:uid("b"), name:b.name, cat:b.cat, lvl:b.lvl || "Intermedio", min:+b.min || 10, desc:b.desc || "",
-      objetivo:b.objetivo || "", materiales:b.materiales || "", playId:b.playId || "" };
-  });
+  state.blocks = t.blocks.map(function(b){ return drillCopy(b, uid("b")); });
   state.duracion = (t.duracion >= 5 && t.duracion <= 300) ? t.duracion : 90;
   state.practiceSig = currentSig();
   save(); renderPlanner();
@@ -3071,6 +3451,14 @@ document.getElementById("tmPanel").addEventListener("submit", function(e){
 
 /* ================= Inicio ================= */
 document.getElementById("libCat").innerHTML = '<option value="todas">Todas las categorías</option>' + Object.keys(CATS).map(function(k){ return '<option value="'+k+'">'+CATS[k].n+'</option>'; }).join("");
+document.getElementById("libDiff").innerHTML = '<option value="todas">Todas las dificultades</option>' + LEVELS.map(function(l){ return '<option>'+l+'</option>'; }).join("");
+document.getElementById("libDiff").addEventListener("change", function(){ libDiffF = this.value; renderLibraryPanel(); });
+document.getElementById("foldersBtn").addEventListener("click", openFoldersDialog);
+document.getElementById("addPlaybookBtn").addEventListener("click", openPlaybookPicker);
+document.getElementById("folderBar").addEventListener("click", function(e){
+  var b = e.target.closest("[data-addpb]"); if(!b) return;
+  addPlaybookToPractice(b.getAttribute("data-addpb"));
+});
 document.getElementById("nbCat").innerHTML = catOptions("ofensiva");
 document.getElementById("nbLvl").innerHTML = lvlOptions("Intermedio");
 document.getElementById("spCat").innerHTML = catOptions("ofensiva");
