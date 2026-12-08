@@ -1434,6 +1434,65 @@
       .ol-solitem:first-of-type{ border-top:none; padding-top:.1rem; }
       .ol-solitem .ol-sname{ font-weight:700; font-size:1rem; }
       .ol-solitem p{ margin:.2rem 0 .5rem; }
+
+      /* ---------- Practice Analytics ---------- */
+      .pa-kpis{ display:grid; grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr)); gap:.7rem; margin-bottom:1.3rem; }
+      .pa-kpi{ background:var(--panel); border:1px solid var(--line); border-radius:var(--r-lg); padding:.85rem 1rem; }
+      .pa-kpi .v{ font-family:"Barlow Condensed",sans-serif; font-size:1.9rem; font-weight:700; line-height:1.05; }
+      .pa-kpi .l{ color:var(--muted); font-size:.85rem; margin-top:.3rem; }
+      .pa-periods{ display:flex; gap:.45rem; flex-wrap:wrap; margin-bottom:.4rem; }
+      .pa-pchip{ display:inline-flex; align-items:center; background:var(--panel); border:1px solid var(--line2); color:var(--muted); border-radius:99px; padding:.5rem .95rem; min-height:2.7rem; font:inherit; font-weight:700; font-size:.92rem; cursor:pointer; }
+      .pa-pchip:hover{ border-color:var(--acc); color:var(--txt); }
+      .pa-pchip.on{ border-color:var(--acc); color:var(--acc2); background:var(--bg2); }
+      .pa-barrow{ display:grid; grid-template-columns:10rem 1fr 6.8rem; gap:.7rem; align-items:center; padding:.42rem 0; }
+      .pa-blabel{ display:flex; align-items:center; gap:.5rem; font-weight:700; font-size:.95rem; min-width:0; }
+      .pa-blabel .dot{ width:.6rem; height:.6rem; border-radius:50%; flex:none; }
+      .pa-track{ height:.85rem; background:var(--bg2); border-radius:99px; overflow:hidden; }
+      .pa-track > div{ height:100%; border-radius:99px; }
+      .pa-track.prev > div{ background:var(--faint); }
+      .pa-bval{ font-size:.92rem; color:var(--muted); white-space:nowrap; }
+      .pa-bval b{ color:var(--txt); }
+      .pa-note{ color:var(--faint); font-size:.88rem; margin-top:.6rem; }
+      .pa-cmp{ border-top:1px solid var(--line); padding:.75rem 0 .3rem; }
+      .pa-cmp:first-of-type{ border-top:none; padding-top:.15rem; }
+      .pa-cmp-head{ display:flex; align-items:center; gap:.55rem; flex-wrap:wrap; margin-bottom:.45rem; }
+      .pa-cmp-head .nm{ font-weight:700; font-size:1rem; display:inline-flex; align-items:center; gap:.5rem; }
+      .pa-cmp-head .nm .dot{ width:.6rem; height:.6rem; border-radius:50%; flex:none; }
+      .pa-delta{ margin-left:auto; font-weight:700; font-size:.9rem; color:var(--muted); white-space:nowrap; }
+      .pa-cmp-line{ display:grid; grid-template-columns:8.6rem 1fr 4.6rem; gap:.6rem; align-items:center; padding:.18rem 0; }
+      .pa-cmp-tag{ color:var(--faint); font-size:.85rem; }
+      .pa-cmp-line .pa-track{ height:.65rem; }
+      .pa-cmp-val{ font-size:.9rem; text-align:right; white-space:nowrap; }
+      .pa-cmp-avg{ color:var(--faint); font-size:.86rem; margin-top:.3rem; }
+      .pa-histrow{ display:flex; align-items:center; gap:.8rem; flex-wrap:wrap; border-top:1px solid var(--line); padding:.65rem 0; }
+      .pa-histrow:first-of-type{ border-top:none; }
+      .pa-histrow .wk{ font-weight:700; min-width:13.5rem; }
+      .pa-histrow .mt{ color:var(--muted); font-size:.92rem; }
+      .pa-histrow .dom{ margin-left:auto; display:inline-flex; align-items:center; gap:.45rem; font-size:.9rem; color:var(--muted); }
+      .pa-histrow .dom .dot{ width:.55rem; height:.55rem; border-radius:50%; flex:none; }
+      .pa-weak{ display:grid; gap:.7rem; }
+      .pa-wcard{ background:var(--panel); border:1px solid var(--line); border-radius:var(--r-lg); padding:.9rem 1rem; display:flex; gap:.9rem; align-items:center; flex-wrap:wrap; }
+      .pa-wcard .wt{ flex:1 1 16rem; }
+      .pa-wcard .wt .wn{ font-weight:700; display:flex; align-items:center; gap:.5rem; }
+      .pa-wcard .wt .wn .dot{ width:.6rem; height:.6rem; border-radius:50%; flex:none; }
+      .pa-wcard .wt p{ margin:.25rem 0 0; color:var(--muted); font-size:.93rem; }
+      .pa-wcard .btn{ min-height:2.9rem; }
+      .pa-corr-tag{ display:inline-block; border:1px solid var(--acc); color:var(--acc2); border-radius:99px; padding:.18rem .7rem; font-size:.8rem; font-weight:700; letter-spacing:.04em; margin-bottom:.7rem; }
+      .pa-corr{ display:grid; grid-template-columns:1fr 1fr; gap:.8rem; }
+      .pa-side{ background:var(--panel); border:1px solid var(--line); border-radius:var(--r-lg); padding:.95rem 1rem; }
+      .pa-side h4{ margin:0 0 .55rem; font-size:1.05rem; }
+      .pa-mrow{ display:flex; justify-content:space-between; gap:.8rem; padding:.32rem 0; border-top:1px solid var(--line); font-size:.94rem; }
+      .pa-mrow:first-of-type{ border-top:none; }
+      .pa-mrow .ml{ color:var(--muted); }
+      .pa-mrow .mv{ font-weight:700; white-space:nowrap; }
+      .pa-miss{ color:var(--muted); font-size:.93rem; margin:0; }
+      @media (max-width:640px){
+        .pa-barrow{ grid-template-columns:7.6rem 1fr 5.6rem; gap:.5rem; }
+        .pa-cmp-line{ grid-template-columns:6.9rem 1fr 4rem; gap:.45rem; }
+        .pa-corr{ grid-template-columns:1fr; }
+        .pa-histrow .wk{ min-width:0; }
+        .pa-histrow .dom{ margin-left:0; }
+      }
     </style>
   <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -1487,6 +1546,10 @@
         <button class="side-item" type="button" data-nav="plan">
           <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 3.5V6h6V3.5M8.5 11h7M8.5 15h4"/></svg>
           <span>Planificador de práctica</span>
+        </button>
+        <button class="side-item" type="button" data-nav="analytics">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15.5v3M11.5 11v7.5M16 7.5V18.5M20.5 5v13.5"/></svg>
+          <span>Practice Analytics</span>
         </button>
         <button class="side-item" type="button" data-nav="pizarra">
           <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M12 18v2M8 22l4-2 4 2M7 13.5c2-2 3-4.5 5-4.5M14.5 8.5l2 2"/></svg>
@@ -1976,6 +2039,15 @@
           <p>El análisis comparativo de tus quintetos con datos reales: cada combinación que ha jugado junta en el Stats Center o en un partido en vivo, con sus minutos compartidos, su +/−, su eficiencia estimada y — en los tramos registrados en vivo — sus pérdidas y rebotes. Las combinaciones con poca muestra se marcan como insuficientes y no se clasifican.</p>
         </div>
         <div id="laRoot"></div>
+      </section>
+
+      <!-- ============ PRACTICE ANALYTICS ============ -->
+      <section class="view" id="view-analytics">
+        <div class="viewhead">
+          <h2>Practice Analytics</h2>
+          <p>El análisis de tu tiempo de entrenamiento real: los minutos dedicados a cada fundamento y concepto en las prácticas que ejecutaste con el Live Practice Mode, con comparaciones semanales y mensuales, el historial de entrenamiento y las áreas poco trabajadas. El trabajo del periodo se pone junto al rendimiento del Stats Center como correlación observada, nunca como causa.</p>
+        </div>
+        <div id="paRoot"></div>
       </section>
 
       <!-- ============ POST GAME REPORT ============ -->
@@ -3391,7 +3463,7 @@ function deleteMyPlay(id){
 
 /* ================= Navegación (menú lateral) ================= */
 var currentNav = "inicio";
-var VIEW_TO_NAV = { inicio:"inicio", plan:"plan", biblio:"biblio", pizarra:"pizarra", cal:"cal", season:"season", juego:"juego", scouting:"scouting", especiales:"especiales", envivo:"envivo", stats:"stats", lineups:"lineups", informe:"informe", film:"film", desarrollo:"desarrollo", tryout:"tryout", iq:"iq", deflab:"deflab", offlab:"offlab", academy:"academy", ai:"ai", equipos:"equipos-roster" };
+var VIEW_TO_NAV = { inicio:"inicio", plan:"plan", analytics:"analytics", biblio:"biblio", pizarra:"pizarra", cal:"cal", season:"season", juego:"juego", scouting:"scouting", especiales:"especiales", envivo:"envivo", stats:"stats", lineups:"lineups", informe:"informe", film:"film", desarrollo:"desarrollo", tryout:"tryout", iq:"iq", deflab:"deflab", offlab:"offlab", academy:"academy", ai:"ai", equipos:"equipos-roster" };
 function setActiveNav(navId){
   currentNav = navId;
   document.querySelectorAll(".side-item").forEach(function(b){
@@ -3425,6 +3497,7 @@ function showView(name, navId){
   if(name === "envivo") renderLive();
   if(name === "stats") renderStats();
   if(name === "lineups") renderLineups();
+  if(name === "analytics") renderAnalytics();
   if(name === "informe") renderPGR();
   if(name === "film") renderFilm();
   if(name === "season") renderSeasonPlanner();
@@ -3460,6 +3533,7 @@ function navigate(navId){
   if(navId === "envivo"){ liveOpenId = null; liveMode = "list"; showView("envivo","envivo"); return; }
   if(navId === "stats"){ statsOpenId = null; resetShotUI(null); showView("stats","stats"); return; }
   if(navId === "lineups"){ showView("lineups","lineups"); return; }
+  if(navId === "analytics"){ showView("analytics","analytics"); return; }
   if(navId === "informe"){ pgrOpenId = null; showView("informe","informe"); return; }
   if(navId === "film"){ filmOpenId = null; filmMode = "list"; showView("film","film"); return; }
   if(navId === "desarrollo"){ showView("desarrollo","desarrollo"); return; }
@@ -6406,7 +6480,7 @@ function runFinish(){
   /* Detalle por bloque: minutos planificados (con los ajustes ±1 min ya
      aplicados) frente a los reales cronometrados en cada bloque. */
   var detail = state.blocks.map(function(b, i){
-    return { n:b.name, plan:Math.round((run.planSecs && run.planSecs[i]) || Math.max(1, (+b.min || 10)) * 60),
+    return { n:b.name, cat:(b.cat && CATS[b.cat]) ? b.cat : "", plan:Math.round((run.planSecs && run.planSecs[i]) || Math.max(1, (+b.min || 10)) * 60),
              real:Math.round((run.blockSecs && run.blockSecs[i]) || 0) };
   });
   var totInfo = runDiffInfo(run.totalPlanned, run.elapsed);
@@ -17126,6 +17200,306 @@ document.getElementById("spRoot").addEventListener("click", function(e){
   if(cal){ spGoCalendar(cal.getAttribute("data-sp-cal")); return; }
   var pr = e.target.closest("[data-sp-practice]");
   if(pr){ var pp = pr.getAttribute("data-sp-practice").split("|"); spPracticeDialog(pp[0], pp[1]); return; }
+});
+
+/* ================= Practice Analytics =================
+   Análisis del tiempo de entrenamiento REALMENTE ejecutado. Se alimenta
+   solo de state.practiceRuns — el registro que guardan el Live Practice
+   Mode y el Season Planner al terminar una práctica (fecha, minutos
+   reales y detalle por bloque con la categoría de cada bloque) —. Sin
+   ejecuciones registradas no hay números: el módulo lo dice y explica
+   cómo se alimenta. La relación con el rendimiento del Stats Center se
+   presenta como CORRELACIÓN observada en el mismo periodo («se observa
+   junto a»), nunca como causa. */
+var paPeriod = "week"; /* week | last4 | month | all */
+function paRunsAll(){
+  return (state.practiceRuns || []).filter(function(r){ return r && typeof r.date === "string" && r.date; });
+}
+function paMonday(ds){ return addDays(ds, -weekdayIdx(ds)); }
+function paRunSecs(r){
+  if(r.realSecs) return Math.max(0, +r.realSecs || 0);
+  return Math.max(0, (+r.mins || 0)) * 60;
+}
+/* Segundos reales por categoría de una ejecución, desde su detalle por
+   bloque. Los bloques sin categoría registrada se cuentan aparte
+   (sinCat) y los runs sin detalle también (has=false): nunca se
+   reparten minutos a una categoría que el registro no respalda. */
+function paRunCats(r){
+  var cats = {}, sinCat = 0, has = false;
+  (Array.isArray(r.detail) ? r.detail : []).forEach(function(d){
+    var s = Math.max(0, +d.real || 0);
+    if(!s) return;
+    has = true;
+    if(d.cat && CATS[d.cat]) cats[d.cat] = (cats[d.cat] || 0) + s;
+    else sinCat += s;
+  });
+  return { cats:cats, sinCat:sinCat, has:has };
+}
+function paAgg(runs){
+  var byCat = {}, sinCat = 0, sinDetalle = 0, secs = 0;
+  runs.forEach(function(r){
+    var rs = paRunSecs(r);
+    secs += rs;
+    var rc = paRunCats(r);
+    if(!rc.has){ sinDetalle += rs; return; }
+    Object.keys(rc.cats).forEach(function(k){ byCat[k] = (byCat[k] || 0) + rc.cats[k]; });
+    sinCat += rc.sinCat;
+  });
+  return { byCat:byCat, sinCat:sinCat, sinDetalle:sinDetalle, secs:secs, sessions:runs.length };
+}
+function paRange(){
+  var t = todayStr();
+  if(paPeriod === "week"){ var m = paMonday(t); return { from:m, to:addDays(m, 6), label:"Esta semana" }; }
+  if(paPeriod === "last4") return { from:addDays(t, -27), to:t, label:"Últimas 4 semanas" };
+  if(paPeriod === "month"){ var p = t.split("-"); return { from:p[0] + "-" + p[1] + "-01", to:t, label:"Este mes" }; }
+  return { from:"0000-00-00", to:"9999-99-99", label:"Todo el registro" };
+}
+function paIn(r, from, to){ return r.date >= from && r.date <= to; }
+function paMin(sec){ return Math.round(sec / 60); }
+function paTopCat(byCat){
+  var best = null, bs = 0;
+  Object.keys(byCat).forEach(function(k){ if(byCat[k] > bs){ bs = byCat[k]; best = k; } });
+  return best ? { k:best, s:bs } : null;
+}
+function paBarsHTML(agg){
+  var rows = Object.keys(CATS).map(function(k){ return { k:k, s:agg.byCat[k] || 0 }; })
+    .sort(function(a, b){ return b.s - a.s; });
+  var totCat = rows.reduce(function(s, x){ return s + x.s; }, 0);
+  if(!totCat) return '<div class="empty">Sin minutos por categoría en este periodo: las prácticas ejecutadas aquí no traen detalle por bloque con categoría registrada.</div>';
+  var max = rows[0].s;
+  var zeros = rows.filter(function(x){ return !x.s; }).map(function(x){ return CATS[x.k].n; });
+  var h = rows.filter(function(x){ return x.s > 0; }).map(function(x){
+    var pct = Math.round(x.s / totCat * 100);
+    return '<div class="pa-barrow"><span class="pa-blabel"><span class="dot" style="background:' + CATS[x.k].c + '"></span>' + esc(CATS[x.k].n) + '</span>'
+      + '<div class="pa-track"><div style="width:' + Math.max(2, Math.round(x.s / max * 100)) + '%;background:' + CATS[x.k].c + '"></div></div>'
+      + '<span class="pa-bval"><b>' + paMin(x.s) + ' min</b> · ' + pct + '%</span></div>';
+  }).join("");
+  if(zeros.length) h += '<p class="pa-note">Sin minutos en este periodo: ' + esc(zeros.join(", ")) + '.</p>';
+  if(agg.sinCat + agg.sinDetalle > 0)
+    h += '<p class="pa-note">' + paMin(agg.sinCat + agg.sinDetalle) + ' min de este periodo no se reparten por categoría: vienen de bloques sin categoría registrada o de ejecuciones guardadas sin detalle por bloque.</p>';
+  return h;
+}
+/* Comparación por categoría entre dos periodos: barra del periodo actual
+   en el color de la categoría, barra del periodo comparado en gris, y el
+   promedio por semana con práctica cuando se pasa (vista semanal). */
+function paCmpHTML(curAgg, prevAgg, labels, avgByCat){
+  var keys = Object.keys(CATS).filter(function(k){
+    return (curAgg.byCat[k] || 0) > 0 || (prevAgg.byCat[k] || 0) > 0;
+  }).sort(function(a, b){ return (curAgg.byCat[b] || 0) - (curAgg.byCat[a] || 0); });
+  if(!keys.length)
+    return '<div class="empty">Sin minutos por categoría en ninguno de los dos periodos comparados.</div>';
+  var max = 0;
+  keys.forEach(function(k){ max = Math.max(max, curAgg.byCat[k] || 0, prevAgg.byCat[k] || 0); });
+  var h = keys.map(function(k){
+    var cur = curAgg.byCat[k] || 0, prev = prevAgg.byCat[k] || 0;
+    var d = paMin(cur) - paMin(prev);
+    var dl = prev <= 0 && cur > 0 ? "Nuevo en el periodo" : (d === 0 ? "Sin cambio" : (d > 0 ? "+" + d + " min" : "−" + Math.abs(d) + " min"));
+    function line(tag, s, prevCls){
+      return '<div class="pa-cmp-line"><span class="pa-cmp-tag">' + tag + '</span>'
+        + '<div class="pa-track' + (prevCls ? " prev" : "") + '"><div style="width:' + (max ? Math.max(0, Math.round(s / max * 100)) : 0) + '%' + (prevCls ? "" : ";background:" + CATS[k].c) + '"></div></div>'
+        + '<span class="pa-cmp-val">' + paMin(s) + ' min</span></div>';
+    }
+    var out = '<div class="pa-cmp"><div class="pa-cmp-head"><span class="nm"><span class="dot" style="background:' + CATS[k].c + '"></span>' + esc(CATS[k].n) + '</span>'
+      + '<span class="pa-delta">' + dl + '</span></div>'
+      + line(labels[0], cur, false) + line(labels[1], prev, true);
+    if(avgByCat) out += '<div class="pa-cmp-avg">Promedio por semana con práctica: <b>' + paMin(avgByCat[k] || 0) + ' min</b></div>';
+    return out + '</div>';
+  }).join("");
+  var zeros = Object.keys(CATS).filter(function(k){ return keys.indexOf(k) < 0; }).map(function(k){ return CATS[k].n; });
+  if(zeros.length) h += '<p class="pa-note">Con 0 min en ambos periodos: ' + esc(zeros.join(", ")) + '.</p>';
+  return h;
+}
+function paWeekLbl(mon){
+  var sun = addDays(mon, 6), p1 = mon.split("-"), p2 = sun.split("-");
+  if(p1[1] === p2[1]) return "Semana del " + (+p1[2]) + " al " + (+p2[2]) + " de " + MONTHS[+p1[1] - 1];
+  return "Semana del " + (+p1[2]) + " " + MONTHS[+p1[1] - 1].slice(0, 3) + " al " + (+p2[2]) + " " + MONTHS[+p2[1] - 1].slice(0, 3);
+}
+function paHistoryHTML(runs){
+  var byWeek = {};
+  runs.forEach(function(r){
+    var mon = paMonday(r.date);
+    if(!byWeek[mon]) byWeek[mon] = [];
+    byWeek[mon].push(r);
+  });
+  var weeks = Object.keys(byWeek).sort().reverse();
+  return weeks.map(function(mon){
+    var agg = paAgg(byWeek[mon]);
+    var top = paTopCat(agg.byCat);
+    var dom = top
+      ? '<span class="dom"><span class="dot" style="background:' + CATS[top.k].c + '"></span>Dominante: ' + esc(CATS[top.k].n) + ' (' + paMin(top.s) + ' min)</span>'
+      : '<span class="dom">Sin detalle por categoría</span>';
+    return '<div class="pa-histrow"><span class="wk">' + esc(paWeekLbl(mon)) + '</span>'
+      + '<span class="mt">' + agg.sessions + (agg.sessions === 1 ? " sesión" : " sesiones") + ' · <b>' + paMin(agg.secs) + ' min</b> reales</span>' + dom + '</div>';
+  }).join("");
+}
+/* Áreas poco trabajadas: ventana fija de las últimas 2 semanas. Cero
+   minutos = sin trabajar; menos de 15 min = muy poco. Cada tarjeta abre
+   el generador del AI Assistant con esa categoría como enfoque. */
+function paWeakHTML(runs){
+  var t = todayStr(), from = addDays(t, -13);
+  var agg = paAgg(runs.filter(function(r){ return paIn(r, from, t); }));
+  var items = [];
+  Object.keys(CATS).forEach(function(k){
+    var s = agg.byCat[k] || 0;
+    if(s <= 0) items.push({ k:k, s:0, lvl:0 });
+    else if(s < 15 * 60) items.push({ k:k, s:s, lvl:1 });
+  });
+  items.sort(function(a, b){ return a.lvl - b.lvl || a.s - b.s; });
+  if(!items.length)
+    return '<div class="empty">Todas las categorías registran al menos 15 minutos de práctica ejecutada en las últimas 2 semanas. Buen reparto del trabajo.</div>';
+  var head = agg.sessions
+    ? ""
+    : '<p style="color:var(--muted);margin:0 0 .8rem;">No hay prácticas ejecutadas en las últimas 2 semanas, así que ninguna categoría registra trabajo reciente.</p>';
+  return head + '<div class="pa-weak">' + items.map(function(it){
+    var txt = it.lvl === 0
+      ? "Sin práctica ejecutada de " + CATS[it.k].n + " en las últimas 2 semanas."
+      : "Solo " + paMin(it.s) + " min de " + CATS[it.k].n + " ejecutados en las últimas 2 semanas: muy poco trabajo registrado.";
+    return '<div class="pa-wcard"><div class="wt"><span class="wn"><span class="dot" style="background:' + CATS[it.k].c + '"></span>' + esc(CATS[it.k].n) + '</span><p>' + esc(txt) + '</p></div>'
+      + '<button class="btn" type="button" data-pa="focus" data-cat="' + it.k + '">Crear práctica enfocada en ' + esc(CATS[it.k].n) + '</button></div>';
+  }).join("") + '</div>';
+}
+/* Trabajo del periodo junto al rendimiento del Stats Center del mismo
+   periodo. Correlación: se observa junto a — jamás «gracias a». */
+function paCorrHTML(runs, rg){
+  var pruns = runs.filter(function(r){ return paIn(r, rg.from, rg.to); });
+  var pAgg = paAgg(pruns);
+  var top = paTopCat(pAgg.byCat);
+  var workRows = "";
+  if(pruns.length){
+    workRows = '<div class="pa-mrow"><span class="ml">Sesiones ejecutadas</span><span class="mv">' + pruns.length + '</span></div>'
+      + '<div class="pa-mrow"><span class="ml">Minutos reales</span><span class="mv">' + paMin(pAgg.secs) + ' min</span></div>'
+      + (top ? '<div class="pa-mrow"><span class="ml">Categoría más trabajada</span><span class="mv">' + esc(CATS[top.k].n) + ' · ' + paMin(top.s) + ' min</span></div>' : "")
+      + Object.keys(CATS).filter(function(k){ return (pAgg.byCat[k] || 0) > 0 && (!top || k !== top.k); })
+          .sort(function(a, b){ return (pAgg.byCat[b] || 0) - (pAgg.byCat[a] || 0); }).slice(0, 2).map(function(k){
+            return '<div class="pa-mrow"><span class="ml">' + esc(CATS[k].n) + '</span><span class="mv">' + paMin(pAgg.byCat[k]) + ' min</span></div>';
+          }).join("");
+  }
+  var games = statsGames().filter(function(g){ return g.date && g.date >= rg.from && g.date <= rg.to; });
+  var perfRows = "";
+  if(games.length){
+    var ourPts = 0, oppPts = 0, ourPoss = 0, oppPoss = 0, tov = 0, shots = [];
+    games.forEach(function(g){
+      var tt = teamTotals(g);
+      ourPts += gameOurPts(g); oppPts += gameOppPts(g);
+      ourPoss += possEst(tt.fga, tt.fta, tt.orb, tt.tov);
+      oppPoss += possEst(g.opp.fga, g.opp.fta, g.opp.orb, g.opp.tov);
+      tov += tt.tov;
+      (g.shots || []).forEach(function(s){ shots.push(s); });
+    });
+    perfRows = '<div class="pa-mrow"><span class="ml">Partidos registrados</span><span class="mv">' + games.length + '</span></div>'
+      + '<div class="pa-mrow"><span class="ml">Eficiencia ofensiva</span><span class="mv">' + (ourPoss > 0 ? fmtRating(ourPts, ourPoss) + " pts / 100 pos." : "—") + '</span></div>'
+      + '<div class="pa-mrow"><span class="ml">Eficiencia defensiva</span><span class="mv">' + (oppPoss > 0 ? fmtRating(oppPts, oppPoss) + " pts permitidos / 100 pos." : "—") + '</span></div>'
+      + '<div class="pa-mrow"><span class="ml">Pérdidas por partido</span><span class="mv">' + (Math.round(tov / games.length * 10) / 10).toFixed(1) + '</span></div>';
+    if(shots.length){
+      var zr = SHOT_ZONES.map(function(z){
+        var zs = shots.filter(function(s){ return shotZone(s.x, s.y) === z.k; });
+        var made = zs.filter(function(s){ return s.made; }).length;
+        return { n:z.n, made:made, att:zs.length };
+      }).filter(function(z){ return z.att > 0; });
+      var tm = shots.filter(function(s){ return s.made; }).length;
+      perfRows += '<div class="pa-mrow"><span class="ml">FG% del periodo (Shot Chart)</span><span class="mv">' + fmtPct(tm, shots.length) + '</span></div>'
+        + zr.map(function(z){
+          return '<div class="pa-mrow"><span class="ml">% en ' + esc(z.n) + '</span><span class="mv">' + fmtPct(z.made, z.att) + ' (' + z.made + '/' + z.att + ')</span></div>';
+        }).join("");
+    } else {
+      perfRows += '<p class="pa-miss" style="margin-top:.5rem;">Sin tiros registrados en el Shot Chart en este periodo: no hay porcentajes por zona que poner junto al trabajo.</p>';
+    }
+  }
+  var workSide = pruns.length
+    ? workRows
+    : '<p class="pa-miss">Sin prácticas ejecutadas en este periodo: no hay trabajo que poner junto al rendimiento.</p>';
+  var perfSide = games.length
+    ? perfRows
+    : '<p class="pa-miss">Sin partidos del equipo activo registrados en el Stats Center en este periodo: no hay rendimiento que poner junto al trabajo.</p>';
+  return '<span class="pa-corr-tag">CORRELACIÓN — SE OBSERVA JUNTO A</span>'
+    + '<p style="color:var(--muted);margin:0 0 .8rem;">El trabajo de entrenamiento y los indicadores de partido que ocurrieron en el mismo periodo (' + esc(rg.label.toLowerCase()) + '), lado a lado. Que se observen juntos no significa que uno cause el otro: el rendimiento también depende del rival, las lesiones y el contexto de cada partido.</p>'
+    + '<div class="pa-corr"><div class="pa-side"><h4>El trabajo — prácticas ejecutadas</h4>' + workSide + '</div>'
+    + '<div class="pa-side"><h4>El rendimiento — Stats Center</h4>' + perfSide + '</div></div>';
+}
+function renderAnalytics(){
+  var root = document.getElementById("paRoot");
+  if(!root) return;
+  var runs = paRunsAll().slice().sort(function(a, b){ return a.date < b.date ? -1 : (a.date > b.date ? 1 : 0); });
+  if(!runs.length){
+    root.innerHTML = '<div class="card"><h3 style="margin-top:0;">Todavía no hay prácticas ejecutadas registradas</h3>'
+      + '<p style="color:var(--muted);">Practice Analytics se alimenta de las prácticas que ejecutas con el <b>Live Practice Mode</b>: al terminar una práctica en vivo, Sideline guarda su fecha, sus minutos reales y el detalle por bloque con la categoría de cada bloque. Sin ejecuciones registradas no hay tiempo que analizar, así que este módulo espera a tus datos reales en vez de mostrar números de relleno.</p>'
+      + '<p style="color:var(--muted);">Ejecuta tu primera práctica desde el Planificador con «Iniciar práctica» y aquí verás tu tiempo por fundamento, las comparaciones semana a semana y mes a mes, tu historial de entrenamiento y las áreas poco trabajadas.</p>'
+      + '<button class="btn acc" type="button" data-pa="goto-plan">Ir al Planificador</button></div>';
+    return;
+  }
+  var t = todayStr();
+  var rg = paRange();
+  var pruns = runs.filter(function(r){ return paIn(r, rg.from, rg.to); });
+  var agg = paAgg(pruns);
+  var top = paTopCat(agg.byCat);
+  /* Comparaciones: semana actual vs anterior y promedio; mes actual vs anterior */
+  var mon = paMonday(t), prevMon = addDays(mon, -7);
+  var wkCur = paAgg(runs.filter(function(r){ return paIn(r, mon, addDays(mon, 6)); }));
+  var wkPrev = paAgg(runs.filter(function(r){ return paIn(r, prevMon, addDays(prevMon, 6)); }));
+  var totAgg = paAgg(runs);
+  var activeWeeks = {};
+  runs.forEach(function(r){ activeWeeks[paMonday(r.date)] = true; });
+  var nWeeks = Math.max(1, Object.keys(activeWeeks).length);
+  var avgByCat = {};
+  Object.keys(CATS).forEach(function(k){ avgByCat[k] = (totAgg.byCat[k] || 0) / nWeeks; });
+  var p = t.split("-");
+  var mFrom = p[0] + "-" + p[1] + "-01";
+  var pmDate = new Date(+p[0], +p[1] - 2, 1);
+  var pmFrom = dstr(pmDate.getFullYear(), pmDate.getMonth(), pmDate.getDate());
+  var pmTo = addDays(mFrom, -1);
+  var moCur = paAgg(runs.filter(function(r){ return paIn(r, mFrom, t); }));
+  var moPrev = paAgg(runs.filter(function(r){ return paIn(r, pmFrom, pmTo); }));
+  var periods = [["week","Esta semana"],["last4","Últimas 4 semanas"],["month","Este mes"],["all","Todo el registro"]];
+  var h = '<div class="pa-kpis">'
+    + '<div class="pa-kpi"><div class="v">' + pruns.length + '</div><div class="l">Sesiones ejecutadas · ' + esc(rg.label) + '</div></div>'
+    + '<div class="pa-kpi"><div class="v">' + paMin(agg.secs) + ' min</div><div class="l">Minutos reales · ' + esc(rg.label) + '</div></div>'
+    + '<div class="pa-kpi"><div class="v">' + (top ? esc(CATS[top.k].n) : "—") + '</div><div class="l">Categoría dominante del periodo' + (top ? " · " + paMin(top.s) + " min" : "") + '</div></div>'
+    + '<div class="pa-kpi"><div class="v">' + runs.length + '</div><div class="l">Sesiones en todo el registro · última el ' + esc(fmtDate(runs[runs.length - 1].date)) + '</div></div>'
+    + '</div>'
+    + '<div class="st-sec"><h3>Tiempo por fundamento y concepto</h3>'
+    + '<p>Minutos reales ejecutados por categoría de bloque en el periodo escogido, según el detalle que guarda cada práctica al terminar en el Live Practice Mode.</p>'
+    + '<div class="pa-periods" role="group" aria-label="Periodo del análisis">' + periods.map(function(x){
+        return '<button class="pa-pchip' + (paPeriod === x[0] ? " on" : "") + '" type="button" data-pa="period" data-p="' + x[0] + '" aria-pressed="' + (paPeriod === x[0]) + '">' + x[1] + '</button>';
+      }).join("") + '</div>'
+    + (pruns.length ? paBarsHTML(agg) : '<div class="empty">Sin prácticas ejecutadas en este periodo. Prueba con un periodo más amplio o ejecuta una práctica con el Live Practice Mode.</div>')
+    + '</div>'
+    + '<div class="st-sec"><h3>Comparación semanal</h3>'
+    + '<p>Esta semana frente a la anterior, y contra tu promedio por semana con práctica (calculado sobre las ' + nWeeks + (nWeeks === 1 ? " semana" : " semanas") + ' con sesiones ejecutadas de todo el registro).</p>'
+    + paCmpHTML(wkCur, wkPrev, ["Esta semana", "Semana anterior"], avgByCat)
+    + '</div>'
+    + '<div class="st-sec"><h3>Comparación mensual</h3>'
+    + '<p>Este mes frente al mes anterior, con los mismos minutos reales por categoría.</p>'
+    + paCmpHTML(moCur, moPrev, ["Este mes", "Mes anterior"], null)
+    + '</div>'
+    + '<div class="st-sec"><h3>Áreas poco trabajadas</h3>'
+    + '<p>Categorías con poca o ninguna práctica ejecutada en las últimas 2 semanas. Cada una puede convertirse en una práctica generada con ese enfoque desde el AI Assistant.</p>'
+    + paWeakHTML(runs)
+    + '</div>'
+    + '<div class="st-sec"><h3>Historial de entrenamiento</h3>'
+    + '<p>Cada semana con sesiones ejecutadas: cuántas fueron, sus minutos reales y la categoría que dominó.</p>'
+    + paHistoryHTML(runs)
+    + '</div>'
+    + '<div class="st-sec"><h3>Trabajo y rendimiento en el mismo periodo</h3>'
+    + paCorrHTML(runs, rg)
+    + '</div>';
+  root.innerHTML = h;
+}
+document.addEventListener("click", function(e){
+  var b = e.target.closest("[data-pa]");
+  if(!b) return;
+  var act = b.getAttribute("data-pa");
+  if(act === "period"){ paPeriod = b.getAttribute("data-p") || "week"; renderAnalytics(); return; }
+  if(act === "goto-plan"){ showView("plan", "plan"); return; }
+  if(act === "focus"){
+    var cat = b.getAttribute("data-cat");
+    if(!cat || !CATS[cat]) return;
+    var total = (state.duracion >= 20 && state.duracion <= 240) ? state.duracion : 90;
+    aiGeneratePlan(total, cat, "Todos");
+    aiTool = "plan";
+    showView("ai", "ai");
+    toast("Práctica enfocada en " + CATS[cat].n + " generada — revísala y cárgala en el Planificador");
+    return;
+  }
 });
 
 /* ================= Inicio ================= */
