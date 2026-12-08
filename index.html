@@ -1268,6 +1268,28 @@
       .ai-quote{ border-left:3px solid var(--acc-deep); background:var(--panel2); border-radius:0 var(--r-md) var(--r-md) 0; padding:.6rem .85rem; color:var(--muted); font-size:.93rem; margin:.4rem 0 .7rem; }
       .ai-quote b{ color:var(--txt); display:block; margin-bottom:.15rem; }
 
+      /* ---------- Crear con prompt (práctica y jugada) ---------- */
+      .prompt-card{ border-color:var(--acc-deep); }
+      .prompt-ta{ width:100%; min-height:5.4rem; font-size:1.06rem; line-height:1.45; }
+      .pchiprow{ display:flex; flex-wrap:wrap; gap:.5rem; margin-top:.85rem; }
+      .pchip{ display:inline-flex; align-items:center; gap:.45rem; background:var(--panel2); border:1px solid var(--line2); border-radius:99px; padding:.32rem .5rem .32rem .85rem; max-width:100%; }
+      .pchip .plabel{ font-size:.72rem; font-weight:700; letter-spacing:.07em; text-transform:uppercase; color:var(--faint); white-space:nowrap; }
+      .pchip input[type="number"]{ width:4.4rem; padding:.32rem .4rem; border-radius:99px; text-align:center; min-height:2.3rem; }
+      .pchip select{ padding:.32rem .45rem; border-radius:99px; min-height:2.3rem; max-width:11.5rem; }
+      .pchip .punit{ color:var(--muted); font-size:.88rem; }
+      .pchip .pdef{ font-size:.7rem; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:var(--acc2); background:var(--acc-soft); border-radius:99px; padding:.16rem .55rem; white-space:nowrap; }
+      .pchip-x{ flex:none; width:1.9rem; height:1.9rem; border-radius:50%; border:1px solid var(--line2); background:var(--bg2); color:var(--muted); font-size:1.05rem; line-height:1; display:grid; place-items:center; cursor:pointer; }
+      .pchip-x:hover{ color:var(--txt); border-color:var(--bad); }
+      .prompt-note{ color:var(--muted); font-size:.9rem; margin:.75rem 0 0; max-width:68ch; }
+      .pp-chips{ display:flex; flex-wrap:wrap; gap:.45rem; margin-top:.85rem; }
+      .pp-chip{ display:inline-flex; align-items:center; gap:.4rem; font-size:.88rem; font-weight:600; border-radius:99px; padding:.42rem .85rem; border:1px solid var(--line2); background:var(--panel2); color:var(--txt); }
+      .pp-chip b{ color:var(--acc2); font-weight:700; }
+      .pp-chip .pdef{ font-size:.7rem; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:var(--acc2); background:var(--acc-soft); border-radius:99px; padding:.14rem .5rem; }
+      .pp-msg{ margin-top:.85rem; background:var(--panel2); border:1px solid var(--line); border-radius:var(--r-md); padding:.85rem .95rem; }
+      .pp-msg p{ color:var(--muted); font-size:.93rem; margin:0 0 .6rem; }
+      .pp-msg p b{ color:var(--txt); }
+      .pp-msg .pp-forms{ display:flex; flex-wrap:wrap; gap:.45rem; }
+
       /* ---------- Drill Builder: pizarra integrada al ejercicio ---------- */
       .boardlink-bar{ display:flex; gap:.8rem; align-items:center; flex-wrap:wrap; background:var(--acc-soft); border:1px solid var(--acc-deep); border-radius:var(--r-lg); padding:.7rem .9rem; margin-bottom:.9rem; }
       .boardlink-bar[hidden]{ display:none; }
@@ -1757,6 +1779,10 @@
             <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
             Nueva práctica
           </button>
+          <button class="btn" type="button" id="promptPlanBtn">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.7 5.1L19 10l-5.3 1.9L12 17l-1.7-5.1L5 10l5.3-1.9z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg>
+            Crear con prompt
+          </button>
           <button class="btn" type="button" id="saveTemplateBtn">
             <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4.2L6 21z"/></svg>
             Guardar práctica como plantilla
@@ -1904,6 +1930,15 @@
         <div class="boardlink-bar" id="boardLinkBar" hidden>
           <div class="blb-txt"><b id="boardLinkTitle"></b><span id="boardLinkText"></span></div>
           <button class="btn" type="button" id="boardLinkBack">Volver sin guardar el diagrama</button>
+        </div>
+        <div class="card prompt-card" id="playPromptCard">
+          <h3 class="ai-h">Describe tu jugada</h3>
+          <p class="ai-sub">Escribe o dicta con el micrófono del teclado la acción en tus palabras — «Horns con pick and roll y flare para la esquina», «salida de caja con pin down para la 2», «1-3-1 con pase al poste alto» — y la pizarra monta un borrador: la formación y la acción con fichas, balón y símbolos colocados, listo para ajustar a mano y guardar como jugada en tu Playbook.</p>
+          <textarea class="prompt-ta" id="playPromptText" rows="3" maxlength="300" placeholder="Ej. Horns con pick and roll y flare para la esquina" aria-label="Describe tu jugada"></textarea>
+          <div class="ai-btnrow">
+            <button class="btn acc" type="button" id="playPromptBtn">Montar borrador en la pizarra</button>
+          </div>
+          <div id="playPromptOut" aria-live="polite"></div>
         </div>
         <div class="boardopts-bar">
           <button class="btn boardopts-toggle" type="button" id="boardOptsToggle" aria-expanded="false" aria-controls="boardOpts">
@@ -2627,7 +2662,8 @@ var FORMATIONS = {
   "Base":    { "1":[75,100], "2":[28,78], "3":[122,78], "4":[20,30], "5":[130,30] },
   "Caja":    { "1":[75,100], "2":[52,52], "3":[98,52], "4":[55,30], "5":[95,30] },
   "Cuernos": { "1":[75,105], "2":[20,25], "3":[130,25], "4":[57,58], "5":[93,58] },
-  "1-3-1":   { "1":[75,105], "2":[25,72], "3":[75,60], "4":[125,72], "5":[75,30] }
+  "1-3-1":   { "1":[75,105], "2":[25,72], "3":[75,60], "4":[125,72], "5":[75,30] },
+  "Línea":   { "1":[75,104], "2":[75,84], "3":[75,64], "4":[75,44], "5":[75,26] }
 };
 
 function defaultBoard(){
@@ -4688,6 +4724,215 @@ function openInBoard(playId){
   showView("pizarra");
   toast("«" + play.name + "» abierta en la pizarra");
 }
+
+/* ================= Crear con prompt: «Describe tu jugada» =================
+   El coach describe la acción en palabras normales y la pizarra monta un
+   BORRADOR: la formación reconocida (Horns, Caja, 1-3-1, Línea, Base) y la
+   acción principal reconocida (pick and roll, pin down, flare, corte,
+   pantalla, pase al poste…) con fichas, balón y símbolos en dos pasos —
+   el montaje y la acción — listo para ajustar a mano y guardar con el
+   formulario normal de «Guardar jugada». Interpretación por palabras
+   clave, sin servicios externos. Si no se reconoce nada, NO se dibuja
+   nada: se dice con honestidad y se ofrecen las formaciones base. */
+var playPromptParsed = null;
+function parsePlayPrompt(text){
+  var t = " " + iqNorm(text || "") + " ";
+  var r = { formation:null, formationDefault:false, actions:[], target:null, recognized:false };
+  if(/horns|cuernos/.test(t)) r.formation = "Cuernos";
+  else if(/caja|\bbox\b/.test(t)) r.formation = "Caja";
+  else if(/1-3-1|1 3 1|\b131\b/.test(t)) r.formation = "1-3-1";
+  else if(/linea|stack|columna/.test(t)) r.formation = "Línea";
+  else if(/cinco abiertas|5 ?out|\bbase\b/.test(t)) r.formation = "Base";
+  var tm = t.match(/para (?:la |el |nuestra |mi )?(\d)\b/) || t.match(/\b(\d)\s+(?:recibe|tira|corta|sale|anota)\b/);
+  if(tm) r.target = tm[1];
+  var acts = [];
+  function add(id, label){ if(!acts.some(function(a){ return a.id === id; })) acts.push({ id:id, label:label }); }
+  if(/pick|pnr|bloqueo y continu/.test(t)) add("pnr", "Pick and roll");
+  if(/pin ?down|pantalla abajo|cortina abajo/.test(t)) add("pindown", "Pin down");
+  if(/flare/.test(t)) add("flare", "Flare");
+  if(/backdoor|puerta atras|back door/.test(t)) add("cut", "Corte puerta atrás");
+  else if(/cort[aeo]\b|cortando|cruza/.test(t)) add("cut", "Corte al aro");
+  if(/poste alto/.test(t)) add("highpost", "Pase al poste alto");
+  else if(/poste bajo/.test(t)) add("lowpost", "Pase al poste bajo");
+  else if(/\bposte\b/.test(t)) add("lowpost", "Pase al poste");
+  if(!acts.length && /pantalla|cortina|screen|bloqueo/.test(t)) add("screen", "Pantalla");
+  if(/tiro|lanzamiento|triple/.test(t)) add("shot", "Tiro");
+  r.actions = acts.slice(0, 3);
+  r.recognized = !!(r.formation || r.actions.length);
+  if(!r.formation && r.actions.length) r.formationDefault = true;
+  return r;
+}
+/* Monta el borrador en la pizarra: paso 1 = formación, paso 2 = la acción
+   con sus símbolos y el balón en quien termina la jugada. */
+function buildPlayDraft(p){
+  stopBigPlay();
+  var formName = p.formation || "Base";
+  var f = FORMATIONS[formName];
+  var ids = ["1", "2", "3", "4", "5"];
+  var pos1 = {}, pos2 = {}, all1 = {}, all2 = {};
+  ids.forEach(function(id){
+    pos1[id] = [f[id][0], f[id][1]];
+    pos2[id] = [f[id][0], f[id][1]];
+    all1[id] = pos1[id]; all1["X" + id] = [f[id][0], Math.max(6, f[id][1] - 8)];
+  });
+  var arrows = [], ball2 = "1", usedScr = {};
+  function arr(type, from, to){ arrows.push(A(type, Math.round(from[0]), Math.round(from[1]), Math.round(to[0]), Math.round(to[1]))); }
+  function pickScreener(excl){
+    var cands = ["5", "4", "3"];
+    for(var i = 0; i < cands.length; i++){
+      if(excl.indexOf(cands[i]) < 0 && !usedScr[cands[i]]){ usedScr[cands[i]] = true; return cands[i]; }
+    }
+    return "5";
+  }
+  var mainActs = p.actions.filter(function(a){ return a.id !== "shot"; });
+  var hasShot = p.actions.some(function(a){ return a.id === "shot"; });
+  mainActs.forEach(function(a){
+    if(a.id === "pnr"){
+      var scr = pickScreener(["1"]);
+      var hx = pos2["1"][0], hy = pos2["1"][1];
+      var dir = pos2[scr][0] >= hx ? 1 : -1;
+      var sp = [hx + dir * 11, hy - 16];
+      arr("screen", pos2[scr], sp);
+      var hend = [sp[0] + dir * 9, sp[1] - 20];
+      arr("dribble", pos2["1"], hend);
+      pos2["1"] = hend;
+      var roll = [75 + dir * 7, 24];
+      arr("cut", sp, roll);
+      pos2[scr] = roll;
+      ball2 = "1";
+    } else if(a.id === "pindown"){
+      var tg = p.target || "2";
+      var sc2 = pickScreener([tg, "1"]);
+      var T = pos2[tg], d2 = T[0] < 75 ? 1 : -1;
+      var sp2 = [T[0] + d2 * 9, T[1] + 8];
+      arr("screen", pos2[sc2], sp2); pos2[sc2] = sp2;
+      var end2 = [T[0] + d2 * 24, Math.max(20, T[1] - 30)];
+      arr("cut", T, end2); pos2[tg] = end2;
+      arr("pass", pos2["1"], end2);
+      ball2 = tg;
+    } else if(a.id === "flare"){
+      var tf = p.target || "3";
+      var sc3 = pickScreener([tf, "1"]);
+      var F = pos2[tf], d3 = F[0] < 75 ? -1 : 1;
+      var sp3 = [F[0] - d3 * 8, F[1] - 6];
+      arr("screen", pos2[sc3], sp3); pos2[sc3] = sp3;
+      var corner = [d3 < 0 ? 16 : 134, 20];
+      arr("cut", F, corner); pos2[tf] = corner;
+      arr("pass", pos2["1"], corner);
+      ball2 = tf;
+    } else if(a.id === "cut"){
+      var tc = p.target || "2";
+      var C = pos2[tc];
+      var endC = [75 + (C[0] < 75 ? -7 : 7), 22];
+      arr("cut", C, endC); pos2[tc] = endC;
+      arr("pass", pos2["1"], endC);
+      ball2 = tc;
+    } else if(a.id === "highpost"){
+      var rh = p.target || (formName === "1-3-1" ? "3" : "5");
+      var endH = [75, 50];
+      arr("cut", pos2[rh], endH); pos2[rh] = endH;
+      arr("pass", pos2["1"], endH);
+      ball2 = rh;
+    } else if(a.id === "lowpost"){
+      var rl = p.target || "5";
+      var L = pos2[rl], dL = L[0] < 75 ? -1 : 1;
+      var endL = [75 + dL * 16, 26];
+      arr("cut", L, endL); pos2[rl] = endL;
+      arr("pass", pos2["1"], endL);
+      ball2 = rl;
+    } else if(a.id === "screen"){
+      var ts = p.target || "2";
+      var sc4 = pickScreener([ts, "1"]);
+      var S0 = pos2[ts], d4 = S0[0] < 75 ? 1 : -1;
+      var sp4 = [S0[0] + d4 * 9, S0[1] + 6];
+      arr("screen", pos2[sc4], sp4); pos2[sc4] = sp4;
+      var endS = [75 + (S0[0] < 75 ? -7 : 7), 24];
+      arr("cut", S0, endS); pos2[ts] = endS;
+      arr("pass", pos2["1"], endS);
+      ball2 = ts;
+    }
+  });
+  if(hasShot){
+    var sh = mainActs.length ? ball2 : (p.target || "1");
+    if(!mainActs.length){
+      var SP = pos2[sh];
+      var closer = [SP[0] + (75 - SP[0]) * 0.35, Math.max(24, SP[1] - 18)];
+      arr("dribble", SP, closer); pos2[sh] = closer; ball2 = sh;
+    }
+    arr("shot", pos2[sh], [75, 18]);
+  }
+  ids.forEach(function(id){
+    all2[id] = pos2[id];
+    all2["X" + id] = [pos2[id][0], Math.max(6, pos2[id][1] - 8)];
+  });
+  var keepCourt = board.court || "half";
+  var tokens = ids.map(function(id){ return T(id, id, "off"); })
+    .concat(ids.map(function(id){ return T("X" + id, "X" + id, "def"); }));
+  var steps = [S(all1, "1")];
+  if(mainActs.length || hasShot) steps.push(S(all2, ball2, arrows));
+  state.board = { tokens:tokens, steps:steps, cur:steps.length - 1, court:keepCourt };
+  board = state.board;
+  save(); renderBoard();
+  var nm = document.getElementById("spName");
+  if(nm && !nm.value.trim()){
+    nm.value = "Borrador — " + formName + (p.actions.length ? " · " + p.actions.map(function(a){ return a.label; }).join(" + ") : "");
+  }
+}
+function playPromptChipsHTML(p){
+  var h = '<div class="pp-chips">';
+  h += '<span class="pp-chip">Formación · <b>' + esc(p.formation || "Base") + '</b>' + (p.formationDefault ? '<span class="pdef">por defecto</span>' : '') + '</span>';
+  if(p.actions.length){
+    p.actions.forEach(function(a){
+      h += '<span class="pp-chip">Acción · <b>' + esc(a.label) + '</b></span>';
+    });
+    if(p.target && p.actions.some(function(a){ return ["pindown", "flare", "cut", "screen", "highpost", "lowpost"].indexOf(a.id) >= 0; }))
+      h += '<span class="pp-chip">Para la <b>' + esc(p.target) + '</b></span>';
+  } else {
+    h += '<span class="pp-chip">Sin acción reconocida — añade los símbolos a mano</span>';
+  }
+  h += '</div>';
+  h += '<p class="prompt-note">Borrador montado en la pizarra de abajo'
+    + (p.actions.length ? ': el paso 1 es la formación y el paso 2 la acción' : ': la formación quedó aplicada en el paso 1')
+    + '. Ajusta fichas y símbolos a mano, añade pasos si quieres y guárdalo con el formulario «Guardar esta pizarra como jugada» para que quede en tu Playbook.</p>';
+  return h;
+}
+function runPlayPrompt(){
+  var ta = document.getElementById("playPromptText");
+  var out = document.getElementById("playPromptOut");
+  var text = ta ? ta.value.trim() : "";
+  if(!text){ toast("Escribe o dicta primero la descripción de la jugada"); if(ta) ta.focus(); return; }
+  var p = parsePlayPrompt(text);
+  playPromptParsed = p;
+  if(!p.recognized){
+    out.innerHTML = '<div class="pp-msg"><p><b>No reconocí ninguna formación ni acción en esa descripción</b>, así que no dibujé nada: prefiero decírtelo a montar algo distinto a lo que pediste. Prueba con palabras como «Horns», «caja», «1-3-1», «pick and roll», «pin down», «flare», «corte» o «pase al poste alto» — o empieza desde una formación base y dibuja la acción a mano:</p>'
+      + '<div class="pp-forms">' + Object.keys(FORMATIONS).map(function(fn){
+          return '<button class="btn sm" type="button" data-pform="' + fn + '">Formación ' + fn + '</button>';
+        }).join("") + '</div></div>';
+    out.scrollIntoView({ block:"nearest" });
+    return;
+  }
+  buildPlayDraft(p);
+  out.innerHTML = playPromptChipsHTML(p);
+  toast("Borrador montado: " + (p.formation || "Base") + (p.actions.length ? " · " + p.actions.map(function(a){ return a.label; }).join(" + ") : ""));
+  var card = document.getElementById("bigSvg");
+  if(card) card.scrollIntoView({ block:"center" });
+}
+document.getElementById("playPromptBtn").addEventListener("click", runPlayPrompt);
+document.getElementById("playPromptOut").addEventListener("click", function(e){
+  var b = e.target.closest("[data-pform]");
+  if(!b) return;
+  applyFormation(b.getAttribute("data-pform"));
+});
+/* Acceso directo desde el Planificador: «Crear con prompt» abre el AI
+   Assistant en su generador de planes, con el cuadro de prompt listo. */
+document.getElementById("promptPlanBtn").addEventListener("click", function(){
+  aiTool = "plan";
+  showView("ai", "ai");
+  setTimeout(function(){
+    var t = document.getElementById("aiPromptText");
+    if(t) t.focus();
+  }, 60);
+});
 
 /* Interacción con la pizarra: arrastrar y dibujar */
 function svgPoint(svg, ev){
@@ -15352,8 +15597,131 @@ function renderAI(){
 }
 
 /* ---------- 1 · Generar plan de práctica ---------- */
+/* Crear con prompt: el coach escribe o dicta la práctica en palabras
+   normales y la plataforma la interpreta por palabras clave — duración,
+   enfoques por categoría de la Drill Library, nivel y número de
+   jugadoras — sin servicios externos. Lo entendido se muestra en chips
+   corregibles antes de generar; lo que el texto no trae se rellena con
+   valores razonables y el chip lo dice («por defecto»), nunca en silencio. */
+var aiPromptText = "";
+var aiPromptParsed = null;
+function parsePracticePrompt(text){
+  var t = " " + iqNorm(text || "") + " ";
+  var r = { total:null, totalDefault:false, focuses:[], focusDefault:false, lvl:null, lvlDefault:false, players:null };
+  /* Duración: «1 hora y 30 minutos», «hora y media», «media hora»,
+     «60 minutos», «2 horas», «una hora»… */
+  var m;
+  if(m = t.match(/(\d+)\s*horas?\s*y\s*(\d+)\s*(?:min|minutos)/)) r.total = (+m[1]) * 60 + (+m[2]);
+  else if(/hora y media/.test(t)) r.total = 90;
+  else if(/media hora/.test(t)) r.total = 30;
+  else if(m = t.match(/(\d+)\s*(?:min|minutos)\b/)) r.total = +m[1];
+  else if(m = t.match(/(\d+(?:[.,]\d+)?)\s*(?:horas?|h)\b/)) r.total = Math.round(parseFloat(m[1].replace(",", ".")) * 60);
+  else {
+    var words = { "una":1, "un":1, "dos":2, "tres":3, "cuatro":4 };
+    var wm = t.match(/\b(una|un|dos|tres|cuatro)\s+horas?\b/);
+    if(wm) r.total = words[wm[1]] * 60;
+  }
+  if(r.total == null){
+    r.total = (state.duracion >= 20 && state.duracion <= 240) ? state.duracion : 90;
+    r.totalDefault = true;
+  }
+  r.total = Math.max(20, Math.min(240, r.total));
+  /* Enfoques: cada categoría se detecta por sus palabras clave y se
+     ordena por su primera mención en el texto. El pick and roll cuenta
+     como Ofensiva, salvo que el texto hable de defenderlo. */
+  var rules = [
+    { cat:"tiro",          re:/tiro|tiros|lanzamiento|triple/ },
+    { cat:"defensiva",     re:/defens|zona|ayuda y rotac|cobertura|rebote|box ?out/ },
+    { cat:"transicion",    re:/transicion|contraataque|salida rapida|carriles/ },
+    { cat:"presion",       re:/presion|press|trampa/ },
+    { cat:"saque-lateral", re:/saque lateral|saque de banda/ },
+    { cat:"saque-canasto", re:/saque bajo|saque de fondo|bajo el canasto/ },
+    { cat:"fisico",        re:/fisico|condicion|fuerza|velocidad|agilidad|acondicionamiento|resistencia/ },
+    { cat:"ofensiva",      re:/ofensiv|ataque|motion|manejo|drible|poste|pantalla|cortina|espacios/ },
+    { cat:"calentamiento", re:/calentamiento|calentar|activacion|movilidad/ },
+    { cat:"cierre",        re:/cierre|enfriamiento|estiramiento|vuelta a la calma/ }
+  ];
+  var found = [];
+  rules.forEach(function(ru){
+    var ix = t.search(ru.re);
+    if(ix >= 0) found.push({ cat:ru.cat, ix:ix });
+  });
+  var pnrIx = t.search(/pick|pnr|bloqueo y continu/);
+  if(pnrIx >= 0) found.push({ cat: /defens/.test(t) ? "defensiva" : "ofensiva", ix:pnrIx });
+  found.sort(function(a, b){ return a.ix - b.ix; });
+  found.forEach(function(f){ if(r.focuses.indexOf(f.cat) < 0) r.focuses.push(f.cat); });
+  r.focuses = r.focuses.slice(0, 3);
+  if(!r.focuses.length){ r.focuses = ["defensiva"]; r.focusDefault = true; }
+  /* Nivel: nombre directo o la categoría del equipo (juvenil, senior…) */
+  if(/principiante|basico|inicial|infantil|\bmini\b/.test(t)) r.lvl = "Principiante";
+  else if(/\belite\b/.test(t)) r.lvl = "Élite";
+  else if(/avanzad/.test(t)) r.lvl = "Avanzado";
+  else if(/intermedio|juvenil/.test(t)) r.lvl = "Intermedio";
+  else if(/senior|superior/.test(t)) r.lvl = "Avanzado";
+  else { r.lvl = "Todos"; r.lvlDefault = true; }
+  /* Jugadoras: «10 jugadoras» o un formato de juego («5 contra 5» = 10) */
+  var pm = t.match(/(\d+)\s*(?:contra|x|vs)\s*(\d+)/);
+  if(pm) r.players = (+pm[1]) + (+pm[2]);
+  else {
+    pm = t.match(/(\d+)\s*(?:jugadoras?|jugadores|atletas|chicas|participantes)/);
+    if(pm) r.players = +pm[1];
+  }
+  if(r.players != null) r.players = Math.max(2, Math.min(30, r.players));
+  return r;
+}
+function aiPromptBadge(on, txt){ return on ? '<span class="pdef">' + txt + '</span>' : ''; }
+function aiPromptChipsHTML(){
+  var p = aiPromptParsed;
+  if(!p) return "";
+  var h = '<div class="pchiprow">';
+  h += '<div class="pchip"><span class="plabel">Duración</span><input type="number" id="pcDur" min="20" max="240" step="5" value="' + p.total + '" aria-label="Duración en minutos" /><span class="punit">min</span>' + aiPromptBadge(p.totalDefault, "por defecto") + '</div>';
+  p.focuses.forEach(function(f, i){
+    h += '<div class="pchip"><span class="plabel">' + (i === 0 ? "Enfoque" : "Enfoque " + (i + 1)) + '</span><select class="pcFocus" data-i="' + i + '" aria-label="Enfoque ' + (i + 1) + '">' + catOptions(f) + '</select>'
+      + (p.focuses.length > 1 ? '<button class="pchip-x" type="button" data-ai="prompt-focus-del" data-i="' + i + '" aria-label="Quitar este enfoque">&times;</button>' : '')
+      + (i === 0 ? aiPromptBadge(p.focusDefault, "por defecto") : '') + '</div>';
+  });
+  var rest = Object.keys(CATS).filter(function(k){ return p.focuses.indexOf(k) < 0; });
+  if(rest.length && p.focuses.length < 3){
+    h += '<div class="pchip"><select id="pcFocusAdd" aria-label="Añadir otro enfoque"><option value="">+ Añadir enfoque…</option>'
+      + rest.map(function(k){ return '<option value="' + k + '">' + CATS[k].n + '</option>'; }).join("") + '</select></div>';
+  }
+  h += '<div class="pchip"><span class="plabel">Nivel</span><select id="pcLvl" aria-label="Nivel">'
+    + '<option' + (p.lvl === "Todos" ? " selected" : "") + '>Todos</option>'
+    + LEVELS.map(function(l){ return '<option' + (p.lvl === l ? " selected" : "") + '>' + l + '</option>'; }).join("")
+    + '</select>' + aiPromptBadge(p.lvlDefault, "por defecto") + '</div>';
+  h += '<div class="pchip"><span class="plabel">Jugadoras</span><input type="number" id="pcPlayers" min="2" max="30" placeholder="—" value="' + (p.players || "") + '" aria-label="Número de jugadoras" />' + aiPromptBadge(!p.players, "sin indicar") + '</div>';
+  h += '</div>';
+  h += '<p class="prompt-note">Esto es lo que entendí de tu descripción. Corrige cualquier chip antes de generar: la práctica se arma con ejercicios reales de tu Drill Library y de Mi biblioteca, con los minutos exactos pedidos.</p>';
+  h += '<div class="ai-btnrow"><button class="btn acc" type="button" data-ai="prompt-gen">' + AI_ICONS.plan + ' Generar práctica con esto</button></div>';
+  return h;
+}
+/* Lee los chips corregidos por el coach y los devuelve al estado del prompt. */
+function aiPromptSync(){
+  var p = aiPromptParsed;
+  if(!p) return;
+  var d = document.getElementById("pcDur");
+  if(d) p.total = Math.max(20, Math.min(240, +d.value || p.total));
+  var sels = document.querySelectorAll(".pcFocus");
+  if(sels.length){
+    var fs = [];
+    sels.forEach(function(s){ if(fs.indexOf(s.value) < 0) fs.push(s.value); });
+    if(fs.length) p.focuses = fs;
+  }
+  var lv = document.getElementById("pcLvl");
+  if(lv) p.lvl = lv.value;
+  var pl = document.getElementById("pcPlayers");
+  if(pl) p.players = +pl.value > 0 ? Math.max(2, Math.min(30, +pl.value)) : null;
+}
+function aiRenderPromptCard(){
+  return '<div class="card prompt-card"><h3 class="ai-h">Describe tu práctica</h3>'
+    + '<p class="ai-sub">Escribe o dicta con el micrófono del teclado lo que quieres hoy, en tus palabras: la plataforma interpreta la duración, el enfoque, el nivel y las jugadoras, te muestra lo que entendió en chips corregibles y arma la práctica con ejercicios reales de tu biblioteca, con los minutos exactos.</p>'
+    + '<textarea class="prompt-ta" id="aiPromptText" rows="3" maxlength="400" placeholder="Ej. Práctica de 60 minutos, enfoque en tiro tras pantalla, nivel intermedio, 10 jugadoras" aria-label="Describe tu práctica">' + esc(aiPromptText) + '</textarea>'
+    + '<div class="ai-btnrow"><button class="btn acc" type="button" data-ai="prompt-parse">Interpretar mi descripción</button></div>'
+    + '<div id="aiPromptChips">' + aiPromptChipsHTML() + '</div></div>';
+}
 function aiRenderPlanTool(root){
   root.innerHTML = aiBackHTML()
+    + aiRenderPromptCard()
     + '<div class="card"><h3 class="ai-h">Generar plan de práctica</h3>'
     + '<p class="ai-sub">Escoge la duración total, el enfoque principal y el nivel. El asistente arma la práctica con ejercicios de tu Drill Library — y del catálogo base si falta material — repartiendo los minutos en orden lógico: calentamiento, técnica, conceptos, juego y cierre, hasta llenar la duración exacta.</p>'
     + '<form class="ai-form" id="aiPlanForm">'
@@ -15377,9 +15745,21 @@ function mountAiPlanThumbs(){
     if(w) mountVizThumb(svg, w.data);
   });
 }
-function aiGeneratePlan(total, focus, lvl){
+function aiGeneratePlan(total, focus, lvl, extra){
   aiPlanSeed++;
   var pool = aiPool();
+  /* Crear con prompt puede pedir varios enfoques y un número de jugadoras:
+     los enfoques se reparten entre Técnica y Conceptos, y los ejercicios
+     cuyo rango de participantes admite ese número van primero en la bolsa. */
+  var focusList = (extra && extra.focuses && extra.focuses.length) ? extra.focuses.slice() : [focus];
+  if(extra && extra.players){
+    var plN = extra.players, fit = [], rest = [];
+    pool.forEach(function(p){
+      var ok = (p.x.jugMin == null || plN >= p.x.jugMin) && (p.x.jugMax == null || plN <= p.x.jugMax);
+      (ok ? fit : rest).push(p);
+    });
+    pool = fit.concat(rest);
+  }
   var used = {};
   function phaseBlocks(cats, target){
     var out = [], sum = 0;
@@ -15408,11 +15788,11 @@ function aiGeneratePlan(total, focus, lvl){
     return out;
   }
   var gameCats = ["transicion", "presion", "ofensiva", "defensiva"];
-  if(gameCats.indexOf(focus) < 0) gameCats.unshift(focus);
+  focusList.slice().reverse().forEach(function(f){ if(gameCats.indexOf(f) < 0) gameCats.unshift(f); });
   var phases = [
     { label:"Calentamiento", cats:["calentamiento"], target:Math.max(5, Math.round(total * 0.12)) },
-    { label:"Técnica",       cats:[focus],           target:Math.max(6, Math.round(total * 0.26)) },
-    { label:"Conceptos",     cats:[focus],           target:Math.max(6, Math.round(total * 0.30)) },
+    { label:"Técnica",       cats:[focusList[0]],           target:Math.max(6, Math.round(total * 0.26)) },
+    { label:"Conceptos",     cats:[focusList[1] || focusList[0]],           target:Math.max(6, Math.round(total * 0.30)) },
     { label:"Juego",         cats:gameCats,          target:Math.max(6, Math.round(total * 0.22)) },
     { label:"Cierre",        cats:["cierre"],        target:Math.max(4, Math.round(total * 0.10)) }
   ];
@@ -15438,7 +15818,7 @@ function aiGeneratePlan(total, focus, lvl){
       big2.data.min--; sum--; diff++;
     }
   }
-  aiGenPlan = { total:total, focus:focus, lvl:lvl, blocks:blocks, sum:sum, fromLib:fromLib };
+  aiGenPlan = { total:total, focus:focusList[0], focuses:focusList, players:(extra && extra.players) || null, lvl:lvl, blocks:blocks, sum:sum, fromLib:fromLib };
   return aiGenPlan;
 }
 function aiPlanHTML(){
@@ -15453,10 +15833,15 @@ function aiPlanHTML(){
   }
   h += '<div class="card"><div class="ai-totalrow"><span class="tnum">' + g.sum + '</span>'
     + '<span class="tlbl">minutos generados de ' + g.total + ' pedidos · ' + g.blocks.length + ' bloques</span>'
-    + catChip(g.focus) + '<span class="chip lvl">' + esc(g.lvl) + '</span></div>'
+    + catChip(g.focus)
+    + (g.focuses && g.focuses.length > 1 ? g.focuses.slice(1).map(catChip).join("") : '')
+    + '<span class="chip lvl">' + esc(g.lvl) + '</span>'
+    + (g.players ? '<span class="chip">' + g.players + ' jugadoras</span>' : '') + '</div>'
     + '<p style="color:var(--muted);margin:0;">' + g.fromLib + (g.fromLib === 1 ? ' ejercicio viene' : ' ejercicios vienen') + ' de tu Drill Library'
     + (g.blocks.length - g.fromLib > 0 ? ' y ' + (g.blocks.length - g.fromLib) + ' del catálogo base o tus plantillas' : '')
-    + '. Puedes cargarla tal cual en el Planificador y ajustarla ahí, o guardarla como plantilla.</p></div>';
+    + '. Puedes cargarla tal cual en el Planificador y ajustarla ahí, o guardarla como plantilla.</p>'
+    + (g.promptText ? '<p style="color:var(--muted);margin:.45rem 0 0;">Creada desde tu descripción: «' + esc(g.promptText) + '»</p>' : '')
+    + '</div>';
   var lastPhase = "";
   g.blocks.forEach(function(w, bi){
     if(w.phase !== lastPhase){ h += '<div class="ai-phase">' + esc(w.phase) + '</div>'; lastPhase = w.phase; }
@@ -16289,11 +16674,44 @@ if(aiRootEl){
     }
     if(act === "regen"){
       if(aiGenPlan){
-        aiGeneratePlan(aiGenPlan.total, aiGenPlan.focus, aiGenPlan.lvl);
+        var keepTxt = aiGenPlan.promptText;
+        aiGeneratePlan(aiGenPlan.total, aiGenPlan.focus, aiGenPlan.lvl, { focuses:aiGenPlan.focuses, players:aiGenPlan.players });
+        if(aiGenPlan) aiGenPlan.promptText = keepTxt;
         var out = document.getElementById("aiPlanOut");
         if(out) out.innerHTML = aiPlanHTML();
         mountAiPlanThumbs();
       }
+      return;
+    }
+    if(act === "prompt-parse"){
+      var ta = document.getElementById("aiPromptText");
+      aiPromptText = ta ? ta.value.trim() : "";
+      if(!aiPromptText){ toast("Escribe o dicta primero tu descripción de la práctica"); if(ta) ta.focus(); return; }
+      aiPromptParsed = parsePracticePrompt(aiPromptText);
+      var ch = document.getElementById("aiPromptChips");
+      if(ch){ ch.innerHTML = aiPromptChipsHTML(); ch.scrollIntoView({ block:"nearest" }); }
+      return;
+    }
+    if(act === "prompt-focus-del"){
+      aiPromptSync();
+      if(aiPromptParsed && aiPromptParsed.focuses.length > 1){
+        aiPromptParsed.focuses.splice(+b.getAttribute("data-i"), 1);
+        var ch2 = document.getElementById("aiPromptChips");
+        if(ch2) ch2.innerHTML = aiPromptChipsHTML();
+      }
+      return;
+    }
+    if(act === "prompt-gen"){
+      aiPromptSync();
+      if(!aiPromptParsed) return;
+      aiIdentityFocus = false;
+      aiGeneratePlan(aiPromptParsed.total, aiPromptParsed.focuses[0], aiPromptParsed.lvl,
+        { focuses:aiPromptParsed.focuses, players:aiPromptParsed.players });
+      if(aiGenPlan) aiGenPlan.promptText = aiPromptText;
+      renderAI();
+      var pout = document.getElementById("aiPlanOut");
+      if(pout) pout.scrollIntoView({ block:"start" });
+      toast("Práctica creada desde tu descripción — revísala y cárgala en el Planificador");
       return;
     }
     if(act === "how"){
@@ -16360,6 +16778,16 @@ if(aiRootEl){
   aiRootEl.addEventListener("change", function(e){
     if(e.target.id === "aiRivalSel"){ aiRivalId = e.target.value; renderAI(); return; }
     if(e.target.id === "aiGoalPreset"){ aiApplyGoalPreset(e.target.value); return; }
+    if(e.target.id === "pcFocusAdd"){
+      var v = e.target.value;
+      if(v && aiPromptParsed){
+        aiPromptSync();
+        if(aiPromptParsed.focuses.indexOf(v) < 0) aiPromptParsed.focuses.push(v);
+        var ch3 = document.getElementById("aiPromptChips");
+        if(ch3) ch3.innerHTML = aiPromptChipsHTML();
+      }
+      return;
+    }
   });
 }
 
