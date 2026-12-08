@@ -457,6 +457,12 @@
       .shot-legend{ display:flex; gap:1rem; flex-wrap:wrap; color:var(--muted); font-size:.9rem; align-items:center; justify-content:center; margin-top:.6rem; }
       .shot-legend .mk-made{ color:var(--good); font-weight:700; }
       .shot-legend .mk-miss{ color:var(--bad); font-weight:700; }
+      .shot-pfilters{ display:flex; gap:.45rem; flex-wrap:wrap; margin:.15rem 0 .8rem; }
+      .shot-pfilters button{ border:1px solid var(--line2); background:var(--panel2); color:var(--muted); font-weight:700; font-size:.88rem; padding:.5rem .8rem; min-height:2.6rem; border-radius:99px; }
+      .shot-pfilters button[aria-pressed="true"]{ background:var(--acc-grad); color:var(--ink); border-color:transparent; }
+      .heat-legend{ display:flex; align-items:center; gap:.6rem; justify-content:center; margin-top:.6rem; color:var(--muted); font-size:.85rem; flex-wrap:wrap; }
+      .heat-bar{ width:150px; height:10px; border-radius:99px; background:linear-gradient(90deg,#155e63,#00b2bc,#f7e012,#ff8a50,#f43e3c); flex:none; }
+      .shot-note{ background:var(--panel2); border:1px solid var(--line); border-radius:var(--r-md); padding:.6rem .8rem; color:var(--muted); font-size:.92rem; margin-bottom:.7rem; }
       .seasonstats{ color:var(--muted); font-size:.9rem; white-space:nowrap; }
       .qgrid > *, .sf-grid > div, .oppgrid > div, .st-tiles > .st-tile{ min-width:0; }
 
@@ -2805,7 +2811,7 @@ function navigate(navId){
     if(el) el.scrollIntoView({ block:"start" });
   }, 60); return; }
   if(navId === "scouting"){ scoutOpenId = null; showView("scouting","scouting"); return; }
-  if(navId === "stats"){ statsOpenId = null; shotSel = "team"; showView("stats","stats"); return; }
+  if(navId === "stats"){ statsOpenId = null; resetShotUI(null); showView("stats","stats"); return; }
   if(navId === "informe"){ pgrOpenId = null; showView("informe","informe"); return; }
   if(navId === "film"){ filmOpenId = null; filmMode = "list"; showView("film","film"); return; }
   if(navId === "desarrollo"){ showView("desarrollo","desarrollo"); return; }
@@ -6211,6 +6217,7 @@ function normGame(g){
   g.shots.forEach(function(s){
     s.pid = String(s.pid || "team");
     s.x = n0(s.x); s.y = n0(s.y); s.made = !!s.made;
+    s.q = Math.max(0, Math.min(5, Math.round(n0(s.q)))); /* 0 = sin cuarto indicado, 1–4 cuartos, 5 = prórroga */
   });
   return g;
 }
@@ -6262,11 +6269,20 @@ function seasonRecord(teamId){
 }
 
 var statsOpenId = null;
-var shotSel = "team";
+var shotSel = "team";       /* a quién se le asigna el próximo tiro registrado */
 var shotMade = true;
+var shotPids = [];          /* filtro por jugadora(s): vacío = equipo completo */
+var shotGameId = null;      /* alcance del mapa: id de partido o "season" (temporada) */
+var shotQ = 0;              /* cuarto del próximo tiro: 0 = sin indicar, 1–4, 5 = prórroga */
+var shotQFilter = "all";    /* filtro por periodo: "all" | "1".."5" | "none" */
+var shotView = "dots";      /* vista del mapa: "dots" (●/✕) | "heat" (mapa de calor) */
+function resetShotUI(gameId){
+  shotSel = "team"; shotPids = []; shotGameId = gameId || null;
+  shotQ = 0; shotQFilter = "all";
+}
 function openStatsGame(id){
   if(!findGame(id)) return;
-  statsOpenId = id; shotSel = "team";
+  statsOpenId = id; resetShotUI(id);
   showView("stats", "stats");
 }
 function renderStats(){
@@ -6291,6 +6307,7 @@ function renderStatsList(root){
       + '<span class="st-score">' + gameOurPts(g) + ' <small>–</small> ' + gameOppPts(g) + '</span>'
       + resultChip(g)
       + '<button class="btn acc" type="button" data-tact="open" data-id="' + g.id + '">Abrir partido</button>'
+      + '<button class="btn" type="button" data-tact="shotchart" data-id="' + g.id + '">Shot Chart</button>'
       + '<button class="ibtn" type="button" data-tact="del" data-id="' + g.id + '" aria-label="Eliminar el partido contra ' + esc(g.rival) + '">' + IC.trash + '</button></div>';
   }).join("");
   root.innerHTML =
@@ -6476,7 +6493,7 @@ function renderStatsDetail(root, g){
     + '<div class="st-sec"><h3>Rendimiento de quintetos</h3><p>Los quintetos que usaste en este partido, con sus minutos juntos y su +/−. La tabla se ordena por +/− para comparar qué combinaciones rindieron mejor.</p>'
     + '<div id="luBox">' + lineupsHTML(g) + '</div></div>'
 
-    + '<div class="st-sec"><h3>Shot Chart — Mapa de tiros</h3><p>Registro visual de los tiros: elige ' + TL.art + " " + TL.singular + ' (o el equipo completo), marca si el tiro fue anotado o fallado y toca la cancha en el punto del tiro. El FG% sale total y por zona: pintura, media distancia y triples por banda y esquina.</p>'
+    + '<div class="st-sec"><h3>Shot Chart — Mapa de tiros</h3><p>Registro visual de los tiros: elige a quién se le asigna el tiro, su cuarto y si fue anotado o fallado, y toca la cancha en el punto del tiro. Puedes ver el mapa como puntos (●/✕) o como <b>mapa de calor</b> por densidad y efectividad, y filtrarlo por ' + TL.singular + ' (una, varias o el equipo), por partido, por cuarto o por la temporada completa. El FG% total y por zona — pintura, media distancia y triples por banda y esquina — se recalcula con el filtro activo, y los tiros de este partido alimentan las líneas de tiros de campo de arriba.</p>'
     + '<div id="shotBox">' + shotChartHTML(g) + '</div></div>';
 
   mountShotSvg(g);
@@ -6539,14 +6556,124 @@ function shotZone(x, y){
   }
   return "media";
 }
+/* Alcance del mapa: el partido elegido en el filtro (por defecto, el abierto)
+   o "season" = agregado de todos los partidos del equipo activo. */
+function shotScopeId(g){
+  if(shotGameId === "season") return "season";
+  return findGame(shotGameId) ? shotGameId : g.id;
+}
+function shotScopeGames(g){
+  var sid = shotScopeId(g);
+  if(sid === "season") return statsGames();
+  var sg = findGame(sid);
+  return sg ? [sg] : [g];
+}
+function shotFiltered(s){
+  if(shotPids.length && shotPids.indexOf(s.pid) < 0) return false;
+  if(shotQFilter === "none") return !(n0(s.q) > 0);
+  if(shotQFilter !== "all") return n0(s.q) === +shotQFilter;
+  return true;
+}
 function shotsForView(g){
-  return g.shots.filter(function(s){ return shotSel === "team" || s.pid === shotSel; });
+  var out = [];
+  shotScopeGames(g).forEach(function(sg){
+    (sg.shots || []).forEach(function(s){ if(shotFiltered(s)) out.push(s); });
+  });
+  return out;
+}
+/* Integración con el Stats Center: los tiros asignados a una jugadora en el
+   mapa alimentan su línea de tiros de campo (FG y 3P según la zona) y sus
+   puntos (conservando sus tiros libres). Solo se reescriben las líneas que
+   salieron del mapa (marca _fs); las líneas sin tiros del mapa no se tocan. */
+function syncGameLinesFromShots(g){
+  var byPid = {};
+  (g.shots || []).forEach(function(s){
+    if(!s.pid || s.pid === "team") return;
+    var b = byPid[s.pid] || (byPid[s.pid] = { fga:0, fgm:0, tpa:0, tpm:0 });
+    b.fga++; if(s.made) b.fgm++;
+    var z = shotZone(s.x, s.y);
+    if(z !== "pintura" && z !== "media"){ b.tpa++; if(s.made) b.tpm++; }
+  });
+  var touched = {};
+  Object.keys(byPid).forEach(function(pid){
+    var L = gameLine(g, pid), b = byPid[pid];
+    L.fga = b.fga; L.fgm = b.fgm; L.tpa = b.tpa; L.tpm = b.tpm;
+    L.pts = Math.max(0, 2 * (n0(L.fgm) - n0(L.tpm)) + 3 * n0(L.tpm) + n0(L.ftm));
+    L._fs = 1; touched[pid] = 1;
+  });
+  Object.keys(g.lines).forEach(function(pid){
+    var L = g.lines[pid];
+    if(L._fs && !touched[pid]){
+      L.fga = 0; L.fgm = 0; L.tpa = 0; L.tpm = 0;
+      L.pts = Math.max(0, n0(L.ftm));
+      delete L._fs;
+    }
+  });
+}
+function afterShotChange(g){
+  syncGameLinesFromShots(g);
+  save();
+  var y = window.scrollY;
+  renderStats();
+  window.scrollTo(0, y);
+}
+/* Mapa de calor: rejilla sobre la media cancha; cada celda se calienta con el
+   volumen de tiros (color frío → caliente) y brilla según la efectividad. */
+function heatRGB(t){
+  var stops = [[21,94,99],[0,178,188],[247,224,18],[255,138,80],[244,62,60]];
+  var pos = Math.max(0, Math.min(1, t)) * (stops.length - 1);
+  var i = Math.min(stops.length - 2, Math.floor(pos)), f = pos - i;
+  var a = stops[i], b = stops[i + 1];
+  return [Math.round(a[0] + (b[0] - a[0]) * f), Math.round(a[1] + (b[1] - a[1]) * f), Math.round(a[2] + (b[2] - a[2]) * f)];
+}
+function shotHeatSVG(shots){
+  var CW = 7.5, CH = 7, COLS = 20, ROWS = 20;
+  var cells = {}, max = 0;
+  shots.forEach(function(s){
+    var cx = Math.min(COLS - 1, Math.max(0, Math.floor(s.x / CW)));
+    var cy = Math.min(ROWS - 1, Math.max(0, Math.floor(s.y / CH)));
+    var k = cx + "," + cy;
+    var c = cells[k] || (cells[k] = { x:cx, y:cy, att:0, made:0 });
+    c.att++; if(s.made) c.made++;
+    if(c.att > max) max = c.att;
+  });
+  if(!max) return "";
+  var rects = Object.keys(cells).map(function(k){
+    var c = cells[k];
+    var t = c.att / max, eff = c.att ? c.made / c.att : 0;
+    var rgb = heatRGB(t);
+    var a = ((0.16 + 0.66 * t) * (0.55 + 0.45 * eff)).toFixed(3);
+    return '<rect x="' + (c.x * CW - 1) + '" y="' + (c.y * CH - 1) + '" width="' + (CW + 2) + '" height="' + (CH + 2) + '" fill="rgb(' + rgb[0] + ',' + rgb[1] + ',' + rgb[2] + ')" fill-opacity="' + a + '"/>';
+  }).join("");
+  return '<defs><filter id="shotHeatBlur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.3"/></filter>'
+    + '<clipPath id="shotHeatClip"><rect x="0" y="0" width="150" height="140"/></clipPath></defs>'
+    + '<g clip-path="url(#shotHeatClip)"><g filter="url(#shotHeatBlur)">' + rects + '</g></g>';
 }
 function shotChartHTML(g){
-  var team = statsTeam();
-  var opts = '<option value="team"' + (shotSel === "team" ? " selected" : "") + '>Equipo completo</option>'
+  var team = statsTeam(), TL = team ? teamLang(team) : RAMAS.mixta;
+  var sid = shotScopeId(g);
+  var canReg = sid === g.id;
+  var games = statsGames().slice().sort(function(a, b){
+    return (a.date || "") < (b.date || "") ? -1 : ((a.date || "") > (b.date || "") ? 1 : 0);
+  });
+  if(!games.some(function(x){ return x.id === g.id; })) games.push(g);
+  var gameOpts = games.map(function(x){
+    return '<option value="' + x.id + '"' + (sid === x.id ? " selected" : "") + '>' + (x.id === g.id ? "Este partido: " : "") + "vs " + esc(x.rival || "Rival") + (x.date ? " · " + esc(fmtDate(x.date)) : "") + '</option>';
+  }).join("") + '<option value="season"' + (sid === "season" ? " selected" : "") + '>Temporada completa (todos los partidos)</option>';
+  var shooterOpts = '<option value="team"' + (shotSel === "team" ? " selected" : "") + '>Equipo (sin asignar)</option>'
     + (team ? sortedPlayers(team).map(function(p){
         return '<option value="' + p.id + '"' + (shotSel === p.id ? " selected" : "") + '>' + esc(numPrefix(p) + p.name) + '</option>';
+      }).join("") : "");
+  var qOpts = '<option value="0"' + (shotQ === 0 ? " selected" : "") + '>Sin indicar</option>'
+    + [1,2,3,4].map(function(q){ return '<option value="' + q + '"' + (shotQ === q ? " selected" : "") + '>Cuarto ' + q + '</option>'; }).join("")
+    + '<option value="5"' + (shotQ === 5 ? " selected" : "") + '>Prórroga</option>';
+  var qfOpts = '<option value="all"' + (shotQFilter === "all" ? " selected" : "") + '>Todos los cuartos</option>'
+    + [1,2,3,4,5].map(function(q){ return '<option value="' + q + '"' + (shotQFilter === String(q) ? " selected" : "") + '>' + (q === 5 ? "Prórroga" : "Cuarto " + q) + '</option>'; }).join("")
+    + '<option value="none"' + (shotQFilter === "none" ? " selected" : "") + '>Sin cuarto indicado</option>';
+  var chips = '<button type="button" data-tact="pfilter" data-pid="all" aria-pressed="' + (shotPids.length ? "false" : "true") + '">Equipo completo</button>'
+    + (team ? sortedPlayers(team).map(function(p){
+        var on = shotPids.indexOf(p.id) >= 0;
+        return '<button type="button" data-tact="pfilter" data-pid="' + p.id + '" aria-pressed="' + (on ? "true" : "false") + '">' + esc(numPrefix(p) + p.name) + '</button>';
       }).join("") : "");
   var shots = shotsForView(g);
   var made = shots.filter(function(s){ return s.made; }).length;
@@ -6557,29 +6684,53 @@ function shotChartHTML(g){
       + '<span class="zv">' + zm + " anotados / " + zs.length + ' intentos</span>'
       + '<span class="zp">' + fmtPct(zm, zs.length) + '</span></div>';
   }).join("");
+  var scopeGame = sid === "season" ? null : findGame(sid);
+  var scopeName = sid === "season" ? "la temporada completa" : ("el partido vs " + (scopeGame ? (scopeGame.rival || "el rival") : "el rival"));
   return '<div class="card">'
     + '<div class="shot-tools">'
-    + '<div class="grow"><label for="shotPlayerSel">Mapa de</label><select id="shotPlayerSel">' + opts + '</select></div>'
-    + '<div><label>El próximo tiro fue</label><div class="segbtns" role="group" aria-label="Resultado del tiro">'
-    + '<button type="button" data-tact="mode" data-m="1" aria-pressed="' + (shotMade ? "true" : "false") + '">Anotado</button>'
-    + '<button type="button" data-tact="mode" data-m="0" aria-pressed="' + (shotMade ? "false" : "true") + '">Fallado</button></div></div>'
+    + '<div class="grow"><label for="shotGameSel">Partido</label><select id="shotGameSel">' + gameOpts + '</select></div>'
+    + '<div class="grow"><label for="shotQFiltSel">Cuarto</label><select id="shotQFiltSel">' + qfOpts + '</select></div>'
+    + '<div><label>Vista</label><div class="segbtns" role="group" aria-label="Vista del mapa">'
+    + '<button type="button" data-tact="view" data-v="dots" aria-pressed="' + (shotView === "dots" ? "true" : "false") + '">Puntos</button>'
+    + '<button type="button" data-tact="view" data-v="heat" aria-pressed="' + (shotView === "heat" ? "true" : "false") + '">Mapa de calor</button></div></div>'
     + '</div>'
-    + '<div class="shotcourt"><svg id="shotSvg" viewBox="0 0 150 140" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Media cancha para registrar tiros"></svg></div>'
-    + '<div class="shot-legend"><span><span class="mk-made">●</span> Anotado</span><span><span class="mk-miss">✕</span> Fallado</span><span>Toca la cancha para registrar el tiro en ese punto.</span></div>'
+    + '<label>Filtrar por ' + TL.singular + ' — toca una, varias o el equipo completo</label>'
+    + '<div class="shot-pfilters" role="group" aria-label="Filtro por ' + TL.singular + '">' + chips + '</div>'
+    + (canReg
+      ? '<div class="shot-tools">'
+        + '<div class="grow"><label for="shotPlayerSel">Registrar tiro de</label><select id="shotPlayerSel">' + shooterOpts + '</select></div>'
+        + '<div><label for="shotQSel">Cuarto del tiro</label><select id="shotQSel">' + qOpts + '</select></div>'
+        + '<div><label>El próximo tiro fue</label><div class="segbtns" role="group" aria-label="Resultado del tiro">'
+        + '<button type="button" data-tact="mode" data-m="1" aria-pressed="' + (shotMade ? "true" : "false") + '">Anotado</button>'
+        + '<button type="button" data-tact="mode" data-m="0" aria-pressed="' + (shotMade ? "false" : "true") + '">Fallado</button></div></div>'
+        + '</div>'
+      : '<div class="shot-note">Estás viendo ' + esc(scopeName) + ' en modo de consulta: el mapa y los porcentajes usan solo esos tiros. Para registrar tiros nuevos, elige «Este partido» en el filtro de partido.</div>')
+    + '<div class="shotcourt"><svg id="shotSvg" viewBox="0 0 150 140" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Media cancha de tiros"></svg></div>'
+    + (shotView === "heat"
+      ? '<div class="heat-legend"><span>Menos tiros</span><span class="heat-bar" aria-hidden="true"></span><span>Más tiros</span><span>· El brillo de cada zona sube con su efectividad.</span></div>'
+      : '<div class="shot-legend"><span><span class="mk-made">●</span> Anotado</span><span><span class="mk-miss">✕</span> Fallado</span>' + (canReg ? '<span>Toca la cancha para registrar el tiro en ese punto.</span>' : '') + '</div>')
     + '<div class="shot-counts">'
     + '<div class="sc-n"><b>' + shots.length + '</b><span>Intentos</span></div>'
     + '<div class="sc-n"><b>' + made + '</b><span>Anotados</span></div>'
     + '<div class="sc-n"><b>' + fmtPct(made, shots.length) + '</b><span>FG%</span></div>'
     + '</div>'
     + zoneRows
-    + '<div class="librow"><button class="btn" type="button" data-tact="undo">Borrar último tiro</button>'
-    + '<button class="btn danger" type="button" data-tact="clearshots">Limpiar mapa</button></div>'
+    + (canReg
+      ? '<p class="hint">Los tiros asignados a una ' + TL.singular + ' alimentan su línea de este partido: su FG y su 3P (según la zona) y sus puntos se actualizan desde este mapa, conservando sus tiros libres.</p>'
+        + '<div class="librow"><button class="btn" type="button" data-tact="undo">Borrar último tiro</button>'
+        + '<button class="btn danger" type="button" data-tact="clearshots">Limpiar mapa</button></div>'
+      : '')
     + '</div>';
 }
 function mountShotSvg(g){
   var svg = document.getElementById("shotSvg");
   if(!svg) return;
-  var marks = shotsForView(g).map(function(s){
+  var shots = shotsForView(g);
+  if(shotView === "heat"){
+    svg.innerHTML = courtMarkup("shotc", "half") + shotHeatSVG(shots);
+    return;
+  }
+  var marks = shots.map(function(s){
     if(s.made) return '<circle cx="' + s.x + '" cy="' + s.y + '" r="3.1" fill="#2ee6a8" stroke="#052e22" stroke-width="1"/>';
     return '<g stroke="#fb7185" stroke-width="1.7" stroke-linecap="round"><line x1="' + (s.x - 2.4) + '" y1="' + (s.y - 2.4) + '" x2="' + (s.x + 2.4) + '" y2="' + (s.y + 2.4) + '"/><line x1="' + (s.x + 2.4) + '" y1="' + (s.y - 2.4) + '" x2="' + (s.x - 2.4) + '" y2="' + (s.y + 2.4) + '"/></g>';
   }).join("");
@@ -6598,7 +6749,16 @@ document.getElementById("statsRoot").addEventListener("click", function(e){
   var act = b.getAttribute("data-tact");
   var g = statsOpenId ? findGame(statsOpenId) : null;
   if(act === "back"){ statsOpenId = null; renderStats(); window.scrollTo({ top:0 }); return; }
-  if(act === "open"){ statsOpenId = b.getAttribute("data-id"); shotSel = "team"; renderStats(); window.scrollTo({ top:0 }); return; }
+  if(act === "open"){ statsOpenId = b.getAttribute("data-id"); resetShotUI(statsOpenId); renderStats(); window.scrollTo({ top:0 }); return; }
+  if(act === "shotchart"){
+    var sg = findGame(b.getAttribute("data-id")); if(!sg) return;
+    statsOpenId = sg.id; resetShotUI(sg.id); renderStats();
+    setTimeout(function(){
+      var elx = document.getElementById("shotBox");
+      if(elx) elx.scrollIntoView({ block:"start" });
+    }, 40);
+    return;
+  }
   if(act === "del"){
     var target = findGame(b.getAttribute("data-id")); if(!target) return;
     confirmDlg("Eliminar partido", "El partido contra «" + (target.rival || "este rival") + "» se eliminará con todas sus estadísticas, quintetos y su mapa de tiros. Esta acción no se puede deshacer.", "Eliminar", function(){
@@ -6610,24 +6770,38 @@ document.getElementById("statsRoot").addEventListener("click", function(e){
     return;
   }
   if(!g) return;
+  if(act === "view"){ shotView = b.getAttribute("data-v") === "heat" ? "heat" : "dots"; refreshShotBox(g); return; }
+  if(act === "pfilter"){
+    var fp = b.getAttribute("data-pid");
+    if(fp === "all"){ shotPids = []; }
+    else {
+      var ix = shotPids.indexOf(fp);
+      if(ix >= 0) shotPids.splice(ix, 1); else shotPids.push(fp);
+      if(shotPids.length === 1) shotSel = shotPids[0];
+    }
+    refreshShotBox(g);
+    return;
+  }
   if(act === "mode"){ shotMade = b.getAttribute("data-m") === "1"; refreshShotBox(g); return; }
   if(act === "undo"){
+    if(shotScopeId(g) !== g.id){ toast("Elige «Este partido» para editar su mapa"); return; }
     var idx = -1;
     for(var i = g.shots.length - 1; i >= 0; i--){
-      if(shotSel === "team" || g.shots[i].pid === shotSel){ idx = i; break; }
+      if(shotFiltered(g.shots[i])){ idx = i; break; }
     }
-    if(idx < 0){ toast("No hay tiros para borrar en esta vista"); return; }
+    if(idx < 0){ toast("No hay tiros para borrar con el filtro activo"); return; }
     g.shots.splice(idx, 1);
-    save(); refreshShotBox(g);
+    afterShotChange(g);
     toast("Último tiro borrado");
     return;
   }
   if(act === "clearshots"){
-    var view = shotsForView(g);
-    if(!view.length){ toast("Este mapa ya está vacío"); return; }
-    confirmDlg("Limpiar mapa de tiros", "Se borrarán los " + view.length + (view.length === 1 ? " tiro" : " tiros") + " de esta vista (partido y selección actuales). Los demás mapas quedan intactos.", "Limpiar", function(){
-      g.shots = g.shots.filter(function(s){ return !(shotSel === "team" || s.pid === shotSel); });
-      save(); refreshShotBox(g);
+    if(shotScopeId(g) !== g.id){ toast("Elige «Este partido» para editar su mapa"); return; }
+    var view = g.shots.filter(shotFiltered);
+    if(!view.length){ toast("Este mapa ya está vacío con el filtro activo"); return; }
+    confirmDlg("Limpiar mapa de tiros", "Se borrarán los " + view.length + (view.length === 1 ? " tiro" : " tiros") + " de este partido que coinciden con el filtro activo (jugadoras y cuarto). Los demás tiros quedan intactos y las líneas del partido se recalculan.", "Limpiar", function(){
+      g.shots = g.shots.filter(function(s){ return !shotFiltered(s); });
+      afterShotChange(g);
       toast("Mapa de tiros limpio");
     });
     return;
@@ -6645,14 +6819,15 @@ document.getElementById("statsRoot").addEventListener("pointerdown", function(e)
   var svg = e.target.closest ? e.target.closest("#shotSvg") : null;
   if(!svg) return;
   var g = statsOpenId ? findGame(statsOpenId) : null; if(!g) return;
+  if(shotScopeId(g) !== g.id) return; /* vista de otro partido o de la temporada: solo consulta */
   e.preventDefault();
   var r = svg.getBoundingClientRect();
   if(!r.width || !r.height) return;
   var x = Math.round(((e.clientX - r.left) / r.width * 150) * 10) / 10;
   var y = Math.round(((e.clientY - r.top) / r.height * 140) * 10) / 10;
   x = Math.max(2, Math.min(148, x)); y = Math.max(2, Math.min(138, y));
-  g.shots.push({ pid: shotSel, x: x, y: y, made: shotMade });
-  save(); refreshShotBox(g);
+  g.shots.push({ pid: shotSel, x: x, y: y, made: shotMade, q: shotQ });
+  afterShotChange(g);
 });
 document.getElementById("statsRoot").addEventListener("change", function(e){
   var t = e.target;
@@ -6660,6 +6835,19 @@ document.getElementById("statsRoot").addEventListener("change", function(e){
     shotSel = t.value;
     var g0 = statsOpenId ? findGame(statsOpenId) : null;
     if(g0) refreshShotBox(g0);
+    return;
+  }
+  if(t.id === "shotGameSel"){
+    shotGameId = t.value;
+    var g1 = statsOpenId ? findGame(statsOpenId) : null;
+    if(g1) refreshShotBox(g1);
+    return;
+  }
+  if(t.id === "shotQSel"){ shotQ = Math.max(0, Math.min(5, +t.value || 0)); return; }
+  if(t.id === "shotQFiltSel"){
+    shotQFilter = t.value;
+    var g2 = statsOpenId ? findGame(statsOpenId) : null;
+    if(g2) refreshShotBox(g2);
     return;
   }
   var g = statsOpenId ? findGame(statsOpenId) : null;
@@ -6696,7 +6884,7 @@ document.getElementById("statsRoot").addEventListener("submit", function(e){
       opp: { fgm:0, fga:0, tpm:0, tpa:0, ftm:0, fta:0, orb:0, tov:0 },
       lines: {}, lineups: [], shots: [] });
     state.stats.push(g);
-    statsOpenId = g.id; shotSel = "team";
+    statsOpenId = g.id; resetShotUI(g.id);
     save(); renderStats(); window.scrollTo({ top:0 });
     toast("Partido contra «" + rival + "» creado");
     return;
