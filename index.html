@@ -734,6 +734,77 @@
       footer{ width:100%; max-width:1180px; margin:0 auto; padding:0 1rem 2rem; color:var(--faint); font-size:.85rem; display:flex; gap:.5rem; align-items:center; flex-wrap:wrap; }
       footer .dotsep{ width:4px; height:4px; border-radius:50%; background:var(--faint); }
 
+      /* ---------- Basketball IQ Center ---------- */
+      .iq-topbar{ display:flex; gap:.6rem; flex-wrap:wrap; align-items:center; margin-bottom:1rem; }
+      .iq-search{ flex:1 1 240px; display:flex; align-items:center; gap:.5rem; background:var(--bg2); border:1px solid var(--line2); border-radius:var(--r-sm); padding:0 .7rem; min-height:2.6rem; }
+      .iq-search svg{ width:19px; height:19px; flex:none; color:var(--faint); }
+      .iq-search input{ flex:1; min-width:0; background:transparent; border:none; padding:.5rem 0; min-height:0; }
+      .iq-search input:focus{ outline:none; border:none; }
+      .iq-best{ display:flex; align-items:center; gap:.7rem; background:var(--panel); border:1px solid var(--line); border-radius:var(--r-lg); padding:.8rem 1rem; margin-bottom:1.1rem; flex-wrap:wrap; }
+      .iq-best .iq-bestnum{ font-family:"Barlow Condensed",sans-serif; font-size:2rem; font-weight:700; line-height:1; color:var(--acc); }
+      .iq-best .iq-bestlbl{ color:var(--muted); font-size:.92rem; }
+      .iq-best .btn{ margin-left:auto; }
+      .iq-cat{ margin-bottom:1.4rem; }
+      .iq-cathead{ display:flex; align-items:center; gap:.55rem; margin-bottom:.7rem; }
+      .iq-cathead .dot{ width:.65rem; height:.65rem; border-radius:50%; background:var(--c); flex:none; }
+      .iq-cathead h3{ font-size:1.45rem; font-weight:600; }
+      .iq-cathead .iq-count{ color:var(--faint); font-size:.88rem; font-weight:600; }
+      .iq-grid{ display:grid; gap:.8rem; }
+      @media (min-width:700px){ .iq-grid{ grid-template-columns:1fr 1fr; } }
+      @media (min-width:1020px){ .iq-grid{ grid-template-columns:1fr 1fr 1fr; } }
+      .iq-card{ text-align:left; background:var(--panel); border:1px solid var(--line); border-radius:var(--r-lg); padding:.95rem 1rem; color:var(--txt); display:flex; flex-direction:column; gap:.4rem; min-height:0; width:100%; }
+      .iq-card:hover{ border-color:var(--acc); }
+      .iq-card .iq-cname{ font-family:"Barlow Condensed",sans-serif; font-size:1.5rem; font-weight:700; letter-spacing:.03em; text-transform:uppercase; line-height:1.05; }
+      .iq-card .iq-cshort{ color:var(--muted); font-size:.92rem; margin:0; }
+      .iq-card .iq-cgo{ margin-top:auto; color:var(--acc2); font-weight:700; font-size:.88rem; display:inline-flex; align-items:center; gap:.35rem; }
+      .iq-card .iq-cgo svg{ width:16px; height:16px; }
+      .iq-back{ margin-bottom:.9rem; }
+      .iq-ficha-head{ display:flex; align-items:flex-start; gap:.8rem; flex-wrap:wrap; margin-bottom:1rem; }
+      .iq-ficha-head h3{ font-size:2.1rem; font-weight:700; line-height:1; }
+      .iq-cols{ display:grid; gap:1rem; margin-top:1rem; }
+      @media (min-width:900px){ .iq-cols{ grid-template-columns:1fr 1fr; } .iq-cols .iq-wide{ grid-column:1/-1; } }
+      .iq-sec h3{ font-size:1.3rem; font-weight:600; margin-bottom:.55rem; display:flex; align-items:center; gap:.5rem; }
+      .iq-sec h3 svg{ width:19px; height:19px; color:var(--acc); flex:none; }
+      .iq-sec p{ margin:0; color:var(--txt); }
+      .iq-sec .iq-sub{ color:var(--muted); font-size:.92rem; margin-bottom:.6rem; }
+      .iq-list{ list-style:none; margin:0; padding:0; display:grid; gap:.45rem; }
+      .iq-list li{ display:flex; gap:.55rem; align-items:flex-start; color:var(--txt); font-size:.96rem; }
+      .iq-list li svg{ width:17px; height:17px; flex:none; margin-top:.18rem; }
+      .iq-list.good li svg{ color:var(--good); }
+      .iq-list.bad li svg{ color:var(--bad); }
+      .iq-drill{ border-top:1px solid var(--line); padding:.7rem 0; }
+      .iq-drill:first-of-type{ border-top:none; padding-top:0; }
+      .iq-drill .iq-dname{ font-weight:700; }
+      .iq-drill .iq-ddesc{ color:var(--muted); font-size:.93rem; margin:.2rem 0 .5rem; }
+      .iq-diag-card{ padding:.6rem; }
+      .iq-diag-cap{ color:var(--muted); font-size:.92rem; margin:.6rem .3rem 0; }
+      /* Examen IQ */
+      .iq-quizbar{ height:10px; border-radius:6px; background:var(--bg2); border:1px solid var(--line); overflow:hidden; margin:.6rem 0 1rem; }
+      .iq-quizbar div{ height:100%; background:var(--acc-grad); transition:width .3s ease; }
+      .iq-q{ font-size:1.25rem; font-weight:700; line-height:1.3; margin:0 0 .3rem; }
+      .iq-qconcept{ color:var(--acc2); font-weight:700; }
+      .iq-opts{ display:grid; gap:.6rem; margin-top:.9rem; }
+      .iq-opt{ text-align:left; background:var(--panel2); border:1px solid var(--line2); color:var(--txt); border-radius:var(--r-md); padding:.75rem .9rem; font-size:1rem; font-weight:600; width:100%; display:flex; gap:.6rem; align-items:flex-start; }
+      .iq-opt:hover:not(:disabled){ border-color:var(--acc); }
+      .iq-opt:disabled{ cursor:default; opacity:.85; }
+      .iq-opt .iq-letter{ flex:none; width:1.7rem; height:1.7rem; border-radius:50%; border:1px solid var(--line2); display:grid; place-items:center; font-size:.85rem; font-weight:700; color:var(--muted); }
+      .iq-opt.correct{ border-color:var(--good); background:rgba(46,230,168,.1); opacity:1; }
+      .iq-opt.correct .iq-letter{ border-color:var(--good); color:var(--good); }
+      .iq-opt.wrong{ border-color:var(--bad); background:rgba(251,113,133,.1); opacity:1; }
+      .iq-opt.wrong .iq-letter{ border-color:var(--bad); color:var(--bad); }
+      .iq-feedback{ margin-top:1rem; border:1px solid var(--line); border-radius:var(--r-md); padding:.85rem 1rem; background:var(--panel2); }
+      .iq-feedback .iq-fb-title{ font-weight:700; margin-bottom:.3rem; display:flex; align-items:center; gap:.5rem; }
+      .iq-feedback .iq-fb-title svg{ width:19px; height:19px; }
+      .iq-feedback.ok .iq-fb-title{ color:var(--good); }
+      .iq-feedback.no .iq-fb-title{ color:var(--bad); }
+      .iq-feedback p{ margin:0; color:var(--muted); }
+      .iq-feedback .btn{ margin-top:.8rem; }
+      .iq-result{ text-align:center; padding:1.6rem 1rem; }
+      .iq-result .iq-score{ font-family:"Barlow Condensed",sans-serif; font-size:4rem; font-weight:700; line-height:1; color:var(--acc); }
+      .iq-result .iq-scorelbl{ color:var(--muted); margin:.4rem 0 1rem; }
+      .iq-result .iq-newbest{ color:var(--good); font-weight:700; margin-bottom:.6rem; }
+      .iq-resultbtns{ display:flex; gap:.6rem; justify-content:center; flex-wrap:wrap; margin-top:1rem; }
+
       /* Sidebar: ajustes finales (van tras .ibtn para ganar la cascada) */
       .sidebar .brandlogo{ height:44px; }
       .sidebar .side-brandname{ font-size:1.28rem; letter-spacing:.05em; }
@@ -832,6 +903,11 @@
         <button class="side-item" type="button" data-nav="tryout">
           <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>
           <span>Tryout &amp; Combine</span>
+        </button>
+        <div class="side-group">Coach Development</div>
+        <button class="side-item" type="button" data-nav="iq">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a5 5 0 0 1 5 5c0 2-1 3.2-1.9 4.3-.7.8-1.1 1.4-1.1 2.7h-4c0-1.3-.4-1.9-1.1-2.7C8 11.2 7 10 7 8a5 5 0 0 1 5-5Z"/><path d="M10 18.5h4M10.8 21h2.4"/></svg>
+          <span>Basketball IQ</span>
         </button>
       </nav>
       <div class="side-foot">SIDELINE PR · Coaching Platform</div>
@@ -1217,6 +1293,15 @@
         <div id="tryoutRoot"></div>
       </section>
 
+      <!-- ============ BASKETBALL IQ CENTER ============ -->
+      <section class="view" id="view-iq">
+        <div class="viewhead">
+          <h2>Basketball IQ Center</h2>
+          <p>Enciclopedia interactiva de terminología y conceptos de baloncesto: definición, representación animada en la cancha, propósito, ventajas, desventajas y ejercicios para enseñar cada concepto. Incluye exámenes de terminología para evaluar tu conocimiento.</p>
+        </div>
+        <div id="iqRoot"></div>
+      </section>
+
       <!-- ============ SCOUTING REPORT ============ -->
       <section class="view" id="view-scouting">
         <div class="viewhead">
@@ -1574,6 +1659,9 @@ var TRY_STATUS = {
   sel:{ label:"Seleccionado/a" },
   des:{ label:"Descartado/a" }
 };
+/* Basketball IQ Center: solo guarda el mejor resultado del examen;
+   la enciclopedia es contenido fijo de la app y no toca datos previos. */
+if(state.iqBest === undefined) state.iqBest = null;
 if(!Array.isArray(state.tryouts)) state.tryouts = [];
 function normTryParticipant(p){
   if(typeof p.name !== "string") p.name = "";
@@ -2092,7 +2180,7 @@ function deleteMyPlay(id){
 
 /* ================= Navegación (menú lateral) ================= */
 var currentNav = "inicio";
-var VIEW_TO_NAV = { inicio:"inicio", plan:"plan", biblio:"biblio", pizarra:"pizarra", cal:"cal", juego:"juego", scouting:"scouting", stats:"stats", desarrollo:"desarrollo", tryout:"tryout", equipos:"equipos-roster" };
+var VIEW_TO_NAV = { inicio:"inicio", plan:"plan", biblio:"biblio", pizarra:"pizarra", cal:"cal", juego:"juego", scouting:"scouting", stats:"stats", desarrollo:"desarrollo", tryout:"tryout", iq:"iq", equipos:"equipos-roster" };
 function setActiveNav(navId){
   currentNav = navId;
   document.querySelectorAll(".side-item").forEach(function(b){
@@ -2117,7 +2205,7 @@ function showView(name, navId){
   if(name === "equipos" && !navId && ["equipos-mis","equipos-roster","equipos-asist"].indexOf(currentNav) >= 0) nid = currentNav;
   setActiveNav(nid);
   document.querySelectorAll("section.view").forEach(function(s){ s.classList.toggle("on", s.id==="view-"+name); });
-  if(name !== "biblio" && name !== "juego") killAnimators();
+  if(name !== "biblio" && name !== "juego" && name !== "iq") killAnimators();
   if(name === "inicio") renderDashboard();
   if(name === "biblio") renderLibrary();
   if(name === "juego") renderPlan();
@@ -2125,6 +2213,7 @@ function showView(name, navId){
   if(name === "stats") renderStats();
   if(name === "desarrollo") renderDev();
   if(name === "tryout") renderTryout();
+  if(name === "iq") renderIQ();
   if(name === "pizarra") renderBoard();
   if(name === "equipos") renderTeams();
   closeSidebar();
@@ -2148,6 +2237,7 @@ function navigate(navId){
   if(navId === "stats"){ statsOpenId = null; shotSel = "team"; showView("stats","stats"); return; }
   if(navId === "desarrollo"){ showView("desarrollo","desarrollo"); return; }
   if(navId === "tryout"){ tryoutOpenId = null; showView("tryout","tryout"); return; }
+  if(navId === "iq"){ iqOpenId = null; iqMode = "home"; showView("iq","iq"); return; }
   if(navId === "lib"){ setActiveNav("lib"); closeSidebar(); openLibrary(); return; }
   showView(navId);
 }
@@ -6799,6 +6889,573 @@ document.getElementById("tryoutRoot").addEventListener("submit", function(e){
     tryoutOpenId = ev.id;
     save(); renderTryout(); window.scrollTo({ top:0 });
     toast("Evento «" + name + "» creado");
+  }
+});
+
+/* ================= Basketball IQ Center =================
+   Enciclopedia de conceptos: contenido fijo en español con la terminología
+   técnica en inglés. Cada concepto trae su diagrama animado con el mismo
+   sistema de pizarra de la app (PlayAnimator) y ejercicios para enseñarlo.
+   El examen se genera desde las fichas; solo se guarda el mejor resultado. */
+var IQ_CATS = [
+  { key:"pnr", n:"Defensa del P&R", c:"#38bdf8" },
+  { key:"rot", n:"Rotaciones", c:"#34d399" },
+  { key:"cor", n:"Cortinas", c:"#f472b6" },
+  { key:"swi", n:"Cambios defensivos", c:"#fbbf24" },
+  { key:"sof", n:"Sistemas ofensivos", c:"#ff6b1a" },
+  { key:"sde", n:"Sistemas defensivos", c:"#a78bfa" }
+];
+function iqCat(key){ return IQ_CATS.find(function(c){ return c.key === key; }) || IQ_CATS[0]; }
+
+var IQ_CONCEPTS = [
+{ id:"drop", cat:"pnr", name:"Drop",
+  short:"El defensor del bloqueador retrocede hacia la pintura y protege el aro mientras el defensor del balón pasa por encima de la cortina.",
+  def:"Cobertura conservadora del pick and roll: el defensor del jugador que pone la cortina (el grande) se queda atrás, entre el balón y el aro, conteniendo la penetración. El defensor del manejador lucha por pasar por encima de la cortina y recuperar a su marca, mientras el grande protege la pintura y queda listo para salir al tiro de media distancia si el manejador se detiene.",
+  purpose:"Proteger el aro y la pintura contra manejadores que penetran fuerte, sin regalar el tiro de tres y sin comprometer al resto de la defensa con rotaciones largas.",
+  pros:["Mantiene al grande cerca del aro: protege la pintura y el rebote defensivo.","Evita rotaciones: los demás defensores se quedan con sus marcas.","Castiga poco contra manejadores que no amenazan con el tiro tras la cortina."],
+  cons:["Regala espacio para el tiro de media distancia (pull-up) del manejador.","Contra tiradores élite tras cortina, el espacio concedido se castiga.","El grande puede quedar en tierra de nadie si el manejador ataca con cambio de ritmo."],
+  drills:[
+    { n:"2 contra 2 — Lee el drop", d:"Manejador y grande contra sus dos defensores. El grande defensor juega drop: el manejador debe leer si le dan el pull-up o si puede atacar el aro; el grande ataca el espacio con el roll. Series de 6 posesiones por pareja.", lib:["pick","roll","pantalla"] },
+    { n:"Shell de drop 4 contra 4", d:"El P&R se juega en el centro y en ambas bandas con cobertura drop. Los defensores del lado débil practican quedarse en casa sin hundirse de más. Puntos por cada parada sin rotación innecesaria.", lib:["ayuda","rotacion"] }
+  ],
+  kw:"pick and roll cobertura grande pintura pull-up drop coverage",
+  diagram:{ tokens:[T("1","1","off"),T("5","5","off"),T("X1","X1","def"),T("X5","X5","def")],
+    steps:[
+      S({"1":[75,100],"5":[58,80],"X1":[75,91],"X5":[60,70]},"1"),
+      S({"1":[98,72],"5":[72,36],"X1":[93,80],"X5":[74,50]},"1",[A("dribble",78,97,95,75), A("cut",60,76,70,40), A("cut",62,68,72,52)]),
+      S({"1":[101,66],"5":[74,27],"X1":[97,72],"X5":[76,39]},"1",[A("cut",76,48,76,41)])
+    ] } },
+{ id:"hedge", cat:"pnr", name:"Hedge",
+  short:"El defensor del bloqueador sale alto y se muestra frente al manejador para frenarlo, y luego recupera a su marca.",
+  def:"También llamada «show»: el defensor del grande sale por encima del nivel de la cortina y se muestra frente al manejador para obligarlo a frenar, retroceder o cambiar de dirección, dándole tiempo al defensor del balón a recuperar. Tras la muestra, el grande regresa a su jugador, idealmente con una ayuda momentánea del lado débil sobre el roll.",
+  purpose:"Quitarle ritmo y espacio al manejador sin cambiar de marcas: protege el tiro tras la cortina y la penetración inmediata manteniendo los emparejamientos.",
+  pros:["Frena el impulso del manejador y protege el tiro tras la cortina.","No requiere cambio de marcas: cada quien recupera a su jugador.","Complica el pase al grande que continúa por el tráfico que crea."],
+  cons:["Deja un instante al grande libre: el pase rápido al roll o al pop castiga.","Exige un grande móvil, capaz de salir alto y recuperar con velocidad.","Si la muestra es blanda o tardía, el manejador la parte por el medio."],
+  drills:[
+    { n:"Muestra y recupera 2 contra 2", d:"El defensor del grande sale a mostrarse dos pasos por encima de la cortina, contiene dos dribles y recupera a su marca a la voz de «¡vuelve!». El manejador alterna atacar la muestra y detenerse para el tiro.", lib:["pick","pantalla"] },
+    { n:"Hedge contra el pop", d:"Se añade la lectura del grande que se abre (pop): tras la muestra, el defensor recupera en diagonal cerrando primero el roll y luego el tiro. El entrenador decide en vivo si el grande rueda o se abre.", lib:["pick","pop"] }
+  ],
+  kw:"pick and roll show muestra grande recupera hedge",
+  diagram:{ tokens:[T("1","1","off"),T("4","4","off"),T("X1","X1","def"),T("X4","X4","def")],
+    steps:[
+      S({"1":[75,100],"4":[91,80],"X1":[75,91],"X4":[89,71]},"1"),
+      S({"1":[69,96],"4":[91,80],"X1":[74,95],"X4":[81,86]},"1",[A("cut",88,74,82,84), A("dribble",74,99,70,96)]),
+      S({"1":[67,97],"4":[91,80],"X1":[70,93],"X4":[89,74]},"1",[A("cut",82,84,88,76)])
+    ] } },
+{ id:"blitz", cat:"pnr", name:"Blitz",
+  short:"Dos defensores atrapan al manejador justo al salir de la cortina para forzar un pase apurado o una pérdida.",
+  def:"Trampa agresiva sobre el pick and roll: al momento de la cortina, el defensor del grande salta con todo sobre el manejador junto al defensor del balón, formando un 2 contra 1 con manos activas. El objetivo es que el manejador suelte el balón apurado; los otros tres defensores se reparten en una zona de 3 contra 4, protegiendo primero el aro y el pase al grande que continúa.",
+  purpose:"Sacar el balón de las manos del mejor manejador rival, subir la presión, cambiar el ritmo del partido y provocar pérdidas.",
+  pros:["Quita el balón al jugador más peligroso del rival.","Genera pérdidas y rompe el ritmo ofensivo.","Ideal como cambio de ritmo o contra manejadores que se alteran bajo presión."],
+  cons:["Deja a la defensa 3 contra 4: exige rotaciones perfectas y rápidas.","Un pase bien ejecutado al grande o a la esquina produce tiros abiertos.","Es costoso físicamente y acumula faltas si la trampa llega tarde."],
+  drills:[
+    { n:"Trampa y primera rotación 4 contra 4", d:"Se ejecuta el blitz en el P&R central; el tercer y cuarto defensor practican repartirse el roll, el ala y la esquina. La posesión termina en tiro: la defensa gana si fuerza pase hacia atrás o pérdida.", lib:["presion","trampa","rotacion"] },
+    { n:"Salir de la trampa (ataque)", d:"El manejador practica proteger el balón, retroceder un drible y pasar por encima o entre la trampa al grande que continúa. Útil para enseñar el blitz desde las dos lecturas.", lib:["presion","pick"] }
+  ],
+  kw:"pick and roll trampa trap agresivo dos contra uno blitz",
+  diagram:{ tokens:[T("1","1","off"),T("5","5","off"),T("3","3","off"),T("X1","X1","def"),T("X5","X5","def"),T("X2","X2","def")],
+    steps:[
+      S({"1":[70,96],"5":[55,79],"3":[135,26],"X1":[70,89],"X5":[57,69],"X2":[118,48]},"1"),
+      S({"1":[70,96],"5":[60,42],"3":[135,26],"X1":[77,93],"X5":[65,88],"X2":[96,46]},"1",[A("cut",58,66,64,85), A("cut",59,75,60,46), A("cut",115,48,99,46)]),
+      S({"1":[70,96],"5":[62,38],"3":[135,26],"X1":[84,82],"X5":[64,46],"X2":[126,33]},"3",[A("pass",73,93,131,29), A("cut",99,46,123,34), A("cut",66,84,62,50)])
+    ] } },
+{ id:"ice", cat:"pnr", name:"ICE",
+  short:"En el pick and roll de banda, el defensor del balón niega la cortina y fuerza al manejador hacia la línea lateral; el grande contiene abajo.",
+  def:"Esquema para el pick and roll lateral (también llamado «down»): el defensor del balón se coloca del lado de la cortina para negarla, forzando al manejador hacia la línea lateral y la línea de fondo, lejos del centro. El defensor del grande se queda abajo, entre el balón y el aro, conteniendo la penetración con la ayuda de la propia banda, que actúa como un defensor extra.",
+  purpose:"Quitarle al rival el centro de la cancha en el P&R de banda y defender la acción 2 contra 2, sin ayudas largas desde el lado débil.",
+  pros:["Mantiene el balón en la banda, la zona menos peligrosa de la cancha.","Defiende el P&R entre dos, sin desarmar al resto de la defensa.","La línea lateral actúa como un defensor extra."],
+  cons:["Si el defensor pierde el ángulo, el manejador ataca el medio descubierto.","El tiro de media distancia hacia la línea de fondo queda disponible.","Requiere comunicación temprana: el aviso de «ice» debe llegar antes de la cortina."],
+  drills:[
+    { n:"ICE en banda 2 contra 2", d:"P&R fijo en el ala derecha e izquierda. El defensor del balón grita «ice» al ver venir al grande y se coloca sobre la cortina; el grande defensor contiene abajo sin regalar la línea de fondo.", lib:["pick","banda","lateral"] },
+    { n:"Rechazo de cortina (lectura ofensiva)", d:"El manejador practica leer el ICE: si el defensor se pasa de largo, rechaza la cortina y ataca el medio; si contiene, usa la cortina hacia la banda. Enseña el esquema desde las dos caras.", lib:["pick","rechazo"] }
+  ],
+  kw:"pick and roll lateral banda down negar cortina ice side",
+  diagram:{ tokens:[T("1","1","off"),T("5","5","off"),T("X1","X1","def"),T("X5","X5","def")],
+    steps:[
+      S({"1":[106,86],"5":[88,70],"X1":[98,81],"X5":[92,59]},"1"),
+      S({"1":[119,61],"5":[85,56],"X1":[112,67],"X5":[108,49]},"1",[A("dribble",108,83,117,64), A("cut",93,57,106,51)]),
+      S({"1":[123,53],"5":[82,51],"X1":[117,59],"X5":[113,45]},"1")
+    ] } },
+{ id:"lowman", cat:"rot", name:"Low Man",
+  short:"El defensor del lado débil más cercano al aro: es la primera ayuda cuando el balón penetra o el grande continúa, y protege la pintura.",
+  def:"En la defensa de ayuda, el low man es el defensor posicionado más bajo del lado débil (normalmente quien marca al jugador de la esquina o del poste bajo contrario a la acción). Cuando hay una penetración o una continuación del grande al aro, él es el primero en bajar a proteger la pintura y detener la acción en el aro; su marca queda a cargo de la siguiente rotación, el X-Out.",
+  purpose:"Garantizar que siempre haya un cuerpo protegiendo el aro ante penetraciones y continuaciones del grande, sin importar dónde empiece la acción.",
+  pros:["El aro nunca queda desprotegido ante el roll o la penetración.","Define responsabilidades claras: todos saben quién es la primera ayuda.","Permite ayudas agresivas en el balón sabiendo que la pintura está cubierta."],
+  cons:["Su marca (a menudo el tirador de la esquina) queda abierta un instante.","Si llega tarde o falta comunicación, regala el tiro de esquina.","Exige que el resto rote detrás de él con la misma urgencia."],
+  drills:[
+    { n:"Low man y recuperación 3 contra 3", d:"Penetración desde el ala con un tirador en la esquina contraria: el low man baja a detener el balón y recupera a la esquina al pase, o se queda si el penetrador termina. Lectura en vivo del entrenador.", lib:["ayuda","rotacion"] },
+    { n:"Detener el roll 4 contra 4", d:"P&R central con esquina ocupada del lado débil: el low man es responsable del grande que rueda; el resto practica el X-Out detrás de él. Se repite por ambos lados.", lib:["roll","ayuda","rotacion"] }
+  ],
+  kw:"ayuda lado debil pintura primera ayuda rotacion low man",
+  diagram:{ tokens:[T("1","1","off"),T("5","5","off"),T("3","3","off"),T("X1","X1","def"),T("X5","X5","def"),T("X3","X3","def")],
+    steps:[
+      S({"1":[75,97],"5":[58,79],"3":[138,23],"X1":[75,90],"X5":[60,69],"X3":[127,33]},"1"),
+      S({"1":[93,73],"5":[70,34],"3":[138,23],"X1":[89,79],"X5":[72,51],"X3":[101,41]},"1",[A("dribble",78,94,90,76), A("cut",60,75,68,38), A("cut",124,34,104,40)]),
+      S({"1":[95,71],"5":[72,28],"3":[138,23],"X1":[91,75],"X5":[74,45],"X3":[80,34]},"1",[A("cut",98,41,83,35)])
+    ] } },
+{ id:"nail", cat:"rot", name:"Nail Help",
+  short:"Ayuda desde el «nail» (el centro de la línea de tiros libres): el defensor del lado débil se coloca ahí para frenar las penetraciones por el medio.",
+  def:"El «nail» es el punto central de la línea de tiros libres. El defensor del jugador del lado débil más cercano se posiciona con un pie en el nail para estar listo a frenar (stunt) las penetraciones por el centro: muestra un cuerpo al manejador, lo obliga a dudar o detenerse, y recupera a su marca. Es la ayuda estándar contra el pick and roll central y los ataques por el medio.",
+  purpose:"Frenar la penetración por el centro —la zona más valiosa para el ataque— sin comprometerse del todo con la ayuda, manteniendo la posibilidad de recuperar al tirador.",
+  pros:["Disuade y frena ataques por el medio, que son los más dañinos.","El defensor sigue a distancia de recuperación de su marca.","Ordena la ayuda del lado débil con una referencia espacial clara."],
+  cons:["Contra tiradores élite, el instante de duda entre ayudar y recuperar se castiga.","Si el defensor se hunde demasiado, su marca queda libre arriba.","Exige lectura constante: no es una posición fija, es una decisión por posesión."],
+  drills:[
+    { n:"Stunt en el nail 3 contra 3", d:"El manejador ataca el medio desde el ala; el defensor del nail hace el amago de ayuda (stunt) con un paso y voz, y recupera a su marca al pase. Se puntúa no regalar ni la penetración ni el tiro.", lib:["ayuda","nail","medio"] },
+    { n:"Nail contra el P&R central", d:"P&R en el centro con tirador en el ala débil: el defensor del nail frena el primer drible del manejador y decide según la cobertura si se queda o recupera.", lib:["pick","ayuda"] }
+  ],
+  kw:"ayuda nail clavo linea tiros libres medio stunt nail help",
+  diagram:{ tokens:[T("1","1","off"),T("2","2","off"),T("X1","X1","def"),T("X2","X2","def")],
+    steps:[
+      S({"1":[30,72],"2":[123,82],"X1":[37,65],"X2":[112,74]},"1"),
+      S({"1":[58,63],"2":[123,82],"X1":[50,62],"X2":[76,58]},"1",[A("dribble",33,70,55,64), A("cut",109,73,79,59)]),
+      S({"1":[56,61],"2":[123,82],"X1":[52,60],"X2":[113,76]},"2",[A("pass",59,61,120,79), A("cut",79,59,110,74)])
+    ] } },
+{ id:"xout", cat:"rot", name:"X-Out",
+  short:"Rotación en forma de X del lado débil: cuando el low man ayuda, los otros dos defensores cruzan para repartirse las dos marcas que quedan.",
+  def:"Cuando el low man baja a ayudar al aro quedan dos atacantes del lado débil para dos defensores. En el X-Out, el defensor más cercano al balón corre a cerrar sobre el tirador más peligroso (normalmente quien recibe el pase) y el otro cruza por detrás a tomar la marca restante; sus trayectorias se cruzan formando una X. Se decide por cercanía al pase, no por las marcas originales.",
+  purpose:"Cerrar la posesión tras la primera ayuda sin regalar tiros abiertos, repartiendo las marcas según dónde va el balón y no según la asignación inicial.",
+  pros:["Evita que la ayuda del low man se convierta en un tiro abierto automático.","Criterio simple y enseñable: el más cercano cierra, el otro cruza detrás.","Mantiene presión sobre el tirador más peligroso del lado débil."],
+  cons:["Si ambos dudan o corren al mismo jugador, el otro queda solo.","El cierre llega en carrera: vulnerable al amago y a la penetración.","Contra equipos que mueven el balón rápido, la segunda rotación llega tarde."],
+  drills:[
+    { n:"X-Out 4 contra 4 en shell", d:"La ofensiva mueve el balón de lado a lado y penetra a la señal: la defensa ejecuta ayuda del low man y X-Out en cadena. El entrenador congela la acción para corregir trayectorias.", lib:["ayuda","rotacion","shell"] },
+    { n:"Cierre tras la ayuda 3 contra 3", d:"Penetración, ayuda del low man y pase a la esquina: los dos defensores restantes ejecutan el X-Out y cierran en equilibrio. Series cortas a alta velocidad por ambos lados.", lib:["rotacion","cierre"] }
+  ],
+  kw:"rotacion lado debil x out cierre low man cruzar",
+  diagram:{ tokens:[T("1","1","off"),T("5","5","off"),T("3","3","off"),T("2","2","off"),T("X1","X1","def"),T("X5","X5","def"),T("X3","X3","def"),T("X2","X2","def")],
+    steps:[
+      S({"1":[70,97],"5":[56,79],"3":[138,23],"2":[126,86],"X1":[70,90],"X5":[58,69],"X3":[127,34],"X2":[117,77]},"1"),
+      S({"1":[91,75],"5":[68,32],"3":[138,23],"2":[126,86],"X1":[87,79],"X5":[70,49],"X3":[86,37],"X2":[117,77]},"1",[A("dribble",73,94,88,78), A("cut",58,75,66,36), A("cut",124,35,89,38)]),
+      S({"1":[93,73],"5":[70,29],"3":[138,23],"2":[126,86],"X1":[89,77],"X5":[72,38],"X3":[119,79],"X2":[129,31]},"3",[A("pass",96,71,134,26), A("cut",120,75,131,34), A("cut",89,38,116,76)])
+    ] } },
+{ id:"flare", cat:"cor", name:"Flare Screen",
+  short:"Cortina en la que el jugador se aleja del balón: el bloqueador se coloca de espaldas al aro para que el tirador salga hacia el ala o la esquina, lejos del balón.",
+  def:"Cortina fuera del balón en la que el jugador cortinado se mueve alejándose del balón (hacia afuera), mientras el bloqueador se orienta de espaldas al aro para sellar a su defensor. Se usa para liberar tiradores en el ala o la esquina contraria a la acción y castigar a los defensores que se hunden demasiado ayudando hacia el balón.",
+  purpose:"Crear tiros abiertos para los tiradores castigando la ayuda defensiva: cuanto más se hunde el defensor hacia el balón, más espacio gana el tirador tras la flare.",
+  pros:["Castiga directamente la ayuda y la defensa hundida en el balón.","Genera tiros de tres en ritmo para el mejor tirador.","Obliga a la defensa a elegir entre ayudar o quedarse, lo que también abre la penetración."],
+  cons:["El pase es largo y cruzado: vulnerable a intercepciones si el timing falla.","Si el defensor pasa bien la cortina, el tirador recibe lejos y sin ventaja.","Si la defensa cambia (switch), la flare pierde su efecto principal."],
+  drills:[
+    { n:"Flare y tiro 3 contra 0 / 3 contra 3", d:"El manejador penetra un paso para atraer la ayuda y pasa cruzado al tirador que sale de la flare. Primero sin defensa para el timing; luego con el defensor eligiendo entre ayudar o perseguir.", lib:["cortina","tiro","flare"] },
+    { n:"Lectura de la flare", d:"El tirador lee a su defensor: si lo persigue por fuera, sigue a la esquina; si se hunde, se detiene en el ala; si hay cambio, el bloqueador sella y rueda. Tres lecturas, una sola cortina.", lib:["cortina","lectura"] }
+  ],
+  kw:"cortina fuera del balon tirador alejarse flare screen",
+  diagram:{ tokens:[T("1","1","off"),T("4","4","off"),T("2","2","off"),T("X2","X2","def"),T("X4","X4","def")],
+    steps:[
+      S({"1":[40,82],"4":[96,61],"2":[111,46],"X2":[106,51],"X4":[93,67]},"1"),
+      S({"1":[44,78],"4":[103,53],"2":[129,31],"X2":[118,39],"X4":[98,60]},"1",[A("screen",99,58,104,55), A("cut",109,44,126,33)]),
+      S({"1":[44,78],"4":[103,53],"2":[131,29],"X2":[124,33],"X4":[98,60]},"2",[A("pass",47,76,127,31), A("cut",120,37,122,34)])
+    ] } },
+{ id:"pindown", cat:"cor", name:"Pin Down",
+  short:"Cortina vertical fuera del balón: el bloqueador se coloca mirando hacia la línea de fondo y el jugador sale desde el poste bajo hacia arriba a recibir.",
+  def:"Cortina fuera del balón en la que el bloqueador se posiciona de frente a la línea de fondo (de espaldas al centro) cerca del poste bajo, y el jugador cortinado sale desde abajo hacia el ala o el codo a recibir el pase en movimiento. Es la cortina clásica para liberar tiradores que vienen de la pintura hacia el perímetro.",
+  purpose:"Sacar a un tirador en movimiento hacia el balón, recibiendo de frente al aro con opciones de tiro, rizo (curl) o continuación, según la reacción de su defensor.",
+  pros:["El receptor llega en movimiento y de frente: tiro en ritmo o ataque del cierre.","Ofrece lecturas múltiples: tiro, curl al aro o flare si el defensor se queda arriba.","Es la base de muchas ofensivas para tiradores con salidas desde el poste bajo."],
+  cons:["Si el defensor se anticipa por encima, puede negar el pase.","El cambio defensivo (switch) la neutraliza si el bloqueador no sella dentro.","Requiere precisión en el ángulo de la cortina y paciencia del pasador."],
+  drills:[
+    { n:"Salidas de pin down 2 contra 0", d:"El tirador trabaja tres salidas sobre la misma cortina: recta al ala para el tiro, curl cerrado al aro y flare cuando el defensor se queda arriba. El bloqueador ajusta el ángulo en cada repetición.", lib:["cortina","tiro","salida"] },
+    { n:"Pin down con defensor en vivo", d:"Se añade el defensor con consigna variable (perseguir, pasar por debajo o cambiar). El tirador debe nombrar la lectura antes de recibir; el pasador espera la ventana correcta.", lib:["cortina","lectura"] }
+  ],
+  kw:"cortina vertical poste bajo tirador salida pin down",
+  diagram:{ tokens:[T("1","1","off"),T("5","5","off"),T("2","2","off"),T("X2","X2","def"),T("X5","X5","def")],
+    steps:[
+      S({"1":[75,102],"5":[64,45],"2":[61,27],"X2":[57,33],"X5":[67,51]},"1"),
+      S({"1":[75,102],"5":[64,43],"2":[81,63],"X2":[73,55],"X5":[67,49]},"1",[A("screen",64,47,64,44), A("cut",62,30,79,60)]),
+      S({"1":[75,102],"5":[64,43],"2":[83,65],"X2":[79,59],"X5":[67,49]},"2",[A("pass",75,98,81,68)])
+    ] } },
+{ id:"spain", cat:"cor", name:"Spain P&R",
+  short:"Un pick and roll con una tercera cortina: un jugador pone una cortina trasera sobre el defensor del bloqueador justo cuando este continúa al aro.",
+  def:"Variante del pick and roll popularizada por la selección de España: mientras el grande pone la cortina al balón y continúa al aro, un tercer atacante (normalmente un tirador) le pone una cortina por la espalda al defensor del grande. La defensa debe resolver tres problemas a la vez: el balón, la continuación del grande y el tirador que, tras poner la cortina trasera, sale hacia el perímetro.",
+  purpose:"Crear una ventaja de lectura en el P&R: o el grande queda libre en la continuación, o el tirador queda libre arriba, o el manejador ataca contra una defensa desordenada.",
+  pros:["Pone a la defensa en conflicto triple: balón, continuación y tirador.","El tirador de la cortina trasera suele quedar abierto arriba.","Castiga especialmente el drop, que deja al defensor del grande atrapado en la cortina trasera."],
+  cons:["Exige timing fino entre tres jugadores; si la cortina trasera llega tarde, se estorban.","Si la defensa cambia todo (switch), gran parte de la ventaja desaparece.","El jugador de la cortina trasera puede quedar comprometido en la transición defensiva."],
+  drills:[
+    { n:"Spain 3 contra 3 sin pase final", d:"Solo la mecánica: cortina al balón, continuación del grande y cortina trasera del tirador que sale arriba. Se repite hasta que los tres tiempos coincidan sin mirar el balón.", lib:["pick","cortina","spain"] },
+    { n:"Spain contra cada cobertura", d:"El entrenador anuncia la cobertura (drop, hedge o switch) antes de cada serie y el manejador debe verbalizar su lectura: roll, tirador arriba o ataque propio.", lib:["pick","lectura","spain"] }
+  ],
+  kw:"spain pick and roll cortina trasera back screen tirador espana",
+  diagram:{ tokens:[T("1","1","off"),T("5","5","off"),T("3","3","off"),T("X1","X1","def"),T("X5","X5","def"),T("X3","X3","def")],
+    steps:[
+      S({"1":[75,102],"5":[60,81],"3":[101,56],"X1":[75,93],"X5":[62,71],"X3":[98,61]},"1"),
+      S({"1":[96,75],"5":[70,35],"3":[95,81],"X1":[92,81],"X5":[64,59],"X3":[97,68]},"1",[A("dribble",78,99,93,78), A("cut",62,77,69,39), A("screen",99,59,96,74), A("cut",100,60,96,77)]),
+      S({"1":[98,73],"5":[72,28],"3":[97,84],"X1":[94,79],"X5":[68,45],"X3":[100,75]},"3",[A("pass",97,74,97,81), A("cut",66,56,68,48)])
+    ] } },
+{ id:"peel", cat:"swi", name:"Peel Switch",
+  short:"Cuando un defensor es superado en penetración, el compañero más cercano «pela» y toma al penetrador, y el superado corre a quedarse con la marca que quedó libre.",
+  def:"Cambio reactivo en penetración: si el manejador supera a su defensor, el defensor más cercano (normalmente el de la ayuda del nail o del lado) abandona su marca y se cruza («peel») a detener al penetrador. El defensor superado no persigue por detrás: sigue corriendo a tomar la marca que su compañero dejó libre. Se comunica con el grito de «¡peel!» o «¡cambio!».",
+  purpose:"Detener la penetración sin regalar una bandeja cuando el primer defensor ya fue batido, manteniendo el 5 contra 5 emparejado en todo momento.",
+  pros:["Salva posesiones que parecían bandeja segura.","Mantiene cuerpos frente al balón, la prioridad defensiva número uno.","Es un concepto simple de enseñar: el batido no persigue, busca la marca libre."],
+  cons:["Puede crear un desajuste (mismatch) que el ataque explota después.","Si nadie «pela» o dos cambian al mismo jugador, alguien queda solo.","Exige comunicación inmediata y confianza entre compañeros."],
+  drills:[
+    { n:"Peel en penetración 3 contra 3", d:"El entrenador ordena al manejador atacar fuerte a su defensor; al ser superado, el defensor del nail ejecuta el peel y el batido corre a la marca libre. Se repite hasta que el grito y el cruce sean automáticos.", lib:["cambio","switch","penetracion"] },
+    { n:"Ventaja creada 2 contra 2", d:"El manejador parte con medio paso de ventaja (el defensor empieza detrás). El compañero debe decidir en una fracción: peel completo o amago y recuperación. Trabaja la lectura, no solo la mecánica.", lib:["cambio","ayuda"] }
+  ],
+  kw:"cambio penetracion superado peel switch veer recuperacion",
+  diagram:{ tokens:[T("1","1","off"),T("2","2","off"),T("X1","X1","def"),T("X2","X2","def")],
+    steps:[
+      S({"1":[45,76],"2":[121,41],"X1":[51,69],"X2":[106,56]},"1"),
+      S({"1":[63,51],"2":[121,41],"X1":[53,61],"X2":[71,45]},"1",[A("dribble",48,73,60,54), A("cut",103,54,74,46)]),
+      S({"1":[67,48],"2":[121,41],"X1":[113,43],"X2":[71,43]},"1",[A("cut",56,59,109,44)])
+    ] } },
+{ id:"scram", cat:"swi", name:"Scram Switch",
+  short:"Cambio planificado para rescatar un desajuste: un defensor pequeño atrapado con un grande en el poste es relevado por un compañero que cambia con él lejos del balón.",
+  def:"Cambio lejos del balón para corregir un mismatch: tras un cambio previo, si un defensor pequeño queda marcando a un grande cerca del aro, el defensor más cercano del lado débil cambia con él («scram»): toma al grande y manda al pequeño a su marca en el perímetro. Se ejecuta antes de que el balón llegue al poste, idealmente cuando el balón está en el lado contrario o en el momento del pase.",
+  purpose:"Corregir los desajustes de tamaño creados por los cambios defensivos antes de que el ataque los castigue en el poste bajo o en el rebote ofensivo.",
+  pros:["Elimina el mismatch sin necesidad de doble marca en el poste.","Permite seguir cambiando cortinas sin miedo a quedar atrapado con el grande.","Se ejecuta lejos del balón, con tiempo para completarse."],
+  cons:["Durante el cambio, una de las dos marcas queda momentáneamente libre.","Si el ataque lee el scram, ataca justo al defensor en tránsito.","Necesita que el balón esté lejos: contra el poste rápido puede no dar tiempo."],
+  drills:[
+    { n:"Scram a la señal 5 contra 5 en shell", d:"La ofensiva crea el mismatch con un cambio y mueve el balón al lado contrario; al pase, la defensa ejecuta el scram. El entrenador congela si el balón llega al poste antes del relevo.", lib:["cambio","switch","mismatch"] },
+    { n:"Scram contra reloj", d:"El ataque tiene 4 segundos para entrar el balón al poste tras el mismatch; la defensa debe completar el scram antes. Series cortas y competitivas por ambos lados de la cancha.", lib:["cambio","poste"] }
+  ],
+  kw:"cambio mismatch desajuste poste rescatar scram switch",
+  diagram:{ tokens:[T("1","1","off"),T("5","5","off"),T("2","2","off"),T("X1","X1","def"),T("X4","X4","def")],
+    steps:[
+      S({"1":[38,97],"5":[60,31],"2":[121,71],"X1":[63,37],"X4":[112,64]},"1"),
+      S({"1":[38,97],"5":[60,31],"2":[121,71],"X1":[92,55],"X4":[67,39]},"1",[A("cut",111,62,70,41), A("cut",65,39,89,53)]),
+      S({"1":[38,97],"5":[60,31],"2":[121,71],"X1":[118,68],"X4":[63,35]},"1",[A("cut",95,57,115,66)])
+    ] } },
+{ id:"motion", cat:"sof", name:"Motion",
+  short:"Ofensiva de movimiento continuo: sin jugadas fijas, los cinco atacan con reglas de pase, corte, cortinas y ocupación de espacios.",
+  def:"Sistema ofensivo basado en principios y no en jugadas cerradas: tras cada pase hay una acción (cortar al aro, poner una cortina o alejarse a un espacio), los jugadores leen a la defensa y ocupan los espacios clave (esquinas, alas, codos). Incluye variantes como el motion de cinco abiertos o el de cuatro y uno interior. Todos participan y el balón se mueve hasta crear la ventaja.",
+  purpose:"Crear ventajas continuas mediante el movimiento del balón y de los jugadores, dificultando que la defensa se organice y haciendo partícipes a los cinco atacantes.",
+  pros:["Difícil de scoutear: no hay jugadas fijas que memorizar.","Desarrolla la lectura y los fundamentos de todos los jugadores.","Mantiene a la defensa en movimiento constante y genera errores de rotación."],
+  cons:["Requiere tiempo de enseñanza y jugadores que lean el juego.","Puede derivar en posesiones sin tiro claro si falta agresividad.","Contra defensas que cambian todo, el movimiento puede perder efecto."],
+  drills:[
+    { n:"Pase y corte 5 contra 0 con reglas", d:"Se juega con dos reglas solamente: todo pase va seguido de un corte o una cortina, y nadie se queda en el mismo espacio más de dos segundos. Se añaden reglas semana a semana.", lib:["ofensiva","movimiento","corte"] },
+    { n:"Motion con ventaja 4 contra 3", d:"La ofensiva juega motion libre contra tres defensores para premiar la lectura y el pase extra. Al recuperar el equilibrio (4 contra 4), las posesiones se alargan y aparece la paciencia.", lib:["ofensiva","lectura"] }
+  ],
+  kw:"motion ofensiva movimiento principios pase corte espacios sistema",
+  diagram:{ tokens:[T("1","1","off"),T("2","2","off"),T("3","3","off"),T("4","4","off"),T("5","5","off")],
+    steps:[
+      S({"1":[75,106],"2":[25,71],"3":[125,71],"4":[20,26],"5":[130,26]},"1"),
+      S({"1":[128,29],"2":[25,71],"3":[75,101],"4":[20,26],"5":[125,71]},"2",[A("pass",72,103,28,74), A("cut",76,102,124,32), A("cut",128,68,79,98), A("cut",129,29,126,67)]),
+      S({"1":[128,29],"2":[30,62],"3":[75,101],"4":[24,30],"5":[125,71]},"3",[A("pass",27,68,72,98), A("cut",24,68,29,59)])
+    ] } },
+{ id:"horns", cat:"sof", name:"Horns",
+  short:"Formación ofensiva con dos grandes en los codos y tiradores en las esquinas: desde ahí nacen múltiples opciones de pick and roll y mano a mano.",
+  def:"Alineación ofensiva: el armador con el balón en el centro arriba, dos grandes colocados en los codos de la zona y dos jugadores en las esquinas. Desde esa estructura parten opciones: pick and roll con cualquiera de los grandes, mano a mano (handoff), cortinas entre los grandes, apertura del grande al perímetro (pop) o cortes del jugador de esquina. Es una formación, no una sola jugada.",
+  purpose:"Atacar desde el centro con los dos grandes involucrados, obligando a la defensa a defender el pick and roll en ambas direcciones y a respetar las esquinas ocupadas.",
+  pros:["Simetría: la acción puede ir a cualquier lado y es difícil de anticipar.","Saca a los grandes rivales de la pintura o los pone en el pick and roll.","Las esquinas ocupadas estiran la defensa y abren el centro."],
+  cons:["Si los grandes no amenazan desde fuera, la defensa se hunde y compacta el centro.","La formación inicial es reconocible: la defensa puede preparar su cobertura.","Los jugadores de esquina participan poco si la acción no rota hacia ellos."],
+  drills:[
+    { n:"Horns: las cuatro salidas 5 contra 0", d:"Desde la formación se encadenan las opciones base: P&R a la derecha, P&R a la izquierda, mano a mano con el grande del codo y pop del grande. Cada jugador debe saber su rol en las cuatro.", lib:["horns","pick","formacion"] },
+    { n:"Horns contra cobertura anunciada", d:"El entrenador anuncia la cobertura defensiva antes de cada posesión (drop, hedge o switch) y el armador elige la salida de Horns que la castiga. Acierto de lectura o se repite la posesión.", lib:["horns","lectura","pick"] }
+  ],
+  kw:"horns cuernos formacion codos esquinas pick and roll set",
+  diagram:{ tokens:[T("1","1","off"),T("4","4","off"),T("5","5","off"),T("2","2","off"),T("3","3","off"),T("X1","X1","def"),T("X4","X4","def"),T("X5","X5","def")],
+    steps:[
+      S({"1":[75,106],"4":[57,58],"5":[93,58],"2":[18,23],"3":[132,23],"X1":[75,97],"X4":[57,65],"X5":[93,65]},"1"),
+      S({"1":[101,71],"4":[50,73],"5":[88,31],"2":[18,23],"3":[132,23],"X1":[96,79],"X4":[52,68],"X5":[89,48]},"1",[A("dribble",78,103,98,74), A("cut",92,55,89,35), A("cut",57,59,51,70)]),
+      S({"1":[103,68],"4":[50,73],"5":[86,28],"2":[18,23],"3":[132,23],"X1":[98,75],"X4":[52,68],"X5":[88,40]},"5",[A("pass",101,69,88,32)])
+    ] } },
+{ id:"princeton", cat:"sof", name:"Princeton",
+  short:"Ofensiva de lectura con el grande como eje en el poste alto: cortes por la espalda (backdoor), mano a mano y tiros abiertos por el movimiento sin balón.",
+  def:"Sistema ofensivo creado en la Universidad de Princeton: se juega a través del pívot en el poste alto, con series de cortes, cortinas lejos del balón y cortes backdoor contra defensas que presionan y niegan los pases. Ritmo controlado, mucho movimiento sin balón y pases precisos; castiga la sobrepresión defensiva y busca bandejas y tiros abiertos tras desgastar a la defensa.",
+  purpose:"Controlar el ritmo del partido y generar tiros de alto porcentaje con movimiento y lectura, ideal para equipos con buen pase y menos ventaja atlética que el rival.",
+  pros:["Castiga a la defensa que niega y sobrepresiona con cortes backdoor.","Controla el ritmo: posesiones largas que desgastan al rival.","Iguala el talento: un equipo técnico puede competir contra uno más atlético."],
+  cons:["Exige un grande que pase bien y jugadores pacientes y precisos.","Poco margen para el lucimiento individual: requiere comprar el sistema.","Contra defensas que se hunden y regalan el tiro exterior blando, puede estancarse."],
+  drills:[
+    { n:"Backdoor contra la negación 3 contra 3", d:"El defensor del ala niega el pase con el cuerpo por encima; el atacante lee y corta backdoor, y el grande en el poste alto premia el corte. Si el defensor se hunde, el pase va al ala y se juega el mano a mano.", lib:["backdoor","corte","princeton"] },
+    { n:"Series desde el poste alto 5 contra 0", d:"El grande recibe en el codo y se encadenan las series base: corte del armador, mano a mano con el ala y corte del lado débil. Se cronometra cuántas series limpias salen en dos minutos.", lib:["poste","corte","princeton"] }
+  ],
+  kw:"princeton backdoor poste alto lectura ritmo cortes sistema",
+  diagram:{ tokens:[T("1","1","off"),T("5","5","off"),T("2","2","off"),T("3","3","off"),T("4","4","off"),T("X2","X2","def")],
+    steps:[
+      S({"1":[75,106],"5":[75,57],"2":[28,73],"3":[122,73],"4":[25,26],"X2":[35,66]},"1"),
+      S({"1":[91,81],"5":[75,57],"2":[41,31],"3":[119,61],"4":[25,26],"X2":[38,55]},"5",[A("pass",75,102,75,61), A("cut",29,69,39,35), A("cut",76,103,88,84)]),
+      S({"1":[91,81],"5":[75,57],"2":[47,25],"3":[119,61],"4":[25,26],"X2":[40,44]},"2",[A("pass",74,55,49,28), A("cut",42,33,46,27)])
+    ] } },
+{ id:"matchup", cat:"sde", name:"Match-Up",
+  short:"Zona con principios de defensa individual: cada defensor defiende su área, pero sigue al atacante que entra en ella como si fuera su marca.",
+  def:"Defensa híbrida: parte de una estructura zonal (2-3, 1-2-2 u otra), pero cuando un atacante entra en el área de un defensor, este lo defiende con principios de hombre a hombre: lo acompaña si corta hacia un área cercana o lo entrega a un compañero con comunicación, en vez de quedarse fijo en su zona. Combina la protección de la pintura de la zona con la presión sobre el balón de la defensa individual.",
+  purpose:"Proteger la pintura y el rebote como una zona, pero sin regalar tiros al jugador que se instala entre áreas ni perder presión sobre el balón.",
+  pros:["Cierra los huecos típicos de la zona entre dos áreas.","Mantiene presión sobre el balón y sobre los tiradores peligrosos.","Confunde al ataque: parece zona, pero se comporta como individual."],
+  cons:["Es de las defensas más exigentes en comunicación y coordinación.","Un corte mal entregado entre áreas crea un jugador libre.","Requiere mucho tiempo de práctica para ejecutarla con disciplina."],
+  drills:[
+    { n:"Entrega de cortes 4 contra 4", d:"La ofensiva hace cortar jugadores de un área a otra sin balón: los defensores deben nombrar «mío» o «te lo doy» en cada corte. Sin balón primero; con balón y tiro al final de la posesión después.", lib:["zona","matchup","comunicacion"] },
+    { n:"Match-Up contra sobrecarga", d:"El ataque sobrecarga un lado (tres jugadores en dos áreas): la zona ajusta con principios individuales y el defensor del lado débil se pega al tirador que queda en su zona extendida.", lib:["zona","sobrecarga"] }
+  ],
+  kw:"match up zona individual hibrida areas principios sistema defensivo",
+  diagram:{ tokens:[T("1","1","off"),T("2","2","off"),T("3","3","off"),T("X1","X1","def"),T("X2","X2","def"),T("X3","X3","def")],
+    steps:[
+      S({"1":[75,101],"2":[30,61],"3":[120,61],"X1":[75,89],"X2":[46,56],"X3":[104,56]},"1"),
+      S({"1":[75,101],"2":[30,61],"3":[120,61],"X1":[69,81],"X2":[37,59],"X3":[99,51]},"2",[A("pass",72,98,33,63), A("cut",47,55,39,58)]),
+      S({"1":[75,101],"2":[43,45],"3":[120,61],"X1":[68,73],"X2":[45,49],"X3":[94,46]},"2",[A("dribble",32,59,41,47), A("cut",38,58,43,51)])
+    ] } },
+{ id:"boxone", cat:"sde", name:"Box & One",
+  short:"Defensa combinada: cuatro defensores forman una zona en caja (box) alrededor de la pintura y uno marca hombre a hombre, pegado, a la estrella rival.",
+  def:"Defensa combinada (de las llamadas «junk»): cuatro jugadores defienden en zona formando un cuadrado (box) alrededor de la pintura y el quinto defiende individual y exclusivamente a la mejor jugadora o jugador rival, negándole el balón en toda la cancha. Su variante hermana es el Triangle and Two: tres en zona y dos individuales sobre dos amenazas.",
+  purpose:"Neutralizar a una estrella dominante sin renunciar a la protección colectiva de la pintura y del rebote defensivo.",
+  pros:["Saca del partido al anotador principal del rival.","Los cuatro de la caja protegen el aro y cierran el rebote.","Obliga a los jugadores secundarios del rival a ganar el partido."],
+  cons:["Si los demás rivales castigan, la caja se abre y aparecen tiros.","El defensor individual se desgasta y puede cargarse de faltas.","Contra equipos equilibrados, jugar 4 contra 4 en zona es peligroso."],
+  drills:[
+    { n:"Negación total 1 contra 1 + caja", d:"El defensor individual practica negar el balón a la estrella en media cancha (cuerpo entre el pase y la estrella, sin regalar el backdoor) mientras la caja se orienta al balón. Rotación del rol cada 4 posesiones.", lib:["zona","negacion","box"] },
+    { n:"Box & One en vivo 5 contra 5", d:"La ofensiva juega libre con su estrella buscando recibir; la defensa alterna entre box and one y volver a individual a la señal del entrenador para no ser predecible.", lib:["zona","box","estrella"] }
+  ],
+  kw:"box and one caja estrella combinada junk defensa",
+  diagram:{ tokens:[T("1","1","off"),T("2","2","off"),T("3","3","off"),T("X1","X1","def"),T("X2","X2","def"),T("X3","X3","def"),T("X4","X4","def"),T("X5","X5","def")],
+    steps:[
+      S({"1":[75,106],"2":[25,61],"3":[125,61],"X1":[75,97],"X2":[53,51],"X3":[97,51],"X4":[56,23],"X5":[94,23]},"1"),
+      S({"1":[101,86],"2":[25,61],"3":[125,61],"X1":[97,91],"X2":[58,54],"X3":[101,56],"X4":[59,25],"X5":[97,25]},"1",[A("dribble",78,103,98,88), A("cut",76,95,95,90)]),
+      S({"1":[104,82],"2":[25,61],"3":[125,61],"X1":[105,86],"X2":[60,52],"X3":[103,54],"X4":[61,24],"X5":[99,24]},"3",[A("pass",103,84,122,63), A("cut",98,89,103,85)])
+    ] } },
+{ id:"zona131", cat:"sde", name:"1-3-1",
+  short:"Zona con un defensor arriba, tres en línea media y uno protegiendo el aro: presión en las alas y trampas en las esquinas.",
+  def:"Defensa zonal con estructura 1-3-1: un defensor en la parte alta, tres en la línea media (las dos alas y el centro) y uno bajo el aro que recorre la línea de fondo. Es una zona agresiva que extiende la presión hacia las alas, invita a llevar el balón a las esquinas para atraparlo ahí y usa la longitud de los defensores de la línea media para interceptar pases y cerrar el poste alto.",
+  purpose:"Acelerar el ritmo del rival, provocar pérdidas con las trampas de esquina y proteger el centro de la cancha con tres cuerpos en la línea media.",
+  pros:["Genera pérdidas con las trampas de esquina y la presión en las alas.","Tres defensores en la línea media complican el pase al poste alto.","Cambia el ritmo del partido y acelera las decisiones del ataque."],
+  cons:["Las esquinas y la línea de fondo quedan vulnerables si la trampa no llega.","El tiro de tres desde el ala contraria castiga las rotaciones largas.","El rebote defensivo sufre: nadie tiene una marca fija para bloquear."],
+  drills:[
+    { n:"Trampa de esquina 5 contra 5 guiado", d:"La ofensiva lleva el balón a la esquina a la señal: el alero de la línea media y el defensor de fondo ejecutan la trampa mientras el resto tapa las líneas de pase. Se congela la primera vez que falle un relevo.", lib:["zona","trampa","131"] },
+    { n:"Línea media activa (deflecciones)", d:"Los tres de la línea media trabajan con manos en las líneas de pase contra pases de ala a ala y al poste alto. Se cuentan deflecciones por minuto para competir entre grupos.", lib:["zona","defleccion","131"] }
+  ],
+  kw:"1-3-1 zona trampa esquina presion linea media defensa zonal",
+  diagram:{ tokens:[T("1","1","off"),T("2","2","off"),T("3","3","off"),T("X1","X1","def"),T("X2","X2","def"),T("X3","X3","def"),T("X4","X4","def"),T("X5","X5","def")],
+    steps:[
+      S({"1":[30,76],"2":[18,23],"3":[121,71],"X1":[56,73],"X2":[39,59],"X3":[75,51],"X4":[109,53],"X5":[75,25]},"1"),
+      S({"1":[30,76],"2":[18,23],"3":[121,71],"X1":[51,62],"X2":[25,29],"X3":[71,43],"X4":[107,51],"X5":[31,21]},"2",[A("pass",29,73,19,27), A("cut",37,57,27,32), A("cut",74,27,34,22)]),
+      S({"1":[30,76],"2":[16,21],"3":[121,71],"X1":[50,60],"X2":[23,27],"X3":[72,41],"X4":[106,50],"X5":[29,19]},"2")
+    ] } }
+];
+
+var iqOpenId = null;
+var iqMode = "home"; /* home | quiz | result */
+var iqQuery = "";
+var iqQuiz = null;
+var IQ_ICONS = {
+  search:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>',
+  go:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+  back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>',
+  check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>',
+  x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+  book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V6a2 2 0 0 1 2-2h13v13H6a2 2 0 0 0-2 2Zm0 0a2 2 0 0 0 2 2h13"/></svg>',
+  target:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>',
+  plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+  quiz:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9.5a3 3 0 1 1 4.6 2.7c-.9.4-1.6 1-1.6 2.1"/><circle cx="12" cy="18" r=".6" fill="currentColor"/><rect x="4" y="3" width="16" height="18" rx="2"/></svg>'
+};
+function iqFind(id){ return IQ_CONCEPTS.find(function(c){ return c.id === id; }) || null; }
+function iqNorm(s){ return String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
+function iqMatches(c){
+  if(!iqQuery) return true;
+  var q = iqNorm(iqQuery);
+  var hay = iqNorm(c.name + " " + iqCat(c.cat).n + " " + c.short + " " + c.kw);
+  return q.split(/\s+/).every(function(w){ return !w || hay.indexOf(w) >= 0; });
+}
+/* Busca un ejercicio de la Drill Library (mis ejercicios o la práctica actual)
+   cuyas palabras clave coincidan con el nombre guardado. */
+function iqLibMatch(drill){
+  var pool = (state.myBlocks || []).concat(state.blocks || []);
+  for(var i = 0; i < pool.length; i++){
+    var n = iqNorm(pool[i].name);
+    for(var j = 0; j < drill.lib.length; j++){
+      if(drill.lib[j] && n.indexOf(iqNorm(drill.lib[j])) >= 0) return pool[i];
+    }
+  }
+  return null;
+}
+function iqShuffle(arr){
+  var a = arr.slice();
+  for(var i = a.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
+  return a;
+}
+
+function renderIQ(){
+  var root = document.getElementById("iqRoot");
+  if(!root) return;
+  killAnimators();
+  if(iqMode === "quiz" && iqQuiz){ iqRenderQuiz(root); return; }
+  if(iqMode === "result" && iqQuiz){ iqRenderResult(root); return; }
+  var c = iqOpenId ? iqFind(iqOpenId) : null;
+  if(c){ iqRenderFicha(root, c); return; }
+  var html = '<div class="iq-topbar">'
+    + '<div class="iq-search">' + IQ_ICONS.search + '<input type="search" id="iqSearch" placeholder="Buscar concepto o palabra clave… (ej. trampa, nail, cortina)" value="' + esc(iqQuery) + '" aria-label="Buscar conceptos" /></div>'
+    + '<button class="btn acc" type="button" data-iq="start-quiz">' + IQ_ICONS.quiz + ' Hacer el examen</button>'
+    + '</div>';
+  if(state.iqBest){
+    html += '<div class="iq-best"><span class="iq-bestnum">' + state.iqBest.pct + '%</span>'
+      + '<span class="iq-bestlbl">Tu mejor resultado en el examen de terminología'
+      + (state.iqBest.fecha ? ' · ' + esc(state.iqBest.fecha) : '') + ' · ' + state.iqBest.ok + ' de ' + state.iqBest.total + ' correctas</span>'
+      + '<button class="btn" type="button" data-iq="start-quiz">Repetir examen</button></div>';
+  }
+  var anyVisible = false;
+  IQ_CATS.forEach(function(cat){
+    var list = IQ_CONCEPTS.filter(function(x){ return x.cat === cat.key && iqMatches(x); });
+    if(!list.length) return;
+    anyVisible = true;
+    html += '<div class="iq-cat"><div class="iq-cathead"><span class="dot" style="--c:' + cat.c + ';background:' + cat.c + '"></span><h3>' + esc(cat.n) + '</h3><span class="iq-count">' + list.length + (list.length === 1 ? ' concepto' : ' conceptos') + '</span></div><div class="iq-grid">';
+    list.forEach(function(x){
+      html += '<button class="iq-card" type="button" data-iq="open" data-id="' + x.id + '">'
+        + '<span class="iq-cname">' + esc(x.name) + '</span>'
+        + '<p class="iq-cshort">' + esc(x.short) + '</p>'
+        + '<span class="iq-cgo">Ver ficha y animación ' + IQ_ICONS.go + '</span></button>';
+    });
+    html += '</div></div>';
+  });
+  if(!anyVisible){
+    html += '<div class="empty">Ningún concepto coincide con «' + esc(iqQuery) + '». Prueba con el nombre en inglés (Drop, Nail, Spain…) o una palabra clave como «trampa» o «cortina».</div>';
+  }
+  root.innerHTML = html;
+  var s = document.getElementById("iqSearch");
+  if(s){
+    s.addEventListener("input", function(){
+      iqQuery = this.value;
+      var pos = this.selectionStart;
+      renderIQ();
+      var s2 = document.getElementById("iqSearch");
+      if(s2){ s2.focus(); try{ s2.setSelectionRange(pos, pos); }catch(e){} }
+    });
+  }
+}
+
+function iqRenderFicha(root, c){
+  var cat = iqCat(c.cat);
+  var html = '<button class="btn ghost iq-back" type="button" data-iq="back">' + IQ_ICONS.back + ' Volver a la enciclopedia</button>'
+    + '<div class="iq-ficha-head"><h3>' + esc(c.name) + '</h3>'
+    + '<span class="chip" style="--c:' + cat.c + '"><span class="dot"></span>' + esc(cat.n) + '</span></div>'
+    + '<div class="card iq-diag-card"><div class="boardwrap"><svg viewBox="0 0 150 140" preserveAspectRatio="xMidYMid meet" aria-label="Diagrama animado de ' + esc(c.name) + '"></svg></div>'
+    + '<div class="pctrl"><button class="playbtn" type="button" data-iq="play" aria-label="Reproducir animación">' + IC.play + '</button>'
+    + '<span class="stepind"></span><span class="stepdots"></span><span class="sp"></span>'
+    + '<button class="ibtn" type="button" data-iq="replay" aria-label="Repetir animación">' + IC.replay + '</button></div>'
+    + '<p class="iq-diag-cap">Representación animada: reproduce para ver el movimiento esencial del concepto paso a paso.</p></div>'
+    + '<div class="iq-cols">'
+    + '<div class="card iq-sec"><h3>' + IQ_ICONS.book + ' Definición</h3><p>' + esc(c.def) + '</p></div>'
+    + '<div class="card iq-sec"><h3>' + IQ_ICONS.target + ' Propósito</h3><p>' + esc(c.purpose) + '</p></div>'
+    + '<div class="card iq-sec"><h3><span style="color:var(--good)">' + IQ_ICONS.check + '</span> Ventajas</h3><ul class="iq-list good">'
+    + c.pros.map(function(p){ return '<li>' + IQ_ICONS.check + '<span>' + esc(p) + '</span></li>'; }).join("") + '</ul></div>'
+    + '<div class="card iq-sec"><h3><span style="color:var(--bad)">' + IQ_ICONS.x + '</span> Desventajas</h3><ul class="iq-list bad">'
+    + c.cons.map(function(p){ return '<li>' + IQ_ICONS.x + '<span>' + esc(p) + '</span></li>'; }).join("") + '</ul></div>'
+    + '<div class="card iq-sec iq-wide"><h3>' + IQ_ICONS.plus + ' Ejercicios para enseñarlo</h3>'
+    + '<p class="iq-sub">Ejercicios descritos para trabajarlo en práctica. Si uno coincide con tu Drill Library, puedes añadirlo directo a la práctica actual.</p>';
+  c.drills.forEach(function(d){
+    var m = iqLibMatch(d);
+    html += '<div class="iq-drill"><div class="iq-dname">' + esc(d.n) + '</div><p class="iq-ddesc">' + esc(d.d) + '</p>'
+      + (m ? '<span class="chip"><span class="dot" style="background:var(--good)"></span>En tu Drill Library: ' + esc(m.name) + '</span> '
+            + '<button class="btn sm" type="button" data-iq="add-drill" data-exid="' + m.id + '">Añadir a la práctica</button>' : '')
+      + '</div>';
+  });
+  html += '</div></div>';
+  root.innerHTML = html;
+  var svg = root.querySelector(".iq-diag-card svg");
+  var anim = new PlayAnimator(svg, { tokens:c.diagram.tokens, steps:c.diagram.steps, court:"half" }, {
+    btn: root.querySelector('[data-iq="play"]'),
+    label: root.querySelector(".stepind"),
+    dots: root.querySelector(".stepdots"),
+    replay: root.querySelector('[data-iq="replay"]')
+  });
+  registerAnimator(anim);
+  root.querySelector('[data-iq="play"]').addEventListener("click", function(){ anim.play(); });
+  root.querySelector('[data-iq="replay"]').addEventListener("click", function(){ anim.replay(); });
+}
+
+/* ---------- Examen de terminología (generado desde las fichas) ---------- */
+function iqBuildQuiz(){
+  var picks = iqShuffle(IQ_CONCEPTS).slice(0, 10);
+  var types = ["def", "pro", "uso"];
+  var qs = picks.map(function(c, i){
+    var type = types[i % 3];
+    var others = iqShuffle(IQ_CONCEPTS.filter(function(x){ return x.id !== c.id; })).slice(0, 3);
+    var get = function(x){
+      if(type === "def") return x.short;
+      if(type === "pro") return x.pros[0];
+      return x.purpose;
+    };
+    var opts = iqShuffle([c].concat(others).map(function(x){ return { txt:get(x), ok:x.id === c.id }; }));
+    var q = type === "def" ? '¿Qué describe mejor el concepto <span class="iq-qconcept">' + esc(c.name) + '</span>?'
+      : type === "pro" ? '¿Cuál es una ventaja de <span class="iq-qconcept">' + esc(c.name) + '</span>?'
+      : '¿Cuál es el propósito principal de <span class="iq-qconcept">' + esc(c.name) + '</span>?';
+    return { concept:c, type:type, q:q, opts:opts, picked:-1 };
+  });
+  return { qs:qs, idx:0, ok:0, done:false };
+}
+function iqStartQuiz(){
+  iqQuiz = iqBuildQuiz();
+  iqMode = "quiz";
+  iqOpenId = null;
+  renderIQ();
+  window.scrollTo({ top:0 });
+}
+function iqRenderQuiz(root){
+  var z = iqQuiz, q = z.qs[z.idx];
+  var pct = Math.round((z.idx / z.qs.length) * 100);
+  var letters = ["A", "B", "C", "D"];
+  var html = '<div class="card"><div class="chip">Examen de terminología · Pregunta ' + (z.idx + 1) + ' de ' + z.qs.length + '</div>'
+    + '<div class="iq-quizbar"><div style="width:' + pct + '%"></div></div>'
+    + '<p class="iq-q">' + q.q + '</p>'
+    + '<div class="iq-opts">';
+  q.opts.forEach(function(o, i){
+    var cls = "";
+    if(q.picked >= 0){ if(o.ok) cls = " correct"; else if(i === q.picked) cls = " wrong"; }
+    html += '<button class="iq-opt' + cls + '" type="button" data-iq="answer" data-i="' + i + '"' + (q.picked >= 0 ? ' disabled' : '') + '>'
+      + '<span class="iq-letter">' + letters[i] + '</span><span>' + esc(o.txt) + '</span></button>';
+  });
+  html += '</div>';
+  if(q.picked >= 0){
+    var good = q.opts[q.picked].ok;
+    html += '<div class="iq-feedback ' + (good ? "ok" : "no") + '"><div class="iq-fb-title">'
+      + (good ? IQ_ICONS.check + ' Correcto' : IQ_ICONS.x + ' No exactamente') + '</div>'
+      + '<p><strong>' + esc(q.concept.name) + ':</strong> ' + esc(q.concept.short) + '</p>'
+      + '<button class="btn acc" type="button" data-iq="next">' + (z.idx >= z.qs.length - 1 ? "Ver mi resultado" : "Siguiente pregunta") + '</button></div>';
+  }
+  html += '</div>';
+  root.innerHTML = html;
+}
+function iqRenderResult(root){
+  var z = iqQuiz;
+  var pct = Math.round((z.ok / z.qs.length) * 100);
+  var isBest = state.iqBest && state.iqBest.pct === pct && state.iqBest.ok === z.ok;
+  var msg = pct >= 90 ? "Dominio de élite: manejas la terminología como un staff profesional."
+    : pct >= 70 ? "Muy buen nivel: la terminología está sólida; repasa los conceptos que fallaste en la enciclopedia."
+    : pct >= 50 ? "Buen comienzo: vuelve a las fichas de los conceptos que fallaste y repite el examen."
+    : "A estudiar: abre las fichas en la enciclopedia, mira las animaciones y vuelve a intentarlo.";
+  root.innerHTML = '<div class="card iq-result"><div class="chip">Examen completado</div>'
+    + '<div class="iq-score">' + pct + '%</div>'
+    + '<p class="iq-scorelbl">' + z.ok + ' de ' + z.qs.length + ' respuestas correctas</p>'
+    + (isBest ? '<p class="iq-newbest">Es tu mejor resultado guardado.</p>' : '')
+    + '<p>' + esc(msg) + '</p>'
+    + '<div class="iq-resultbtns"><button class="btn acc" type="button" data-iq="start-quiz">Repetir examen</button>'
+    + '<button class="btn" type="button" data-iq="back">Volver a la enciclopedia</button></div></div>';
+}
+document.getElementById("iqRoot").addEventListener("click", function(e){
+  var b = e.target.closest("[data-iq]");
+  if(!b) return;
+  var act = b.getAttribute("data-iq");
+  if(act === "open"){ iqOpenId = b.getAttribute("data-id"); iqMode = "home"; renderIQ(); window.scrollTo({ top:0 }); return; }
+  if(act === "back"){ iqOpenId = null; iqMode = "home"; iqQuiz = null; renderIQ(); window.scrollTo({ top:0 }); return; }
+  if(act === "start-quiz"){ iqStartQuiz(); return; }
+  if(act === "add-drill"){
+    var pool = (state.myBlocks || []).concat(state.blocks || []);
+    var ex = pool.find(function(x){ return x.id === b.getAttribute("data-exid"); });
+    if(!ex) return;
+    state.blocks.push({ id:uid("b"), name:ex.name, cat:ex.cat || "ofensiva", lvl:ex.lvl || "Intermedio", min:+ex.min || 10,
+      video:ex.video || "", players:ex.players || "", prog:ex.prog || "", puntos:ex.puntos || "" });
+    save();
+    toast("«" + ex.name + "» añadido a la práctica actual");
+    return;
+  }
+  if(act === "answer"){
+    if(!iqQuiz) return;
+    var q = iqQuiz.qs[iqQuiz.idx];
+    if(q.picked >= 0) return;
+    q.picked = +b.getAttribute("data-i");
+    if(q.opts[q.picked].ok) iqQuiz.ok++;
+    renderIQ();
+    return;
+  }
+  if(act === "next"){
+    if(!iqQuiz) return;
+    if(iqQuiz.idx >= iqQuiz.qs.length - 1){
+      var pct = Math.round((iqQuiz.ok / iqQuiz.qs.length) * 100);
+      if(!state.iqBest || pct > state.iqBest.pct){
+        var d = new Date();
+        state.iqBest = { pct:pct, ok:iqQuiz.ok, total:iqQuiz.qs.length,
+          fecha:d.getDate() + "/" + (d.getMonth() + 1) + "/" + d.getFullYear() };
+        save();
+      }
+      iqMode = "result";
+    } else {
+      iqQuiz.idx++;
+    }
+    renderIQ();
+    window.scrollTo({ top:0 });
+    return;
   }
 });
 
