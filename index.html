@@ -1097,6 +1097,86 @@
       }
       @keyframes sideIn{ from{ transform:translateX(-105%); } to{ transform:translateX(0); } }
       @media (prefers-reduced-motion: reduce){ .sidebar.open{ animation:none; } }
+
+      /* ---------- Live Game Assistant (Partido en vivo) ---------- */
+      .lv-score{ display:grid; grid-template-columns:1fr auto 1fr; gap:.8rem; align-items:center; background:var(--panel); border:1px solid var(--line); border-radius:var(--r-lg); padding:.9rem 1rem; }
+      .lv-score .lv-team{ font-family:"Barlow Condensed",sans-serif; font-size:1.15rem; font-weight:700; text-transform:uppercase; letter-spacing:.04em; line-height:1.05; }
+      .lv-score .lv-team small{ display:block; font-family:"Barlow",sans-serif; font-size:.72rem; font-weight:700; letter-spacing:.12em; color:var(--faint); text-transform:uppercase; margin-top:.15rem; }
+      .lv-score .lv-team.right{ text-align:right; }
+      .lv-score .lv-pts{ font-family:"Barlow Condensed",sans-serif; font-size:3rem; font-weight:700; line-height:1; text-align:center; white-space:nowrap; }
+      .lv-score .lv-pts small{ color:var(--faint); font-size:1.6rem; }
+      .lv-score .lv-diff{ text-align:center; font-weight:700; font-size:.85rem; color:var(--muted); }
+      .lv-score .lv-diff b{ color:var(--acc2); }
+      .lv-clockbar{ display:flex; flex-wrap:wrap; gap:.6rem; align-items:stretch; margin-top:.7rem; }
+      .lv-clock{ flex:1; min-width:210px; display:flex; align-items:center; gap:.8rem; background:var(--panel); border:1px solid var(--line); border-radius:var(--r-lg); padding:.55rem .8rem; }
+      .lv-clock .lv-q{ font-family:"Barlow Condensed",sans-serif; font-size:1.5rem; font-weight:700; color:var(--acc2); white-space:nowrap; }
+      .lv-clock .lv-time{ font-family:"Barlow Condensed",sans-serif; font-size:2.4rem; font-weight:700; line-height:1; font-variant-numeric:tabular-nums; }
+      .lv-clock .lv-time.low{ color:var(--bad); }
+      .lv-bigbtn{ min-height:3.6rem; padding:.6rem 1.1rem; font-size:1.02rem; border-radius:var(--r-md); }
+      .lv-meta{ display:flex; flex-wrap:wrap; gap:.5rem; margin-top:.7rem; }
+      .lv-meta .lv-mchip{ display:inline-flex; align-items:center; gap:.45rem; background:var(--panel); border:1px solid var(--line); border-radius:99px; padding:.4rem .8rem; font-size:.88rem; font-weight:600; color:var(--muted); }
+      .lv-meta .lv-mchip b{ color:var(--txt); font-size:1rem; }
+      .lv-meta .lv-mchip.warn{ border-color:#b45309; color:#fbbf24; }
+      .lv-meta .lv-mchip.warn b{ color:#fbbf24; }
+      .lv-meta .lv-mchip.bonus{ border-color:var(--bad); color:var(--bad); background:rgba(251,113,133,.1); }
+      .lv-meta .lv-mchip.bonus b{ color:var(--bad); }
+      .lv-alert{ margin-top:.8rem; border:2px solid var(--bad); background:rgba(251,113,133,.13); border-radius:var(--r-lg); padding:.9rem 1rem; display:flex; gap:.9rem; align-items:flex-start; animation:lvPulse 1s ease-in-out infinite alternate; }
+      @keyframes lvPulse{ from{ box-shadow:0 0 0 0 rgba(251,113,133,.0);} to{ box-shadow:0 0 0 5px rgba(251,113,133,.22);} }
+      @media (prefers-reduced-motion: reduce){ .lv-alert{ animation:none; } }
+      .lv-alert .lv-alert-t{ font-family:"Barlow Condensed",sans-serif; font-size:1.5rem; font-weight:700; text-transform:uppercase; letter-spacing:.03em; color:#fecdd3; line-height:1.1; }
+      .lv-alert .lv-alert-s{ color:var(--txt); font-size:.95rem; margin-top:.25rem; }
+      .lv-alert .lv-alert-btns{ display:flex; flex-wrap:wrap; gap:.5rem; margin-top:.6rem; }
+      .lv-grid{ display:grid; gap:.9rem; margin-top:.9rem; }
+      @media (min-width:1020px){ .lv-grid{ grid-template-columns:1.55fr 1fr; } }
+      .lv-sec-t{ font-family:"Barlow Condensed",sans-serif; font-size:1.3rem; font-weight:700; text-transform:uppercase; letter-spacing:.03em; margin:0 0 .55rem; }
+      .lv-court{ display:grid; gap:.55rem; }
+      .lv-pc{ display:flex; align-items:center; gap:.7rem; width:100%; text-align:left; background:var(--panel); border:2px solid var(--line); border-radius:var(--r-md); padding:.6rem .75rem; min-height:4.3rem; color:var(--txt); }
+      .lv-pc.sel{ border-color:var(--acc); background:var(--acc-soft); }
+      .lv-pc.out{ border-color:var(--bad); background:rgba(251,113,133,.12); }
+      .lv-pc .lv-num{ font-family:"Barlow Condensed",sans-serif; font-size:1.5rem; font-weight:700; color:var(--acc2); min-width:2.4rem; text-align:center; }
+      .lv-pc .lv-pname{ font-weight:700; font-size:1.02rem; line-height:1.15; flex:1; min-width:0; }
+      .lv-pc .lv-pname small{ display:block; font-weight:600; color:var(--muted); font-size:.8rem; }
+      .lv-pc .lv-pstats{ text-align:right; font-size:.82rem; color:var(--muted); font-weight:600; white-space:nowrap; }
+      .lv-pc .lv-pstats b{ color:var(--txt); font-size:1rem; }
+      .lv-fouls{ display:inline-flex; gap:.28rem; margin-top:.2rem; justify-content:flex-end; }
+      .lv-fouls i{ width:.62rem; height:.62rem; border-radius:50%; border:1.5px solid var(--line2); display:block; }
+      .lv-fouls i.on{ background:#f59e0b; border-color:#f59e0b; }
+      .lv-fouls i.on.hot{ background:var(--bad); border-color:var(--bad); }
+      .lv-pc.f4{ border-color:#b45309; }
+      .lv-pc.f5{ border-color:var(--bad); opacity:.75; }
+      .lv-tag-out{ font-size:.7rem; font-weight:800; letter-spacing:.08em; color:var(--bad); text-transform:uppercase; }
+      .lv-pad{ display:grid; grid-template-columns:repeat(3,1fr); gap:.55rem; margin-top:.6rem; }
+      .lv-act{ min-height:4.1rem; border-radius:var(--r-md); border:1px solid var(--line2); background:var(--panel2); color:var(--txt); font-weight:700; font-size:1rem; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.1rem; padding:.45rem .3rem; }
+      .lv-act small{ font-size:.72rem; font-weight:600; color:var(--muted); letter-spacing:.04em; text-transform:uppercase; }
+      .lv-act.made{ background:rgba(46,230,168,.14); border-color:#0f766e; }
+      .lv-act.made b{ color:var(--good); }
+      .lv-act.miss{ background:var(--panel3); }
+      .lv-act.neg{ border-color:#7f1d2d; }
+      .lv-act.neg b{ color:var(--bad); }
+      .lv-act:active{ transform:scale(.97); }
+      .lv-bench{ display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:.55rem; }
+      .lv-bc{ min-height:3.9rem; border-radius:var(--r-md); border:2px solid var(--line); background:var(--panel); color:var(--txt); padding:.5rem .65rem; text-align:left; font-weight:700; }
+      .lv-bc small{ display:block; color:var(--muted); font-weight:600; font-size:.8rem; margin-top:.1rem; }
+      .lv-bc.in{ border-color:var(--good); background:rgba(46,230,168,.12); }
+      .lv-bc:disabled{ opacity:.45; }
+      .lv-opp{ display:grid; grid-template-columns:repeat(3,1fr); gap:.55rem; }
+      .lv-sum{ background:var(--panel); border:1px solid var(--line); border-radius:var(--r-lg); padding:1rem; margin-top:.8rem; }
+      .lv-sum h4{ font-family:"Barlow Condensed",sans-serif; font-size:1.35rem; text-transform:uppercase; letter-spacing:.03em; margin:0 0 .4rem; }
+      .lv-sum ul{ margin:.3rem 0 0; padding-left:1.1rem; color:var(--muted); }
+      .lv-sum ul b{ color:var(--txt); }
+      .lv-form{ display:grid; gap:.8rem; }
+      @media (min-width:760px){ .lv-form{ grid-template-columns:repeat(2,1fr); } .lv-form .wide{ grid-column:1/-1; } }
+      .lv-pick{ display:flex; flex-wrap:wrap; gap:.5rem; }
+      .lv-pick .lv-pk{ min-height:3.2rem; border-radius:99px; border:2px solid var(--line2); background:var(--panel2); color:var(--txt); font-weight:700; padding:.45rem .95rem; }
+      .lv-pick .lv-pk.on{ border-color:var(--acc); background:var(--acc-soft); color:var(--acc2); }
+      .lv-qtable{ display:grid; grid-template-columns:auto repeat(5,1fr); gap:.35rem; align-items:center; font-weight:600; }
+      .lv-qtable .qh{ text-align:center; color:var(--faint); font-size:.78rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; }
+      .lv-qtable .qv{ text-align:center; background:var(--panel2); border:1px solid var(--line); border-radius:var(--r-sm); padding:.4rem .2rem; font-variant-numeric:tabular-nums; }
+      .lv-lines{ display:grid; gap:.5rem; }
+      .lv-line{ display:flex; flex-wrap:wrap; gap:.4rem .9rem; align-items:baseline; background:var(--panel); border:1px solid var(--line); border-radius:var(--r-md); padding:.6rem .8rem; font-size:.92rem; color:var(--muted); }
+      .lv-line b{ color:var(--txt); }
+      .lv-line .lv-lname{ font-weight:700; color:var(--txt); min-width:150px; }
+      @media (max-width:640px){ .lv-pad{ grid-template-columns:repeat(2,1fr); } .lv-opp{ grid-template-columns:repeat(2,1fr); } .lv-score .lv-pts{ font-size:2.3rem; } }
     </style>
   <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -1171,6 +1251,10 @@
         <button class="side-item" type="button" data-nav="juego">
           <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
           <span>Game Plan</span>
+        </button>
+        <button class="side-item" type="button" data-nav="envivo">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2" fill="currentColor" stroke="none"/><path d="M7.5 7.5a6.4 6.4 0 0 0 0 9M16.5 7.5a6.4 6.4 0 0 1 0 9M4.9 4.9a10 10 0 0 0 0 14.2M19.1 4.9a10 10 0 0 1 0 14.2"/></svg>
+          <span>Partido en vivo</span>
         </button>
         <button class="side-item" type="button" data-nav="stats">
           <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5.5 21v-7M10.5 21V5M15.5 21v-10M20.5 21V8"/></svg>
@@ -1561,6 +1645,15 @@
         <div id="planPicker"></div>
         <div class="grid plays" id="planPlays" style="margin-top:1rem;"></div>
         <div class="empty" id="planEmpty" hidden>Todavía no elegiste jugadas para este plan. Marca las que quieras en la lista de arriba.</div>
+      </section>
+
+      <!-- ============ LIVE GAME ASSISTANT ============ -->
+      <section class="view" id="view-envivo">
+        <div class="viewhead">
+          <h2>Partido en vivo — Live Game Assistant</h2>
+          <p>La consola del banco: registro de estadísticas en tiempo real con botones grandes para el iPad, faltas con regla FIBA, sustituciones con minutos corriendo, tiempos pedidos, alertas tácticas configurables y resúmenes automáticos por cuarto y al medio tiempo. Al terminar, el partido queda guardado en el Stats Center, listo para su Post Game Report.</p>
+        </div>
+        <div id="liveRoot"></div>
       </section>
 
       <!-- ============ STATS CENTER ============ -->
@@ -2775,7 +2868,7 @@ function deleteMyPlay(id){
 
 /* ================= Navegación (menú lateral) ================= */
 var currentNav = "inicio";
-var VIEW_TO_NAV = { inicio:"inicio", plan:"plan", biblio:"biblio", pizarra:"pizarra", cal:"cal", juego:"juego", scouting:"scouting", stats:"stats", informe:"informe", film:"film", desarrollo:"desarrollo", tryout:"tryout", iq:"iq", academy:"academy", ai:"ai", equipos:"equipos-roster" };
+var VIEW_TO_NAV = { inicio:"inicio", plan:"plan", biblio:"biblio", pizarra:"pizarra", cal:"cal", juego:"juego", scouting:"scouting", envivo:"envivo", stats:"stats", informe:"informe", film:"film", desarrollo:"desarrollo", tryout:"tryout", iq:"iq", academy:"academy", ai:"ai", equipos:"equipos-roster" };
 function setActiveNav(navId){
   currentNav = navId;
   document.querySelectorAll(".side-item").forEach(function(b){
@@ -2805,6 +2898,7 @@ function showView(name, navId){
   if(name === "biblio") renderLibrary();
   if(name === "juego") renderPlan();
   if(name === "scouting") renderScouting();
+  if(name === "envivo") renderLive();
   if(name === "stats") renderStats();
   if(name === "informe") renderPGR();
   if(name === "film") renderFilm();
@@ -2833,6 +2927,7 @@ function navigate(navId){
     if(el) el.scrollIntoView({ block:"start" });
   }, 60); return; }
   if(navId === "scouting"){ scoutOpenId = null; showView("scouting","scouting"); return; }
+  if(navId === "envivo"){ liveOpenId = null; liveMode = "list"; showView("envivo","envivo"); return; }
   if(navId === "stats"){ statsOpenId = null; resetShotUI(null); showView("stats","stats"); return; }
   if(navId === "informe"){ pgrOpenId = null; showView("informe","informe"); return; }
   if(navId === "film"){ filmOpenId = null; filmMode = "list"; showView("film","film"); return; }
@@ -12047,6 +12142,705 @@ if(aiRootEl){
   });
 }
 
+/* ================= Live Game Assistant (Partido en vivo) =================
+   Consola del banco para registrar el partido en tiempo real: estadísticas
+   por jugadora con botones grandes, faltas FIBA (aviso a la 4ª, expulsión a
+   la 5ª, faltas de equipo y bonus por cuarto), sustituciones con minutos
+   corriendo y quintetos con +/−, tiempos pedidos por mitad (2 + 3, máx. 2 en
+   los últimos 2:00), alertas tácticas configurables (racha rival, pérdidas
+   corridas, rebotes ofensivos permitidos, ventaja que se reduce) con sonido
+   y vibración, resúmenes automáticos por cuarto y al medio tiempo, deshacer
+   y cierre del partido directo al Stats Center (de ahí sale su Post Game
+   Report; la corrección manual de líneas se hace en el detalle del Stats
+   Center). Migración aditiva: state.liveGames nace vacío. */
+if(!Array.isArray(state.liveGames)) state.liveGames = [];
+function lvQArr(a, n){ if(!Array.isArray(a)) a = []; while(a.length < n) a.push(0); return a; }
+function normLiveGame(g){
+  if(typeof g.teamId !== "string") g.teamId = "";
+  if(typeof g.rival !== "string") g.rival = "";
+  if(typeof g.date !== "string") g.date = "";
+  if(g.status !== "final") g.status = "live";
+  if(!(g.quarter >= 1)) g.quarter = 1;
+  if(!(g.qLen >= 60)) g.qLen = 600;
+  g.qUs = lvQArr(g.qUs, 6); g.qThem = lvQArr(g.qThem, 6);
+  g.qFoulsUs = lvQArr(g.qFoulsUs, 6); g.qFoulsThem = lvQArr(g.qFoulsThem, 6);
+  if(!Array.isArray(g.qUsX)) g.qUsX = [];
+  if(!Array.isArray(g.qThemX)) g.qThemX = [];
+  for(var i = 0; i < 6; i++){
+    if(!g.qUsX[i] || typeof g.qUsX[i] !== "object") g.qUsX[i] = { tov:0, orb:0 };
+    if(!g.qThemX[i] || typeof g.qThemX[i] !== "object") g.qThemX[i] = { orb:0, tov:0 };
+    g.qUsX[i].tov = Math.max(0, n0(g.qUsX[i].tov)); g.qUsX[i].orb = Math.max(0, n0(g.qUsX[i].orb));
+    g.qThemX[i].orb = Math.max(0, n0(g.qThemX[i].orb)); g.qThemX[i].tov = Math.max(0, n0(g.qThemX[i].tov));
+  }
+  if(!g.lines || typeof g.lines !== "object") g.lines = {};
+  Object.keys(g.lines).forEach(function(pid){ g.lines[pid] = normStatLine(g.lines[pid]); });
+  if(!g.opp || typeof g.opp !== "object") g.opp = {};
+  OPP_FIELDS.forEach(function(k){ g.opp[k] = Math.max(0, n0(g.opp[k])); });
+  if(!Array.isArray(g.onCourt)) g.onCourt = [];
+  if(!g.playSecs || typeof g.playSecs !== "object") g.playSecs = {};
+  if(!g.pmClosed || typeof g.pmClosed !== "object") g.pmClosed = {};
+  if(!g.enterDiff || typeof g.enterDiff !== "object") g.enterDiff = {};
+  if(!Array.isArray(g.lineups)) g.lineups = [];
+  if(typeof g.curKey !== "string") g.curKey = "";
+  g.luEnterDiff = n0(g.luEnterDiff);
+  if(!g.timeouts || typeof g.timeouts !== "object") g.timeouts = { us:[], them:[] };
+  if(!Array.isArray(g.timeouts.us)) g.timeouts.us = [];
+  if(!Array.isArray(g.timeouts.them)) g.timeouts.them = [];
+  if(!g.clock || typeof g.clock !== "object") g.clock = { left:g.qLen, running:false, segStart:null };
+  g.clock.left = Math.max(0, n0(g.clock.left)); g.clock.running = !!g.clock.running;
+  if(!g.clock.running) g.clock.segStart = null;
+  if(!g.cfg || typeof g.cfg !== "object") g.cfg = {};
+  g.cfg = { run: Math.max(2, n0(g.cfg.run) || 8), tov: Math.max(1, n0(g.cfg.tov) || 3),
+            orb: Math.max(1, n0(g.cfg.orb) || 4), leadFrom: Math.max(2, n0(g.cfg.leadFrom) || 12),
+            leadTo: Math.max(0, n0(g.cfg.leadTo) || 5) };
+  if(!g.track || typeof g.track !== "object") g.track = {};
+  g.track = { runThem: Math.max(0, n0(g.track.runThem)), tovStreak: Math.max(0, n0(g.track.tovStreak)),
+              maxLead: n0(g.track.maxLead), orbFiredQ: Math.max(0, n0(g.track.orbFiredQ)), leadFired: !!g.track.leadFired };
+  if(!g.summaries || typeof g.summaries !== "object") g.summaries = {};
+  if(!Array.isArray(g.undo)) g.undo = [];
+  if(typeof g.statsId !== "string") g.statsId = "";
+  return g;
+}
+state.liveGames.forEach(normLiveGame);
+function findLiveGame(id){ return state.liveGames.find(function(g){ return g.id === id; }) || null; }
+function lvTeam(g){ return state.teams.find(function(t){ return t.id === g.teamId; }) || null; }
+function lvPlayer(g, pid){ var t = lvTeam(g); return t ? (t.players.find(function(p){ return p.id === pid; }) || null) : null; }
+function lvLine(g, pid){ if(!g.lines[pid]) g.lines[pid] = blankStatLine(); return g.lines[pid]; }
+function lvOurPts(g){ return g.qUs.reduce(function(s, v){ return s + n0(v); }, 0); }
+function lvThemPts(g){ return g.qThem.reduce(function(s, v){ return s + n0(v); }, 0); }
+function lvDiff(g){ return lvOurPts(g) - lvThemPts(g); }
+function lvQName(q){ return q <= 4 ? ("Q" + q) : ("OT" + (q - 4)); }
+function lvQFull(q){ return q <= 4 ? ("Cuarto " + q) : ("Prórroga " + (q - 4)); }
+function lvClockLeft(g){
+  var left = g.clock.left;
+  if(g.clock.running && g.clock.segStart) left -= (Date.now() - g.clock.segStart) / 1000;
+  return Math.max(0, left);
+}
+function lvElapsed(g){
+  return (g.clock.running && g.clock.segStart) ? (Date.now() - g.clock.segStart) / 1000 : 0;
+}
+function lvSecs(g, pid){
+  var s = n0(g.playSecs[pid]);
+  if(g.onCourt.indexOf(pid) >= 0) s += lvElapsed(g);
+  return s;
+}
+function lvPM(g, pid){
+  var v = n0(g.pmClosed[pid]);
+  if(g.onCourt.indexOf(pid) >= 0) v += lvDiff(g) - n0(g.enterDiff[pid]);
+  return v;
+}
+function lvMMSS(s){
+  s = Math.max(0, Math.floor(s));
+  return Math.floor(s / 60) + ":" + ("0" + (s % 60)).slice(-2);
+}
+function lvSettle(g){
+  var el = lvElapsed(g);
+  if(el > 0){
+    g.onCourt.forEach(function(pid){ g.playSecs[pid] = n0(g.playSecs[pid]) + el; });
+    var lu = g.lineups.find(function(x){ return x.key === g.curKey; });
+    if(lu) lu.secs = n0(lu.secs) + el;
+    g.clock.left = Math.max(0, g.clock.left - el);
+  }
+  g.clock.segStart = g.clock.running ? Date.now() : null;
+}
+function lvCloseStints(g){
+  var d = lvDiff(g);
+  g.onCourt.forEach(function(pid){
+    g.pmClosed[pid] = n0(g.pmClosed[pid]) + (d - n0(g.enterDiff[pid]));
+    g.enterDiff[pid] = d;
+  });
+  var lu = g.lineups.find(function(x){ return x.key === g.curKey; });
+  if(lu){ lu.pm = n0(lu.pm) + (d - g.luEnterDiff); }
+  g.luEnterDiff = d;
+}
+function lvSetLineup(g){
+  var key = g.onCourt.slice().sort().join("|");
+  if(key === g.curKey) return;
+  lvCloseStints(g);
+  g.curKey = key;
+  if(!g.lineups.some(function(x){ return x.key === key; }))
+    g.lineups.push({ key:key, pids:g.onCourt.slice(), secs:0, pm:0 });
+  g.luEnterDiff = lvDiff(g);
+  g.onCourt.forEach(function(pid){ g.enterDiff[pid] = lvDiff(g); });
+}
+function lvSnapshot(g){
+  return JSON.stringify({ lines:g.lines, opp:g.opp, qUs:g.qUs, qThem:g.qThem, qFoulsUs:g.qFoulsUs,
+    qFoulsThem:g.qFoulsThem, qUsX:g.qUsX, qThemX:g.qThemX, timeouts:g.timeouts, onCourt:g.onCourt,
+    playSecs:g.playSecs, pmClosed:g.pmClosed, enterDiff:g.enterDiff, lineups:g.lineups, curKey:g.curKey,
+    luEnterDiff:g.luEnterDiff, quarter:g.quarter, clock:{ left:g.clock.left, running:g.clock.running },
+    track:g.track, summaries:g.summaries });
+}
+function lvPushUndo(g){
+  lvSettle(g);
+  g.undo.push(lvSnapshot(g));
+  if(g.undo.length > 80) g.undo.shift();
+}
+function lvUndo(g){
+  var s = g.undo.pop();
+  if(!s){ toast("No hay acciones para deshacer"); return; }
+  var o = JSON.parse(s);
+  ["lines","opp","qUs","qThem","qFoulsUs","qFoulsThem","qUsX","qThemX","timeouts","onCourt","playSecs",
+   "pmClosed","enterDiff","lineups","curKey","luEnterDiff","quarter","track","summaries"].forEach(function(k){ g[k] = o[k]; });
+  g.clock.left = o.clock.left; g.clock.running = o.clock.running;
+  g.clock.segStart = g.clock.running ? Date.now() : null;
+  lvAlert = null;
+  save(); renderLive();
+  toast("Última acción deshecha");
+}
+/* ---------- Sonido y vibración de alertas ---------- */
+var lvAudio = null;
+function lvBeep(){
+  try{
+    if(!lvAudio) lvAudio = new (window.AudioContext || window.webkitAudioContext)();
+    if(lvAudio.state === "suspended") lvAudio.resume();
+    [0, 0.22].forEach(function(off){
+      var o = lvAudio.createOscillator(), gn = lvAudio.createGain();
+      o.type = "square"; o.frequency.value = 880;
+      gn.gain.setValueAtTime(0.0001, lvAudio.currentTime + off);
+      gn.gain.exponentialRampToValueAtTime(0.18, lvAudio.currentTime + off + 0.02);
+      gn.gain.exponentialRampToValueAtTime(0.0001, lvAudio.currentTime + off + 0.18);
+      o.connect(gn); gn.connect(lvAudio.destination);
+      o.start(lvAudio.currentTime + off); o.stop(lvAudio.currentTime + off + 0.2);
+    });
+  }catch(e){}
+  if(navigator.vibrate) navigator.vibrate([140, 60, 140]);
+}
+/* ---------- Alertas tácticas ---------- */
+var lvAlert = null;
+function lvFireAlert(title, sub, aiId){
+  lvAlert = { title:title, sub:sub, aiId:aiId || "" };
+  lvBeep();
+}
+function lvCheckAlerts(g, ctx){
+  var qi = g.quarter - 1, d = lvDiff(g), tr = g.track;
+  if(ctx === "themScore"){
+    if(tr.runThem >= g.cfg.run){
+      lvFireAlert("Racha del rival: " + tr.runThem + "-0",
+        "Parcial en contra sin respuesta. Considera tiempo muerto ya, cambia la cobertura o mete tu mejor quinteto defensivo para cortar el ritmo.",
+        "trans");
+      tr.runThem = 0;
+      return;
+    }
+  }
+  if(ctx === "ourTov" && tr.tovStreak >= g.cfg.tov){
+    lvFireAlert(g.cfg.tov + " pérdidas corridas",
+      "El balón se está regalando en posesiones seguidas. Baja el ritmo, asegura el primer pase y simplifica la salida: dos manejadoras arriba y nada de pases cruzados.",
+      "");
+    tr.tovStreak = 0;
+    return;
+  }
+  if(ctx === "themOrb" && g.qThemX[qi].orb >= g.cfg.orb && tr.orbFiredQ !== g.quarter){
+    tr.orbFiredQ = g.quarter;
+    lvFireAlert(g.qThemX[qi].orb + " rebotes ofensivos permitidos en el " + lvQName(g.quarter),
+      "Segundas oportunidades que regalan puntos. Box out con contacto en cada tiro y las cinco a cerrar: primero el cuerpo, después el balón.",
+      "reb");
+    return;
+  }
+  if(d > tr.maxLead) tr.maxLead = d;
+  if(tr.maxLead >= g.cfg.leadFrom && d <= g.cfg.leadTo && d >= 0 && !tr.leadFired){
+    tr.leadFired = true;
+    lvFireAlert("La ventaja se redujo de +" + tr.maxLead + " a +" + d,
+      "El partido se está cerrando. Protege el balón, usa el reloj a tu favor y guarda al menos un tiempo para los últimos 2:00.",
+      "");
+    return;
+  }
+  if(d > g.cfg.leadTo + 3) tr.leadFired = false;
+}
+/* ---------- Faltas y tiempos (regla FIBA) ---------- */
+function lvHalf(q){ return q <= 2 ? 1 : 2; }
+function lvToAllowance(g, q){
+  if(q > 4) return 1;               /* 1 por prórroga */
+  return lvHalf(q) === 1 ? 2 : 3;   /* 2 en la 1ª mitad, 3 en la 2ª */
+}
+function lvToUsed(g, side, q){
+  if(q > 4) return g.timeouts[side].filter(function(t){ return t.q === q; }).length;
+  var h = lvHalf(q);
+  return g.timeouts[side].filter(function(t){ return t.q <= 4 && lvHalf(t.q) === h; }).length;
+}
+function lvToLeft(g, side){ return lvToAllowance(g, g.quarter) - lvToUsed(g, side, g.quarter); }
+function lvTakeTimeout(g, side){
+  if(lvToLeft(g, side) <= 0){
+    toast("Sin tiempos disponibles en esta " + (g.quarter > 4 ? "prórroga" : (lvHalf(g.quarter) === 1 ? "primera mitad" : "segunda mitad")));
+    return;
+  }
+  var left = lvClockLeft(g);
+  if(g.quarter === 4 && left <= 120){
+    var late = g.timeouts[side].filter(function(t){ return t.q === 4 && t.clock <= 120; }).length;
+    if(late >= 2){ toast("Máximo 2 tiempos en los últimos 2:00 del cuarto cuarto (FIBA)"); return; }
+  }
+  lvPushUndo(g);
+  g.timeouts[side].push({ q:g.quarter, clock:Math.round(left) });
+  save(); renderLive();
+  toast("Tiempo pedido — " + (side === "us" ? "nosotros" : g.rival) + " · quedan " + lvToLeft(g, side));
+}
+/* ---------- Resúmenes automáticos ---------- */
+function lvLeaders(g, uptoQ){
+  var team = lvTeam(g), best = { pts:null, reb:null };
+  Object.keys(g.lines).forEach(function(pid){
+    var L = g.lines[pid], pl = team ? team.players.find(function(p){ return p.id === pid; }) : null;
+    if(!pl) return;
+    if(!best.pts || n0(L.pts) > n0(best.pts.L.pts)) best.pts = { pl:pl, L:L };
+    if(!best.reb || (n0(L.orb) + n0(L.drb)) > (n0(best.reb.L.orb) + n0(best.reb.L.drb))) best.reb = { pl:pl, L:L };
+  });
+  return best;
+}
+function lvSummaryLines(g, fromQ, toQ){
+  var us = 0, them = 0, tov = 0, orbT = 0, fouls = 0;
+  for(var q = fromQ; q <= toQ; q++){
+    us += n0(g.qUs[q - 1]); them += n0(g.qThem[q - 1]);
+    tov += n0(g.qUsX[q - 1].tov); orbT += n0(g.qThemX[q - 1].orb); fouls += n0(g.qFoulsUs[q - 1]);
+  }
+  var ld = lvLeaders(g);
+  var lines = ["Parcial del periodo: <b>" + us + " – " + them + "</b> · Marcador: <b>" + lvOurPts(g) + " – " + lvThemPts(g) + "</b> (" + (lvDiff(g) >= 0 ? "+" : "") + lvDiff(g) + ")"];
+  if(ld.pts && n0(ld.pts.L.pts) > 0) lines.push("Líder anotadora: <b>" + esc(numPrefix(ld.pts.pl) + ld.pts.pl.name) + "</b> con " + n0(ld.pts.L.pts) + " pts");
+  if(ld.reb && (n0(ld.reb.L.orb) + n0(ld.reb.L.drb)) > 0) lines.push("Líder en rebotes: <b>" + esc(numPrefix(ld.reb.pl) + ld.reb.pl.name) + "</b> con " + (n0(ld.reb.L.orb) + n0(ld.reb.L.drb)) + " (" + n0(ld.reb.L.orb) + " ofensivos)");
+  lines.push("Faltas de equipo en el periodo: <b>" + fouls + "</b>" + (fouls >= 5 ? " — se entró en penalización (bonus)" : ""));
+  lines.push("Pérdidas nuestras: <b>" + tov + "</b> · Rebotes ofensivos permitidos: <b>" + orbT + "</b>");
+  var hot = Object.keys(g.lines).filter(function(pid){ return n0(g.lines[pid].pf) >= 4; }).map(function(pid){
+    var pl = lvPlayer(g, pid); return pl ? numPrefix(pl) + pl.name + " (" + n0(g.lines[pid].pf) + ")" : "";
+  }).filter(Boolean);
+  if(hot.length) lines.push("Ojo con las faltas: <b>" + esc(hot.join(", ")) + "</b>");
+  return lines;
+}
+function lvMakeSummary(g, kind, q){
+  if(kind === "q") g.summaries["q" + q] = { title:"Resumen del " + lvQFull(q).toLowerCase(), lines:lvSummaryLines(g, q, q) };
+  if(kind === "half") g.summaries.half = { title:"Resumen del medio tiempo", lines:lvSummaryLines(g, 1, 2) };
+  if(kind === "final") g.summaries.final = { title:"Resumen final del partido", lines:lvSummaryLines(g, 1, Math.min(g.quarter, 6)) };
+  g.lastSummary = kind === "q" ? ("q" + q) : kind;
+}
+/* ---------- UI del Live Game Assistant ---------- */
+var liveOpenId = null, liveMode = "list";
+var liveSel = "", liveSubMode = false, liveOutPid = "";
+var lvDraft = null; /* borrador del formulario de creación */
+function lvDraftInit(){
+  var team = activeTeam();
+  var starters = [];
+  if(team){
+    if(typeof gpStartersList === "function") starters = gpStartersList().slice();
+    if(starters.length < 5) sortedPlayers(team).forEach(function(p){ if(starters.length < 5 && starters.indexOf(p.id) < 0) starters.push(p.id); });
+    starters = starters.slice(0, 5);
+  }
+  lvDraft = { rival:(state.plan && state.plan.rival) || "", date:todayStr(), qLen:600,
+    starters:starters, run:8, tov:3, orb:4, leadFrom:12, leadTo:5 };
+}
+function renderLive(){
+  var root = document.getElementById("liveRoot");
+  if(!root) return;
+  var g = liveOpenId ? findLiveGame(liveOpenId) : null;
+  if(!g){ liveOpenId = null; liveSel = ""; liveSubMode = false; liveOutPid = ""; lvRenderList(root); return; }
+  if(g.status === "final"){ lvRenderFinal(root, g); return; }
+  lvRenderConsole(root, g);
+}
+/* ----- Lista + crear partido ----- */
+function lvRenderList(root){
+  var team = activeTeam(), TL = team ? teamLang(team) : RAMAS.mixta;
+  if(!lvDraft) lvDraftInit();
+  var mine = state.liveGames.filter(function(g){ return !team || g.teamId === team.id; })
+    .slice().sort(function(a, b){ return (b.date || "") < (a.date || "") ? -1 : ((b.date || "") > (a.date || "") ? 1 : 0); });
+  var cards = mine.map(function(g){
+    var live = g.status !== "final";
+    return '<div class="st-game"><div class="sg-main"><div class="sg-name">vs ' + esc(g.rival || "Rival sin nombre") + '</div>'
+      + '<div class="sg-meta">' + (g.date ? esc(fmtDate(g.date)) : "Fecha por definir") + " · " + (live ? ("En curso — " + lvQName(g.quarter) + " · ") : "Final · ") + lvOurPts(g) + " – " + lvThemPts(g) + '</div></div>'
+      + (live ? '<span class="chip" style="border-color:var(--bad);color:var(--bad);">En vivo</span>' : '<span class="chip lvl">Guardado en Stats Center</span>')
+      + '<button class="btn acc" type="button" data-lact="open" data-id="' + g.id + '">' + (live ? "Continuar partido" : "Ver resumen") + '</button>'
+      + '<button class="ibtn" type="button" data-lact="del" data-id="' + g.id + '" aria-label="Eliminar este registro en vivo">' + IC.trash + '</button></div>';
+  }).join("");
+  var form = "";
+  if(team && team.players.length >= 5){
+    var chips = sortedPlayers(team).map(function(p){
+      var on = lvDraft.starters.indexOf(p.id) >= 0;
+      return '<button class="lv-pk' + (on ? " on" : "") + '" type="button" data-lact="pick" data-id="' + p.id + '">' + esc(numPrefix(p) + p.name) + (p.pos ? " · " + esc(p.pos) : "") + '</button>';
+    }).join("");
+    form = '<form class="card" id="lvNewForm"><div class="lv-form">'
+      + '<div><label for="lvRival">Equipo rival</label><input id="lvRival" maxlength="60" required placeholder="Ej. Indias de Mayagüez" value="' + esc(lvDraft.rival) + '" /></div>'
+      + '<div><label for="lvFecha">Fecha del partido</label><input id="lvFecha" type="date" value="' + esc(lvDraft.date) + '" /></div>'
+      + '<div><label for="lvQLen">Duración de cada cuarto</label><select id="lvQLen"><option value="600"' + (lvDraft.qLen === 600 ? " selected" : "") + '>10 minutos (FIBA)</option><option value="480"' + (lvDraft.qLen === 480 ? " selected" : "") + '>8 minutos</option></select></div>'
+      + '<div><label>Equipo</label><input value="' + esc(team.name) + '" disabled /></div>'
+      + '<div class="wide"><label>Quinteto inicial — toca 5 ' + TL.plural + (typeof gpStartersList === "function" && gpStartersList().length === 5 ? ' (precargado desde tu Game Plan; puedes cambiarlo)' : '') + ' · van ' + lvDraft.starters.length + ' de 5</label><div class="lv-pick">' + chips + '</div></div>'
+      + '<div><label for="lvCfgRun">Alerta: racha del rival (puntos seguidos)</label><input id="lvCfgRun" type="number" min="2" max="30" value="' + lvDraft.run + '" /></div>'
+      + '<div><label for="lvCfgTov">Alerta: pérdidas nuestras corridas</label><input id="lvCfgTov" type="number" min="1" max="10" value="' + lvDraft.tov + '" /></div>'
+      + '<div><label for="lvCfgOrb">Alerta: rebotes ofensivos permitidos por cuarto</label><input id="lvCfgOrb" type="number" min="1" max="15" value="' + lvDraft.orb + '" /></div>'
+      + '<div><label for="lvCfgLead">Alerta: ventaja que se reduce (de +X a +Y)</label><div class="pair" style="display:flex;gap:.4rem;align-items:center;"><input id="lvCfgLeadFrom" type="number" min="2" max="40" value="' + lvDraft.leadFrom + '" aria-label="Ventaja inicial" /><span class="sep">→</span><input id="lvCfgLeadTo" type="number" min="0" max="39" value="' + lvDraft.leadTo + '" aria-label="Ventaja reducida" /></div></div>'
+      + '</div><div style="margin-top:1rem;"><button class="btn acc lv-bigbtn" type="submit">Comenzar partido en vivo</button></div></form>';
+  } else {
+    form = '<div class="empty">' + (team
+      ? "Tu equipo activo necesita al menos 5 " + TL.plural + " en el roster para abrir un partido en vivo."
+      : "Crea primero un equipo en Team Manager: el partido en vivo se registra con su roster.") + '</div>';
+  }
+  root.innerHTML = '<div class="st-sec"><h3>Crear partido en vivo</h3><p>Escoge el rival y el quinteto inicial — si tu Game Plan ya tiene quinteto, viene precargado — y fija los umbrales de tus alertas tácticas. Todo se guarda solo en este navegador, así salgas y vuelvas.</p>' + form + '</div>'
+    + (mine.length ? '<div class="st-sec"><h3>Tus partidos en vivo</h3>' + cards + '</div>' : "");
+}
+/* ----- Consola en vivo ----- */
+function lvFoulDots(pf){
+  var h = '<span class="lv-fouls" aria-label="' + pf + ' faltas">';
+  for(var i = 1; i <= 5; i++) h += '<i class="' + (i <= pf ? ("on" + (i >= 4 ? " hot" : "")) : "") + '"></i>';
+  return h + '</span>';
+}
+function lvRenderConsole(root, g){
+  var team = lvTeam(g), TL = team ? teamLang(team) : RAMAS.mixta;
+  var qi = g.quarter - 1;
+  var our = lvOurPts(g), them = lvThemPts(g), d = our - them;
+  var left = lvClockLeft(g);
+  var fUs = n0(g.qFoulsUs[qi]), fTh = n0(g.qFoulsThem[qi]);
+  var alertHTML = "";
+  if(lvAlert){
+    alertHTML = '<div class="lv-alert" role="alert"><div style="flex:1;min-width:220px;"><div class="lv-alert-t">' + esc(lvAlert.title) + '</div>'
+      + '<div class="lv-alert-s">' + esc(lvAlert.sub) + '</div>'
+      + '<div class="lv-alert-btns">'
+      + (lvAlert.aiId ? '<button class="btn acc" type="button" data-lact="ai" data-id="' + lvAlert.aiId + '">Ver ajustes del AI Assistant</button>' : "")
+      + '<button class="btn" type="button" data-lact="alertx">Entendido</button></div></div></div>';
+  }
+  var sumHTML = "";
+  if(g.lastSummary && g.summaries[g.lastSummary]){
+    var sm = g.summaries[g.lastSummary];
+    sumHTML = '<div class="lv-sum"><h4>' + esc(sm.title) + '</h4><ul>' + sm.lines.map(function(l){ return "<li>" + l + "</li>"; }).join("") + '</ul></div>';
+  }
+  var court = g.onCourt.map(function(pid){
+    var p = lvPlayer(g, pid); if(!p) return "";
+    var L = lvLine(g, pid), out = n0(L.pf) >= 5;
+    return '<button class="lv-pc' + (liveSel === pid ? " sel" : "") + (liveSubMode && liveOutPid === pid ? " out" : "") + (n0(L.pf) === 4 ? " f4" : "") + (out ? " f5" : "") + '" type="button" data-lact="court" data-id="' + pid + '">'
+      + '<span class="lv-num">' + esc(p.num === "" || p.num == null ? "—" : p.num) + '</span>'
+      + '<span class="lv-pname">' + esc(p.name) + '<small>' + esc(p.pos || "") + (out ? ' · <span class="lv-tag-out">Expulsada por faltas</span>' : (n0(L.pf) === 4 ? ' · <span style="color:#fbbf24;">4 faltas — cuidado</span>' : "")) + '</small></span>'
+      + '<span class="lv-pstats"><b data-lvpm="' + pid + '">' + fmtPM(lvPM(g, pid)) + '</b> · <b>' + n0(L.pts) + '</b> pts · ' + (n0(L.orb) + n0(L.drb)) + ' reb · ' + n0(L.ast) + ' ast<br/><span data-lvmin="' + pid + '">' + lvMMSS(lvSecs(g, pid)) + '</span> en cancha' + lvFoulDots(n0(L.pf)) + '</span></button>';
+  }).join("");
+  var selP = liveSel ? lvPlayer(g, liveSel) : null;
+  var pad = "";
+  if(selP && !liveSubMode){
+    var AB = [["t2m","2","Anotado","made"],["t2f","2","Fallado","miss"],["t3m","3","Anotado","made"],["t3f","3","Fallado","miss"],
+      ["ftm","TL","Anotado","made"],["ftf","TL","Fallado","miss"],["orb","Reb.","Ofensivo",""],["drb","Reb.","Defensivo",""],
+      ["ast","Asist.","", ""],["stl","Robo","",""],["blk","Bloq.","",""],["tov","Pérdida","","neg"],["pf","Falta","","neg"]];
+    pad = '<div class="card" style="margin-top:.7rem;"><div class="lv-sec-t">Registrar para ' + esc(numPrefix(selP) + selP.name) + '</div><div class="lv-pad">'
+      + AB.map(function(a){ return '<button class="lv-act ' + a[3] + '" type="button" data-lact="act" data-a="' + a[0] + '"><b>' + a[1] + '</b>' + (a[2] ? "<small>" + a[2] + "</small>" : "") + '</button>'; }).join("")
+      + '</div></div>';
+  }
+  var bench = team ? sortedPlayers(team).filter(function(p){ return g.onCourt.indexOf(p.id) < 0; }).map(function(p){
+    var L = lvLine(g, p.id), out = n0(L.pf) >= 5;
+    return '<button class="lv-bc" type="button" data-lact="bench" data-id="' + p.id + '"' + ((!liveSubMode || !liveOutPid || out) ? " disabled" : "") + '>'
+      + esc(numPrefix(p) + p.name) + '<small>' + esc(p.pos || "") + " · " + lvMMSS(n0(g.playSecs[p.id])) + " jugados · " + n0(L.pf) + " faltas" + (out ? " · EXPULSADA" : "") + '</small></button>';
+  }).join("") : "";
+  var oppPad = [["o2m","+2","Anotado"],["o2f","2","Fallado"],["o3m","+3","Anotado"],["o3f","3","Fallado"],["oftm","+TL","Anotado"],["oftf","TL","Fallado"],["oorb","Reb.","Ofensivo"],["otov","Pérd.","Del rival"],["opf","Falta","Del rival"]]
+    .map(function(a){ return '<button class="lv-act" type="button" data-lact="opp" data-a="' + a[0] + '"><b>' + a[1] + '</b><small>' + a[2] + '</small></button>'; }).join("");
+  var toHist = function(side){
+    var arr = g.timeouts[side];
+    return arr.length ? arr.map(function(t){ return lvQName(t.q) + " · " + lvMMSS(t.clock); }).join(" · ") : "Ninguno todavía";
+  };
+  var luRows = g.lineups.slice().sort(function(a, b){ return n0(b.secs) - n0(a.secs); }).slice(0, 6).map(function(lu){
+    var secs = n0(lu.secs) + (lu.key === g.curKey ? lvElapsed(g) : 0);
+    var pm = n0(lu.pm) + (lu.key === g.curKey ? (lvDiff(g) - g.luEnterDiff) : 0);
+    var names = lu.pids.map(function(pid){ var p = lvPlayer(g, pid); return p ? esc(p.name.split(" ")[0]) : "—"; }).join(" · ");
+    return '<div class="lv-line"><span class="lv-lname" style="min-width:0;flex:1;">' + names + (lu.key === g.curKey ? ' <span class="chip lvl">En cancha</span>' : "") + '</span><span><b data-lvlu="' + esc(lu.key) + '">' + lvMMSS(secs) + '</b> juntos</span><span>+/− <b>' + fmtPM(Math.round(pm)) + '</b></span></div>';
+  }).join("");
+  var nq = Math.max(4, g.quarter);
+  var qHead = '<div class="qh"></div>' + [1,2,3,4,5,6].slice(0, nq).map(function(q){ return '<div class="qh">' + lvQName(q) + '</div>'; }).join("");
+  var qRow = function(label, arr){
+    return '<div>' + esc(label) + '</div>' + [0,1,2,3,4,5].slice(0, nq).map(function(i){ return '<div class="qv">' + n0(arr[i]) + '</div>'; }).join("");
+  };
+  root.innerHTML =
+      '<button class="btn" type="button" data-lact="back">← Todos los partidos en vivo</button>'
+    + '<div class="lv-score" style="margin-top:.7rem;"><div class="lv-team">' + esc(team ? team.name : "Mi equipo") + '<small>Nosotros</small></div>'
+    + '<div><div class="lv-pts">' + our + ' <small>–</small> ' + them + '</div><div class="lv-diff">Diferencia <b>' + (d >= 0 ? "+" : "") + d + '</b></div></div>'
+    + '<div class="lv-team right">' + esc(g.rival || "Rival") + '<small>Rival</small></div></div>'
+    + '<div class="lv-clockbar"><div class="lv-clock"><span class="lv-q">' + lvQFull(g.quarter) + '</span><span class="lv-time' + (left <= 120 ? " low" : "") + '" id="lvClockTime">' + lvMMSS(left) + '</span>'
+    + '<button class="btn acc lv-bigbtn" type="button" data-lact="clock">' + (g.clock.running ? IC.pause + " Pausar reloj" : IC.play + " Iniciar reloj") + '</button></div>'
+    + '<button class="btn lv-bigbtn" type="button" data-lact="undo">Deshacer última acción</button>'
+    + '<button class="btn lv-bigbtn" type="button" data-lact="endq">' + (g.quarter < 4 ? "Cerrar " + lvQName(g.quarter) : (g.quarter === 4 ? "Cerrar Q4" : "Cerrar " + lvQName(g.quarter))) + '</button></div>'
+    + '<div class="lv-meta">'
+    + '<span class="lv-mchip' + (fUs >= 5 ? " bonus" : (fUs === 4 ? " warn" : "")) + '">Faltas de equipo ' + lvQName(g.quarter) + ': <b>' + fUs + '</b>' + (fUs >= 5 ? " · BONUS" : (fUs === 4 ? " · a 1 del bonus" : "")) + '</span>'
+    + '<span class="lv-mchip' + (fTh >= 5 ? " bonus" : (fTh === 4 ? " warn" : "")) + '">Faltas del rival: <b>' + fTh + '</b>' + (fTh >= 5 ? " · BONUS" : "") + '</span>'
+    + '<span class="lv-mchip">Tiempos nosotros: <b>' + lvToLeft(g, "us") + '</b> disponibles</span>'
+    + '<span class="lv-mchip">Tiempos ' + esc(g.rival || "rival") + ': <b>' + lvToLeft(g, "them") + '</b></span></div>'
+    + alertHTML + sumHTML
+    + '<div class="lv-grid"><div>'
+    + '<div class="card"><div class="lv-sec-t">En cancha — toca una ' + TL.singular + ' y registra</div><div class="lv-court">' + court + '</div></div>'
+    + pad
+    + '<div class="card" style="margin-top:.7rem;"><div class="lv-sec-t">Puntos por cuarto</div><div class="lv-qtable" style="grid-template-columns:auto repeat(' + nq + ',1fr);">' + qHead + qRow(team ? team.name : "Nosotros", g.qUs) + qRow(g.rival || "Rival", g.qThem) + '</div></div>'
+    + (luRows ? '<div class="card" style="margin-top:.7rem;"><div class="lv-sec-t">Quintetos — minutos y +/−</div><div class="lv-lines">' + luRows + '</div></div>' : "")
+    + '</div><div>'
+    + '<div class="card"><div class="lv-sec-t">Sustituciones</div>'
+    + '<p style="color:var(--muted);margin:0 0 .6rem;">' + (liveSubMode ? (liveOutPid ? "Ahora toca en la banca quién <b style=\"color:var(--txt);\">entra</b>." : "Toca en la cancha quién <b style=\"color:var(--txt);\">sale</b>.") : "Activa el modo cambio y haz la sustitución en dos toques: quién sale y quién entra. Los minutos de cada " + TL.singular + " corren solos con el reloj.") + '</p>'
+    + '<button class="btn ' + (liveSubMode ? "acc" : "") + ' lv-bigbtn" type="button" data-lact="submode" style="width:100%;">' + (liveSubMode ? "Terminar cambios" : "Hacer un cambio") + '</button>'
+    + '<div class="lv-sec-t" style="margin-top:.8rem;">Banca</div><div class="lv-bench">' + bench + '</div></div>'
+    + '<div class="card" style="margin-top:.7rem;"><div class="lv-sec-t">Rival — registro rápido</div><div class="lv-opp">' + oppPad + '</div></div>'
+    + '<div class="card" style="margin-top:.7rem;"><div class="lv-sec-t">Tiempos pedidos</div>'
+    + '<button class="btn acc lv-bigbtn" type="button" data-lact="to" data-side="us" style="width:100%;margin-bottom:.5rem;">Tiempo — nosotros (quedan ' + lvToLeft(g, "us") + ')</button>'
+    + '<button class="btn lv-bigbtn" type="button" data-lact="to" data-side="them" style="width:100%;">Tiempo — ' + esc(g.rival || "rival") + ' (quedan ' + lvToLeft(g, "them") + ')</button>'
+    + '<p style="color:var(--muted);margin:.6rem 0 0;font-size:.9rem;">Nosotros: ' + toHist("us") + '<br/>' + esc(g.rival || "Rival") + ': ' + toHist("them") + '<br/>Regla FIBA: 2 en la primera mitad y 3 en la segunda (máx. 2 en los últimos 2:00 del Q4); 1 por prórroga.</p></div>'
+    + '<div class="card" style="margin-top:.7rem;"><div class="lv-sec-t">Alertas tácticas</div>'
+    + '<form id="lvCfgForm"><div class="lv-form" style="grid-template-columns:1fr 1fr;">'
+    + '<div><label for="lvC1">Racha rival (pts)</label><input id="lvC1" type="number" min="2" max="30" value="' + g.cfg.run + '" /></div>'
+    + '<div><label for="lvC2">Pérdidas corridas</label><input id="lvC2" type="number" min="1" max="10" value="' + g.cfg.tov + '" /></div>'
+    + '<div><label for="lvC3">Reb. of. por cuarto</label><input id="lvC3" type="number" min="1" max="15" value="' + g.cfg.orb + '" /></div>'
+    + '<div><label for="lvC4">Ventaja: de +</label><input id="lvC4" type="number" min="2" max="40" value="' + g.cfg.leadFrom + '" /></div>'
+    + '<div><label for="lvC5">…se reduce a +</label><input id="lvC5" type="number" min="0" max="39" value="' + g.cfg.leadTo + '" /></div>'
+    + '</div><button class="btn" type="submit" style="margin-top:.7rem;">Guardar umbrales</button></form></div>'
+    + '</div></div>';
+}
+/* ----- Acciones de registro ----- */
+function lvAct(g, a){
+  var pid = liveSel, L = pid ? lvLine(g, pid) : null;
+  if(!L) return;
+  if(n0(L.pf) >= 5){ toast("Esa jugadora ya salió por faltas — haz el cambio"); return; }
+  lvPushUndo(g);
+  var qi = g.quarter - 1, scored = 0;
+  if(a === "t2m"){ L.fgm++; L.fga++; L.pts += 2; scored = 2; }
+  else if(a === "t2f"){ L.fga++; }
+  else if(a === "t3m"){ L.fgm++; L.fga++; L.tpm++; L.tpa++; L.pts += 3; scored = 3; }
+  else if(a === "t3f"){ L.fga++; L.tpa++; }
+  else if(a === "ftm"){ L.ftm++; L.fta++; L.pts += 1; scored = 1; }
+  else if(a === "ftf"){ L.fta++; }
+  else if(a === "orb"){ L.orb++; g.qUsX[qi].orb++; }
+  else if(a === "drb"){ L.drb++; }
+  else if(a === "ast"){ L.ast++; }
+  else if(a === "stl"){ L.stl++; }
+  else if(a === "blk"){ L.blk++; }
+  else if(a === "tov"){ L.tov++; g.qUsX[qi].tov++; g.track.tovStreak++; }
+  else if(a === "pf"){
+    L.pf++; g.qFoulsUs[qi]++;
+    if(n0(L.pf) === 4) toast("4ª falta — cuidado, una más y sale del partido");
+    if(n0(L.pf) >= 5) toast("5ª falta — expulsada por faltas (FIBA). Haz el cambio.");
+  }
+  if(scored > 0){ g.qUs[qi] += scored; g.track.runThem = 0; g.track.tovStreak = 0; }
+  lvCheckAlerts(g, a === "tov" ? "ourTov" : "");
+  save(); renderLive();
+}
+function lvOppAct(g, a){
+  lvPushUndo(g);
+  var qi = g.quarter - 1, o = g.opp, scored = 0;
+  if(a === "o2m"){ o.fgm++; o.fga++; scored = 2; }
+  else if(a === "o2f"){ o.fga++; }
+  else if(a === "o3m"){ o.fgm++; o.fga++; o.tpm++; o.tpa++; scored = 3; }
+  else if(a === "o3f"){ o.fga++; o.tpa++; }
+  else if(a === "oftm"){ o.ftm++; o.fta++; scored = 1; }
+  else if(a === "oftf"){ o.fta++; }
+  else if(a === "oorb"){ o.orb++; g.qThemX[qi].orb++; }
+  else if(a === "otov"){ o.tov++; g.qThemX[qi].tov++; }
+  else if(a === "opf"){ g.qFoulsThem[qi]++; }
+  if(scored > 0){ g.qThem[qi] += scored; g.track.runThem += scored; }
+  lvCheckAlerts(g, scored > 0 ? "themScore" : (a === "oorb" ? "themOrb" : ""));
+  save(); renderLive();
+}
+function lvDoSub(g, outPid, inPid){
+  lvPushUndo(g);
+  lvSettle(g);
+  lvCloseStints(g);
+  var ix = g.onCourt.indexOf(outPid);
+  if(ix >= 0) g.onCourt[ix] = inPid;
+  g.enterDiff[inPid] = lvDiff(g);
+  lvSetLineup(g);
+  liveSel = inPid; liveOutPid = "";
+  save(); renderLive();
+  var po = lvPlayer(g, outPid), pi = lvPlayer(g, inPid);
+  toast("Cambio: sale " + (po ? po.name : "") + " · entra " + (pi ? pi.name : ""));
+}
+function lvEndQuarter(g){
+  lvSettle(g);
+  g.clock.running = false; g.clock.segStart = null;
+  lvCloseStints(g);
+  var q = g.quarter;
+  lvMakeSummary(g, "q", q);
+  if(q === 2) lvMakeSummary(g, "half", 2);
+  if(q < 4){
+    g.quarter = q + 1; g.clock.left = g.qLen;
+    save(); renderLive();
+    toast("Cerrado el " + lvQFull(q) + " — resumen generado. Empieza el " + lvQFull(g.quarter) + ".");
+    return;
+  }
+  if(lvOurPts(g) === lvThemPts(g)){
+    g.quarter = q + 1; g.clock.left = 300;
+    save(); renderLive();
+    toast("Empate al cierre — prórroga de 5:00. Resumen del " + lvQFull(q) + " generado.");
+    return;
+  }
+  lvFinalize(g);
+}
+function lvFinalize(g){
+  lvSettle(g);
+  g.clock.running = false; g.clock.segStart = null;
+  lvCloseStints(g);
+  lvMakeSummary(g, "final", g.quarter);
+  var sg = { id:uid("g"), teamId:g.teamId, rival:g.rival, date:g.date, trans:0,
+    qUs:[0,0,0,0], qThem:[0,0,0,0], opp:JSON.parse(JSON.stringify(g.opp)), lines:{}, lineups:[], shots:[] };
+  for(var i = 0; i < g.qUs.length; i++){
+    var ix = Math.min(3, i);
+    sg.qUs[ix] += n0(g.qUs[i]); sg.qThem[ix] += n0(g.qThem[i]);
+  }
+  Object.keys(g.lines).forEach(function(pid){
+    var L = JSON.parse(JSON.stringify(g.lines[pid]));
+    L.min = Math.round(n0(g.playSecs[pid]) / 6) / 10;
+    L.pm = Math.round(n0(g.pmClosed[pid]));
+    if(STAT_FIELDS.some(function(k){ return n0(L[k]) > 0; })) sg.lines[pid] = L;
+  });
+  g.lineups.forEach(function(lu){
+    if(n0(lu.secs) >= 30) sg.lineups.push({ id:uid("lu"), pids:lu.pids.slice(), min:Math.round(n0(lu.secs) / 6) / 10, pm:Math.round(n0(lu.pm)) });
+  });
+  normGame(sg);
+  state.stats.push(sg);
+  g.statsId = sg.id; g.status = "final";
+  save(); renderLive();
+  toast("Partido guardado en el Stats Center — listo para su Post Game Report");
+}
+function lvRenderFinal(root, g){
+  var team = lvTeam(g);
+  var order = Object.keys(g.summaries);
+  var sums = order.map(function(k){
+    var sm = g.summaries[k];
+    return '<div class="lv-sum"><h4>' + esc(sm.title) + '</h4><ul>' + sm.lines.map(function(l){ return "<li>" + l + "</li>"; }).join("") + '</ul></div>';
+  }).join("");
+  var lines = "";
+  if(team){
+    lines = '<div class="st-sec"><h3>Líneas finales</h3><div class="lv-lines">' + sortedPlayers(team).map(function(p){
+      var L = g.lines[p.id]; if(!L) return "";
+      return '<div class="lv-line"><span class="lv-lname">' + esc(numPrefix(p) + p.name) + '</span><span><b>' + n0(L.pts) + '</b> pts</span><span>' + (n0(L.orb) + n0(L.drb)) + ' reb</span><span>' + n0(L.ast) + ' ast</span><span>' + n0(L.stl) + ' rob</span><span>' + n0(L.tov) + ' pérd</span><span>' + n0(L.pf) + ' faltas</span><span>' + lvMMSS(n0(g.playSecs[p.id])) + ' min</span><span>+/− <b>' + fmtPM(Math.round(n0(g.pmClosed[p.id]))) + '</b></span></div>';
+    }).join("") + '</div></div>';
+  }
+  root.innerHTML = '<button class="btn" type="button" data-lact="back">← Todos los partidos en vivo</button>'
+    + '<div class="lv-score" style="margin-top:.7rem;"><div class="lv-team">' + esc(team ? team.name : "Mi equipo") + '<small>Final</small></div>'
+    + '<div><div class="lv-pts">' + lvOurPts(g) + ' <small>–</small> ' + lvThemPts(g) + '</div><div class="lv-diff">' + esc(g.rival || "Rival") + " · " + (g.date ? esc(fmtDate(g.date)) : "") + '</div></div>'
+    + '<div class="lv-team right">' + esc(g.rival || "Rival") + '<small>Rival</small></div></div>'
+    + sums + lines
+    + '<div style="display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem;">'
+    + (g.statsId ? '<button class="btn acc lv-bigbtn" type="button" data-lact="tostats">Abrir en Stats Center (corregir líneas)</button><button class="btn lv-bigbtn" type="button" data-lact="topgr">Crear su Post Game Report</button>' : "")
+    + '</div>'
+    + '<p style="color:var(--muted);margin-top:.7rem;">El partido ya vive en el Stats Center con sus líneas por jugadora, puntos por cuarto y quintetos con minutos y +/−. Cualquier corrección manual de una línea se hace en el detalle del partido en el Stats Center.</p>';
+}
+/* ----- Reloj en vivo (solo actualiza textos, sin re-render) ----- */
+setInterval(function(){
+  var g = liveOpenId ? findLiveGame(liveOpenId) : null;
+  if(!g || g.status === "final" || currentNav !== "envivo") return;
+  var ct = document.getElementById("lvClockTime");
+  if(ct){
+    var left = lvClockLeft(g);
+    ct.textContent = lvMMSS(left);
+    ct.classList.toggle("low", left <= 120);
+    if(g.clock.running && left <= 0){
+      lvSettle(g); g.clock.running = false; g.clock.segStart = null; g.clock.left = 0;
+      lvBeep(); save(); renderLive();
+      toast("Se acabó el reloj del " + lvQFull(g.quarter) + " — ciérralo cuando estés listo");
+      return;
+    }
+  }
+  document.querySelectorAll("[data-lvmin]").forEach(function(el){
+    var pid = el.getAttribute("data-lvmin");
+    el.textContent = lvMMSS(lvSecs(g, pid));
+  });
+}, 500);
+document.addEventListener("visibilitychange", function(){
+  if(document.hidden && liveOpenId){
+    var g = findLiveGame(liveOpenId);
+    if(g && g.status !== "final"){ lvSettle(g); save(); }
+  }
+});
+/* ----- Eventos de la vista ----- */
+(function(){
+  var root = document.getElementById("liveRoot");
+  if(!root) return;
+  root.addEventListener("submit", function(e){
+    if(e.target.id === "lvNewForm"){
+      e.preventDefault();
+      lvDraft.rival = document.getElementById("lvRival").value.trim();
+      lvDraft.date = document.getElementById("lvFecha").value || todayStr();
+      lvDraft.qLen = +document.getElementById("lvQLen").value || 600;
+      if(lvDraft.starters.length !== 5){ toast("Elige exactamente 5 para el quinteto inicial"); return; }
+      var team = activeTeam(); if(!team) return;
+      var g = normLiveGame({ id:uid("lv"), teamId:team.id, rival:lvDraft.rival, date:lvDraft.date,
+        qLen:lvDraft.qLen, quarter:1, onCourt:lvDraft.starters.slice(),
+        cfg:{ run:lvDraft.run, tov:lvDraft.tov, orb:lvDraft.orb, leadFrom:lvDraft.leadFrom, leadTo:lvDraft.leadTo } });
+      g.clock = { left:g.qLen, running:false, segStart:null };
+      lvDraft.starters.forEach(function(pid){ lvLine(g, pid); g.playSecs[pid] = 0; g.enterDiff[pid] = 0; });
+      lvSetLineup(g);
+      state.liveGames.push(g);
+      liveOpenId = g.id; liveSel = ""; liveSubMode = false; liveOutPid = ""; lvAlert = null;
+      save(); renderLive(); window.scrollTo({ top:0 });
+      toast("Partido en vivo creado — inicia el reloj cuando ruede el balón");
+      return;
+    }
+    if(e.target.id === "lvCfgForm"){
+      e.preventDefault();
+      var g2 = liveOpenId ? findLiveGame(liveOpenId) : null; if(!g2) return;
+      g2.cfg.run = Math.max(2, +document.getElementById("lvC1").value || 8);
+      g2.cfg.tov = Math.max(1, +document.getElementById("lvC2").value || 3);
+      g2.cfg.orb = Math.max(1, +document.getElementById("lvC3").value || 4);
+      g2.cfg.leadFrom = Math.max(2, +document.getElementById("lvC4").value || 12);
+      g2.cfg.leadTo = Math.max(0, +document.getElementById("lvC5").value || 0);
+      save(); toast("Umbrales de alerta guardados");
+      return;
+    }
+  });
+  root.addEventListener("input", function(e){
+    if(!lvDraft) return;
+    if(e.target.id === "lvRival") lvDraft.rival = e.target.value;
+    if(e.target.id === "lvFecha") lvDraft.date = e.target.value;
+    if(e.target.id === "lvCfgRun") lvDraft.run = +e.target.value || 8;
+    if(e.target.id === "lvCfgTov") lvDraft.tov = +e.target.value || 3;
+    if(e.target.id === "lvCfgOrb") lvDraft.orb = +e.target.value || 4;
+    if(e.target.id === "lvCfgLeadFrom") lvDraft.leadFrom = +e.target.value || 12;
+    if(e.target.id === "lvCfgLeadTo") lvDraft.leadTo = +e.target.value || 0;
+  });
+  root.addEventListener("change", function(e){
+    if(lvDraft && e.target.id === "lvQLen") lvDraft.qLen = +e.target.value || 600;
+  });
+  root.addEventListener("click", function(e){
+    var b = e.target.closest("[data-lact]");
+    if(!b) return;
+    var act = b.getAttribute("data-lact"), id = b.getAttribute("data-id");
+    var g = liveOpenId ? findLiveGame(liveOpenId) : null;
+    if(act === "pick"){
+      if(!lvDraft) lvDraftInit();
+      var ix = lvDraft.starters.indexOf(id);
+      if(ix >= 0) lvDraft.starters.splice(ix, 1);
+      else if(lvDraft.starters.length < 5) lvDraft.starters.push(id);
+      else { toast("Ya van 5 — toca una elegida para quitarla"); return; }
+      renderLive(); return;
+    }
+    if(act === "open"){ liveOpenId = id; liveSel = ""; liveSubMode = false; liveOutPid = ""; lvAlert = null; renderLive(); window.scrollTo({ top:0 }); return; }
+    if(act === "del"){
+      var dg = findLiveGame(id); if(!dg) return;
+      confirmDlg("Eliminar registro en vivo", "Se elimina el partido en vivo contra " + (dg.rival || "el rival") + " con todo su registro. Si ya terminó y se guardó en el Stats Center, aquel partido no se toca.", "Eliminar", function(){
+        state.liveGames = state.liveGames.filter(function(x){ return x.id !== id; });
+        if(liveOpenId === id) liveOpenId = null;
+        save(); renderLive(); toast("Registro en vivo eliminado");
+      });
+      return;
+    }
+    if(!g) return;
+    if(act === "back"){ lvSettle(g); save(); liveOpenId = null; lvAlert = null; renderLive(); return; }
+    if(act === "alertx"){ lvAlert = null; renderLive(); return; }
+    if(act === "ai"){ aiTool = "def"; aiDefProblem = id || "trans"; showView("ai", "ai"); return; }
+    if(act === "tostats"){ if(g.statsId) openStatsGame(g.statsId); return; }
+    if(act === "topgr"){ pgrOpenId = g.statsId || null; showView("informe", "informe"); return; }
+    if(g.status === "final") return;
+    if(act === "clock"){
+      lvSettle(g);
+      g.clock.running = !g.clock.running;
+      g.clock.segStart = g.clock.running ? Date.now() : null;
+      save(); renderLive(); return;
+    }
+    if(act === "undo"){ lvUndo(g); return; }
+    if(act === "court"){
+      if(liveSubMode){ liveOutPid = (liveOutPid === id) ? "" : id; renderLive(); return; }
+      liveSel = (liveSel === id) ? "" : id; renderLive(); return;
+    }
+    if(act === "submode"){
+      liveSubMode = !liveSubMode; liveOutPid = "";
+      if(liveSubMode) liveSel = "";
+      renderLive(); return;
+    }
+    if(act === "bench"){
+      if(liveSubMode && liveOutPid) lvDoSub(g, liveOutPid, id);
+      return;
+    }
+    if(act === "act"){ lvAct(g, b.getAttribute("data-a")); return; }
+    if(act === "opp"){ lvOppAct(g, b.getAttribute("data-a")); return; }
+    if(act === "to"){ lvTakeTimeout(g, b.getAttribute("data-side")); return; }
+    if(act === "endq"){
+      var what = g.quarter < 4 ? ("Se genera el resumen del " + lvQFull(g.quarter) + (g.quarter === 2 ? " y el del medio tiempo" : "") + " y se abre el siguiente cuarto.")
+        : (lvOurPts(g) === lvThemPts(g) ? "Hay empate: se genera el resumen y se abre la prórroga de 5:00."
+        : "Se genera el resumen final y el partido queda guardado en el Stats Center con sus líneas, cuartos y quintetos.");
+      confirmDlg("Cerrar el " + lvQFull(g.quarter), what, "Cerrar cuarto", function(){ lvEndQuarter(g); });
+      return;
+    }
+  });
+})();
 /* ================= Inicio ================= */
 document.getElementById("libCat").innerHTML = '<option value="todas">Todas las categorías</option>' + Object.keys(CATS).map(function(k){ return '<option value="'+k+'">'+CATS[k].n+'</option>'; }).join("");
 document.getElementById("libDiff").innerHTML = '<option value="todas">Todas las dificultades</option>' + LEVELS.map(function(l){ return '<option>'+l+'</option>'; }).join("");
