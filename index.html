@@ -1870,7 +1870,7 @@
             <button class="btn" id="clearArrowsBtn" type="button">Borrar símbolos del paso</button>
             <button class="btn danger" id="clearAllBtn" type="button">Reiniciar pizarra</button>
           </div>
-          <p class="hint">Los símbolos mueven la jugada: al dibujar Corte, Drible o Pantalla desde una jugadora, ella queda al final de la flecha en el paso siguiente; con Pase, el balón pasa en el paso siguiente a la jugadora donde termina la flecha — y si aún no hay paso siguiente, se crea solo. También puedes arrastrar el balón directamente de una jugadora a otra con la herramienta Mover, o tocar una ficha con la herramienta Balón. Cada paso guarda posiciones, balón y símbolos por separado. Desde «Herramientas avanzadas» añades jugadoras y defensoras extra (hasta 10 por lado, ideal para drills) y conos para marcar estaciones o recorridos; el símbolo «Tiro» dibuja el lanzamiento hacia el canasto.</p>
+          <p class="hint">Los símbolos mueven la jugada: al dibujar Corte, Drible o Pantalla desde una jugadora, ella queda al final de la flecha en el paso siguiente; con Pase, el balón pasa en el paso siguiente a la jugadora donde termina la flecha — y si aún no hay paso siguiente, se crea solo. El Corte sigue tu dedo: no todos los cortes son rectos, así que traza la trayectoria tal como se corre — en curva rozando una pantalla (curl), en V, rodeando a una defensora — y el símbolo la dibuja así, curva incluida; al reproducir la jugada, la jugadora recorre esa misma curva. Si arrastras en línea recta, el corte queda recto como siempre. También puedes arrastrar el balón directamente de una jugadora a otra con la herramienta Mover, o tocar una ficha con la herramienta Balón. Cada paso guarda posiciones, balón y símbolos por separado. Desde «Herramientas avanzadas» añades jugadoras y defensoras extra (hasta 10 por lado, ideal para drills) y conos para marcar estaciones o recorridos; el símbolo «Tiro» dibuja el lanzamiento hacia el canasto.</p>
         </div>
         <form class="card saveform" id="savePlayForm">
           <div>
@@ -2363,6 +2363,14 @@ var LEVELS = ["Principiante","Intermedio","Avanzado","Élite"];
 function T(id,label,kind){ return { id:id, label:label, kind:kind }; }
 function S(pos,ball,arrows){ return { pos:pos, ball:ball, arrows:arrows||[] }; }
 function A(type,x1,y1,x2,y2){ return { type:type, x1:x1, y1:y1, x2:x2, y2:y2 }; }
+/* Flecha con trayectoria: la lista de puntos ES el recorrido (curl, corte
+   en V, salida rozando la pantalla). x1/y1 y x2/y2 quedan sincronizados
+   con el primer y el último punto para que todo lo demás (qué ficha se
+   mueve, dónde termina) funcione igual que con la flecha recta. */
+function AP(type,pts){
+  var f = pts[0], l = pts[pts.length-1];
+  return { type:type, x1:f[0], y1:f[1], x2:l[0], y2:l[1], pts:pts };
+}
 
 var DEFAULT_PLAYS = [
   { id:"p-cuernos", name:"Cuernos — continuación al aro", cat:"ofensiva", lvl:"Intermedio",
@@ -2890,7 +2898,7 @@ var EXTRA_VISUALS = {
     steps:[
       S({"1":[75,102],"5":[64,34],"2":[86,20]}, "1"),
       S({"1":[75,102],"5":[64,34],"2":[56,54]}, "2",
-        [A("screen",70,28,66,32), A("cut",84,22,59,51), A("pass",73,99,58,56), A("shot",56,54,75,16)])
+        [A("screen",70,28,66,32), AP("cut",[[84,22],[76,25],[68,31],[64,38],[61,46],[59,51]]), A("pass",73,99,58,56), A("shot",56,54,75,16)])
     ]},
   "n3": { id:"viz-n3", name:"Tiro en movimiento — recepción en carrera", court:"half",
     tokens:[T("1","1","off"),T("2","2","off"),T("3","3","off")],
@@ -4302,7 +4310,7 @@ var IC = {
   edit:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>',
   lib:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V6a2 2 0 0 1 2-2h13v13H6a2 2 0 0 0-2 2Zm0 0a2 2 0 0 0 2 2h13"/></svg>',
   move:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M3 12h18M12 3l-2.5 2.5M12 3l2.5 2.5M12 21l-2.5-2.5M12 21l2.5-2.5M3 12l2.5-2.5M3 12l2.5 2.5M21 12l-2.5-2.5M21 12l-2.5 2.5"/></svg>',
-  cut:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20L18 6M12 5h6v6"/></svg>',
+  cut:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20Q9 15 18 6M12 5h6v6"/></svg>',
   pass:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20L18 6" stroke-dasharray="3.5 3"/><path d="M12 5h6v6"/></svg>',
   dribble:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19c3-1 3-4 6-5s3-4 6-5c1.7-.6 2.7-1.6 3.5-3"/><path d="M13 5h6v6"/></svg>',
   screen:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20L16 8"/><path d="M13.2 5.2l5.6 5.6"/></svg>',
@@ -4360,7 +4368,58 @@ function courtMarkup(uidp, mode){
   + '<path d="M57 140 A18 18 0 0 1 93 140" fill="none" stroke="#ece5d8" stroke-width="1.2"/>'
   + marker;
 }
+/* Ruta suave por una lista de puntos: curvas cuadráticas encadenadas por
+   los puntos medios, para que el trazo siga la trayectoria que el dedo
+   dibujó (un corte no siempre es una recta: hay curls, cortes en V y
+   salidas que rozan la pantalla). */
+function smoothPath(pts){
+  var d = "M"+pts[0][0]+" "+pts[0][1];
+  for(var i=1;i<pts.length-1;i++){
+    var mx = (pts[i][0]+pts[i+1][0])/2, my = (pts[i][1]+pts[i+1][1])/2;
+    d += " Q"+pts[i][0]+" "+pts[i][1]+" "+mx+" "+my;
+  }
+  var l = pts[pts.length-1];
+  return d + " L"+l[0]+" "+l[1];
+}
+/* Punto sobre la polilínea de una trayectoria al recorrer la fracción t de
+   su longitud total: así la ficha animada sigue la curva del símbolo en
+   vez de cruzar en línea recta de un paso al siguiente. */
+function pointAlongPath(pts, t){
+  var cum = [0], total = 0, i;
+  for(i=1;i<pts.length;i++){ total += Math.hypot(pts[i][0]-pts[i-1][0], pts[i][1]-pts[i-1][1]); cum.push(total); }
+  if(total <= 0) return [pts[0][0], pts[0][1]];
+  var d = Math.max(0, Math.min(1, t)) * total;
+  for(i=1;i<cum.length;i++){
+    if(d <= cum[i]){
+      var seg = (cum[i]-cum[i-1]) || 1, u = (d-cum[i-1])/seg;
+      return [ pts[i-1][0]+(pts[i][0]-pts[i-1][0])*u, pts[i-1][1]+(pts[i][1]-pts[i-1][1])*u ];
+    }
+  }
+  var l = pts[pts.length-1];
+  return [l[0], l[1]];
+}
+/* Para una transición entre pasos, encuentra qué ficha se mueve por cada
+   símbolo con trayectoria: la flecha cuyo inicio coincide con la posición
+   de la ficha en el paso de salida y cuyo final coincide con su posición
+   en el paso de llegada. Se buscan en los símbolos de ambos pasos porque
+   el editor los guarda en el paso donde se dibujan y el catálogo en el
+   paso al que llega el movimiento. */
+function arrowPathMap(arrowSets, from, target){
+  var map = {}, all = [];
+  arrowSets.forEach(function(set){ (set || []).forEach(function(a){ if(a.pts && a.pts.length > 2) all.push(a); }); });
+  if(!all.length) return map;
+  for(var id in target){
+    var f = from[id], tg = target[id];
+    if(!f || !tg) continue;
+    for(var i=0;i<all.length;i++){
+      var a = all[i];
+      if(Math.hypot(a.x1-f[0], a.y1-f[1]) <= 7 && Math.hypot(a.x2-tg[0], a.y2-tg[1]) <= 7){ map[id] = a.pts; break; }
+    }
+  }
+  return map;
+}
 function arrowPath(a){
+  if(a.pts && a.pts.length > 2) return smoothPath(a.pts);
   if(a.type === "shot"){
     /* El tiro se dibuja como un arco: la parábola del lanzamiento hacia el
        canasto, con la flecha en el extremo final. */
@@ -4400,6 +4459,8 @@ function drawArrow(g, a, uidp){
    coach ve en la leyenda sea exactamente lo que ve en el diagrama. */
 function legendArrowSVG(type, uidp){
   var a = { type:type, x1:5, y1:21, x2:40, y2:9 };
+  /* La muestra del Corte va en curva, como se dibujan los cortes reales. */
+  if(type === "cut") a.pts = [[5,21],[15,22],[27,15],[40,9]];
   var col = type==="pass" ? "#8fd0d4" : (type==="shot" ? "#ffc53d" : "#ece5d8");
   var s = '<svg viewBox="0 0 48 30" width="48" height="30" aria-hidden="true">'
     + '<defs><marker id="ah-'+uidp+'" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.6" markerHeight="6.6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#d8e2da"/></marker></defs>';
@@ -4432,7 +4493,7 @@ function symbolLegendHTML(uidp){
     + item(legendTokenSVG("off"), "Jugadora", "Círculo con su número; cada una con su color")
     + item(legendTokenSVG("def"), "Defensora", "Círculo oscuro marcado con X y su número")
     + item(legendTokenSVG("ball"), "Balón", "El punto naranja señala quién lo tiene")
-    + item(legendArrowSVG("cut", uidp+"c"), "Corte", "Línea continua: se mueve sin balón")
+    + item(legendArrowSVG("cut", uidp+"c"), "Corte", "Línea continua, recta o curva según tu trazo: se mueve sin balón")
     + item(legendArrowSVG("pass", uidp+"p"), "Pase", "Línea punteada: el balón va a otra jugadora")
     + item(legendArrowSVG("dribble", uidp+"d"), "Drible", "Línea ondulada: avanza botando el balón")
     + item(legendArrowSVG("screen", uidp+"s"), "Pantalla", "Línea con barra al final: bloquea a la defensora")
@@ -4542,6 +4603,12 @@ PlayAnimator.prototype.syncUI = function(){
 PlayAnimator.prototype.tweenTo = function(targetPos, targetBall, dur, done){
   var from = {}, self = this;
   for(var id in this.cur) from[id] = [this.cur[id][0], this.cur[id][1]];
+  /* Si el movimiento de una ficha lo describe un corte con trayectoria,
+     la ficha recorre la curva durante la animación. */
+  var psets = [];
+  if(this.data.steps[this.step]) psets.push(this.data.steps[this.step].arrows);
+  if(this.data.steps[this.step+1]) psets.push(this.data.steps[this.step+1].arrows);
+  var pathMap = arrowPathMap(psets, from, targetPos);
   var fromBall = this.ballId;
   /* Si el balón cambia de manos en este paso, viaja por el aire de la
      pasadora a la receptora con la misma curva de la animación, en vez de
@@ -4555,7 +4622,8 @@ PlayAnimator.prototype.tweenTo = function(targetPos, targetBall, dur, done){
     var t = Math.min(1, (ts-start)/dur), e = t<.5 ? 2*t*t : 1-Math.pow(-2*t+2,2)/2;
     for(var id in targetPos){
       var f = from[id] || targetPos[id];
-      self.cur[id] = [ f[0]+(targetPos[id][0]-f[0])*e, f[1]+(targetPos[id][1]-f[1])*e ];
+      self.cur[id] = pathMap[id] ? pointAlongPath(pathMap[id], e)
+        : [ f[0]+(targetPos[id][0]-f[0])*e, f[1]+(targetPos[id][1]-f[1])*e ];
     }
     var ballPt = null;
     if(ballFlies){
@@ -5500,7 +5568,10 @@ function setCourtMode(mode){
   if(mode === "half"){
     board.steps.forEach(function(st){
       for(var id in st.pos) st.pos[id] = [st.pos[id][0], Math.min(136, st.pos[id][1])];
-      (st.arrows || []).forEach(function(a){ a.y1 = Math.min(136, a.y1); a.y2 = Math.min(136, a.y2); });
+      (st.arrows || []).forEach(function(a){
+        a.y1 = Math.min(136, a.y1); a.y2 = Math.min(136, a.y2);
+        (a.pts || []).forEach(function(p){ p[1] = Math.min(136, p[1]); });
+      });
     });
   }
   save(); renderBoard();
@@ -5562,7 +5633,11 @@ function renderBoardArrows(){
   boardEls.arrows.innerHTML = "";
   curStep().arrows.forEach(function(a, idx){
     var g = drawArrow(boardEls.arrows, a, "big");
-    var hit = el("line", { x1:a.x1, y1:a.y1, x2:a.x2, y2:a.y2, stroke:"rgba(0,0,0,0)", "stroke-width":7, "data-arrow":idx, style:"cursor:pointer" }, g);
+    /* El área tocable de la goma sigue la trayectoria del símbolo: en un
+       corte curvo, tocar la curva lo borra, no solo la recta entre extremos. */
+    var hit = (a.pts && a.pts.length > 2)
+      ? el("path", { d:arrowPath(a), fill:"none", stroke:"rgba(0,0,0,0)", "stroke-width":7, "data-arrow":idx, style:"cursor:pointer" }, g)
+      : el("line", { x1:a.x1, y1:a.y1, x2:a.x2, y2:a.y2, stroke:"rgba(0,0,0,0)", "stroke-width":7, "data-arrow":idx, style:"cursor:pointer" }, g);
     hit.addEventListener("pointerdown", function(ev){
       if(tool !== "erase") return;
       ev.stopPropagation();
@@ -5614,6 +5689,12 @@ function bigTween(targetPos, targetBall, fromBall, dur, done){
   var from = {}, cur = {};
   var src = boardDisplay || curStep().pos;
   for(var id in src) { from[id] = [src[id][0], src[id][1]]; cur[id] = [src[id][0], src[id][1]]; }
+  /* Igual que en las mini-pizarras: un corte con trayectoria se recorre
+     por su curva, no en línea recta. board.cur ya es el paso de llegada. */
+  var psets = [];
+  if(board.steps[board.cur-1]) psets.push(board.steps[board.cur-1].arrows);
+  if(board.steps[board.cur]) psets.push(board.steps[board.cur].arrows);
+  var pathMap = arrowPathMap(psets, from, targetPos);
   /* Igual que en las mini-pizarras: si el balón cambia de manos, viaja de
      la pasadora a la receptora durante la animación. */
   var ballFlies = !!(fromBall && targetBall && fromBall !== targetBall && from[fromBall] && targetPos[targetBall]);
@@ -5624,7 +5705,8 @@ function bigTween(targetPos, targetBall, fromBall, dur, done){
     var t = Math.min(1, (ts-start)/dur), e = t<.5 ? 2*t*t : 1-Math.pow(-2*t+2,2)/2;
     for(var id in targetPos){
       var f = from[id] || targetPos[id];
-      cur[id] = [ f[0]+(targetPos[id][0]-f[0])*e, f[1]+(targetPos[id][1]-f[1])*e ];
+      cur[id] = pathMap[id] ? pointAlongPath(pathMap[id], e)
+        : [ f[0]+(targetPos[id][0]-f[0])*e, f[1]+(targetPos[id][1]-f[1])*e ];
     }
     boardDisplay = cur;
     var ballPt = null;
@@ -6109,6 +6191,36 @@ function applySymbolMovement(a){
   }
   /* Tiro: el símbolo es el lanzamiento mismo; no mueve fichas ni balón. */
 }
+/* El Corte sigue el dedo: mientras se dibuja se muestrea la trayectoria
+   y al soltar se simplifica (Douglas–Peucker). Si el trazo se desvía de la
+   recta más que un margen mínimo, el símbolo guarda la curva; si el coach
+   arrastró en línea recta, el símbolo queda recto como siempre. */
+function maxChordDeviation(pts){
+  var a = pts[0], b = pts[pts.length-1];
+  var dx = b[0]-a[0], dy = b[1]-a[1], len = Math.hypot(dx, dy) || 1, m = 0;
+  for(var i=1;i<pts.length-1;i++){
+    var d = Math.abs((pts[i][0]-a[0])*dy - (pts[i][1]-a[1])*dx) / len;
+    if(d > m) m = d;
+  }
+  return m;
+}
+function simplifyPts(pts, eps){
+  if(pts.length <= 2) return pts.slice();
+  var keep = [], i;
+  for(i=0;i<pts.length;i++) keep.push(false);
+  keep[0] = true; keep[pts.length-1] = true;
+  (function rec(a, b){
+    var ax = pts[a][0], ay = pts[a][1];
+    var dx = pts[b][0]-ax, dy = pts[b][1]-ay, len = Math.hypot(dx, dy) || 1;
+    var dmax = 0, idx = -1;
+    for(var j=a+1;j<b;j++){
+      var d = Math.abs((pts[j][0]-ax)*dy - (pts[j][1]-ay)*dx) / len;
+      if(d > dmax){ dmax = d; idx = j; }
+    }
+    if(dmax > eps && idx > 0){ keep[idx] = true; rec(a, idx); rec(idx, b); }
+  })(0, pts.length-1);
+  return pts.filter(function(p, i){ return keep[i]; });
+}
 var bigSvg = document.getElementById("bigSvg");
 bigSvg.addEventListener("pointerdown", function(ev){
   if(bigAnim.playing) return;
@@ -6139,7 +6251,8 @@ bigSvg.addEventListener("pointerdown", function(ev){
     }
     return;
   }
-  drag = { type:"draw", x1:pt.x, y1:pt.y, x2:pt.x, y2:pt.y };
+  drag = { type:"draw", x1:pt.x, y1:pt.y, x2:pt.x, y2:pt.y,
+           pts:(tool === "cut" ? [[pt.x, pt.y]] : null) };
   bigSvg.setPointerCapture(ev.pointerId);
 });
 bigSvg.addEventListener("pointermove", function(ev){
@@ -6152,8 +6265,14 @@ bigSvg.addEventListener("pointermove", function(ev){
     if(boardBuilt && boardBuilt.ball) boardBuilt.ball.setAttribute("transform", "translate("+pt.x+" "+pt.y+")");
   } else if(drag.type === "draw"){
     drag.x2 = pt.x; drag.y2 = pt.y;
+    if(drag.pts && drag.pts.length < 80){
+      var lp = drag.pts[drag.pts.length-1];
+      if(Math.hypot(pt.x-lp[0], pt.y-lp[1]) >= 1.4) drag.pts.push([pt.x, pt.y]);
+    }
     boardEls.preview.innerHTML = "";
-    drawArrow(boardEls.preview, { type:tool, x1:drag.x1, y1:drag.y1, x2:drag.x2, y2:drag.y2 }, "big");
+    var prev = { type:tool, x1:drag.x1, y1:drag.y1, x2:drag.x2, y2:drag.y2 };
+    if(drag.pts && drag.pts.length > 1) prev.pts = drag.pts.concat([[drag.x2, drag.y2]]);
+    drawArrow(boardEls.preview, prev, "big");
   }
 });
 bigSvg.addEventListener("pointerup", function(ev){
@@ -6178,6 +6297,21 @@ bigSvg.addEventListener("pointerup", function(ev){
     var len = Math.hypot(drag.x2-drag.x1, drag.y2-drag.y1);
     if(len > 3){
       var arrow = { type:tool, x1:Math.round(drag.x1*10)/10, y1:Math.round(drag.y1*10)/10, x2:Math.round(drag.x2*10)/10, y2:Math.round(drag.y2*10)/10 };
+      if(tool === "cut" && drag.pts && drag.pts.length > 2){
+        var raw = drag.pts.slice();
+        var lastP = raw[raw.length-1];
+        if(Math.hypot(drag.x2-lastP[0], drag.y2-lastP[1]) > 0.05) raw.push([drag.x2, drag.y2]);
+        /* Solo se guarda la curva si el trazo se apartó de la recta de
+           verdad; un arrastre recto guarda el símbolo recto de siempre. */
+        if(maxChordDeviation(raw) >= 2.4){
+          var simp = simplifyPts(raw, 1.1).map(function(p){ return [Math.round(p[0]*10)/10, Math.round(p[1]*10)/10]; });
+          if(simp.length > 2){
+            simp[0] = [arrow.x1, arrow.y1];
+            simp[simp.length-1] = [arrow.x2, arrow.y2];
+            arrow.pts = simp;
+          }
+        }
+      }
       curStep().arrows.push(arrow);
       applySymbolMovement(arrow);
       save(); renderBoardArrows(); renderStepsBar();
