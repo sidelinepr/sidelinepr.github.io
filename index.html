@@ -2375,25 +2375,25 @@ var DEFAULT_PLAYS = [
       S({"S":[98,7],"1":[95,90],"2":[20,18],"3":[79,20],"4":[60,55],"5":[80,42]},"3",
         [A("pass",96,10,82,19), A("cut",77,93,92,89)])
     ]},
-  { id:"p-presion", name:"Presión 2-2-1 — trampa en la banda", cat:"presion", lvl:"Avanzado",
-    desc:"Se deja subir el balón, se cierra la trampa contra la línea lateral y el medio lee el pase.",
+  { id:"p-presion", name:"Presión 2-2-1 — trampa en la banda", cat:"presion", lvl:"Avanzado", court:"full",
+    desc:"Presión en cancha completa: se deja subir el balón, se cierra la trampa contra la línea lateral antes de media cancha y el medio lee el pase de salida.",
     tokens:[T("X1","X1","def"),T("X2","X2","def"),T("X3","X3","def"),T("X4","X4","def"),T("X5","X5","def"),T("R1","R1","opp")],
     steps:[
-      S({"R1":[75,132],"X1":[58,105],"X2":[92,105],"X3":[45,70],"X4":[105,70],"X5":[75,35]},"R1"),
-      S({"R1":[40,110],"X1":[48,112],"X2":[70,85],"X3":[38,92],"X4":[100,60],"X5":[75,35]},"R1",
-        [A("dribble",72,130,44,112), A("cut",57,103,49,110), A("cut",46,73,39,89), A("cut",91,103,72,87)]),
-      S({"R1":[40,110],"X1":[48,112],"X2":[62,95],"X3":[38,92],"X4":[100,60],"X5":[75,35]},"X2",
-        [A("pass",43,108,59,97), A("cut",69,86,63,93)])
+      S({"R1":[75,258],"X1":[56,230],"X2":[94,230],"X3":[44,194],"X4":[106,194],"X5":[75,158]},"R1"),
+      S({"R1":[120,198],"X1":[112,206],"X2":[76,206],"X3":[127,184],"X4":[98,168],"X5":[75,150]},"R1",
+        [A("dribble",77,254,117,201), A("cut",57,227,110,208), A("cut",46,191,124,186), A("cut",93,227,78,209)]),
+      S({"R1":[122,196],"X1":[110,200],"X2":[90,176],"X3":[124,180],"X4":[96,160],"X5":[70,140]},"X2",
+        [A("pass",119,194,93,179), A("cut",78,203,88,180), A("cut",99,166,97,162)])
     ]},
-  { id:"p-transicion", name:"Transición — tres carriles", cat:"transicion", lvl:"Intermedio",
-    desc:"Salida rápida tras el rebote: carriles abiertos, el armador ataca el medio y el pase va adelantado.",
+  { id:"p-transicion", name:"Transición — tres carriles", cat:"transicion", lvl:"Intermedio", court:"full",
+    desc:"Salida rápida tras el rebote en cancha completa: outlet, carriles abiertos, el armador ataca el medio y el pase va adelantado al aro contrario.",
     tokens:[T("1","1","off"),T("2","2","off"),T("3","3","off"),T("4","4","off"),T("5","5","off")],
     steps:[
-      S({"1":[75,125],"2":[30,120],"3":[120,120],"4":[60,110],"5":[95,108]},"1"),
-      S({"1":[75,85],"2":[18,60],"3":[132,60],"4":[70,100],"5":[85,45]},"1",
-        [A("dribble",75,121,75,89), A("cut",29,116,19,64), A("cut",119,116,131,64), A("cut",94,104,86,49)]),
-      S({"1":[75,85],"2":[20,22],"3":[120,28],"4":[70,100],"5":[80,30]},"3",
-        [A("pass",78,82,117,34), A("cut",131,57,121,31), A("cut",19,57,20,26)])
+      S({"1":[128,232],"2":[22,238],"3":[75,205],"4":[60,240],"5":[82,246]},"5"),
+      S({"1":[75,148],"2":[16,120],"3":[134,120],"4":[70,175],"5":[86,190]},"1",
+        [A("pass",84,243,125,235), A("dribble",125,229,78,152), A("cut",23,234,17,124), A("cut",76,202,133,124), A("cut",61,237,71,178)]),
+      S({"1":[75,95],"2":[18,28],"3":[128,30],"4":[78,58],"5":[88,120]},"3",
+        [A("dribble",75,144,75,99), A("pass",77,93,125,34), A("shot",128,30,75,16), A("cut",17,116,18,32), A("cut",71,172,77,61)])
     ]}
 ];
 
@@ -2456,10 +2456,12 @@ var DEFAULT_BLOCKS = [
     progresiones:"Con el tiempo, las series de libres se tiran tras un sprint corto, para simular la fatiga del cierre de partido." }
 ];
 
-/* Diagramas ilustrativos del catálogo base: el montaje inicial de cada
-   ejercicio con su primer movimiento. No son jugadas del coach ni se guardan
-   en state.plays: son la ilustración de cómo se monta el ejercicio, para que
-   todo bloque del catálogo base tenga su visual en la ficha «Cómo se hace». */
+/* Diagramas ilustrativos del catálogo base: la secuencia completa de cada
+   ejercicio, paso a paso — no solo el montaje inicial — y en cancha completa
+   cuando el ejercicio la recorre (transición, presión, salidas de fondo).
+   No son jugadas del coach ni se guardan en state.plays: son la ilustración
+   de cómo se ejecuta el ejercicio, para que todo bloque del catálogo base
+   tenga su visual en la ficha «Cómo se hace». */
 var BASE_VISUALS = {
   "b1": { id:"viz-b1", name:"Calentamiento dinámico — montaje", court:"half",
     tokens:[T("1","1","off"),T("2","2","off"),T("3","3","off"),T("4","4","off"),T("5","5","off")],
@@ -2839,11 +2841,12 @@ var EXTRA_BLOCKS = [
     progresiones:"1) Una vuelta con series cortas y pausas largas. 2) Dos vueltas con el formato completo. 3) Se añade carga ligera (balón medicinal) solo a quien mantiene la técnica perfecta." }
 ];
 
-/* Diagramas animados de los ejercicios de EXTRA_BLOCKS: el montaje inicial
-   y el primer movimiento de cada drill, con el mismo motor de la pizarra
-   (fichas, símbolos de pase/corte/drible/pantalla/tiro y conos). Se funden
-   en BASE_VISUALS para que la ficha «Cómo se hace» los anime igual que los
-   del catálogo original. */
+/* Diagramas animados de los ejercicios de EXTRA_BLOCKS: la secuencia del
+   drill con el mismo motor de la pizarra (fichas, símbolos de
+   pase/corte/drible/pantalla/tiro y conos). Se funden en BASE_VISUALS para
+   que la ficha «Cómo se hace» los anime igual que los del catálogo
+   original; la corrección de «ejercicio completo» de más abajo les añade
+   los pasos que faltaban y la cancha completa a los que la recorren. */
 var EXTRA_VISUALS = {
   "n1": { id:"viz-n1", name:"Catch and shoot en rotación — montaje", court:"half",
     tokens:[T("1","1","off"),T("2","2","off"),T("3","3","off"),T("4","4","off")],
@@ -3171,6 +3174,384 @@ var EXTRA_VISUALS = {
 Object.keys(EXTRA_VISUALS).forEach(function(k){ BASE_VISUALS[k] = EXTRA_VISUALS[k]; });
 /* Bolsa completa del catálogo base: los 8 originales + la ampliación. */
 var ALL_BASE_BLOCKS = DEFAULT_BLOCKS.concat(EXTRA_BLOCKS);
+
+/* ============ CORRECCIÓN: EJERCICIO COMPLETO Y CANCHA COMPLETA ============
+   Los diagramas de los drills mostraban solo el montaje y el primer
+   movimiento (dos pasos, a veces casi idénticos), y todo iba en media
+   cancha aunque el ejercicio recorriera la cancha entera. Esta corrección:
+   1) Reemplaza por su versión en CANCHA COMPLETA (150 x 280, los dos aros)
+      los ejercicios que se juegan de fondo a fondo o en campo abierto:
+      calentamiento dinámico, transición, presión, rompepresión, outlet,
+      contraataque y los recorridos de manejo que cruzan media cancha.
+   2) Añade a cada uno de los demás los pasos que completan su secuencia
+      tal como la describe su propia ficha (la rotación, la segunda lectura,
+      la definición y el cierre), para que la animación enseñe el ejercicio
+      entero y cada paso se vea distinto del anterior. */
+/* ---------- 1) Versiones en cancha completa ---------- */
+var VISUAL_FULL = {
+  "b1": { id:"viz-b1", name:"Calentamiento dinámico — recorrido completo", court:"full",
+    tokens:[T("1","1","off"),T("2","2","off"),T("3","3","off"),T("4","4","off"),T("5","5","off")],
+    steps:[
+      S({"1":[25,262],"2":[50,262],"3":[75,262],"4":[100,262],"5":[125,262]}, null),
+      S({"1":[25,24],"2":[50,20],"3":[75,24],"4":[100,20],"5":[125,24]}, null,
+        [A("cut",25,258,25,28), A("cut",50,258,50,24), A("cut",75,258,75,28), A("cut",100,258,100,24), A("cut",125,258,125,28)]),
+      S({"1":[75,116],"2":[97,132],"3":[88,158],"4":[62,158],"5":[53,132]}, null,
+        [A("cut",27,27,72,112), A("cut",123,27,78,112), A("cut",51,23,95,129), A("cut",99,23,65,155)]),
+      S({"1":[25,146],"2":[50,142],"3":[75,146],"4":[100,142],"5":[125,146]}, null,
+        [A("cut",25,256,25,150), A("cut",50,256,50,146), A("cut",75,256,75,150), A("cut",100,256,100,146), A("cut",125,256,125,150)])
+    ]},
+  "b5": { id:"viz-b5", name:"Transición 3 contra 2 / 2 contra 1 — cancha completa", court:"full",
+    tokens:[T("1","1","off"),T("2","2","off"),T("3","3","off"),T("X1","X1","def"),T("X2","X2","def")],
+    steps:[
+      S({"1":[75,138],"2":[24,130],"3":[126,130],"X1":[62,82],"X2":[88,82]}, "1"),
+      S({"1":[75,86],"2":[16,36],"3":[132,40],"X1":[64,64],"X2":[90,58]}, "1",
+        [A("dribble",75,134,75,90), A("cut",25,126,17,40), A("cut",125,126,131,44)]),
+      S({"1":[72,64],"2":[18,28],"3":[124,34],"X1":[42,42],"X2":[84,38]}, "2",
+        [A("pass",74,82,21,32), A("shot",18,28,75,16), A("cut",131,42,125,36)]),
+      S({"1":[78,228],"2":[28,150],"3":[122,150],"X1":[70,182],"X2":[108,192]}, "X1",
+        [A("dribble",86,44,72,178), A("cut",44,44,106,188), A("cut",66,62,77,224)])
+    ]},
+  "b6": { id:"viz-b6", name:"Presión 2-2-1 — cancha completa", court:"full",
+    tokens:[T("X1","X1","def"),T("X2","X2","def"),T("X3","X3","def"),T("X4","X4","def"),T("X5","X5","def"),T("R1","R1","opp")],
+    steps:[
+      S({"R1":[75,258],"X1":[56,230],"X2":[94,230],"X3":[44,194],"X4":[106,194],"X5":[75,158]}, "R1"),
+      S({"R1":[120,198],"X1":[112,206],"X2":[76,206],"X3":[127,184],"X4":[98,168],"X5":[75,150]}, "R1",
+        [A("dribble",77,254,117,201), A("cut",57,227,110,208), A("cut",46,191,124,186), A("cut",93,227,78,209)]),
+      S({"R1":[122,196],"X1":[110,200],"X2":[90,176],"X3":[124,180],"X4":[96,160],"X5":[70,140]}, "X2",
+        [A("pass",119,194,93,179), A("cut",78,203,88,180), A("cut",99,166,97,162)])
+    ]},
+  "n9": { id:"viz-n9", name:"Zigzag de cambios — de fondo a media cancha", court:"full",
+    tokens:[T("1","1","off"),T("K1","","cone"),T("K2","","cone"),T("K3","","cone"),T("K4","","cone")],
+    steps:[
+      S({"1":[30,262],"K1":[45,230],"K2":[105,204],"K3":[45,178],"K4":[105,152]}, "1"),
+      S({"1":[100,208],"K1":[45,230],"K2":[105,204],"K3":[45,178],"K4":[105,152]}, "1",
+        [A("dribble",31,258,47,233), A("dribble",49,229,97,211)]),
+      S({"1":[96,138],"K1":[45,230],"K2":[105,204],"K3":[45,178],"K4":[105,152]}, "1",
+        [A("dribble",102,204,50,181), A("dribble",52,175,100,155), A("dribble",101,150,97,141)]),
+      S({"1":[133,248],"K1":[45,230],"K2":[105,204],"K3":[45,178],"K4":[105,152]}, "1",
+        [A("dribble",97,141,131,180), A("dribble",132,184,133,244)])
+    ]},
+  "n10": { id:"viz-n10", name:"Dos balones — de fondo a media cancha y vuelta", court:"full",
+    tokens:[T("1","1","off"),T("2","2","off"),T("3","3","off")],
+    steps:[
+      S({"1":[45,250],"2":[75,250],"3":[105,250]}, "1",
+        [A("dribble",46,252,50,252), A("dribble",76,252,80,252), A("dribble",106,252,110,252)]),
+      S({"1":[45,250],"2":[75,250],"3":[105,250]}, "2",
+        [A("dribble",44,252,40,252), A("dribble",74,252,70,252), A("dribble",104,252,100,252)]),
+      S({"1":[45,148],"2":[75,148],"3":[105,148]}, "3",
+        [A("dribble",45,246,45,152), A("dribble",75,246,75,152), A("dribble",105,246,105,152)]),
+      S({"1":[58,240],"2":[88,240],"3":[118,240]}, "1",
+        [A("dribble",46,150,56,236), A("dribble",76,150,86,236), A("dribble",106,150,116,236)])
+    ]},
+  "n12": { id:"viz-n12", name:"Manejo contra presión — hasta cruzar media cancha", court:"full",
+    tokens:[T("1","1","off"),T("X1","X1","def")],
+    steps:[
+      S({"1":[40,258],"X1":[45,245]}, "1"),
+      S({"1":[30,204],"X1":[37,195]}, "1",
+        [A("dribble",40,254,31,208), A("cut",45,242,38,198)]),
+      S({"1":[64,168],"X1":[49,179]}, "1",
+        [A("dribble",31,201,44,190), A("dribble",46,188,61,171), A("cut",38,192,47,182)]),
+      S({"1":[78,126],"X1":[71,140]}, "1",
+        [A("dribble",65,165,76,130), A("cut",50,176,69,143)])
+    ]},
+  "n13": { id:"viz-n13", name:"4 contra 3 continuo — oleadas en cancha completa", court:"full",
+    tokens:[T("1","1","off"),T("2","2","off"),T("3","3","off"),T("4","4","off"),T("X1","X1","def"),T("X2","X2","def"),T("X3","X3","def")],
+    steps:[
+      S({"1":[75,142],"2":[22,128],"3":[128,128],"4":[60,152],"X1":[70,84],"X2":[45,42],"X3":[105,42]}, "1"),
+      S({"1":[78,88],"2":[16,32],"3":[134,32],"4":[75,58],"X1":[68,64],"X2":[52,44],"X3":[96,42]}, "1",
+        [A("dribble",75,138,77,92), A("cut",23,124,17,36), A("cut",127,124,133,36), A("cut",61,149,74,61)]),
+      S({"1":[74,70],"2":[17,27],"3":[127,38],"4":[80,48],"X1":[60,58],"X2":[36,36],"X3":[94,40]}, "2",
+        [A("pass",77,86,20,30), A("shot",17,27,75,16), A("cut",95,43,95,41)]),
+      S({"1":[70,234],"2":[45,248],"3":[105,248],"4":[95,182],"X1":[75,192],"X2":[30,206],"X3":[120,206]}, "X1",
+        [A("dribble",62,60,74,188), A("cut",38,38,32,202), A("cut",96,42,118,202), A("cut",79,50,93,179)])
+    ]},
+  "n14": { id:"viz-n14", name:"Outlet y carriles — rebote y contraataque", court:"full",
+    tokens:[T("1","1","off"),T("2","2","off"),T("3","3","off"),T("4","4","off"),T("5","5","off")],
+    steps:[
+      S({"5":[82,240],"4":[58,234],"1":[128,222],"2":[24,226],"3":[75,192]}, "5"),
+      S({"5":[84,232],"4":[95,206],"1":[130,214],"2":[18,168],"3":[75,160]}, "1",
+        [A("pass",83,237,127,217), A("cut",25,222,19,172), A("cut",75,189,75,163), A("cut",59,231,92,209)]),
+      S({"5":[88,188],"4":[80,148],"1":[75,116],"2":[16,96],"3":[134,100]}, "2",
+        [A("pass",128,211,20,99), A("cut",19,164,16,100), A("cut",75,157,133,103), A("cut",93,203,81,151)]),
+      S({"5":[86,150],"4":[78,46],"1":[70,62],"2":[24,32],"3":[128,30]}, "2",
+        [A("shot",24,32,75,16), A("cut",17,92,23,36), A("cut",133,97,129,34), A("cut",81,145,78,50)])
+    ]},
+  "n15": { id:"viz-n15", name:"Transición defensiva — sprint, frenar y emparejar", court:"full",
+    tokens:[T("R1","R1","opp"),T("R2","R2","opp"),T("X1","X1","def"),T("X2","X2","def"),T("X3","X3","def")],
+    steps:[
+      S({"R1":[70,134],"R2":[122,122],"X1":[40,152],"X2":[92,162],"X3":[124,178]}, "R1"),
+      S({"R1":[72,96],"R2":[122,68],"X1":[75,36],"X2":[77,98],"X3":[114,62]}, "R1",
+        [A("dribble",70,130,71,99), A("cut",121,119,122,71), A("cut",42,149,73,39), A("cut",91,159,78,101), A("cut",123,175,115,65)]),
+      S({"R1":[66,84],"R2":[126,44],"X1":[72,36],"X2":[84,74],"X3":[119,50]}, "R2",
+        [A("pass",70,92,123,47), A("cut",113,59,117,52), A("shot",126,44,75,16)])
+    ]},
+  "n16": { id:"viz-n16", name:"Contraataque 5 contra 0 — de fondo a fondo", court:"full",
+    tokens:[T("1","1","off"),T("2","2","off"),T("3","3","off"),T("4","4","off"),T("5","5","off")],
+    steps:[
+      S({"5":[80,242],"1":[126,226],"2":[22,230],"3":[75,196],"4":[56,238]}, "5"),
+      S({"5":[88,204],"1":[75,150],"2":[16,118],"3":[134,118],"4":[70,178]}, "1",
+        [A("pass",82,238,76,154), A("cut",23,226,17,122), A("cut",75,193,133,121), A("cut",57,235,69,181)]),
+      S({"5":[86,148],"1":[72,80],"2":[16,30],"3":[134,30],"4":[76,48]}, "2",
+        [A("pass",74,146,19,34), A("shot",16,30,75,16), A("cut",17,114,16,34), A("cut",133,114,134,34), A("cut",71,175,75,51)])
+    ]},
+  "n36": { id:"viz-n36", name:"Rompepresión — la salida completa tras canasta", court:"full",
+    tokens:[T("4","4","off"),T("1","1","off"),T("2","2","off"),T("3","3","off"),T("X1","X1","def"),T("X2","X2","def")],
+    steps:[
+      S({"4":[70,272],"1":[46,238],"2":[104,238],"3":[75,196],"X1":[54,226],"X2":[96,226]}, "4"),
+      S({"4":[66,250],"1":[42,230],"2":[104,232],"3":[75,188],"X1":[48,222],"X2":[94,220]}, "1",
+        [A("pass",69,269,44,233), A("cut",69,270,66,253)]),
+      S({"4":[64,244],"1":[38,218],"2":[110,204],"3":[75,166],"X1":[44,212],"X2":[88,194]}, "3",
+        [A("pass",41,227,72,169), A("cut",75,185,75,169), A("cut",103,229,108,207), A("cut",49,219,90,197)]),
+      S({"4":[70,190],"1":[30,168],"2":[118,148],"3":[80,138],"X1":[42,188],"X2":[96,164]}, "2",
+        [A("pass",76,163,115,151), A("dribble",109,201,117,152), A("cut",39,215,31,171), A("cut",65,241,69,193)])
+    ]},
+  "n43": { id:"viz-n43", name:"Trampa en banda — presión en el campo defensivo", court:"full",
+    tokens:[T("R1","R1","opp"),T("R2","R2","opp"),T("X1","X1","def"),T("X2","X2","def")],
+    steps:[
+      S({"R1":[124,234],"R2":[82,234],"X1":[116,225],"X2":[98,180]}, "R1"),
+      S({"R1":[136,188],"R2":[78,198],"X1":[128,180],"X2":[133,168]}, "R1",
+        [A("dribble",123,230,135,191), A("cut",115,222,126,183), A("cut",99,177,131,170), A("cut",83,231,79,201)]),
+      S({"R1":[136,184],"R2":[76,190],"X1":[118,192],"X2":[108,174]}, "R2",
+        [A("pass",133,186,79,190), A("cut",127,177,119,189), A("cut",131,165,110,172)])
+    ]}
+};
+Object.keys(VISUAL_FULL).forEach(function(k){ BASE_VISUALS[k] = VISUAL_FULL[k]; });
+/* ---------- 2) Pasos que completan la secuencia de los demás drills ----------
+   Cada paso añadido sigue la ficha escrita del ejercicio (la rotación, la
+   segunda lectura, la definición, el cierre) y mueve las fichas de verdad:
+   ningún paso nuevo repite las posiciones del anterior. */
+var VISUAL_MORE_STEPS = {
+  "b2":[
+    S({"1":[40,108],"2":[88,58],"3":[56,96],"4":[118,92]}, "2",
+      [A("shot",88,58,75,16), A("cut",60,55,42,105), A("cut",51,90,55,94)]),
+    S({"1":[50,102],"2":[80,24],"3":[64,56],"4":[118,92]}, "3",
+      [A("pass",79,27,66,53), A("cut",52,90,62,59), A("cut",79,27,80,25)])
+  ],
+  "b3":[
+    S({"1":[75,105],"2":[52,50],"3":[110,60],"4":[125,72],"5":[75,30]}, "4",
+      [A("pass",27,70,122,70), A("cut",26,69,50,52), A("cut",96,46,108,58)]),
+    S({"1":[80,100],"2":[30,40],"3":[118,44],"4":[110,66],"5":[82,24]}, "5",
+      [A("pass",123,70,84,27), A("shot",82,24,75,16), A("cut",50,52,32,42), A("cut",108,58,116,46)])
+  ],
+  "b4":[
+    S({"R1":[48,72],"R2":[135,25],"X2":[58,60],"X1":[70,84],"X3":[126,32],"X4":[62,44],"X5":[88,36]}, "R2",
+      [A("pass",50,70,132,27), A("cut",121,58,125,34), A("cut",59,46,61,45)]),
+    S({"R1":[52,66],"R2":[135,25],"X2":[62,52],"X1":[74,80],"X3":[128,30],"X4":[64,30],"X5":[86,26]}, "X5",
+      [A("shot",135,25,75,16), A("cut",59,62,61,54), A("cut",63,42,64,32), A("cut",87,34,86,28)])
+  ],
+  "b7":[
+    S({"S":[146,75],"1":[110,60],"2":[128,17],"3":[82,38],"4":[45,55],"5":[80,25]}, "2",
+      [A("pass",143,73,131,21), A("shot",128,17,75,16)]),
+    S({"S":[98,7],"1":[75,95],"2":[55,32],"3":[95,32],"4":[58,50],"5":[92,50]}, "S",
+      [A("screen",90,48,83,43), A("cut",93,33,81,24), A("cut",53,31,23,19)])
+  ],
+  "b8":[
+    S({"1":[75,84],"2":[48,78],"3":[102,78],"X1":[58,96],"X2":[92,96]}, null,
+      [A("cut",75,62,75,81), A("cut",64,27,50,75), A("cut",86,27,100,75), A("cut",63,22,59,93), A("cut",87,22,91,93)]),
+    S({"1":[75,112],"2":[56,124],"3":[94,124],"X1":[62,106],"X2":[88,106]}, null,
+      [A("cut",75,81,75,109), A("cut",50,75,55,121), A("cut",100,75,95,121)])
+  ],
+  "n1":[
+    S({"1":[75,102],"2":[40,110],"3":[134,28],"4":[22,30]}, "1",
+      [A("pass",86,23,77,99), A("cut",18,29,38,107), A("cut",85,22,24,29)]),
+    S({"1":[75,102],"2":[24,64],"3":[130,60],"4":[20,30]}, "3",
+      [A("pass",73,99,128,62), A("shot",130,60,75,16), A("cut",38,107,26,67)])
+  ],
+  "n2":[
+    S({"1":[75,102],"5":[70,44],"2":[80,26]}, "2",
+      [A("cut",58,52,78,29), A("pass",73,99,79,30), A("shot",80,26,75,16), A("cut",65,36,69,42)]),
+    S({"1":[75,102],"5":[60,52],"2":[44,66]}, "5",
+      [A("pass",73,99,62,55), A("shot",60,52,75,16), A("cut",78,29,46,63)])
+  ],
+  "n3":[
+    S({"1":[78,26],"2":[110,78],"3":[52,110]}, "2",
+      [A("pass",77,29,107,75), A("cut",86,27,54,107), A("cut",64,58,76,29)]),
+    S({"1":[40,124],"2":[110,78],"3":[84,60]}, "3",
+      [A("cut",54,107,82,63), A("pass",107,76,86,62), A("shot",84,60,75,16)])
+  ],
+  "n4":[
+    S({"1":[75,130],"2":[70,66],"K1":[62,84],"K2":[88,84]}, "2",
+      [A("dribble",74,115,71,70), A("shot",70,66,75,16), A("cut",79,69,76,127)]),
+    S({"1":[84,64],"2":[75,130],"K1":[62,84],"K2":[88,84]}, "1",
+      [A("dribble",76,116,83,68), A("shot",84,64,75,16), A("cut",71,69,74,127)])
+  ],
+  "n5":[
+    S({"1":[57,42],"2":[75,58],"3":[93,42],"X1":[57,28],"X2":[93,28]}, "2",
+      [A("shot",75,56,75,16), A("cut",58,39,62,27), A("cut",92,39,88,27)]),
+    S({"1":[75,58],"2":[63,24],"3":[87,24],"X1":[64,20],"X2":[86,20]}, "1",
+      [A("cut",75,124,75,62), A("shot",75,56,75,16), A("cut",58,31,63,22), A("cut",92,31,87,22)])
+  ],
+  "n6":[
+    S({"1":[112,52],"2":[24,44],"4":[82,24]}, "4",
+      [A("shot",20,40,75,16), A("cut",85,28,83,25), A("cut",117,46,113,50)])
+  ],
+  "n7":[
+    S({"1":[28,80],"5":[57,58],"2":[130,28],"3":[104,52]}, "3",
+      [A("pass",59,57,101,53), A("shot",104,52,75,16), A("cut",110,42,105,50)])
+  ],
+  "n8":[
+    S({"1":[35,86],"2":[57,94],"3":[79,86],"4":[101,94],"5":[123,86]}, "5",
+      [A("dribble",36,88,40,88), A("dribble",58,96,62,96), A("dribble",80,88,84,88), A("dribble",102,96,106,96), A("dribble",124,88,128,88)]),
+    S({"1":[45,90],"2":[67,90],"3":[89,90],"4":[111,90],"5":[133,90]}, "2",
+      [A("dribble",36,90,43,90), A("dribble",58,90,65,90), A("dribble",80,90,87,90), A("dribble",102,90,109,90), A("dribble",124,90,131,90)])
+  ],
+  "n11":[
+    S({"1":[130,90],"2":[75,64],"K1":[75,112],"K2":[75,94],"K3":[75,76],"K4":[75,58],"K5":[75,40]}, "2",
+      [A("dribble",75,127,73,82), A("dribble",73,82,76,67), A("cut",76,29,128,88)]),
+    S({"1":[75,138],"2":[75,26],"K1":[75,112],"K2":[75,94],"K3":[75,76],"K4":[75,58],"K5":[75,40]}, "2",
+      [A("dribble",76,61,75,30), A("shot",75,26,75,16), A("cut",128,88,77,135)])
+  ],
+  "n17":[
+    S({"1":[75,102],"2":[16,88],"X1":[22,80]}, "2",
+      [A("dribble",25,62,17,85), A("cut",30,57,23,78)]),
+    S({"1":[75,102],"2":[126,60],"X1":[94,36]}, "1",
+      [A("pass",73,99,123,62), A("cut",33,53,92,38)])
+  ],
+  "n18":[
+    S({"1":[64,66],"X1":[68,74],"K1":[58,84],"K2":[92,84]}, "1",
+      [A("dribble",86,72,66,68), A("cut",82,75,69,72)]),
+    S({"1":[70,34],"X1":[72,44],"K1":[58,84],"K2":[92,84]}, "1",
+      [A("dribble",65,63,69,37), A("cut",69,71,71,47), A("shot",70,34,75,16)])
+  ],
+  "n19":[
+    S({"1":[75,104],"2":[18,26],"X1":[78,94],"X2":[38,48]}, "1",
+      [A("cut",130,28,20,28), A("cut",122,34,40,46)])
+  ],
+  "n20":[
+    S({"1":[75,104],"2":[40,58],"3":[126,66],"4":[75,26],"X1":[68,84],"X2":[44,52],"X3":[100,44],"X4":[66,44]}, "2",
+      [A("dribble",26,64,38,59), A("cut",69,41,67,43), A("cut",113,62,102,46), A("cut",71,91,69,85)]),
+    S({"1":[75,104],"2":[44,54],"3":[130,40],"4":[80,30],"X1":[70,86],"X2":[50,50],"X3":[122,44],"X4":[72,42]}, "3",
+      [A("pass",42,56,128,42), A("cut",102,46,120,45), A("shot",130,40,75,16)])
+  ],
+  "n21":[
+    S({"2":[75,104],"1":[136,52],"X1":[130,46]}, "1",
+      [A("dribble",132,35,135,49), A("cut",124,40,129,44), A("shot",136,52,75,16)]),
+    S({"2":[75,104],"1":[104,44],"X1":[112,52]}, "1",
+      [A("pass",77,101,124,64), A("dribble",126,60,106,46), A("cut",128,48,113,50)])
+  ],
+  "n22":[
+    S({"1":[110,80],"R1":[58,30],"R2":[92,30],"X1":[66,26],"X2":[88,24]}, "1",
+      [A("pass",64,27,107,77), A("cut",76,60,108,78), A("cut",61,40,65,28)]),
+    S({"1":[75,62],"R1":[92,34],"R2":[58,34],"X1":[90,42],"X2":[60,42]}, "1",
+      [A("shot",75,60,75,16), A("cut",59,39,57,36), A("cut",91,39,93,36)])
+  ],
+  "n23":[
+    S({"1":[82,84],"5":[72,48],"X1":[84,90],"X5":[66,74]}, "5",
+      [A("dribble",95,70,84,82), A("cut",77,39,73,46), A("pass",84,82,74,51)]),
+    S({"1":[82,84],"5":[76,26],"X1":[86,88],"X5":[74,40]}, "5",
+      [A("cut",73,45,75,29), A("shot",76,26,75,16), A("cut",67,71,73,43)])
+  ],
+  "n24":[
+    S({"1":[94,72],"5":[52,66],"X1":[90,80],"X5":[60,60]}, "5",
+      [A("cut",75,31,54,63), A("pass",93,70,55,65), A("shot",52,66,75,16)])
+  ],
+  "n25":[
+    S({"1":[94,70],"5":[76,26],"2":[16,26],"X1":[90,76],"X5":[78,48],"X2":[28,34]}, "5",
+      [A("cut",75,40,76,29), A("pass",93,68,77,30), A("shot",76,26,75,16)])
+  ],
+  "n26":[
+    S({"1":[118,52],"5":[84,30],"X1":[112,58],"X5":[94,42]}, "1",
+      [A("shot",118,52,75,16), A("cut",111,61,111,59)]),
+    S({"1":[112,62],"5":[80,24],"X1":[108,70],"X5":[92,40]}, "5",
+      [A("pass",114,60,82,27), A("shot",80,24,75,16), A("cut",85,32,81,27)])
+  ],
+  "n27":[
+    S({"1":[40,88],"4":[70,30],"X1":[45,80],"X4":[58,60]}, "4",
+      [A("cut",66,59,69,33), A("pass",38,86,68,33), A("shot",70,30,75,16)])
+  ],
+  "n28":[
+    S({"1":[104,58],"5":[104,66],"X1":[110,62],"X5":[100,46]}, "1",
+      [A("dribble",132,52,107,57), A("cut",125,58,111,60)]),
+    S({"1":[128,66],"5":[112,54],"X1":[120,60],"X5":[102,42]}, "1",
+      [A("screen",105,64,110,56), A("dribble",106,59,126,64), A("cut",111,60,119,59)])
+  ],
+  "n29":[
+    S({"1":[120,84],"2":[70,118],"K1":[28,124],"K2":[122,124]}, null,
+      [A("cut",124,116,121,87), A("cut",24,118,68,118)]),
+    S({"1":[126,124],"2":[122,112],"K1":[28,124],"K2":[122,124]}, null,
+      [A("cut",72,117,120,113), A("cut",121,87,125,121)])
+  ],
+  "n30":[
+    S({"1":[38,66],"K1":[75,96],"K2":[75,66],"K3":[38,66],"K4":[112,66]}, "1",
+      [A("cut",109,66,41,66)]),
+    S({"1":[75,124],"K1":[75,96],"K2":[75,66],"K3":[38,66],"K4":[112,66]}, "1",
+      [A("cut",41,66,72,66), A("cut",75,69,75,121)])
+  ],
+  "n31":[
+    S({"1":[48,70],"2":[84,64],"K1":[60,66]}, "1",
+      [A("cut",84,89,84,67), A("cut",60,66,49,69)]),
+    S({"1":[40,64],"2":[104,64],"K1":[60,66]}, null,
+      [A("cut",49,67,41,65), A("cut",85,67,103,65)])
+  ],
+  "n32":[
+    S({"1":[52,86],"X1":[52,70]}, null,
+      [A("cut",100,75,54,84), A("cut",100,59,54,68)]),
+    S({"1":[58,60],"X1":[58,48]}, null,
+      [A("cut",53,84,57,62), A("cut",53,68,57,50)])
+  ],
+  "n33":[
+    S({"1":[110,120],"2":[75,70],"K1":[75,66]}, "2",
+      [A("cut",76,127,75,73), A("cut",76,73,108,118)]),
+    S({"1":[52,74],"2":[60,128],"K1":[75,66]}, "1",
+      [A("cut",108,118,54,77), A("cut",75,73,61,125)])
+  ],
+  "n34":[
+    S({"S":[75,5],"4":[62,30],"5":[88,30],"2":[80,22],"1":[130,20]}, "2",
+      [A("shot",80,22,75,16), A("cut",58,42,61,32), A("cut",92,42,89,32)]),
+    S({"S":[75,5],"4":[57,44],"5":[93,44],"2":[57,24],"1":[134,22]}, "1",
+      [A("cut",94,25,132,23), A("pass",75,8,131,21), A("shot",134,22,75,16)])
+  ],
+  "n35":[
+    S({"S":[146,90],"1":[128,24],"2":[110,66],"X1":[100,60]}, "2",
+      [A("cut",96,44,126,26), A("cut",105,67,102,61), A("cut",124,70,112,67)]),
+    S({"S":[146,90],"1":[88,30],"2":[126,72],"X1":[104,64]}, "1",
+      [A("pass",144,88,90,33), A("cut",126,26,90,32), A("shot",88,30,75,16)])
+  ],
+  "n37":[
+    S({"1":[90,54],"5":[78,32],"2":[136,24],"X1":[88,62],"X5":[80,44]}, "2",
+      [A("pass",89,56,133,26), A("shot",136,24,75,16)]),
+    S({"1":[86,72],"5":[80,22],"2":[136,24],"X1":[88,60],"X5":[82,30]}, "5",
+      [A("cut",79,34,80,25), A("cut",89,56,87,70), A("cut",81,42,82,32)])
+  ],
+  "n38":[
+    S({"1":[56,92],"2":[106,96],"3":[72,120],"X1":[60,86],"X2":[100,90]}, "3",
+      [A("pass",107,99,74,118), A("cut",53,97,57,93), A("cut",84,114,73,118)]),
+    S({"1":[38,104],"2":[104,92],"3":[76,116],"X1":[44,98],"X2":[102,88]}, "1",
+      [A("pass",74,118,41,106), A("cut",57,93,40,102), A("cut",107,95,105,93)])
+  ],
+  "n39":[
+    S({"R1":[88,58],"R2":[124,60],"X1":[84,64],"X2":[118,57],"X3":[83,40]}, "R1",
+      [A("shot",88,58,75,16), A("cut",83,43,83,41)]),
+    S({"R1":[84,40],"R2":[118,44],"X1":[80,34],"X2":[112,38],"X3":[88,26]}, "X3",
+      [A("cut",85,60,84,42), A("cut",123,58,119,46), A("cut",84,66,81,36), A("cut",117,55,113,40), A("cut",83,38,87,28)])
+  ],
+  "n40":[
+    S({"1":[85,52],"2":[112,66],"3":[104,96],"4":[66,96],"5":[58,66]}, "4",
+      [A("cut",76,52,83,52), A("cut",103,66,110,66), A("cut",95,96,102,96), A("cut",57,96,64,96), A("cut",49,66,56,66)]),
+    S({"1":[75,60],"2":[94,70],"3":[88,88],"4":[62,88],"5":[56,70]}, "1",
+      [A("cut",83,53,76,58), A("cut",110,67,96,69), A("cut",102,95,90,89), A("cut",64,95,63,89), A("cut",56,67,57,69)])
+  ],
+  "n41":[
+    S({"1":[88,26],"2":[100,64]}, "2",
+      [A("shot",100,64,75,16), A("cut",63,50,86,28)]),
+    S({"1":[75,58],"2":[86,28]}, "1",
+      [A("shot",75,56,75,16), A("cut",99,62,87,30)])
+  ],
+  "n42":[
+    S({"1":[126,30],"2":[75,104],"3":[24,68]}, "2",
+      [A("pass",131,28,77,100), A("cut",53,82,73,101), A("cut",113,84,27,70)])
+  ],
+  "n44":[
+    S({"1":[110,50],"2":[40,50],"3":[40,100],"4":[110,100],"K1":[40,110],"K2":[110,110],"K3":[110,40],"K4":[40,40]}, null,
+      [A("cut",112,96,112,54), A("cut",106,50,44,50), A("cut",38,54,38,96), A("cut",43,97,106,97)]),
+    S({"1":[40,50],"2":[40,100],"3":[110,100],"4":[110,50],"K1":[40,110],"K2":[110,110],"K3":[110,40],"K4":[40,40]}, null,
+      [A("cut",43,97,106,97), A("cut",112,96,112,54), A("cut",106,50,44,50), A("cut",38,54,38,96)])
+  ]
+};
+Object.keys(VISUAL_MORE_STEPS).forEach(function(k){
+  var v = BASE_VISUALS[k];
+  if(v) VISUAL_MORE_STEPS[k].forEach(function(st){ v.steps.push(st); });
+});
 
 var DEFAULT_EVENTS = [
   { id:"e1", date:"2026-12-08", type:"practica", title:"Práctica — enfoque defensivo", time:"6:30 PM" },
@@ -3746,6 +4127,20 @@ function normPlay(p){
   return p;
 }
 state.plays.forEach(normPlay);
+/* Las jugadas de ejemplo (DEFAULT_PLAYS) se re-sincronizan con su definición
+   actual en cada carga: son la referencia de la plataforma y no se editan en
+   sitio (editarlas crea una copia con otro id), así que una mejora de su
+   diagrama — como pasar la presión y la transición a cancha completa —
+   llega también a quien ya las tenía guardadas. Las copias del coach, con
+   su propio id, no se tocan. */
+DEFAULT_PLAYS.forEach(function(dp){
+  var sp = state.plays.find(function(p){ return p.id === dp.id; });
+  if(sp){
+    sp.tokens = JSON.parse(JSON.stringify(dp.tokens));
+    sp.steps = JSON.parse(JSON.stringify(dp.steps));
+    sp.court = dp.court === "full" ? "full" : "half";
+  }
+});
 function findFolder(id){ return state.folders.find(function(f){ return f.id === id; }) || null; }
 function folderName(id){ var f = findFolder(id); return f ? f.name : ""; }
 function playsInFolder(id){ return state.plays.filter(function(p){ return p.folderId === id; }); }
@@ -4153,7 +4548,11 @@ function playCardHTML(play, inPlan){
     + '</article>';
 }
 function mountPlayCard(cardEl, play){
-  var svg = cardEl.querySelector("svg");
+  /* La pizarra de la tarjeta es el svg de .boardwrap: un querySelector("svg")
+     a secas devolvía el primer svg de la tarjeta — el icono de la estrella
+     de favorita — y la cancha se dibujaba diminuta dentro de ese icono,
+     dejando el área de la pizarra vacía. */
+  var svg = cardEl.querySelector(".boardwrap svg");
   cardEl.querySelector('[data-act="open"]').addEventListener("click", function(){ openInBoard(play.id); });
   var del = cardEl.querySelector('[data-act="delplay"]');
   if(del) del.addEventListener("click", function(){ deleteMyPlay(play.id); });
@@ -6825,7 +7224,7 @@ function blockVisual(b){
   return null;
 }
 function vizCaption(viz){
-  return viz.kind === "play" ? "Diagrama · " + viz.play.name : "Diagrama ilustrativo · montaje inicial del ejercicio";
+  return viz.kind === "play" ? "Diagrama · " + viz.play.name : "Diagrama ilustrativo · el ejercicio completo, paso a paso";
 }
 /* Miniatura estática (paso 1) del visual de un bloque, para listados. */
 function mountVizThumb(svg, block){
