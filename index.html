@@ -179,6 +179,22 @@
       .formrow .flabel{ font-size:.8rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--faint); margin-right:.2rem; }
       .bigboard-card{ padding:.6rem; }
       #bigSvg{ touch-action:none; border-radius:10px; }
+      /* La cancha escala al espacio disponible y la barra de pasos queda
+         siempre visible y tocable (fija al fondo de la pantalla mientras
+         la tarjeta de la pizarra está en pantalla), en retrato y paisaje. */
+      .bigboard-card{ --bmh:max(250px, calc(100dvh - 330px)); }
+      .bigboard-card .boardwrap{ display:flex; justify-content:center; }
+      #bigSvg{ width:min(100%, calc(var(--bmh) * 1.0715)); height:auto; }
+      #bigSvg.fullcourt{ width:min(430px, 100%, calc(var(--bmh) * .5358)); }
+      @media (orientation:landscape) and (max-height:900px){
+        .bigboard-card{ --bmh:max(220px, calc(100dvh - 245px)); }
+      }
+      .steps-sticky{ position:sticky; bottom:calc(max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + 8px); z-index:25; background:var(--panel); border:1px solid var(--line2); border-radius:var(--r-md); padding:.55rem .6rem; margin-top:.8rem; box-shadow:0 -6px 22px rgba(0,0,0,.38); }
+      .steps-sticky .stepsbar{ margin-top:0; }
+      .steps-sticky .bigplay{ margin-top:.55rem; }
+      /* Botón «Regresar» global: vuelve a la pantalla anterior, respetando el origen */
+      .backbtn{ margin:0 0 .8rem; }
+      .backbtn[hidden]{ display:none; }
       #bigSvg .token{ cursor:grab; }
       #bigSvg.drawing .token{ cursor:crosshair; }
       .stepsbar{ display:flex; gap:.45rem; flex-wrap:wrap; align-items:center; margin-top:.8rem; }
@@ -1833,8 +1849,10 @@
           <div class="boardwrap">
             <svg id="bigSvg" viewBox="0 0 150 140" preserveAspectRatio="xMidYMid meet" role="application" aria-label="Pizarra de media cancha"></svg>
           </div>
-          <div class="stepsbar" id="stepsBar"></div>
-          <button class="bigplay" id="bigPlayBtn"></button>
+          <div class="steps-sticky">
+            <div class="stepsbar" id="stepsBar"></div>
+            <button class="bigplay" id="bigPlayBtn"></button>
+          </div>
           <div class="boardactions">
             
             
@@ -2248,6 +2266,7 @@
       <div class="modal-panel how" role="dialog" aria-modal="true" aria-labelledby="howTitle">
         <div class="modal-head">
           <h3 id="howTitle">Cómo se hace</h3>
+          <button class="btn" type="button" data-howclose="1"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg> Regresar</button>
           <button class="ibtn" type="button" data-howclose="1" aria-label="Cerrar la explicación">
             <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
           </button>
@@ -4193,10 +4212,14 @@ if(typeof state.uiPrefs.moreOpen !== "boolean") state.uiPrefs.moreOpen = false;
 if(typeof state.uiPrefs.boardAdvOpen !== "boolean") state.uiPrefs.boardAdvOpen = false;
 if(state.board.court !== "full") state.board.court = "half";
 function animSpeed(){
+  /* Velocidades reajustadas (más lentas por defecto): la «Normal» de ahora
+     es la antigua «Lenta», para ver con calma todos los movimientos de cada
+     jugador paso a paso. La preferencia guardada (lenta/normal/rapida) se
+     conserva tal cual; solo cambian los tiempos de cada nivel. */
   var s = (state.boardPrefs && state.boardPrefs.speed) || "normal";
-  if(s === "lenta") return { tween:1500, gap:620 };
-  if(s === "rapida") return { tween:520, gap:140 };
-  return { tween:950, gap:320 };
+  if(s === "lenta") return { tween:2300, gap:950 };
+  if(s === "rapida") return { tween:950, gap:320 };
+  return { tween:1500, gap:620 };
 }
 /* Fase 02 — Calendario: temporadas, recordatorios y series recurrentes.
    Migración aditiva sobre los eventos ya guardados. */
@@ -4619,6 +4642,19 @@ function openSidebar(){
   var tg = document.getElementById("sidebarToggle"); if(tg) tg.setAttribute("aria-expanded","true");
 }
 function showView(name, navId){
+  /* Historial «Regresar»: antes de cambiar de pantalla, guarda la actual
+     (vista + estado interno de los módulos) para poder volver a ella tal
+     cual, respetando el origen — de la Biblioteca a la Biblioteca, del
+     Playbook al Playbook, del Planificador al Planificador. */
+  if(!navRestoring && currentViewName && currentViewName !== name){
+    var snap = navSnapshot(currentViewName);
+    var top = navStack[navStack.length - 1];
+    if(!top || top.view !== snap.view || JSON.stringify(top.sub) !== JSON.stringify(snap.sub)){
+      navStack.push(snap);
+      if(navStack.length > 40) navStack.shift();
+    }
+  }
+  currentViewName = name;
   var nid = navId || VIEW_TO_NAV[name] || name;
   /* En Equipos, conservar la entrada lateral específica si ya hay una activa */
   if(name === "equipos" && !navId && ["equipos-mis","equipos-roster","equipos-asist"].indexOf(currentNav) >= 0) nid = currentNav;
@@ -4651,8 +4687,67 @@ function showView(name, navId){
   if(name === "equipos") renderTeams();
   renderPartidosTabs(name, navId);
   closeSidebar();
-  window.scrollTo({ top:0 });
+  if(!navRestoring) window.scrollTo({ top:0 });
+  updateBackButtons();
 }
+/* ================= Botón «Regresar» (historial de pantallas) =================
+   Cada vista lleva arriba un botón claro de REGRESAR que vuelve a la
+   pantalla anterior de donde se vino, sin pasar por el menú lateral.
+   El historial vive solo en memoria (sin datos nuevos que guardar): cada
+   entrada guarda la vista y el estado interno de los módulos (qué ficha,
+   informe o detalle estaba abierto) para restaurarla tal cual. */
+var navStack = [];
+var currentViewName = "inicio";
+var navRestoring = false;
+var NAV_LABELS = { inicio:"a Inicio", plan:"al Planificador", biblio:"a la Biblioteca", pizarra:"a la Pizarra", cal:"al Calendario", season:"al Season Planner", juego:"a Partidos", scouting:"a Scouting Report", especiales:"a Special Situations", envivo:"a Partido en vivo", stats:"al Stats Center", lineups:"a Lineup Analytics", analytics:"a Practice Analytics", informe:"al Post Game Report", film:"al Film Room", desarrollo:"a Desarrollo individual", tryout:"a Tryout & Combine", iq:"al Basketball IQ Center", simulador:"al Game Simulator", deflab:"al Defensive Lab", offlab:"al Offensive Lab", academy:"a la Coaching Academy", ai:"al AI Assistant", identidad:"a Team Identity", equipos:"a Equipos" };
+var NAV_SUB_KEYS = ["iqOpenId","iqMode","iqTab","ssOpenId","dlOpenId","olOpenId","olSolId","scoutOpenId","statsOpenId","pgrOpenId","filmOpenId","filmMode","filmTab","tryoutOpenId","devPlayerId","acCourseId","acLessonId","acMode","aiTool","gsMode","bibTab","tmTab","liveOpenId","liveMode"];
+function navSubSnapshot(){
+  var o = {};
+  NAV_SUB_KEYS.forEach(function(k){ try{ o[k] = window[k]; }catch(e){ o[k] = null; } });
+  return o;
+}
+function navSnapshot(view){
+  return { view:view, navId:currentNav, sub:navSubSnapshot(), scroll:window.scrollY || 0 };
+}
+function applyNavSub(sub){
+  if(!sub) return;
+  NAV_SUB_KEYS.forEach(function(k){ try{ window[k] = sub[k]; }catch(e){} });
+}
+function goBack(){
+  var entry = navStack.pop();
+  if(!entry) return;
+  navRestoring = true;
+  applyNavSub(entry.sub);
+  showView(entry.view, entry.navId);
+  navRestoring = false;
+  window.scrollTo({ top:entry.scroll || 0 });
+  updateBackButtons();
+}
+function updateBackButtons(){
+  var top = navStack[navStack.length - 1];
+  document.querySelectorAll("[data-globalback]").forEach(function(b){
+    var sec = b.closest ? b.closest("section.view") : null;
+    if(top && sec && sec.classList.contains("on")){
+      b.hidden = false;
+      b.innerHTML = '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg> Regresar' + (NAV_LABELS[top.view] ? " " + NAV_LABELS[top.view] : "");
+    } else {
+      b.hidden = true;
+    }
+  });
+}
+document.querySelectorAll("section.view").forEach(function(sec){
+  var btn = document.createElement("button");
+  btn.className = "btn backbtn";
+  btn.type = "button";
+  btn.setAttribute("data-globalback", "");
+  btn.hidden = true;
+  btn.innerHTML = "Regresar";
+  btn.addEventListener("click", goBack);
+  var head = sec.querySelector(".viewhead");
+  if(head) sec.insertBefore(btn, head);
+  else if(sec.firstChild) sec.insertBefore(btn, sec.firstChild);
+  else sec.appendChild(btn);
+});
 function navigate(navId){
   if(navId === "inicio"){ showView("inicio","inicio"); return; }
   if(navId === "partidos"){ showView("juego","partidos"); return; }
@@ -5575,9 +5670,20 @@ function boardLinkFinish(play){
   boardLinkCtx = null;
   syncBoardLinkBar();
   if(!ctx) return;
+  /* Volver desde la pizarra enlazada ES un regreso: no se apila la pizarra
+     en el historial y se consume la entrada del origen, para que el botón
+     «Regresar» de la pantalla de destino siga apuntando a donde toca. */
+  navRestoring = true;
   if(play && ctx.onLinked) ctx.onLinked(play);
   else if(!play && ctx.onCancel) ctx.onCancel();
-  if(ctx.backView) showView(ctx.backView);
+  if(ctx.backView){
+    var top = navStack[navStack.length - 1];
+    if(top && top.view === ctx.backView) navStack.pop();
+    showView(ctx.backView);
+    window.scrollTo({ top:0 });
+  }
+  navRestoring = false;
+  updateBackButtons();
 }
 function openBoardForDrill(opts){
   var cur = document.querySelector("section.view.on");
