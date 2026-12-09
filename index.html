@@ -1789,7 +1789,7 @@
         </div>
         <div id="folderBar" class="folderbar" hidden></div>
         <div class="grid plays" id="playGrid"></div>
-        <div class="empty" id="playEmpty" hidden>Ninguna jugada coincide con esos filtros.</div><h3 class="bib-subh">Del catálogo — Labs y Special Situations</h3><p class="bib-subp">Jugadas ya diagramadas en el Defensive Lab, el Offensive Lab y Special Situations. «A la práctica» la guarda en tu Playbook y la añade como bloque con su diagrama; «Ver ficha» abre su explicación completa en el origen.</p><div class="bibgrid" id="bibCatPlays"></div><div class="empty" id="bibCatPlaysEmpty" hidden>Todas las jugadas del catálogo ya están en tu Playbook.</div></div><div id="biblioTpl" hidden><div id="bibTplList"></div></div>
+        <div class="empty" id="playEmpty" hidden>Ninguna jugada coincide con esos filtros.</div><h3 class="bib-subh">Sistemas y jugadas del catálogo — Labs y Special Situations</h3><p class="bib-subp">Todos los sistemas ofensivos y defensivos de la plataforma y las jugadas de Special Situations, cada uno con su explicación y su diagrama animado. Ajusta los minutos con el stepper y toca «A la práctica»: la pieza se guarda en tu Playbook y entra como bloque con su diagrama; «Ver ficha» abre su explicación completa en el origen.</p><div class="bibgrid" id="bibCatPlays"></div><div class="empty" id="bibCatPlaysEmpty" hidden>Todas las jugadas del catálogo ya están en tu Playbook.</div></div><div id="biblioTpl" hidden><div id="bibTplList"></div></div>
       </section>
 
       <!-- ============ PIZARRA ============ -->
@@ -2518,6 +2518,659 @@ var BASE_VISUALS = {
         [A("cut",57,41,63,29), A("cut",93,41,87,29), A("cut",57,32,61,22), A("cut",93,32,89,22)])
     ]}
 };
+
+/* ============ AMPLIACIÓN DE LA BIBLIOTECA BASE (diciembre 2026) ============
+   Catálogo base ampliado de ejercicios: drills reales y correctos por
+   categoría del Planificador, cada uno con su ficha completa (paso a paso,
+   objetivo, puntos de enseñanza, progresiones) y su diagrama animado en
+   EXTRA_VISUALS. Viven APARTE de DEFAULT_BLOCKS a propósito: la práctica
+   inicial de un coach nuevo sigue siendo la de siempre (los 8 bloques
+   originales), y este catálogo entra en la bolsa común (aiPool) como
+   «Catálogo base», en la Biblioteca, en el selector del Planificador y en
+   el generador — sin tocar ningún dato guardado. */
+var EXTRA_BLOCKS = [
+  { id:"n1", name:"Catch and shoot en rotación — esquinas y alas", cat:"tiro", lvl:"Intermedio", min:10,
+    desc:"Tiro tras recepción en cuatro estaciones con rotación continua: nadie tira dos veces desde el mismo sitio.",
+    pasos:"1. Cuatro estaciones: pasadora arriba, tiradoras en la esquina derecha y el ala izquierda, y una reboteadora bajo el aro. 2. La pasadora alimenta a la esquina: recepción con los pies ya orientados al aro y tiro sin bote. 3. La tiradora corre por fuera a la siguiente estación; la reboteadora devuelve el balón a la pasadora y ocupa la estación que quedó libre. 4. Series de 2 minutos por dirección, anotando el porcentaje del grupo en cada serie.",
+    objetivo:"Automatizar el catch and shoot real de partido: llegar al tiro con los pies listos y tirar en equilibrio desde los sitios donde el sistema genera los tiros.",
+    materiales:"2 balones, 4 conos para marcar las estaciones", jugMin:5, jugMax:12,
+    puntos:"Los pies llegan antes que el balón: parada en dos tiempos orientada al aro\\nManos listas en el bolsillo de tiro antes de recibir\\nEl mismo gesto de tiro llegue el pase alto o bajo",
+    progresiones:"1) Sin bote y sin defensa. 2) Un bote lateral y tiro. 3) Una defensora cierra tarde y la tiradora lee tiro o penetración." },
+  { id:"n2", name:"Tiro tras pin down — salida de pantalla", cat:"tiro", lvl:"Intermedio", min:12,
+    desc:"La tiradora sale de la pantalla del poste bajo y recibe para tirar: rizo, salida recta o flare según la defensa.",
+    pasos:"1. Pasadora arriba, bloqueadora en el poste bajo y tiradora bajo el aro del lado contrario, caminando primero el recorrido. 2. La tiradora roza la pantalla del poste (pin down) saliendo hacia el ala, recibe y tira en un tiempo. 3. Se alternan las lecturas: si la defensora persigue por detrás, rizo (curl) hacia el aro; si pasa por debajo, flare corto hacia la esquina. 4. Series de 6 salidas por lado; la bloqueadora se abre tras cada pantalla como segunda opción.",
+    objetivo:"Que la tiradora convierta la pantalla en tiro: salir pegada a la bloqueadora, recibir cuadrada y decidir la salida según cómo la defiendan.",
+    materiales:"2 balones", jugMin:3, jugMax:9,
+    puntos:"La tiradora espera a que la pantalla esté plantada: salir antes es salir sin ventaja\\nHombro interior pegado a la bloqueadora al salir\\nLos pies se orientan al aro durante el giro, no después de recibir",
+    progresiones:"1) Salida recta sin defensa. 2) Las tres lecturas (rizo, recta, flare) anunciadas por el coach. 3) Defensora viva que elige cómo pasar la pantalla y la tiradora lee." },
+  { id:"n3", name:"Tiro en movimiento — recibir corriendo y tirar", cat:"tiro", lvl:"Intermedio", min:10,
+    desc:"Recibir en carrera desde media cancha, parar en dos tiempos y tirar desde el codo extendido, en rotación continua.",
+    pasos:"1. Fila en media cancha y pasadora fija en el ala contraria. 2. La jugadora corre hacia el codo extendido, recibe en carrera y para en dos tiempos (interior-exterior) ya orientada al aro. 3. Tiro inmediato desde la recepción; recoge su rebote y pasa a la pasadora antes de volver a la fila por fuera. 4. Series por ambos lados; se sube la velocidad solo cuando la parada sale limpia.",
+    objetivo:"Tirar tras desplazamiento real: controlar el cuerpo en la parada y llegar al tiro en equilibrio, como en transición y en las salidas de pantalla.",
+    materiales:"2 balones, 2 conos", jugMin:4, jugMax:12,
+    puntos:"La parada es en dos tiempos y con el pie interior primero\\nEl balón se recibe con las manos listas, sin bajarlo a la cintura\\nLa mirada va al aro desde el segundo paso de la parada",
+    progresiones:"1) Recepción y tiro parado en el sitio. 2) Recepción en carrera a media velocidad. 3) A velocidad de partido, con un bote de escape si la parada queda desequilibrada." },
+  { id:"n4", name:"Pull-up tras drible — parada y tiro de media distancia", cat:"tiro", lvl:"Intermedio", min:10,
+    desc:"Ataque del cono con cambio de mano, parada en dos tiempos y pull-up desde media distancia, por ambos lados.",
+    pasos:"1. Fila arriba con balón y dos conos a la altura de los codos como defensores imaginarios. 2. La jugadora ataca el cono con dos botes fuertes, hace el cambio de mano pegado al cono y se detiene en dos tiempos. 3. Pull-up en equilibrio desde media distancia, sin inclinarse hacia adelante. 4. Alterna lados y cambios (cruzado, entre piernas, por la espalda) en cada serie de 6 tiros.",
+    objetivo:"Crear el tiro de media distancia desde el drible: llegar con velocidad, frenar bajo control y elevarse en el mismo sitio donde se paró.",
+    materiales:"2 balones, 2 conos", jugMin:2, jugMax:10,
+    puntos:"El último bote es fuerte y bajo: de ahí nace la parada\\nLa parada cae en el sitio y el tiro sube vertical, sin deriva\\nLos hombros quedan sobre las caderas al soltar el balón",
+    progresiones:"1) Sin cono, parada y tiro desde el codo. 2) Con cono y cambio anunciado. 3) Defensora que cierra tarde: la jugadora lee pull-up o un bote más hasta el aro." },
+  { id:"n5", name:"Tiros libres bajo presión — series con consecuencia", cat:"tiro", lvl:"Intermedio", min:8,
+    desc:"Series de tiros libres con la rutina completa y una consecuencia de equipo si no se alcanza el porcentaje meta.",
+    pasos:"1. Por parejas en cada aro, con la formación de rebote colocada como en partido. 2. Cada jugadora tira series de 2 con su rutina completa: botes, respiración y mirada, sin prisa entre tiros. 3. La pareja anota su marca; la meta del grupo es un porcentaje fijado por el coach (por ejemplo 70%). 4. Si el grupo no alcanza la meta, cierra con un sprint de ida y vuelta y repite una última serie ya con fatiga.",
+    objetivo:"Que el tiro libre se entrene como se juega: con rutina, con público interno y con algo en juego, para que el porcentaje de práctica se parezca al de partido.",
+    materiales:"1 balón por pareja", jugMin:2, jugMax:12,
+    puntos:"La rutina es idéntica en cada tiro: mismos botes, misma respiración\\nEl segundo tiro se prepara igual aunque el primero haya entrado\\nTras fallar, el siguiente gesto es la rutina, no el lamento",
+    progresiones:"1) Series sin consecuencia, solo rutina. 2) Con meta de porcentaje del grupo. 3) Tiros libres tras sprint, simulando el cierre de partido." },
+  { id:"n6", name:"Tiro tras rebote ofensivo — kick-out y reubicación", cat:"tiro", lvl:"Avanzado", min:10,
+    desc:"La grande rebotea el tiro fallado y saca el balón al perímetro: la tiradora se reubica y tira el segundo tiro.",
+    pasos:"1. Una tiradora en el ala, la grande bajo el aro y una pasadora arriba. 2. La tiradora tira el primer tiro buscando el fallo controlado hacia el lado de la grande (o el coach lo provoca). 3. La grande asegura el rebote ofensivo con dos manos y, sin bajar el balón, lo saca (kick-out) a la tiradora, que se reubicó dos pasos hacia la esquina. 4. Segundo tiro inmediato; la grande vuelve a cerrar el rebote y la rotación continúa.",
+    objetivo:"Convertir el rebote ofensivo en el mejor tiro de tres: sacar rápido, reubicarse antes del pase y tirar sobre una defensa desarmada.",
+    materiales:"2 balones", jugMin:3, jugMax:9,
+    puntos:"La reboteadora no baja el balón al pecho: sale desde arriba\\nLa tiradora se mueve ANTES del rebote, no después del pase\\nEl kick-out va al bolsillo de tiro, no a los pies",
+    progresiones:"1) Sin defensa, solo el circuito rebote-pase-tiro. 2) Una defensora cierra sobre la tiradora tras el kick-out. 3) En vivo 3 contra 3 con punto doble si anota el tiro tras rebote ofensivo." },
+  { id:"n7", name:"Tiro tras pantalla flare — esquina contraria", cat:"tiro", lvl:"Avanzado", min:10,
+    desc:"El balón entra al poste alto y la pantalla flare libera a la tiradora en la esquina contraria para el tiro abierto.",
+    pasos:"1. Pasadora en el ala, poste en el codo de ese lado y tiradora en el poste bajo contrario. 2. La pasadora alimenta al poste alto; en ese instante la tiradora sale por la línea de fondo hacia la esquina contraria. 3. La bloqueadora — la jugadora del ala débil — planta la pantalla flare de espaldas al aro sobre la defensora de la tiradora. 4. El poste gira la cabeza y pasa cruzado a la esquina: tiro en recepción. Series por ambos lados.",
+    objetivo:"Castigar a las defensas que se hunden en el lado débil: el flare crea el tiro de esquina sin que la tiradora tenga que correr entre tráfico.",
+    materiales:"1 balón", jugMin:4, jugMax:10,
+    puntos:"La pantalla flare se planta de espaldas al aro, quieta y ancha\\nLa tiradora sale rozando el hombro de la bloqueadora\\nEl poste recibe ya girando la mirada hacia la esquina",
+    progresiones:"1) Sin defensa, caminando el recorrido. 2) Defensora de la tiradora que persigue: sale el tiro. 3) Defensora que pasa por debajo: la bloqueadora se abre y es la segunda opción de tiro." },
+  { id:"n8", name:"Manejo estacionario — series de control", cat:"ofensiva", lvl:"Principiante", min:8,
+    desc:"Series cronometradas sin desplazamiento: bote bajo, cruzado, entre piernas, por la espalda y figura en ocho.",
+    pasos:"1. Cada jugadora con su balón, en filas con espacio de un brazo por lado, en postura baja. 2. Series de 20 segundos por gesto, a la voz del coach: bote bajo continuo, cruzado frente al cuerpo, entre piernas sin moverse, por la espalda y figura en ocho entre las piernas. 3. Entre series, 10 segundos de bote libre alto con la mirada al frente. 4. Se cierra con un reto: 30 segundos de cruzado continuo sin perder el balón ni mirar abajo.",
+    objetivo:"Construir el tacto con el balón: que las manos controlen el bote sin mirar, para que en el juego la mirada quede libre para leer.",
+    materiales:"1 balón por jugadora", jugMin:2, jugMax:20,
+    puntos:"La mirada siempre al frente: el balón se controla con las yemas\\nPostura baja y activa durante toda la serie\\nEl bote nace de la muñeca y los dedos, no del hombro",
+    progresiones:"1) Cada gesto por separado y despacio. 2) Gestos encadenados a la voz. 3) Con los ojos en el coach, que levanta dedos que hay que nombrar en voz alta." },
+  { id:"n9", name:"Manejo en movimiento — zigzag de cambios", cat:"ofensiva", lvl:"Intermedio", min:10,
+    desc:"Zigzag de media cancha cambiando de mano y de dirección en cada cono, protegiendo el balón con el cuerpo.",
+    pasos:"1. Cuatro conos en zigzag desde la línea de fondo hasta media cancha. 2. La jugadora ataca cada cono en diagonal y cambia de mano justo al llegar: cruzado, entre piernas, por la espalda y reverso, uno por cono. 3. Entre conos protege el balón con el cuerpo: hombro y cadera entre el cono (defensor) y el balón. 4. Al terminar, acelera dos botes en línea recta y vuelve trotando por fuera con la mano contraria.",
+    objetivo:"Manejar en movimiento cambiando de dirección sin perder velocidad ni exponer el balón: el cambio se hace en el cono, no antes.",
+    materiales:"1 balón por jugadora, 4 conos", jugMin:2, jugMax:14,
+    puntos:"El cambio de mano se hace pegado al cono y bajo\\nEl cuerpo gira con el cambio: no se cambia solo la mano\\nTras cada cambio, dos botes de aceleración antes del siguiente cono",
+    progresiones:"1) Zigzag caminando, un solo tipo de cambio. 2) Cambios variados a velocidad media. 3) Con una defensora que sombrea y roba si el balón queda expuesto." },
+  { id:"n10", name:"Dos balones — control simultáneo y alterno", cat:"ofensiva", lvl:"Intermedio", min:8,
+    desc:"Dos balones por jugadora: bote simultáneo, alterno y en movimiento, para independizar las dos manos.",
+    pasos:"1. Estacionario: bote simultáneo bajo durante 20 segundos, después bote alterno (uno sube cuando el otro baja). 2. Combinaciones a la voz: simultáneo alto, alterno bajo, un balón alto y el otro bajo. 3. En movimiento: caminata de línea de fondo a media cancha con bote alterno, vuelta con simultáneo. 4. Cierre: desplazamiento lateral con dos balones manteniendo la postura defensiva de piernas.",
+    objetivo:"Independizar la mano débil y subir el techo del manejo: quien controla dos balones deja de pensar en el suyo durante el partido.",
+    materiales:"2 balones por jugadora", jugMin:2, jugMax:16,
+    puntos:"Los dos balones botan a la misma altura en el simultáneo\\nLa postura es de juego: cadera baja y mirada al frente\\nSi se pierde un balón, se sigue con el otro hasta la siguiente pausa",
+    progresiones:"1) Solo estacionario simultáneo. 2) Alterno y combinaciones a la voz. 3) En movimiento con cambios de dirección a la señal." },
+  { id:"n11", name:"Manejo con conos — circuito de cambios de dirección", cat:"ofensiva", lvl:"Intermedio", min:10,
+    desc:"Cinco conos en línea: un cambio distinto en cada cono y terminación al aro al final del circuito.",
+    pasos:"1. Cinco conos en línea desde media cancha hacia el aro, separados por unos tres metros. 2. La jugadora ataca el primer cono con cruzado, el segundo entre piernas, el tercero por la espalda, el cuarto con reverso y el quinto con combinación doble. 3. Tras el último cono ataca el aro y termina en bandeja o pull-up corto. 4. La siguiente sale cuando la anterior va por el tercer cono; el regreso es por fuera, con la mano contraria.",
+    objetivo:"Encadenar cambios de dirección a velocidad de partido y terminar la acción: el circuito premia el cambio hecho en el cono y castiga el que se hace lejos.",
+    materiales:"1 balón por jugadora, 5 conos", jugMin:2, jugMax:12,
+    puntos:"Cada cambio se hace EN el cono, no un metro antes\\nTras el cambio, el primer bote es de ataque, hacia adelante\\nLa terminación es parte del ejercicio: no se baja el ritmo al llegar al aro",
+    progresiones:"1) Un solo cambio repetido en todos los conos. 2) La secuencia completa de cinco cambios. 3) El coach nombra el cambio al llegar a cada cono y la jugadora reacciona." },
+  { id:"n12", name:"Manejo contra presión — proteger y salir", cat:"ofensiva", lvl:"Avanzado", min:10,
+    desc:"1 contra 1 de manejo: la defensora presiona todo el recorrido y la manejadora protege, retrocede y escapa con un cambio.",
+    pasos:"1. Parejas en la banda: la manejadora con balón en la línea de fondo y la defensora en presión de balón. 2. La manejadora avanza protegiendo con el cuerpo y el brazo libre legal (sin empujar): si la presión aprieta, drible de retroceso dos botes y cambio de mano para escapar por el otro lado. 3. La defensora puntúa si roba o fuerza la línea lateral; la manejadora, si cruza media cancha sin perder el balón ni usar los 8 segundos... en versión de práctica, sin cruzar la banda marcada. 4. Series de 4 recorridos y cambio de rol.",
+    objetivo:"Sobrevivir a la presión individual sin regalar el balón: proteger con el cuerpo, retroceder para crear espacio y salir con un cambio decidido.",
+    materiales:"1 balón por pareja, 2 conos para marcar el carril", jugMin:2, jugMax:14,
+    puntos:"El balón vive en la cadera lejana a la defensora\\nRetroceder no es perder: dos botes atrás crean el espacio del escape\\nEl cambio de escape se hace una sola vez y con decisión, no en cadena",
+    progresiones:"1) Defensora al 50%, solo sombrea. 2) Defensora viva sin robar con la mano (solo posición). 3) En vivo completo con conteo de 8 segundos." },
+  { id:"n13", name:"4 contra 3 continuo — oleadas de transición", cat:"transicion", lvl:"Avanzado", min:12,
+    desc:"Oleadas continuas de 4 contra 3: la ventaja numérica se ataca en menos de cinco segundos y el equipo que defiende sale al contraataque.",
+    pasos:"1. Cuatro atacantes salen desde media cancha contra tres defensoras colocadas (una arriba, dos bajas). 2. La armadora ataca el centro y obliga a la primera defensora a decidir; las alas llenan las esquinas y la cuarta llega de tráiler al poste alto. 3. Al terminar la posesión (canasta, rebote o pérdida), las tres defensoras más la atacante más cercana a la línea de fondo salen al ataque contra las tres atacantes restantes, que retroceden a defender. 4. Oleadas sin pausa: cada posesión dura lo que tarda en resolverse, con el coach contando los segundos en voz alta.",
+    objetivo:"Atacar la ventaja numérica antes de que se iguale: decisión de la armadora en el centro y tráiler que llega como cuarta opción real.",
+    materiales:"2 balones", jugMin:7, jugMax:14,
+    puntos:"La armadora ataca a la defensora central, no el espacio vacío\\nLas esquinas se llenan pegadas a la línea de fondo, no a medio camino\\nEl tráiler llega al poste alto listo para recibir o para el rebote",
+    progresiones:"1) Solo ida, con las defensoras fijas. 2) Ida y vuelta continua. 3) La ventaja baja a 4 contra 3 con una cuarta defensora que recupera desde atrás a los 3 segundos." },
+  { id:"n14", name:"Outlet y carriles — salida tras rebote defensivo", cat:"transicion", lvl:"Intermedio", min:10,
+    desc:"Rebote defensivo, pase de salida (outlet) al ala y carriles llenos hasta la terminación en el aro contrario... en media cancha, hacia el mismo aro tras girar.",
+    pasos:"1. La grande asegura el rebote defensivo y pivota hacia fuera, lejos del tráfico. 2. La armadora se abre a la zona de outlet (ala, a la altura del tiro libre extendido) y recibe el pase de salida sin venir hacia el balón. 3. Al recibir, las demás llenan los carriles: dos pegadas a las bandas y una por el centro detrás del balón. 4. La jugada termina en tiro antes de 6 segundos; se repite cambiando el lado del outlet.",
+    objetivo:"Que la primera salida sea un sistema y no una improvisación: rebote seguro, outlet al sitio exacto y carriles que se llenan solos.",
+    materiales:"1 balón, 3 conos para los carriles", jugMin:5, jugMax:12,
+    puntos:"La reboteadora pivota hacia fuera antes de pasar: nunca pasa cayendo\\nEl outlet se pide abriéndose, no corriendo hacia el balón\\nEl pase adelantado viaja por el aire: el carril central casi no dribla",
+    progresiones:"1) Sin defensa, solo el recorrido. 2) Una defensora presiona el outlet. 3) Salida completa en vivo tras tiro provocado por el coach." },
+  { id:"n15", name:"Transición defensiva — sprint, frenar y emparejar", cat:"transicion", lvl:"Intermedio", min:10,
+    desc:"Tras el tiro fallado, las defensoras retroceden con prioridades: primero el aro, después el balón, después emparejar.",
+    pasos:"1. Dos atacantes salen en contraataque desde media cancha y tres defensoras parten desde posiciones de ataque (arriba y en las alas). 2. A la señal, la defensora más cercana al aro corre directa a proteger la pintura; la segunda frena el balón en el centro; la tercera busca a la atacante libre. 3. Ninguna corre de espaldas: todas giran y corren viendo balón y marca (corre-viendo). 4. La posesión se juega viva hasta el tiro; se repite cambiando quién parte de cada sitio.",
+    objetivo:"Instalar las prioridades de la transición defensiva en orden: aro, balón y marca — y prohibir el error clásico de correr cada una a «su» jugadora mientras el balón entra solo.",
+    materiales:"1 balón", jugMin:5, jugMax:12,
+    puntos:"La primera que llega protege el aro, aunque no sea «su» marca\\nQuien frena el balón llega en equilibrio, no lanzada\\nSe habla en el retroceso: «¡aro!», «¡balón!», «¡tengo a la de la esquina!»",
+    progresiones:"1) Caminando las prioridades sin balón. 2) Contraataque 2 contra 3 controlado. 3) En vivo desde un tiro fallado real, con las cinco retrocediendo." },
+  { id:"n16", name:"Contraataque 5 contra 0 — carriles y tráiler", cat:"transicion", lvl:"Principiante", min:10,
+    desc:"Las cinco recorren el contraataque sin defensa: carriles de banda, centro con el balón y tráiler que llega al poste alto.",
+    pasos:"1. Las cinco salen desde la línea de fondo tras un rebote simulado de la grande. 2. La armadora recibe el outlet y avanza por el centro; las alas corren pegadas a las bandas hasta las esquinas. 3. La segunda grande corre de tráiler por el centro y llega al poste alto como opción de pase o de rebote. 4. Cada repetición termina en tiro de la esquina, bandeja del carril o tiro del tráiler; se alterna el final en cada salida.",
+    objetivo:"Dibujar el mapa del contraataque en la memoria del equipo: quién corre por dónde y qué opción nace en cada carril.",
+    materiales:"1 balón", jugMin:5, jugMax:10,
+    puntos:"Las alas corren pegadas a la banda: el ancho lo da el carril, no el balón\\nEl tráiler corre por el centro y llega balanceado, no de paseo\\nNadie se detiene a mirar: cada salida termina en tiro",
+    progresiones:"1) Caminando el mapa completo. 2) A velocidad con un solo final anunciado. 3) Con dos defensoras que parten desde el aro contrario." },
+  { id:"n17", name:"Closeouts — llegar bajo control", cat:"defensiva", lvl:"Intermedio", min:10,
+    desc:"La defensora sale desde la ayuda al tiro de su marca: sprint la mitad del camino y pasos cortos al llegar, sin saltar al primer amago.",
+    pasos:"1. Pasadora arriba, tiradora en el ala y defensora en posición de ayuda (un pie en la pintura). 2. La pasadora alimenta al ala y la defensora cierra: sprint hasta la mitad de la distancia y pasos cortos y bajos (choppy steps) en el último tercio, con la mano alta del lado del tiro. 3. La tiradora lee en aleatorio: tira sobre el cierre o ataca con un bote hacia la línea de fondo; la defensora contiene sin saltar. 4. Series de 6 cierres por lado y cambio de roles; se puntúa cada parada sin falta.",
+    objetivo:"Llegar al tiro sin regalar la penetración: el closeout perfecto contesta el tiro y contiene el primer bote, las dos cosas.",
+    materiales:"1 balón", jugMin:3, jugMax:9,
+    puntos:"Sprint la mitad, pasos cortos al final: nunca se llega corriendo entero\\nLa mano alta contesta sin bajarla al amago\\nEl pie de arriba cierra la puerta del centro; se concede la línea de fondo con ayuda detrás",
+    progresiones:"1) Cierre contra tiradora que solo tira. 2) Tiradora que elige tiro o un bote. 3) En vivo: tiro, penetración o pase extra con una segunda defensora rotando." },
+  { id:"n18", name:"Defensa del balón — contención 1 contra 1", cat:"defensiva", lvl:"Intermedio", min:12,
+    desc:"1 contra 1 desde arriba entre dos conos-puerta: la defensora contiene con los pies y fuerza el tiro incómodo o el cambio de dirección.",
+    pasos:"1. Dos conos forman una puerta a la altura del tiro libre extendido; la atacante con balón arriba y su defensora en postura. 2. La atacante intenta cruzar la puerta y terminar al aro; la defensora se desplaza en espejo, con el pecho y sin cruzar los pies. 3. Si la atacante cambia de dirección, la defensora abre la cadera (drop step) y recupera la línea sin agarrar. 4. Posesiones de máximo 6 segundos; series de 6 por jugadora y cambio de rol.",
+    objetivo:"Contener al balón con los pies: llegar a cada parada defensiva en equilibrio y forzar a la atacante a gastar su mejor movimiento lejos del aro.",
+    materiales:"1 balón por pareja, 2 conos", jugMin:2, jugMax:12,
+    puntos:"Se defiende con los pies: las manos castigan solo balones expuestos\\nEl primer paso defensivo es corto y hacia atrás-lado, nunca un salto hacia el balón\\nLa cadera gira antes que los pies se crucen",
+    progresiones:"1) Atacante a media velocidad por un lado anunciado. 2) Atacante libre entre los conos. 3) 1 contra 1 completo hasta el aro con rebote en vivo." },
+  { id:"n19", name:"Ayuda y recuperación — stunt and recover", cat:"defensiva", lvl:"Avanzado", min:10,
+    desc:"La defensora del ala amaga la ayuda sobre la penetración (stunt) y recupera a su tiradora al pase de salida.",
+    pasos:"1. Atacante con balón arriba, tiradora en la esquina y sus dos defensoras: X1 sobre el balón y X2 sobre la tiradora, hundida un paso hacia la ayuda. 2. La atacante penetra por el centro: X2 da un paso largo de amago (stunt) con el cuerpo y la mano hacia el balón, sin abandonar del todo a su marca. 3. La penetrante se detiene y saca el pase a la esquina: X2 recupera con sprint y pasos cortos a contestar el tiro. 4. Series alternando el lado; el punto defensivo vale si el tiro de la esquina sale contestado.",
+    objetivo:"Ayudar sin regalar el triple de la esquina: el stunt frena la penetración un instante y la recuperación llega antes de que el tiro salga cómodo.",
+    materiales:"1 balón", jugMin:4, jugMax:8,
+    puntos:"El stunt es con el cuerpo entero, no solo con la mano\\nLa recuperación empieza cuando el balón sale de las manos, no cuando llega\\nX1 no se relaja tras la ayuda: su presión hace que el pase salga apurado",
+    progresiones:"1) Penetración y pase anunciados. 2) La penetrante decide: terminar o pasar. 3) Se añade la segunda rotación si la esquina vuelve a pasar." },
+  { id:"n20", name:"Shell drill 4 contra 4 — por niveles", cat:"defensiva", lvl:"Intermedio", min:15,
+    desc:"El ejercicio madre de la defensa de equipo, por niveles: posiciones al pase, ayuda a la penetración, rotaciones y cierre con rebote.",
+    pasos:"1. Nivel 1 — posiciones: cuatro atacantes pasan el balón por el perímetro sin moverse; en cada pase, cada defensora ajusta (balón, negación o ayuda) a la voz del coach. 2. Nivel 2 — penetración anunciada: la atacante del balón penetra por un lado fijado; la ayuda llega del lado débil y las demás rotan una marca. 3. Nivel 3 — penetración libre y pase de salida: la defensa rota completa y cierra sobre el tirador del pase extra. 4. Nivel 4 — en vivo: la posesión se juega hasta el tiro y se cierra con el box out y el rebote; la defensa puntúa por paradas.",
+    objetivo:"Que las cuatro defensoras se muevan como una sola en cada situación: posición, ayuda, rotación y rebote, instalados nivel a nivel sin saltarse ninguno.",
+    materiales:"1 balón", jugMin:8, jugMax:12,
+    puntos:"En cada pase, las cuatro se mueven: ninguna se queda en la foto anterior\\nLa ayuda llega del lado débil bajo, nunca desde el lado del balón\\nToda posesión shell termina en rebote: sin rebote no hay parada",
+    progresiones:"El ejercicio ES la progresión: no se sube de nivel hasta que el anterior sale 4 veces seguidas sin error de posición." },
+  { id:"n21", name:"1 contra 1 en espacios — del ala a la esquina", cat:"defensiva", lvl:"Intermedio", min:10,
+    desc:"1 contra 1 cerrado en el cuarto de cancha del ala y la esquina: contención contra la línea de fondo y contra el centro.",
+    pasos:"1. Pasadora arriba, atacante en el ala y su defensora; el espacio de juego es solo ese cuarto de cancha (del ala a la esquina y al aro). 2. La atacante recibe y ataca: la defensora le cierra primero el centro y la contiene contra la línea de fondo. 3. En la siguiente serie se invierte la consigna: se le cierra la línea de fondo y se la fuerza al centro, donde «llega» la ayuda imaginaria del poste. 4. Posesiones de 5 segundos; series de 6 por lado y cambio de rol.",
+    objetivo:"Defender el 1 contra 1 con un plan: saber qué lado se concede según el sistema y contener sin falta en el espacio más castigado del juego.",
+    materiales:"1 balón", jugMin:3, jugMax:9,
+    puntos:"El lado que se cierra se cierra con el pie de arriba, no con la mano\\nContra la línea de fondo, la banda es la segunda defensora: no se le regala el paso por debajo\\nToda contención termina con las manos arriba y sin saltar al amago",
+    progresiones:"1) Atacante con un solo bote disponible. 2) Dos botes y tiro libre. 3) En vivo con pase de salida a la pasadora si la atacante queda atrapada." },
+  { id:"n22", name:"Box out y rebote — cerrar por parejas", cat:"defensiva", lvl:"Intermedio", min:10,
+    desc:"Al tiro del coach, cada defensora busca a su atacante, la bloquea con el cuerpo y va por el balón: contacto primero, balón después.",
+    pasos:"1. Dos atacantes en los postes y sus dos defensoras frente a ellas; el coach (o una tiradora) lanza desde el tiro libre. 2. Al salir el tiro, cada defensora gira hacia su atacante, la busca con el antebrazo y la sella con la cadera (box out), manteniendo el contacto un segundo. 3. Solo después del contacto se va por el balón: la pareja que asegura el rebote defensivo suma el punto. 4. Series de 8 tiros; se cambia de lado y de pareja para variar los cuerpos.",
+    objetivo:"Instalar el orden del rebote defensivo: localizar, contactar, sellar y recién entonces ir por el balón — en ese orden, siempre.",
+    materiales:"1 balón", jugMin:4, jugMax:12,
+    puntos:"Primero el cuerpo, después el balón: quien mira el balón pierde a su atacante\\nEl contacto se mantiene con la cadera y la espalda, no empujando con las manos\\nEl rebote se asegura con dos manos y la barbilla alta, protegiendo al bajar",
+    progresiones:"1) Atacantes que no pelean el rebote. 2) Atacantes que intentan un solo camino (por arriba o por un lado). 3) En vivo: las atacantes eligen su camino y vale el punto doble por rebote ofensivo." },
+  { id:"n23", name:"Pick and roll por roles — el manejador", cat:"ofensiva", lvl:"Avanzado", min:12,
+    desc:"Trabajo del manejador en el P&R: usar la pantalla rozándola, leer la cobertura y decidir entre pull-up, roll y pase extra.",
+    pasos:"1. Manejador y bloqueador contra sus dos defensores, con la cobertura anunciada por el coach (drop, hedge o cambio). 2. El manejador espera a que la pantalla esté plantada y la usa rozando el hombro del bloqueador. 3. Según la cobertura, decide: contra el drop, pull-up o ataque del espacio; contra el hedge, retroceso y pase al roll corto; contra el cambio, ataque del grande en el 1 contra 1. 4. Series de 6 posesiones por cobertura; el coach congela cuando la lectura no coincide con la cobertura.",
+    objetivo:"Que el P&R lo decida la lectura y no la costumbre: el manejador nombra la cobertura en voz alta antes de actuar.",
+    materiales:"1 balón", jugMin:4, jugMax:8,
+    puntos:"La pantalla se usa rozándola: un metro de separación regala la cobertura\\nLa cabeza va alta durante todo el P&R: la lectura se hace con los ojos, no con el balón\\nEl pase al roll se da en el momento en que el defensor del bloqueador decide, no antes",
+    progresiones:"1) Sin defensa, solo el recorrido y el tiro. 2) Cobertura anunciada y fija por serie. 3) Cobertura sorpresa: el coach la cambia en el último segundo." },
+  { id:"n24", name:"Pick and roll por roles — el bloqueador: roll y pop", cat:"ofensiva", lvl:"Avanzado", min:12,
+    desc:"Trabajo del bloqueador: plantar la pantalla legal, sellar al defensor y continuar al aro (roll) o abrirse al tiro (pop) según la llamada.",
+    pasos:"1. Bloqueador y manejador contra dos defensores; la bloqueadora llega a la pantalla corriendo y la planta con los pies anchos y quietos. 2. Al contacto, gira sobre el pie cercano al aro y sella al defensor del balón con la espalda. 3. Si el coach grita «roll», continúa al aro con la mano diana alta; si grita «pop», se abre hacia el tiro libre extendido con los pies listos para tirar. 4. El manejador premia la continuación correcta con el pase; series de 6 por lado y por llamada.",
+    objetivo:"Que el bloqueador sea una amenaza doble: pantalla legal que no se mueve, sello que crea el espacio y dos continuaciones que la defensa no puede cubrir a la vez.",
+    materiales:"1 balón", jugMin:4, jugMax:8,
+    puntos:"La pantalla se planta ANTES del contacto: llegar corriendo y chocar es falta en movimiento\\nEl sello se hace con la espalda y la cadera, sintiendo al defensor\\nEn el pop, los pies ya nacen orientados al aro al recibir",
+    progresiones:"1) Sin defensa: pantalla, sello y las dos continuaciones. 2) Defensores que eligen cobertura a la señal. 3) En vivo 2 contra 2 con punto extra si anota el bloqueador." },
+  { id:"n25", name:"Pick and roll 3 contra 3 — lecturas completas", cat:"ofensiva", lvl:"Avanzado", min:12,
+    desc:"El P&R con la tercera jugadora en la esquina: el tag de la ayuda decide si el balón va al roll o al tiro de la esquina.",
+    pasos:"1. Manejador, bloqueador y tiradora en la esquina del lado débil, contra sus tres defensoras con cobertura libre. 2. Se corre el P&R central: la defensora de la esquina decide si etiqueta (tag) al bloqueador que rueda o se queda con su tiradora. 3. El manejador lee el tag: si la ayuda baja, el pase va a la esquina; si se queda, el pase va al roll. 4. La posesión se juega hasta el tiro; series de 8 con el coach variando la consigna de la ayuda.",
+    objetivo:"Completar el mapa de lecturas del P&R: la tercera jugadora convierte la ayuda defensiva en un tiro abierto, y el manejador lo sabe antes de usar la pantalla.",
+    materiales:"1 balón", jugMin:6, jugMax:9,
+    puntos:"La tiradora de la esquina se queda en la esquina: su inmovilidad es lo que estira la ayuda\\nEl pase a la esquina sale antes de que el tag se recupere, no después\\nSi nadie ayuda, el roll es la primera opción y no se duda",
+    progresiones:"1) Ayuda anunciada (siempre tag / nunca tag). 2) Ayuda que decide en vivo. 3) Se añade la segunda rotación defensiva y el pase extra." },
+  { id:"n26", name:"Cobertura drop — 2 contra 2 en vivo", cat:"defensiva", lvl:"Avanzado", min:10,
+    desc:"La pareja defensiva practica el drop en el P&R de banda: X5 retrocede a su línea y X1 pasa por encima y recupera.",
+    pasos:"1. P&R fijo en el ala: X5 anuncia «¡drop!» antes de la pantalla y retrocede hasta el borde de la pintura. 2. X1 pasa la pantalla por encima, pegada a la cadera del manejador, y sprinta a recuperar para contestar el pull-up. 3. El manejador alterna: pull-up si X5 se hunde, ataque del espacio si X5 sube, pase al roll si X1 no recupera. 4. La pareja defensiva puntúa si la posesión termina en tiro forzado o pérdida; series de 8 por lado.",
+    objetivo:"Calibrar las dos distancias del drop: la línea exacta de X5 y la recuperación de X1, contra un manejador que castiga cada error.",
+    materiales:"1 balón", jugMin:4, jugMax:8,
+    puntos:"X5 retrocede SOLO hasta su línea: debajo del aro no es drop, es rendición\\nX1 pasa por encima siempre: por debajo, el drop deja de existir\\nLa voz de X5 («¡drop!») va antes de la pantalla, no durante",
+    progresiones:"1) Manejador que solo tira el pull-up. 2) Manejador que alterna pull-up y penetración. 3) Se añade el tag del lado débil con una tercera pareja." },
+  { id:"n27", name:"Cobertura hedge — muestra y recuperación 2 contra 2", cat:"defensiva", lvl:"Avanzado", min:10,
+    desc:"X5 sale alto a mostrarse dos dribles frente al manejador y recupera en diagonal a su grande: roll primero, pop después.",
+    pasos:"1. P&R en el ala izquierda: al primer paso del bloqueador, X5 grita «¡show!» y sale un paso por encima del nivel de la pantalla. 2. X5 se planta con el pecho cuadrado y las manos activas, frena al manejador dos dribles forzándolo hacia atrás o hacia la banda. 3. X1 pasa por encima y recupera a su marca; en ese instante X5 vuelve en diagonal: primero cierra el camino del roll y después llega al pop. 4. El ataque alterna roll, pop y slip según la tarjeta del coach; series de 8 por lado.",
+    objetivo:"Que la muestra dure lo justo: dos dribles de freno y una recuperación en diagonal que no regale ni el roll ni el pop.",
+    materiales:"1 balón", jugMin:4, jugMax:8,
+    puntos:"La muestra llega con el primer paso del bloqueador, no con la pantalla puesta\\nPecho frente al manejador: mostrarse de lado abre el centro\\nLa vuelta es en diagonal al cuerpo del grande, no corriendo detrás de él",
+    progresiones:"1) Solo muestra y vuelta, sin pase al grande. 2) El grande elige roll o pop. 3) En vivo con el slip incluido: X5 aprende a no perseguir fantasmas." },
+  { id:"n28", name:"Cobertura ICE — P&R de banda 2 contra 2", cat:"defensiva", lvl:"Avanzado", min:10,
+    desc:"En el P&R de banda se niega la pantalla: X1 se coloca sobre ella y fuerza al manejador a la línea lateral; X5 contiene abajo.",
+    pasos:"1. P&R preparado en el ala derecha: X5 grita «¡ice!» en cuanto el grande rival cruza hacia la banda. 2. X1 coloca la cadera y el pie exterior sobre el lado de la pantalla antes de que llegue, cerrando el centro con el cuerpo entero. 3. El manejador se ve forzado hacia la línea de fondo; X5 lo espera plantado a la altura del bloque, con un pie en la pintura. 4. El ataque intenta sus dos castigos — el rechazo de la pantalla y el re-screen — y la pareja ajusta el ángulo; series de 8 por lado.",
+    objetivo:"Convertir la banda en una defensora más: el centro no se toca, y el manejador termina su acción en el rincón más incómodo de la cancha.",
+    materiales:"1 balón", jugMin:4, jugMax:8,
+    puntos:"Sin la llamada «¡ice!» no hay ICE: X5 la grita temprano\\nX1 cierra el centro con cadera y pie, no empujando con las manos\\nX5 contiene plantado: a la línea de fondo se llega esperando, no persiguiendo",
+    progresiones:"1) Manejador que acepta la banda sin rechazar. 2) Con rechazo de pantalla incluido. 3) En vivo 3 contra 3 con la ayuda del lado débil lista para el pase de salida." },
+  { id:"n29", name:"Escalera de agilidad — series de pies", cat:"fisico", lvl:"Principiante", min:8,
+    desc:"Series de pies en la escalera de coordinación: entradas y salidas rápidas sin pisar los peldaños, con la postura de juego.",
+    pasos:"1. Escalera en el suelo (o líneas marcadas con conos): cada jugadora espera su turno en postura baja. 2. Series por patrón: dos pies por cuadro, entrada-salida lateral, un pie por cuadro a velocidad y tijeras. 3. Al salir de la escalera, aceleración de tres pasos en postura de juego, nunca erguida. 4. Cuatro pasadas por patrón; el descanso es la caminata de vuelta por fuera.",
+    objetivo:"Pies rápidos y ligeros con la cadera baja: la base física de los desplazamientos defensivos y los cambios de dirección.",
+    materiales:"1 escalera de agilidad o 8 conos para marcarla", jugMin:2, jugMax:16,
+    puntos:"Se pisa con el antepié: los talones casi no tocan el suelo\\nLa cadera se mantiene baja y estable: no se sube y baja con cada paso\\nLos brazos acompañan como en un desplazamiento defensivo real",
+    progresiones:"1) Patrones caminando, sin error. 2) A velocidad con un patrón por pasada. 3) El coach cambia el patrón a mitad de la escalera con una señal." },
+  { id:"n30", name:"Cambios de dirección — circuito en T y 5-10-5", cat:"fisico", lvl:"Intermedio", min:8,
+    desc:"Circuito en T con conos: sprint, desplazamiento lateral, cambio de dirección y regreso de espaldas, cronometrado.",
+    pasos:"1. Cuatro conos en T: salida en el centro abajo, un cono al frente (a unos 9 metros) y uno a cada lado de ese (a unos 4,5 metros). 2. Sprint al cono central, desplazamiento lateral tocando el cono de la derecha, desplazamiento completo al de la izquierda y regreso lateral al centro. 3. Desde el centro, regreso a la salida corriendo de espaldas sin cruzar los pies. 4. Dos repeticiones por lado con cronómetro; se anota la mejor marca de cada jugadora.",
+    objetivo:"Medir y mejorar el cambio de dirección real del baloncesto: frenar, plantar el pie exterior y salir en la otra dirección sin perder la postura.",
+    materiales:"4 conos, cronómetro", jugMin:2, jugMax:16,
+    puntos:"La frenada baja la cadera ANTES de plantar el pie del cambio\\nEn el desplazamiento lateral no se cruzan los pies ni se salta\\nDe espaldas se corre viendo por encima del hombro, no girando el cuerpo entero",
+    progresiones:"1) El recorrido caminando para memorizar la T. 2) Al 80% con técnica limpia. 3) Cronometrado, compitiendo contra la propia marca de la semana anterior." },
+  { id:"n31", name:"Salto y aterrizaje — pliometría básica", cat:"fisico", lvl:"Intermedio", min:8,
+    desc:"Saltos cortos con aterrizaje perfecto: la técnica de caer vale más que la altura del salto.",
+    pasos:"1. Por parejas frente a una línea: salto vertical desde parada y aterrizaje en dos pies, con la cadera atrás y las rodillas alineadas con los pies. 2. La compañera corrige cada aterrizaje: si las rodillas se juntan hacia dentro o el tronco cae hacia adelante, la serie se detiene y se repite despacio. 3. Se progresa a salto hacia adelante sobre la línea y a salto lateral corto, siempre con 2 segundos de equilibrio al caer. 4. Tres series de 6 saltos por tipo, con descanso completo entre series: la fatiga arruina la técnica y aquí la técnica es el ejercicio.",
+    objetivo:"Construir el salto seguro: despegar con potencia y aterrizar suave y alineada, protegiendo rodillas y tobillos para toda la temporada.",
+    materiales:"Ninguno (opcional: 1 cono por pareja como referencia)", jugMin:2, jugMax:16,
+    puntos:"El aterrizaje es silencioso: si suena, la técnica falló\\nLas rodillas apuntan a donde apuntan los pies, nunca hacia dentro\\nLa cadera baja como al sentarse en una silla baja, con el pecho alto",
+    progresiones:"1) Salto vertical en el sitio. 2) Salto hacia adelante y lateral con equilibrio. 3) Salto, aterrizaje y salida inmediata en sprint de dos pasos." },
+  { id:"n32", name:"Espejo defensivo — reacción y desplazamiento", cat:"fisico", lvl:"Intermedio", min:8,
+    desc:"Por parejas frente a frente: la líder se desplaza en cualquier dirección y la defensora la espeja sin cruzar los pies ni perder la distancia.",
+    pasos:"1. Parejas frente a frente a un brazo de distancia, la defensora en postura defensiva completa. 2. La líder se desplaza lateral, hacia adelante y hacia atrás en tramos cortos e imprevisibles durante 20 segundos. 3. La defensora espeja cada movimiento manteniendo la distancia y la postura: sin cruzar los pies, sin levantarse y sin adivinar. 4. Series de 20 segundos con 20 de descanso; cambio de rol en cada serie y registro de cuántas veces la líder «rompió» el espejo.",
+    objetivo:"Reacción pura aplicada a la defensa: leer el cuerpo de enfrente y responder con desplazamientos limpios, que es exactamente lo que exige contener un 1 contra 1.",
+    materiales:"Ninguno", jugMin:2, jugMax:20,
+    puntos:"La defensora mira el tronco de la líder, no sus pies ni el balón imaginario\\nEl primer paso es corto: un paso largo abre la cadera y regala el cambio\\nLa distancia se mantiene con pasos, no inclinando el cuerpo",
+    progresiones:"1) Líder a media velocidad y solo lateral. 2) Líder con cambios de ritmo. 3) Con balón: la líder dribla y la defensora espeja el cuerpo, no el bote." },
+  { id:"n33", name:"Aceleración y frenada — salidas explosivas", cat:"fisico", lvl:"Principiante", min:8,
+    desc:"Salidas desde parada a la señal y frenadas controladas en el cono: acelerar en tres pasos y parar sin dar un paso de más.",
+    pasos:"1. Fila en la línea de fondo y un cono a unos 7 metros para cada carril. 2. A la señal (visual o sonora), salida explosiva con los tres primeros pasos largos y el tronco inclinado hacia adelante. 3. Al llegar al cono, frenada en dos tiempos bajando la cadera, terminando en postura de triple amenaza o defensiva según la consigna. 4. Regreso trotando; 6 salidas por jugadora alternando la señal y la postura final.",
+    objetivo:"El primer paso y la última parada: acelerar como se sale a un balón dividido y frenar como se llega a un closeout, sin pasos de regalo.",
+    materiales:"4 conos", jugMin:2, jugMax:16,
+    puntos:"La salida empuja el suelo hacia atrás: pasos largos y bajos, no altos\\nLa frenada empieza bajando la cadera, no echando el tronco atrás\\nAl parar, los pies quedan orientados y listos para el siguiente gesto",
+    progresiones:"1) Salida a la señal sonora, siempre igual. 2) Señal visual con dos direcciones posibles. 3) Salida, frenada y segundo gesto inmediato (tiro o desplazamiento defensivo)." },
+  { id:"n34", name:"Saque bajo el canasto — caja con segunda opción", cat:"saque-canasto", lvl:"Intermedio", min:10,
+    desc:"Formación de caja bajo el canasto: la primera opción cruza la pantalla al aro y la segunda se abre a la esquina si la primera se niega.",
+    pasos:"1. Caja bajo el canasto: dos jugadoras en los codos y dos en los postes bajos; la sacadora bajo el aro con el balón. 2. La del poste bajo del lado del balón cruza la pintura usando la pantalla de su compañera del codo contrario y recibe hacia el aro. 3. Si la defensora la persigue por encima y le niega el pase, la del codo de su lado se abre a la esquina del mismo lado como segunda opción. 4. La sacadora decide en menos de 3 segundos; se ejecutan 4 saques por lado antes de cambiar, caminando primero cada opción.",
+    objetivo:"Que el saque de fondo tenga siempre dos respuestas reales: el corte al aro castiga la persecución y la esquina castiga la negación.",
+    materiales:"1 balón", jugMin:5, jugMax:10,
+    puntos:"La pantalla de la caja se planta mirando al aro, quieta y ancha\\nLa sacadora mira la primera opción pero ya sabe dónde está la segunda\\nEl pase va al espacio donde la receptora va a estar, no donde está",
+    progresiones:"1) Sin defensa, las dos opciones caminadas. 2) Defensa que elige una de las dos negaciones. 3) En vivo con conteo de 5 segundos y tiro obligatorio." },
+  { id:"n35", name:"Saque lateral contra presión — liberar al receptor", cat:"saque-lateral", lvl:"Avanzado", min:10,
+    desc:"Saque lateral con la receptora negada: finta hacia el balón, corte backdoor y segunda receptora que sube a dar la salida segura.",
+    pasos:"1. Sacadora en la banda, receptora principal en el ala negada por su defensora y una segunda receptora en el codo contrario. 2. La principal da dos pasos hacia el balón y, si la defensora se adelanta, corta backdoor hacia el aro por la espalda. 3. Si el backdoor no sale, la segunda receptora sube hacia el balón y recibe en el centro como salida segura, con la principal reubicándose en la esquina. 4. Se trabaja contra negación real: la defensora elige si se adelanta o se queda, y la pareja lee; 5 saques por lado.",
+    objetivo:"Sacar contra presión sin perder el balón: la negación agresiva se castiga por la espalda y siempre existe una salida segura hacia el centro.",
+    materiales:"1 balón", jugMin:4, jugMax:8,
+    puntos:"El corte backdoor nace de la cadera de la defensora: si está alta y abierta, hay espalda\\nLa sacadora no telegrafía: mira al centro antes de decidir\\nLa salida segura recibe yendo hacia el balón, protegiéndolo al caer",
+    progresiones:"1) Sin defensa: backdoor y salida segura caminados. 2) Defensora que niega al 70%. 3) En vivo con conteo de 5 segundos y continuación de la jugada tras el saque." },
+  { id:"n36", name:"Rompepresión — salida tras canasta recibida", cat:"presion", lvl:"Avanzado", min:12,
+    desc:"Salida organizada contra la presión 2-2-1: receptora a la esquina segura, centro que se ofrece y reverso de balón para salir por el lado débil.",
+    pasos:"1. Tras canasta recibida, la sacadora entra rápido y busca primero a la armadora en la esquina segura (fondo, lado del balón), lejos del centro. 2. La segunda receptora se ofrece en diagonal corta como segunda opción; la del centro se coloca entre las dos líneas de la presión como salida de emergencia. 3. Al primer pase, la presión cierra la trampa contra la banda: la receptora NO dribla hacia la trampa — pasa de vuelta a la sacadora que entró, o cruza al centro. 4. El balón sale de la zona de trampa con dos pases como máximo y el equipo corre: se repite cambiando la presión (2-2-1 y 1-2-1-1).",
+    objetivo:"Romper la presión con pases y estructura, no con drible heroico: cada jugadora sabe su sitio antes de que el balón entre.",
+    materiales:"1 balón, cancha completa si está disponible", jugMin:10, jugMax:12,
+    puntos:"El primer pase nunca va al centro de la presión: esquina segura o diagonal\\nContra la trampa no se dribla: se pasa antes de que se cierre\\nLa sacadora entra a la cancha tras pasar: es la salida de vuelta más limpia",
+    progresiones:"1) Sin defensa: la estructura caminada. 2) Presión que solo sombrea las líneas de pase. 3) En vivo con conteo de 8 segundos y punto por cruzar media cancha sin pérdida." },
+  { id:"n37", name:"Cierre de partido — abajo por 2 con 8 segundos", cat:"cierre", lvl:"Avanzado", min:10,
+    desc:"La situación se repite como un drill: saque o avance con 8 segundos, una sola acción preparada y tiro antes de la bocina.",
+    pasos:"1. Se coloca la situación exacta: abajo por 2, 8 segundos, balón en saque lateral de media cancha (o avance desde fondo, según la variante del día). 2. El equipo corre UNA acción preparada — P&R central con opción de bandeja o de triple en la esquina — sin segundas jugadas. 3. El tiro debe salir antes de los 5 segundos jugados: sobran 3 para el rebote ofensivo, que también está asignado (quién va y quién protege el balance). 4. Se repite la situación 6 veces seguidas con el reloj visible o contado en voz alta; se anota cuántas terminan en buen tiro.",
+    objetivo:"Que el cierre deje de improvisarse: una acción, un reloj interno y un plan de rebote, repetidos hasta que salgan sin pensar.",
+    materiales:"1 balón, cronómetro", jugMin:5, jugMax:10,
+    puntos:"Una sola acción: con 8 segundos no hay plan B, hay ejecución\\nEl tiro sale a los 5: los otros 3 son del rebote asignado\\nLa armadora decide bandeja o triple según la ayuda, no según el miedo",
+    progresiones:"1) La acción caminada sin reloj. 2) Con reloj contado y defensa pasiva. 3) En vivo: defensa real y la situación completa, con su rebote y su balance." },
+  { id:"n38", name:"Proteger la ventaja — posesión segura sin faltas tontas", cat:"cierre", lvl:"Avanzado", min:10,
+    desc:"Arriba por 4 con 40 segundos: el equipo con balón lo protege en espacios abiertos y el defensor practica presionar sin hacer falta.",
+    pasos:"1. Cinco atacantes abiertas en todo el frente (nadie en las esquinas profundas) y cinco defensoras en presión individual. 2. El equipo con balón pasa y se mueve sin buscar el aro: cada recepción protege el balón 2 segundos y lo mueve; nadie dribla hacia las esquinas, que son trampas naturales. 3. Las defensoras presionan y buscan la trampa SOLO si el balón entra en una esquina o lo recibe la peor manejadora; falta = la posesión se reinicia y la defensa pierde el punto. 4. Rondas de 40 segundos con el reloj visible; se alterna quién protege y quién presiona.",
+    objetivo:"Aprender el cierre con ventaja en los dos lados: posesiones largas y seguras con el balón, y presión inteligente sin regalar tiros libres sin balón.",
+    materiales:"1 balón, cronómetro", jugMin:10, jugMax:12,
+    puntos:"Las esquinas son de la defensa: el balón protegido vive en el centro y las alas altas\\nCada jugadora sin balón se ofrece EN la línea de pase, no detrás de su defensora\\nPresionar sin falta: la trampa nace del balón mal protegido, no de la desesperación",
+    progresiones:"1) Sin presión real, solo el recorrido de pases. 2) Presión al 70% sin trampas. 3) En vivo con reloj y faltas contadas como en partido." },
+  { id:"n39", name:"Última posesión defensiva — ganar sin hacer falta", cat:"cierre", lvl:"Avanzado", min:10,
+    desc:"Arriba por 2, última posesión rival: contención sin falta, ayuda medida y rebote que cierra el partido.",
+    pasos:"1. La situación: el rival ataca con 10 segundos y necesita 2 para empatar; la defensa parte en individual con la consigna de cero faltas. 2. La defensora del balón contiene con el pecho y las manos atrás en la penetración: se concede el tiro contestado de media distancia antes que la bandeja o la falta. 3. La ayuda llega solo si la penetración supera la cadera de su defensora, y llega vertical: brazos arriba, sin bajarlos sobre la tiradora. 4. El tiro se cierra con box out de las cinco y el rebote se asegura con dos manos antes de celebrar; se repite la situación variando quién ataca.",
+    objetivo:"Defender la posesión que decide el partido con la cabeza fría: ni faltas que regalen libres ni ayudas que regalen el triple del empate.",
+    materiales:"1 balón, cronómetro", jugMin:10, jugMax:12,
+    puntos:"Manos atrás en la penetración: la falta en el cierre es el único error imperdonable\\nLa ayuda llega vertical o no llega: bajar los brazos es falta o canasta y falta\\nEl partido se gana en el rebote: las cinco bloquean antes de mirar",
+    progresiones:"1) Ataque anunciado (siempre la misma acción). 2) Ataque libre sin reloj. 3) Situación completa con reloj y la estrella rival atacando." },
+  { id:"n40", name:"Activación con balón — manejo en círculo", cat:"calentamiento", lvl:"Principiante", min:8,
+    desc:"Círculo de manejo para abrir la práctica: cada jugadora con balón, gestos a la voz y desplazamiento corto entre series.",
+    pasos:"1. El grupo forma un círculo amplio, cada jugadora con su balón y en postura baja. 2. Gestos a la voz del coach en series de 15 segundos: bote bajo, bote alto con control, cruzado, ocho entre las piernas y bote de protección girando sobre el pie de pivote. 3. Entre series, el círculo se desplaza lateralmente tres pasos en postura defensiva sin dejar de botar suave. 4. Se cierra con 20 segundos de bote libre y dos aceleraciones cortas hacia el centro y de vuelta.",
+    objetivo:"Activar manos, pies y atención a la vez: entrar en la práctica tocando el balón desde el primer minuto, con la postura correcta.",
+    materiales:"1 balón por jugadora", jugMin:4, jugMax:20,
+    puntos:"Postura de juego en todos los gestos: nada de botar de pie y erguida\\nLa mirada recorre el círculo, no el balón\\nLos gestos se hacen con las dos manos por igual",
+    progresiones:"1) Gestos simples y pausados. 2) Gestos encadenados a la voz sin pausa. 3) El coach señala a una jugadora que lidera la serie y las demás la copian." },
+  { id:"n41", name:"Calentamiento de tiro — series cortas en parejas", cat:"calentamiento", lvl:"Principiante", min:8,
+    desc:"Tiro en parejas desde cerca y alejándose por estaciones: forma de tiro antes que distancia.",
+    pasos:"1. Por parejas con un balón en cada aro: una tira y la otra rebotea y pasa, con cambio cada 5 tiros. 2. Las estaciones se alejan por rondas: bajo el aro, media distancia corta, tiro libre y media distancia larga — nunca se salta una estación. 3. Cada tiro con la mecánica completa y lenta al principio: pies, agarre, subida en un solo movimiento y muñeca que se queda arriba. 4. La última ronda es de tiros libres por parejas para bajar pulsaciones y cerrar el calentamiento.",
+    objetivo:"Calentar el gesto de tiro con la mecánica correcta desde cerca: la distancia se gana solo cuando la forma se mantiene.",
+    materiales:"1 balón por pareja", jugMin:2, jugMax:12,
+    puntos:"Si la forma se rompe, se vuelve a la estación anterior: la distancia no se regala\\nLa pasadora entrega el balón en el bolsillo de tiro\\nLa muñeca se queda arriba hasta que el balón llega al aro",
+    progresiones:"1) Solo las dos primeras estaciones. 2) Las cuatro estaciones completas. 3) Con un bote previo al tiro en la última estación." },
+  { id:"n42", name:"Pasar y cortar — 3 contra 0 con reubicación", cat:"ofensiva", lvl:"Intermedio", min:10,
+    desc:"Tres jugadoras en el perímetro: cada pase dispara un corte al aro o una reubicación, y el balón nunca se detiene.",
+    pasos:"1. Tres jugadoras en arriba y las dos alas, sin defensa; el balón empieza arriba. 2. Quien pasa corta al aro por delante de su defensora imaginaria y, si no recibe, sigue hasta la esquina contraria y se reubica. 3. Las demás se recolocan ocupando los espacios que quedan libres: nunca hay dos jugadoras en el mismo sitio ni un espacio grande vacío. 4. Tras 4-5 pases, la que recibe en el corte o en la reubicación termina en tiro; rotación continua cambiando el lado de inicio.",
+    objetivo:"Instalar el hábito madre del juego por conceptos: pasar y quedarse quieta está prohibido — cada pase mueve a las tres.",
+    materiales:"1 balón", jugMin:3, jugMax:9,
+    puntos:"El corte es al aro y con decisión: cortar a medias estorba el espacio\\nTras cortar sin recibir, la salida es a la esquina, no de vuelta al mismo sitio\\nEl balón se mueve más rápido que los pies: máximo un segundo por mano",
+    progresiones:"1) Solo cortes tras pase, sin tiro. 2) Con tiro al cuarto pase. 3) Dos defensoras que niegan pases: nace la lectura backdoor." },
+  { id:"n43", name:"Trampa en banda — 2 contra 2 de presión", cat:"presion", lvl:"Avanzado", min:10,
+    desc:"La manejadora es forzada a la banda y dos defensoras cierran la trampa: sin hueco en el medio y con las manos espejando el balón.",
+    pasos:"1. La manejadora recibe en el ala con su defensora forzándola hacia la línea lateral; la segunda defensora espera en la zona de trampa (entre el ala y media cancha, junto a la banda). 2. Cuando la manejadora cruza la marca del coach con el drible, las dos defensoras cierran la trampa hombro con hombro: sin carril interior y con las manos activas a la altura del balón. 3. La segunda atacante se ofrece en el centro: si el pase sale por encima, la trampa se rompe y las defensoras recuperan sprintando a sus marcas. 4. Series de 6 trampas por lado; la defensa puntúa por robo, pase hacia atrás o 8 segundos forzados.",
+    objetivo:"Cerrar la trampa de banda como un solo cuerpo: el hueco entre las dos defensoras es el error que la convierte en un 4 contra 3 regalado.",
+    materiales:"1 balón, 2 conos para marcar la zona de trampa", jugMin:4, jugMax:8,
+    puntos:"La trampa se cierra cuando el balón cruza la marca, ni antes ni después\\nHombro con hombro: el único escape de la atrapada es hacia atrás\\nManos espejando el balón, sin manotazos: la trampa que golpea es falta",
+    progresiones:"1) Manejadora que acepta la banda sin luchar. 2) Manejadora que intenta partir la trampa por el medio. 3) En vivo con la segunda atacante y la recuperación tras el pase." },
+  { id:"n44", name:"Circuito de fuerza — peso corporal por estaciones", cat:"fisico", lvl:"Intermedio", min:10,
+    desc:"Cuatro estaciones de fuerza con el propio peso: sentadilla, zancada, plancha y puente, en rondas cronometradas con técnica vigilada.",
+    pasos:"1. Cuatro estaciones marcadas con conos: sentadilla con salto suave, zancadas alternas, plancha frontal y puente de glúteo a una pierna. 2. Rondas de 30 segundos de trabajo y 15 de cambio, en el sentido de las agujas del reloj. 3. El coach corrige la técnica en cada estación: rodillas alineadas en la sentadilla y la zancada, cadera neutra en la plancha. 4. Dos vueltas completas al circuito; la segunda vuelta baja a 20 segundos por estación para proteger la técnica con fatiga.",
+    objetivo:"Fuerza útil para el baloncesto sin material: piernas que frenan y saltan, y un tronco que sostiene la postura defensiva y el contacto.",
+    materiales:"4 conos", jugMin:4, jugMax:20,
+    puntos:"La técnica manda sobre las repeticiones: una repetición mala no cuenta\\nLa plancha es una línea recta: ni cadera alta ni cadera caída\\nSe respira en el esfuerzo: nada de aguantar el aire en cada repetición",
+    progresiones:"1) Una vuelta con series cortas y pausas largas. 2) Dos vueltas con el formato completo. 3) Se añade carga ligera (balón medicinal) solo a quien mantiene la técnica perfecta." }
+];
+
+/* Diagramas animados de los ejercicios de EXTRA_BLOCKS: el montaje inicial
+   y el primer movimiento de cada drill, con el mismo motor de la pizarra
+   (fichas, símbolos de pase/corte/drible/pantalla/tiro y conos). Se funden
+   en BASE_VISUALS para que la ficha «Cómo se hace» los anime igual que los
+   del catálogo original. */
+var EXTRA_VISUALS = {
+  "n1": { id:"viz-n1", name:"Catch and shoot en rotación — montaje", court:"half",
+    tokens:[T("1","1","off"),T("2","2","off"),T("3","3","off"),T("4","4","off")],
+    steps:[
+      S({"1":[75,102],"2":[16,26],"3":[126,64],"4":[90,24]}, "1"),
+      S({"1":[75,102],"2":[16,26],"3":[134,28],"4":[84,20]}, "2",
+        [A("pass",72,99,20,29), A("shot",16,26,75,16), A("cut",124,62,132,31), A("cut",89,27,85,22)])
+    ]},
+  "n2": { id:"viz-n2", name:"Tiro tras pin down — salida", court:"half",
+    tokens:[T("1","1","off"),T("2","2","off"),T("5","5","off")],
+    steps:[
+      S({"1":[75,102],"5":[64,34],"2":[86,20]}, "1"),
+      S({"1":[75,102],"5":[64,34],"2":[56,54]}, "2",
+        [A("screen",70,28,66,32), A("cut",84,22,59,51), A("pass",73,99,58,56), A("shot",56,54,75,16)])
+    ]},
+  "n3": { id:"viz-n3", name:"Tiro en movimiento — recepción en carrera", court:"half",
+    tokens:[T("1","1","off"),T("2","2","off"),T("3","3","off")],
+    steps:[
+      S({"1":[40,124],"2":[110,78],"3":[88,24]}, "2"),
+      S({"1":[66,60],"2":[110,78],"3":[88,24]}, "1",
+        [A("cut",42,121,64,63), A("pass",107,76,68,62), A("shot",66,60,75,16)])
+    ]},
+  "n4": { id:"viz-n4", name:"Pull-up tras drible — ataque del cono", court:"half",
+    tokens:[T("1","1","off"),T("2","2","off"),T("K1","","cone"),T("K2","","cone")],
+    steps:[
+      S({"1":[75,118],"2":[75,130],"K1":[62,84],"K2":[88,84]}, "1"),
+      S({"1":[80,66],"2":[75,118],"K1":[62,84],"K2":[88,84]}, "1",
+        [A("dribble",75,115,79,70), A("shot",80,66,75,16)])
+    ]},
+  "n5": { id:"viz-n5", name:"Tiros libres bajo presión — formación", court:"half",
+    tokens:[T("1","1","off"),T("2","2","off"),T("3","3","off"),T("X1","X1","def"),T("X2","X2","def")],
+    steps:[
+      S({"1":[75,58],"2":[57,42],"3":[93,42],"X1":[57,28],"X2":[93,28]}, "1"),
+      S({"1":[75,58],"2":[63,24],"3":[87,24],"X1":[64,20],"X2":[86,20]}, "1",
+        [A("shot",75,56,75,16), A("cut",58,39,62,27), A("cut",92,39,88,27), A("cut",58,31,63,22), A("cut",92,31,87,22)])
+    ]},
+  "n6": { id:"viz-n6", name:"Kick-out tras rebote ofensivo", court:"half",
+    tokens:[T("1","1","off"),T("2","2","off"),T("4","4","off")],
+    steps:[
+      S({"1":[110,80],"2":[28,66],"4":[84,28]}, "2"),
+      S({"1":[118,44],"2":[20,40],"4":[84,26]}, "2",
+        [A("shot",28,66,75,16), A("cut",85,30,84,27), A("cut",29,63,21,43), A("cut",108,77,116,47)]),
+      S({"1":[118,44],"2":[20,40],"4":[84,26]}, "2",
+        [A("pass",83,28,23,39), A("shot",20,40,75,16)])
+    ]},
+  "n7": { id:"viz-n7", name:"Pantalla flare — tiro de esquina", court:"half",
+    tokens:[T("1","1","off"),T("2","2","off"),T("3","3","off"),T("5","5","off")],
+    steps:[
+      S({"1":[28,80],"5":[57,58],"2":[92,26],"3":[112,40]}, "1"),
+      S({"1":[28,80],"5":[57,58],"2":[136,24],"3":[112,40]}, "5",
+        [A("pass",30,78,55,60), A("screen",104,34,108,38), A("cut",91,28,133,25)]),
+      S({"1":[28,80],"5":[57,58],"2":[136,24],"3":[112,40]}, "2",
+        [A("pass",59,57,133,26), A("shot",136,24,75,16)])
+    ]},
+  "n8": { id:"viz-n8", name:"Manejo estacionario — filas", court:"half",
+    tokens:[T("1","1","off"),T("2","2","off"),T("3","3","off"),T("4","4","off"),T("5","5","off")],
+    steps:[
+      S({"1":[35,90],"2":[57,90],"3":[79,90],"4":[101,90],"5":[123,90]}, "1"),
+      S({"1":[35,90],"2":[57,90],"3":[79,90],"4":[101,90],"5":[123,90]}, "3",
+        [A("dribble",36,92,40,92), A("dribble",58,92,62,92), A("dribble",80,92,84,92), A("dribble",102,92,106,92), A("dribble",124,92,128,92)])
+    ]},
+  "n9": { id:"viz-n9", name:"Zigzag de cambios — conos", court:"half",
+    tokens:[T("1","1","off"),T("K1","","cone"),T("K2","","cone"),T("K3","","cone"),T("K4","","cone")],
+    steps:[
+      S({"1":[30,128],"K1":[45,105],"K2":[105,88],"K3":[45,62],"K4":[105,40]}, "1"),
+      S({"1":[100,44],"K1":[45,105],"K2":[105,88],"K3":[45,62],"K4":[105,40]}, "1",
+        [A("dribble",32,125,48,102), A("dribble",50,100,100,90), A("dribble",102,86,50,64), A("dribble",48,60,97,47)])
+    ]},
+  "n10": { id:"viz-n10", name:"Dos balones — avance en línea", court:"half",
+    tokens:[T("1","1","off"),T("2","2","off"),T("3","3","off")],
+    steps:[
+      S({"1":[45,122],"2":[75,122],"3":[105,122]}, "1"),
+      S({"1":[45,84],"2":[75,84],"3":[105,84]}, "2",
+        [A("dribble",45,119,45,88), A("dribble",75,119,75,88), A("dribble",105,119,105,88)])
+    ]},
+  "n11": { id:"viz-n11", name:"Circuito de conos — cambios y terminación", court:"half",
+    tokens:[T("1","1","off"),T("2","2","off"),T("K1","","cone"),T("K2","","cone"),T("K3","","cone"),T("K4","","cone"),T("K5","","cone")],
+    steps:[
+      S({"1":[75,130],"2":[75,138],"K1":[75,112],"K2":[75,94],"K3":[75,76],"K4":[75,58],"K5":[75,40]}, "1"),
+      S({"1":[75,26],"2":[75,130],"K1":[75,112],"K2":[75,94],"K3":[75,76],"K4":[75,58],"K5":[75,40]}, "1",
+        [A("dribble",75,127,72,100), A("dribble",72,98,78,64), A("dribble",78,62,75,30), A("shot",75,26,75,16)])
+    ]},
+  "n12": { id:"viz-n12", name:"Manejo contra presión — escape", court:"half",
+    tokens:[T("1","1","off"),T("X1","X1","def")],
+    steps:[
+      S({"1":[75,124],"X1":[75,112]}, "1"),
+      S({"1":[102,76],"X1":[94,84]}, "1",
+        [A("dribble",75,121,86,96), A("dribble",86,96,99,79), A("cut",75,109,92,86)])
+    ]},
+  "n13": { id:"viz-n13", name:"4 contra 3 continuo — la ventaja", court:"half",
+    tokens:[T("1","1","off"),T("2","2","off"),T("3","3","off"),T("4","4","off"),T("X1","X1","def"),T("X2","X2","def"),T("X3","X3","def")],
+    steps:[
+      S({"1":[75,126],"2":[24,110],"3":[126,110],"4":[60,116],"X1":[62,54],"X2":[88,54],"X3":[75,34]}, "1"),
+      S({"1":[78,84],"2":[16,30],"3":[134,30],"4":[75,58],"X1":[66,60],"X2":[86,58],"X3":[72,40]}, "2",
+        [A("dribble",75,123,77,88), A("cut",25,107,17,34), A("cut",125,107,133,34), A("cut",61,113,74,61), A("pass",78,82,19,33), A("shot",16,30,75,16)])
+    ]},
+  "n14": { id:"viz-n14", name:"Outlet y carriles — la salida", court:"half",
+    tokens:[T("1","1","off"),T("2","2","off"),T("3","3","off"),T("4","4","off"),T("5","5","off")],
+    steps:[
+      S({"5":[82,26],"1":[130,58],"2":[20,64],"3":[75,120],"4":[102,122]}, "5"),
+      S({"5":[82,26],"1":[128,84],"2":[18,38],"3":[75,84],"4":[104,70]}, "2",
+        [A("pass",84,28,128,56), A("dribble",130,61,128,80), A("cut",21,61,18,41), A("cut",75,117,75,87), A("pass",128,82,21,40), A("shot",18,38,75,16)])
+    ]},
+  "n15": { id:"viz-n15", name:"Transición defensiva — prioridades", court:"half",
+    tokens:[T("R1","R1","opp"),T("R2","R2","opp"),T("X1","X1","def"),T("X2","X2","def"),T("X3","X3","def")],
+    steps:[
+      S({"R1":[70,66],"R2":[122,50],"X1":[40,84],"X2":[92,94],"X3":[124,104]}, "R1"),
+      S({"R1":[72,62],"R2":[122,50],"X1":[75,32],"X2":[78,56],"X3":[114,46]}, "R1",
+        [A("cut",42,82,73,35), A("cut",91,91,79,59), A("cut",123,101,115,49)])
+    ]},
+  "n16": { id:"viz-n16", name:"Contraataque 5 contra 0 — carriles", court:"half",
+    tokens:[T("1","1","off"),T("2","2","off"),T("3","3","off"),T("4","4","off"),T("5","5","off")],
+    steps:[
+      S({"1":[75,130],"2":[16,118],"3":[134,118],"4":[52,124],"5":[98,124]}, "1"),
+      S({"1":[75,86],"2":[14,42],"3":[136,42],"4":[70,58],"5":[98,66]}, "2",
+        [A("dribble",75,127,75,90), A("cut",17,115,14,45), A("cut",133,115,136,45), A("cut",53,121,69,61), A("pass",75,84,16,44), A("shot",14,42,75,16)])
+    ]},
+  "n17": { id:"viz-n17", name:"Closeout — llegar bajo control", court:"half",
+    tokens:[T("1","1","off"),T("2","2","off"),T("X1","X1","def")],
+    steps:[
+      S({"1":[75,102],"2":[24,60],"X1":[56,36]}, "1"),
+      S({"1":[75,102],"2":[24,60],"X1":[31,55]}, "2",
+        [A("pass",73,99,27,62), A("cut",54,38,33,53)])
+    ]},
+  "n18": { id:"viz-n18", name:"Contención 1 contra 1 — la puerta", court:"half",
+    tokens:[T("1","1","off"),T("X1","X1","def"),T("K1","","cone"),T("K2","","cone")],
+    steps:[
+      S({"1":[75,114],"X1":[75,103],"K1":[58,84],"K2":[92,84]}, "1"),
+      S({"1":[88,70],"X1":[83,77],"K1":[58,84],"K2":[92,84]}, "1",
+        [A("dribble",75,111,86,73), A("cut",75,100,82,79)])
+    ]},
+  "n19": { id:"viz-n19", name:"Stunt and recover — la ayuda que vuelve", court:"half",
+    tokens:[T("1","1","off"),T("2","2","off"),T("X1","X1","def"),T("X2","X2","def")],
+    steps:[
+      S({"1":[75,104],"2":[132,26],"X1":[72,94],"X2":[112,48]}, "1"),
+      S({"1":[84,62],"2":[132,26],"X1":[80,72],"X2":[98,56]}, "1",
+        [A("dribble",75,101,83,65), A("cut",111,50,99,55), A("cut",72,91,79,74)]),
+      S({"1":[84,62],"2":[132,26],"X1":[82,68],"X2":[124,32]}, "2",
+        [A("pass",85,60,129,28), A("cut",97,57,122,34), A("shot",132,26,75,16)])
+    ]},
+  "n20": { id:"viz-n20", name:"Shell drill — ajuste al pase", court:"half",
+    tokens:[T("1","1","off"),T("2","2","off"),T("3","3","off"),T("4","4","off"),T("X1","X1","def"),T("X2","X2","def"),T("X3","X3","def"),T("X4","X4","def")],
+    steps:[
+      S({"1":[75,104],"2":[24,66],"3":[126,66],"4":[75,26],"X1":[72,94],"X2":[32,60],"X3":[118,60],"X4":[75,36]}, "1"),
+      S({"1":[75,104],"2":[24,66],"3":[126,66],"4":[75,26],"X1":[64,88],"X2":[28,62],"X3":[112,72],"X4":[68,42]}, "2",
+        [A("pass",73,101,27,68), A("cut",71,91,65,89), A("cut",117,62,113,70), A("cut",75,38,69,41)])
+    ]},
+  "n21": { id:"viz-n21", name:"1 contra 1 en espacios — ala y esquina", court:"half",
+    tokens:[T("1","1","off"),T("2","2","off"),T("X1","X1","def")],
+    steps:[
+      S({"2":[75,104],"1":[126,62],"X1":[117,57]}, "2"),
+      S({"2":[75,104],"1":[133,32],"X1":[126,38]}, "1",
+        [A("pass",77,101,124,64), A("dribble",126,59,132,35), A("cut",116,55,124,40)])
+    ]},
+  "n22": { id:"viz-n22", name:"Box out — contacto primero", court:"half",
+    tokens:[T("1","1","off"),T("R1","R1","opp"),T("R2","R2","opp"),T("X1","X1","def"),T("X2","X2","def")],
+    steps:[
+      S({"1":[75,62],"R1":[58,34],"R2":[92,34],"X1":[60,42],"X2":[90,42]}, "1"),
+      S({"1":[75,62],"R1":[56,30],"R2":[94,30],"X1":[62,24],"X2":[88,24]}, "X1",
+        [A("shot",75,60,75,16), A("cut",60,39,58,32), A("cut",90,39,92,32), A("cut",61,40,63,26), A("cut",89,40,87,26)])
+    ]},
+  "n23": { id:"viz-n23", name:"P&R — la lectura del manejador", court:"half",
+    tokens:[T("1","1","off"),T("5","5","off"),T("X1","X1","def"),T("X5","X5","def")],
+    steps:[
+      S({"1":[75,104],"5":[60,80],"X1":[75,94],"X5":[62,71]}, "1"),
+      S({"1":[97,68],"5":[76,36],"X1":[92,76],"X5":[78,52]}, "1",
+        [A("screen",63,77,62,74), A("dribble",76,101,94,71), A("cut",61,77,75,39), A("cut",63,68,77,54), A("shot",97,68,75,16)])
+    ]},
+  "n24": { id:"viz-n24", name:"P&R — el bloqueador: sello y roll", court:"half",
+    tokens:[T("1","1","off"),T("5","5","off"),T("X1","X1","def"),T("X5","X5","def")],
+    steps:[
+      S({"1":[75,104],"5":[60,80],"X1":[75,94],"X5":[62,71]}, "1"),
+      S({"1":[94,72],"5":[68,52],"X1":[90,80],"X5":[76,58]}, "1",
+        [A("screen",63,77,62,74), A("dribble",76,101,92,75), A("cut",61,77,67,55)]),
+      S({"1":[94,72],"5":[76,28],"X1":[92,78],"X5":[80,50]}, "5",
+        [A("cut",68,49,75,31), A("pass",93,70,77,31), A("shot",76,28,75,16)])
+    ]},
+  "n25": { id:"viz-n25", name:"P&R 3 contra 3 — el tag decide", court:"half",
+    tokens:[T("1","1","off"),T("2","2","off"),T("5","5","off"),T("X1","X1","def"),T("X2","X2","def"),T("X5","X5","def")],
+    steps:[
+      S({"1":[75,104],"5":[60,80],"2":[16,26],"X1":[75,94],"X5":[62,71],"X2":[30,38]}, "1"),
+      S({"1":[94,70],"5":[74,38],"2":[16,26],"X1":[90,78],"X5":[77,54],"X2":[44,40]}, "1",
+        [A("dribble",76,101,92,73), A("cut",61,77,73,41), A("cut",31,39,43,40)]),
+      S({"1":[94,70],"5":[74,38],"2":[16,26],"X1":[90,76],"X5":[78,50],"X2":[36,36]}, "2",
+        [A("pass",93,68,19,28), A("shot",16,26,75,16)])
+    ]},
+  "n26": { id:"viz-n26", name:"Drop — X5 a su línea, X1 recupera", court:"half",
+    tokens:[T("1","1","off"),T("5","5","off"),T("X1","X1","def"),T("X5","X5","def")],
+    steps:[
+      S({"1":[110,84],"5":[92,66],"X1":[105,76],"X5":[94,57]}, "1"),
+      S({"1":[117,57],"5":[84,30],"X1":[111,64],"X5":[95,43]}, "1",
+        [A("dribble",110,81,116,60), A("cut",93,63,85,33), A("cut",104,73,110,66), A("cut",94,54,95,45)])
+    ]},
+  "n27": { id:"viz-n27", name:"Hedge — muestra y recuperación", court:"half",
+    tokens:[T("1","1","off"),T("4","4","off"),T("X1","X1","def"),T("X4","X4","def")],
+    steps:[
+      S({"1":[40,88],"4":[56,72],"X1":[45,80],"X4":[58,63]}, "1"),
+      S({"1":[33,94],"4":[56,72],"X1":[42,86],"X4":[50,79]}, "1",
+        [A("cut",57,65,51,77), A("dribble",40,85,34,92), A("cut",45,77,42,84)]),
+      S({"1":[33,94],"4":[68,58],"X1":[40,88],"X4":[62,62]}, "4",
+        [A("cut",51,77,61,64), A("cut",56,70,66,59)])
+    ]},
+  "n28": { id:"viz-n28", name:"ICE — el balón a la banda", court:"half",
+    tokens:[T("1","1","off"),T("5","5","off"),T("X1","X1","def"),T("X5","X5","def")],
+    steps:[
+      S({"1":[122,80],"5":[104,66],"X1":[113,73],"X5":[100,52]}, "1"),
+      S({"1":[134,50],"5":[104,66],"X1":[127,57],"X5":[103,40]}, "1",
+        [A("dribble",122,77,132,53), A("cut",112,70,125,58), A("cut",100,49,102,42)])
+    ]},
+  "n29": { id:"viz-n29", name:"Escalera de agilidad — la pasada", court:"half",
+    tokens:[T("1","1","off"),T("2","2","off"),T("K1","","cone"),T("K2","","cone")],
+    steps:[
+      S({"1":[22,118],"2":[14,118],"K1":[28,124],"K2":[122,124]}, "1"),
+      S({"1":[126,118],"2":[22,118],"K1":[28,124],"K2":[122,124]}, null,
+        [A("cut",24,118,60,114), A("cut",62,114,92,118), A("cut",94,118,124,118)])
+    ]},
+  "n30": { id:"viz-n30", name:"Circuito en T — el recorrido", court:"half",
+    tokens:[T("1","1","off"),T("K1","","cone"),T("K2","","cone"),T("K3","","cone"),T("K4","","cone")],
+    steps:[
+      S({"1":[75,126],"K1":[75,96],"K2":[75,66],"K3":[38,66],"K4":[112,66]}, "1"),
+      S({"1":[112,66],"K1":[75,96],"K2":[75,66],"K3":[38,66],"K4":[112,66]}, null,
+        [A("cut",75,123,75,99), A("cut",75,94,75,69), A("cut",73,66,40,66), A("cut",42,66,109,66)])
+    ]},
+  "n31": { id:"viz-n31", name:"Salto y aterrizaje — la técnica", court:"half",
+    tokens:[T("1","1","off"),T("2","2","off"),T("K1","","cone")],
+    steps:[
+      S({"1":[60,92],"2":[84,92],"K1":[60,66]}, "1"),
+      S({"1":[60,64],"2":[84,92],"K1":[60,66]}, null,
+        [A("cut",60,89,60,68)])
+    ]},
+  "n32": { id:"viz-n32", name:"Espejo defensivo — el desplazamiento", court:"half",
+    tokens:[T("1","1","off"),T("X1","X1","def")],
+    steps:[
+      S({"1":[75,80],"X1":[75,64]}, null),
+      S({"1":[102,74],"X1":[102,58]}, null,
+        [A("cut",76,79,100,75), A("cut",76,63,100,59)])
+    ]},
+  "n33": { id:"viz-n33", name:"Aceleración y frenada — la salida", court:"half",
+    tokens:[T("1","1","off"),T("2","2","off"),T("K1","","cone")],
+    steps:[
+      S({"1":[75,130],"2":[60,132],"K1":[75,66]}, "1"),
+      S({"1":[75,70],"2":[75,130],"K1":[75,66]}, "1",
+        [A("cut",75,127,75,74)])
+    ]},
+  "n34": { id:"viz-n34", name:"Saque de fondo — la caja", court:"half",
+    tokens:[T("S","S","off"),T("1","1","off"),T("2","2","off"),T("4","4","off"),T("5","5","off")],
+    steps:[
+      S({"S":[75,5],"4":[57,44],"5":[93,44],"2":[57,24],"1":[93,24]}, "S"),
+      S({"S":[75,5],"4":[57,44],"5":[93,44],"2":[82,20],"1":[130,20]}, "2",
+        [A("screen",62,28,68,26), A("cut",58,25,80,21), A("cut",92,25,127,21), A("pass",75,8,81,19), A("shot",82,20,75,16)])
+    ]},
+  "n35": { id:"viz-n35", name:"Saque lateral contra presión — backdoor", court:"half",
+    tokens:[T("S","S","off"),T("1","1","off"),T("2","2","off"),T("X1","X1","def")],
+    steps:[
+      S({"S":[146,90],"1":[110,84],"X1":[103,79],"2":[58,46]}, "S"),
+      S({"S":[146,90],"1":[94,42],"X1":[104,66],"2":[126,72]}, "2",
+        [A("cut",108,82,96,45), A("cut",104,77,105,68), A("cut",59,48,123,71), A("pass",144,88,128,73)])
+    ]},
+  "n36": { id:"viz-n36", name:"Rompepresión — la estructura de salida", court:"half",
+    tokens:[T("4","4","off"),T("1","1","off"),T("2","2","off"),T("3","3","off"),T("X1","X1","def"),T("X2","X2","def")],
+    steps:[
+      S({"4":[70,6],"1":[46,44],"2":[104,44],"3":[75,84],"X1":[54,34],"X2":[96,34]}, "4"),
+      S({"4":[66,20],"1":[40,56],"2":[104,44],"3":[75,68],"X1":[46,48],"X2":[92,40]}, "1",
+        [A("pass",70,9,47,42), A("cut",70,8,67,18), A("cut",75,81,75,70), A("dribble",45,46,41,54)])
+    ]},
+  "n37": { id:"viz-n37", name:"Abajo por 2, 8 segundos — la acción", court:"half",
+    tokens:[T("1","1","off"),T("2","2","off"),T("5","5","off"),T("X1","X1","def"),T("X5","X5","def")],
+    steps:[
+      S({"1":[75,118],"5":[70,86],"2":[130,52],"X1":[75,106],"X5":[72,78]}, "1"),
+      S({"1":[90,54],"5":[78,32],"2":[134,26],"X1":[86,64],"X5":[79,46]}, "1",
+        [A("screen",71,83,71,80), A("dribble",75,115,88,58), A("cut",70,83,77,35), A("cut",129,49,133,29)])
+    ]},
+  "n38": { id:"viz-n38", name:"Proteger la ventaja — espacios abiertos", court:"half",
+    tokens:[T("1","1","off"),T("2","2","off"),T("3","3","off"),T("X1","X1","def"),T("X2","X2","def")],
+    steps:[
+      S({"1":[40,108],"2":[110,100],"3":[75,124],"X1":[47,100],"X2":[103,93]}, "1"),
+      S({"1":[52,96],"2":[110,100],"3":[86,116],"X1":[56,90],"X2":[104,94]}, "2",
+        [A("pass",42,106,107,100), A("cut",41,105,50,97), A("cut",75,121,84,117)])
+    ]},
+  "n39": { id:"viz-n39", name:"Última posesión defensiva — sin falta", court:"half",
+    tokens:[T("R1","R1","opp"),T("R2","R2","opp"),T("X1","X1","def"),T("X2","X2","def"),T("X3","X3","def")],
+    steps:[
+      S({"R1":[75,100],"R2":[124,60],"X1":[75,90],"X2":[116,55],"X3":[82,48]}, "R1"),
+      S({"R1":[86,62],"R2":[124,60],"X1":[82,70],"X2":[118,57],"X3":[83,42]}, "R1",
+        [A("dribble",75,97,84,65), A("cut",75,87,81,72), A("cut",82,45,83,43)])
+    ]},
+  "n40": { id:"viz-n40", name:"Activación con balón — el círculo", court:"half",
+    tokens:[T("1","1","off"),T("2","2","off"),T("3","3","off"),T("4","4","off"),T("5","5","off")],
+    steps:[
+      S({"1":[75,52],"2":[102,66],"3":[94,96],"4":[56,96],"5":[48,66]}, "1"),
+      S({"1":[75,52],"2":[102,66],"3":[94,96],"4":[56,96],"5":[48,66]}, "3",
+        [A("dribble",76,54,80,54), A("dribble",101,68,105,68), A("dribble",93,98,97,98), A("dribble",55,98,59,98), A("dribble",47,68,51,68)])
+    ]},
+  "n41": { id:"viz-n41", name:"Calentamiento de tiro — la pareja", court:"half",
+    tokens:[T("1","1","off"),T("2","2","off")],
+    steps:[
+      S({"1":[62,52],"2":[86,28]}, "1"),
+      S({"1":[62,52],"2":[80,22]}, "2",
+        [A("shot",62,52,75,16), A("cut",85,30,81,24), A("pass",81,24,64,49)])
+    ]},
+  "n42": { id:"viz-n42", name:"Pasar y cortar — el circuito", court:"half",
+    tokens:[T("1","1","off"),T("2","2","off"),T("3","3","off")],
+    steps:[
+      S({"1":[75,104],"2":[24,68],"3":[126,68]}, "1"),
+      S({"1":[70,32],"2":[24,68],"3":[112,86]}, "2",
+        [A("pass",73,101,27,70), A("cut",74,100,71,36), A("cut",124,70,114,84)]),
+      S({"1":[134,26],"2":[52,84],"3":[112,86]}, "1",
+        [A("cut",71,35,131,27), A("pass",26,66,50,82), A("pass",53,82,131,28), A("shot",134,26,75,16)])
+    ]},
+  "n43": { id:"viz-n43", name:"Trampa en banda — el cierre", court:"half",
+    tokens:[T("R1","R1","opp"),T("R2","R2","opp"),T("X1","X1","def"),T("X2","X2","def")],
+    steps:[
+      S({"R1":[126,98],"R2":[84,98],"X1":[118,89],"X2":[98,72]}, "R1"),
+      S({"R1":[137,72],"R2":[84,98],"X1":[129,66],"X2":[121,79]}, "R1",
+        [A("dribble",125,95,135,75), A("cut",117,86,127,68), A("cut",99,74,120,78)])
+    ]},
+  "n44": { id:"viz-n44", name:"Circuito de fuerza — las estaciones", court:"half",
+    tokens:[T("1","1","off"),T("2","2","off"),T("3","3","off"),T("4","4","off"),T("K1","","cone"),T("K2","","cone"),T("K3","","cone"),T("K4","","cone")],
+    steps:[
+      S({"1":[40,100],"2":[110,100],"3":[110,50],"4":[40,50],"K1":[40,110],"K2":[110,110],"K3":[110,40],"K4":[40,40]}, null),
+      S({"1":[110,100],"2":[110,50],"3":[40,50],"4":[40,100],"K1":[40,110],"K2":[110,110],"K3":[110,40],"K4":[40,40]}, null,
+        [A("cut",43,97,106,97), A("cut",112,96,112,54), A("cut",106,50,44,50), A("cut",38,54,38,96)])
+    ]}
+};
+Object.keys(EXTRA_VISUALS).forEach(function(k){ BASE_VISUALS[k] = EXTRA_VISUALS[k]; });
+/* Bolsa completa del catálogo base: los 8 originales + la ampliación. */
+var ALL_BASE_BLOCKS = DEFAULT_BLOCKS.concat(EXTRA_BLOCKS);
 
 var DEFAULT_EVENTS = [
   { id:"e1", date:"2026-12-08", type:"practica", title:"Práctica — enfoque defensivo", time:"6:30 PM" },
@@ -6013,6 +6666,7 @@ function confirmDlg(title, text, okLabel, onOk){
    práctica, a Mi biblioteca y a las plantillas sin perder datos). */
 var DEFAULT_BLOCK_IDS = {};
 DEFAULT_BLOCKS.forEach(function(x){ DEFAULT_BLOCK_IDS[x.id] = true; });
+EXTRA_BLOCKS.forEach(function(x){ DEFAULT_BLOCK_IDS[x.id] = true; });
 function drillCopy(x, newId){
   return { id:newId, name:x.name, cat:x.cat, lvl:x.lvl || "Intermedio", min:+x.min || 10, desc:x.desc || "",
     objetivo:x.objetivo || "", materiales:x.materiales || "", playId:x.playId || "",
@@ -6140,10 +6794,10 @@ function editDrillDialog(item, onSaved){
 function baseDrillFor(b){
   if(!b) return null;
   var i;
-  if(b.baseId) for(i = 0; i < DEFAULT_BLOCKS.length; i++) if(DEFAULT_BLOCKS[i].id === b.baseId) return DEFAULT_BLOCKS[i];
-  for(i = 0; i < DEFAULT_BLOCKS.length; i++) if(DEFAULT_BLOCKS[i].id === b.id) return DEFAULT_BLOCKS[i];
+  if(b.baseId) for(i = 0; i < ALL_BASE_BLOCKS.length; i++) if(ALL_BASE_BLOCKS[i].id === b.baseId) return ALL_BASE_BLOCKS[i];
+  for(i = 0; i < ALL_BASE_BLOCKS.length; i++) if(ALL_BASE_BLOCKS[i].id === b.id) return ALL_BASE_BLOCKS[i];
   var n = iqNorm(b.name || "");
-  if(n) for(i = 0; i < DEFAULT_BLOCKS.length; i++) if(iqNorm(DEFAULT_BLOCKS[i].name) === n) return DEFAULT_BLOCKS[i];
+  if(n) for(i = 0; i < ALL_BASE_BLOCKS.length; i++) if(iqNorm(ALL_BASE_BLOCKS[i].name) === n) return ALL_BASE_BLOCKS[i];
   return null;
 }
 /* Campos efectivos del bloque: lo que el coach escribió manda; lo que falte
@@ -13251,6 +13905,175 @@ var DL_SYSTEMS = [
   drills:[
     { n:"La zona se mueve al pase 5 contra 5 guiado", d:"La ofensiva solo puede pasar (sin drible) de lado a lado y al poste alto: la zona debe llegar entera con cada pase, con manos activas. Se congela si un defensor se queda en el lado contrario al balón.", lib:["defensa","rotacion"] },
     { n:"Cerrar la esquina y volver 4 contra 4", d:"Pase del ala a la esquina: el defensor bajo de ese lado cierra en equilibrio y el central cubre el aro; al pase de vuelta, todos recuperan su espacio. Series rápidas por ambos lados.", lib:["defensa","ayuda"] }
+  ] },
+{ id:"dl-zona32", grp:"team", iqId:"zona32", name:"Zona 3-2",
+  tag:"Tres arriba, dos abajo · protege el perímetro y el tiro de tres · la zona de los equipos con alas largas",
+  short:"Tres defensores arriba barren el perímetro y dos protegen la pintura: se concede el tiro largo contestado, nunca la penetración ni el poste alto libre.",
+  intro:["La 3-2 es la zona del perímetro: tres defensores en la línea de tres le quitan aire a los tiradores y a los pases de ala a ala, mientras los dos de abajo protegen el aro y cierran los rebotes. Su precio es conocido: el poste alto (el hueco entre las dos líneas) y las esquinas son sus puntos blandos, y un equipo que mueve el balón rápido la obliga a correr entera en cada pase. Se elige contra equipos de tiradores y manejadores que penetran poco, o como cambio de ritmo tras una individual que está sufriendo."],
+  resp:[
+    { x:"X1", w:"Centro de la línea de tres", t:"Defiende el balón cuando está arriba y es el termómetro de la zona: apunta con el cuerpo hacia el lado del balón para que las dos alas sepan hacia dónde bascula la zona. Al pase al ala, se desplaza con el balón sin cruzarlo nunca por el centro." },
+    { x:"X2", w:"Ala alta del lado del balón", t:"Sale al balón en el ala en equilibrio, con la mano alta sobre el tiro, y es quien ataca el poste alto cuando el balón entra ahí desde su lado: su recorrido es el más largo de la zona y el que más castiga si llega tarde." },
+    { x:"X3", w:"Ala alta del lado débil", t:"Se hunde hacia el codo débil con el balón en el otro lado, listo para dos trabajos: cerrar el pase cruzado a su ala y bajar a ayudar en la esquina si el balón llega al fondo contrario." },
+    { x:"X4", w:"Bajo del lado del balón", t:"Defiende el poste bajo y la esquina de su lado: si el balón baja a la esquina, sale él y el central cubre el aro; si entra al poste, lo defiende de frente con el cuerpo y pide la ayuda del central por detrás." },
+    { x:"X5", w:"Central bajo — el ancla", t:"Vive entre los dos postes y manda en la pintura: cubre el aro cuando un bajo sale a la esquina, llega al poste alto si las alas no llegan, y es el primer responsable del rebote defensivo en el centro." }
+  ],
+  vuln:[
+    "El poste alto: el pase al hueco entre las dos líneas parte la zona en dos y obliga a decidir entre el tiro corto, la bandeja del que corta y el triple de la esquina.",
+    "Las esquinas: el bajo que sale a la esquina deja el aro con un solo defensor; el pase esquina-poste o el rebote ofensivo de ese lado castigan.",
+    "La sobrecarga (overload): tres atacantes en un lado contra dos defensores de zona crean el 3 contra 2 que la 3-2 peor defiende.",
+    "El rebote ofensivo: defender espacios en vez de cuerpos hace que el box out se olvide; los equipos que cargan el rebote anotan segundas opciones toda la noche."
+  ],
+  errors:[
+    { e:"Las alas altas se quedan mirando el balón en el lado contrario", f:"el pase cruzado las encuentra a tres metros de su tirador. Corrección: la zona se mueve CON el pase, no después de la recepción: al salir el balón, las tres de arriba ya están corriendo." },
+    { e:"El bajo sale a la esquina sin avisar", f:"el aro queda solo y el poste contrario recibe bajo el canasto. Corrección: el bajo grita «¡esquina!» y el central baja al aro en el mismo instante; son un solo movimiento." },
+    { e:"Nadie ataca el poste alto", f:"el receptor gira y decide con todo el tiempo del mundo. Corrección: el poste alto es de la ala del lado del balón, que llega en equilibrio; si llega tarde, el central sube y el bajo contrario rota al aro." },
+    { e:"La zona defiende el tiro sin bloquear en el rebote", f:"segundas opciones rivales en cada posesión. Corrección: al tiro, cada defensor busca al atacante más cercano a su espacio y lo bloquea: la zona también bloquea cuerpos." }
+  ],
+  drills:[
+    { n:"La 3-2 se mueve al pase 5 contra 5 guiado", d:"La ofensiva solo pasa (sin drible) por el perímetro y al poste alto: la zona debe llegar entera con cada pase. Se congela la acción si un defensor queda en el lado contrario al balón.", lib:["defensa","rotacion"] },
+    { n:"Esquina y poste alto 4 contra 4", d:"La ofensiva ataca solo por dos puertas: pase a la esquina o entrada al poste alto. La zona practica los dos relevos (bajo-central y ala-poste) hasta que salgan sin voz del coach.", lib:["defensa","ayuda"] }
+  ] },
+{ id:"dl-tri2", grp:"team", name:"Triangle and Two",
+  tag:"Defensa mixta: dos cazadores individuales sobre las estrellas y un triángulo zonal que protege la pintura",
+  short:"X1 y X2 persiguen a las dos estrellas rivales sin ayuda; X3, X4 y X5 forman el triángulo que cierra el aro y ayuda solo en emergencias.",
+  intro:["El Triangle and Two es la defensa de los partidos con dos problemas concretos: dos anotadoras rivales que lo hacen todo. La respuesta es quirúrgica: dos defensoras dedicadas a negarles el balón y perseguirlas sin balón, y las otras tres en un triángulo zonal (una arriba, dos abajo) que protege la pintura y defiende a las tres jugadoras restantes. Su lógica es fría: si las estrellas no anotan y las demás no están acostumbradas a decidir, el ataque rival se desarma. Su riesgo también: el triángulo defiende 3 contra 3 en espacios grandes y cualquier tercera jugadora que despierte lo castiga."],
+  resp:[
+    { x:"X1", w:"Cazadora de la estrella exterior", t:"Negación total: cuerpo entre su jugadora y el balón, mano en la línea de pase, y persecución por todas las pantallas sin pedir cambios. Si su estrella recibe, la contiene y confía en que el triángulo no la abandone: su trabajo es que la estrella toque el balón lo menos posible y lo suelte rápido cuando lo tenga." },
+    { x:"X2", w:"Cazadora de la estrella interior", t:"La misma negación sobre la segunda estrella, normalmente en el poste o el ala: defiende el poste por delante o tres cuartos y pelea cada pantalla como si fuera la última posesión. Nunca ayuda fuera de su marca: su estrella es su único partido." },
+    { x:"X3", w:"Vértice alto del triángulo", t:"Defiende el balón cuando lo tiene una de las tres jugadoras «libres» arriba y es el primer relevo si una cazadora es superada por su estrella en penetración: ayuda un paso y vuelve, sin abandonar el centro." },
+    { x:"X4", w:"Base del triángulo, lado del balón", t:"Protege el poste y la esquina de su lado contra las jugadoras libres, y es la ayuda de emergencia si la estrella interior recibe profundo: llega por detrás mientras X2 recupera por delante." },
+    { x:"X5", w:"Base del triángulo, lado débil y aro", t:"Es el ancla del aro y del rebote: cubre la pintura cuando el vértice sale, cierra el lado débil y manda en el cristal defensivo, donde el triángulo juega en inferioridad si las cazadoras están lejos." }
+  ],
+  vuln:[
+    "La tercera anotadora: el sistema apuesta a que las demás no deciden; si una jugadora «libre» se calienta, el triángulo defiende espacios demasiado grandes para tres.",
+    "Las pantallas entre estrellas: cuando las dos cazadas se cruzan o se pantallan entre sí, las cazadoras chocan y una queda libre un instante que basta.",
+    "El rebote ofensivo: con dos defensoras persiguiendo lejos del aro, el triángulo bloquea 3 contra 5 en el cristal si las estrellas también cargan.",
+    "La estrella que se esconde: si una estrella se va a la esquina y no se mueve, su cazadora sale de la ayuda y el triángulo queda 3 contra 4 en el resto de la cancha."
+  ],
+  errors:[
+    { e:"La cazadora ayuda «un poquito» fuera de su estrella", f:"su estrella recibe sola en el sitio que abandonó. Corrección: la cazadora no tiene ayuda asignada jamás; su única estadística es los toques de balón de su estrella." },
+    { e:"El triángulo se abre como una zona normal", f:"las tres de dentro pierden la forma y las jugadoras libres encuentran los huecos. Corrección: el triángulo es pequeño y junto — vértice en el tiro libre, bases en los postes — y solo se estira al pase, volviendo siempre." },
+    { e:"Las cazadoras piden cambio en las pantallas", f:"el cambio rompe la asignación y la estrella termina con la defensora que el sistema quería evitar. Corrección: se persigue por encima o por debajo según el plan, pero no se cambia: la asignación es el sistema." },
+    { e:"Nadie protege el rebote del lado de las cazadoras", f:"segundas opciones tras cada tiro de las jugadoras libres. Corrección: al tiro, las bases del triángulo bloquean a las dos interiores rivales y el vértice baja al tiro libre: el rebote se reparte antes del partido." }
+  ],
+  pros:["Anula a las dos estrellas a la vez sin regalar el resto: las demás defienden 3 contra 3 con la pintura cerrada.","Descoloca al ataque rival: sus jugadoras de rol deben decidir en situaciones que no entrenan.","Es un cambio de ritmo quirúrgico: se instala en un tiempo muerto y se retira igual de rápido."],
+  diagram:{ tokens:[T("R1","R1","opp"),T("R2","R2","opp"),T("R3","R3","opp"),T("X1","X1","def"),T("X2","X2","def"),T("X3","X3","def"),T("X4","X4","def"),T("X5","X5","def")],
+    steps:[
+      S({"R1":[30,80],"R2":[122,36],"R3":[75,104],"X1":[37,74],"X2":[115,43],"X3":[75,64],"X4":[54,36],"X5":[96,36]}, "R3"),
+      S({"R1":[40,66],"R2":[122,36],"R3":[75,104],"X1":[44,62],"X2":[115,43],"X3":[68,68],"X4":[58,40],"X5":[92,38]}, "R1",
+        [A("pass",74,101,34,77), A("cut",31,78,39,68), A("cut",75,62,69,67), A("cut",53,38,57,39)])
+    ] },
+  drills:[
+    { n:"Negación total 2 contra 2", d:"La cazadora niega el pase a la estrella durante 20 segundos seguidos entre pantallas de cono: puntúa cada recepción que evita. La estrella trabaja su salida sin balón y la cazadora, su persecución.", lib:["defensa","negacion"] },
+    { n:"El triángulo se mueve 3 contra 3", d:"Tres atacantes libres contra el triángulo: el balón se mueve por el perímetro y entra al poste; el triángulo practica su forma pequeña y sus relevos sin las cazadoras.", lib:["defensa","zona"] }
+  ] },
+{ id:"dl-diamond", grp:"team", iqId:"diamond", name:"Diamond Press 1-2-1-1",
+  tag:"Presión en diamante tras canasta: trampa en la esquina de fondo y el centro siempre cerrado",
+  short:"Un rombo que espera el saque: la primera trampa nace en la esquina, el centro intercepta y el aro nunca queda sin su última defensora.",
+  intro:["La Diamond Press (1-2-1-1) se coloca como un rombo: una defensora sobre el balón del saque, dos en la primera línea de las bandas, una en el centro como interceptora y una última protegiendo el aro. Su momento es tras canasta convertida o balón muerto: deja recibir en la esquina de fondo — la peor esquina para el ataque — y cierra la trampa ahí, con el centro robando el pase de salida y las bandas cerradas por las líneas de la cancha. Bien corrida, roba 6-8 segundos por posesión aunque no robe el balón."],
+  resp:[
+    { x:"X1", w:"Punta del diamante — sobre el saque", t:"Presiona el saque sin saltar al amago y, al primer pase a la esquina, es la primera mitad de la trampa: llega con las manos activas y el cuerpo entre el balón y el centro. Su disciplina marca el sistema: trampa dura, cero faltas." },
+    { x:"X2", w:"Primera línea, lado del balón", t:"Es la segunda mitad de la trampa de la esquina: cierra hombro con hombro con X1 en cuanto el balón entra. Si el pase de salida va a su banda más arriba, ella es quien lo persigue sin abandonar la trampa antes de tiempo." },
+    { x:"X3", w:"Primera línea, lado débil", t:"Vigila la receptora contraria y el pase cruzado de salida: si el balón cruza, la trampa nueva nace de su lado y X1 corre a ayudarla; si no, se hunde hacia el centro sin perder a su receptora." },
+    { x:"X4", w:"El centro — la interceptora", t:"Se coloca en el medio repartida entre las dos salidas posibles: su trabajo es leer los ojos de la atrapada y robar el pase de emergencia, o cerrar sobre quien reciba si el pase llega. No caza pases imposibles: su posición vale más que su robo." },
+    { x:"X5", w:"La última — aro y pase largo", t:"Protege el aro y el pase largo por encima de la presión: nunca sube a cazar. Si el balón supera la primera línea, ella contiene hasta que las demás recuperan por detrás." }
+  ],
+  vuln:[
+    "El centro de la cancha: un receptor que se ofrece en el medio y recibe rompe el diamante en un pase, porque las dos líneas quedan por detrás del balón.",
+    "El pase por encima a la banda contraria: si X3 se hunde demasiado, la receptora débil recibe con campo abierto y la presión llega tarde a reorganizarse.",
+    "El drible por el medio tras la trampa fallida: una trampa que se cierra blanda deja a la manejadora en el centro con 4 contra 3 a favor.",
+    "Las faltas de la trampa: dos defensoras llegando a la esquina con el cuerpo caliente acumulan contactos; en bonus, la presión se paga en tiros libres."
+  ],
+  errors:[
+    { e:"La trampa se cierra antes de que el balón entre en la esquina", f:"la receptora rechaza el pase o lo devuelve y la presión queda descolocada. Corrección: el diamante DEJA recibir en la esquina: la trampa nace con la recepción, no con el saque." },
+    { e:"Hueco entre las dos de la trampa", f:"la atrapada parte la trampa por el medio o pasa por el carril. Corrección: hombro con hombro y sin carril interior; el escape permitido es hacia atrás o el pase apurado por encima." },
+    { e:"La interceptora caza todos los pases", f:"abandona el centro y el pase de salida encuentra a su receptora sola. Corrección: X4 roba el pase que lee, no el que desea: posición primero, robo después." },
+    { e:"La última sube a ayudar a media cancha", f:"el pase largo deja a una atacante sola bajo el aro. Corrección: X5 no cruza su línea hasta que el balón está controlado; su aro es su puesto." }
+  ],
+  drills:[
+    { n:"La trampa de la esquina 3 contra 2", d:"Saque a la esquina contra X1 y X2: la trampa se cierra a la recepción y la receptora solo puede pasar hacia atrás o por encima a la interceptora. Series rápidas cambiando el lado del saque.", lib:["presion","trampa"] },
+    { n:"Diamante completo 5 contra 5", d:"Tras cada canasta del ejercicio, la defensa monta el diamante en menos de 4 segundos: el ataque puntúa si cruza media cancha antes de los 8 segundos sin pérdida; la presión, si roba o fuerza la esquina dos veces.", lib:["presion","cancha completa"] }
+  ] },
+{ id:"dl-press221", grp:"team", iqId:"press221", name:"Presión 2-2-1",
+  tag:"Presión zonal de contención: dos arriba, dos en el medio y una al fondo · roba tiempo más que balones",
+  short:"La presión que no se desespera: deja subir el balón por la banda, cierra la trampa a media cancha y protege siempre el centro y el aro.",
+  intro:["La 2-2-1 es la presión de los equipos pacientes: no busca el robo en cada posesión sino gastar el reloj, sacar al rival de su ritmo y forzar el error a media cancha. Dos defensoras reciben arriba, dos protegen el centro y las bandas a media cancha, y la última cuida el aro. El balón puede subir por la banda — está permitido — pero nunca por el centro, y al cruzar media cancha la trampa se cierra contra la línea lateral y la línea de medio campo, las dos «defensoras» extra del sistema."],
+  resp:[
+    { x:"X1", w:"Arriba, lado del balón", t:"Recibe a la manejadora y la guía hacia su banda con el cuerpo, sin lanzarse al robo: su trabajo es dirigir el tráfico, no detenerlo. Al llegar a media cancha, es la mitad de la trampa contra la línea." },
+    { x:"X2", w:"Arriba, lado débil", t:"Vigila a la segunda receptora y el pase de reverso: si el balón cruza a su lado, hereda el trabajo de X1 en espejo; si no cruza, se hunde un paso hacia el centro sin perder a su jugadora." },
+    { x:"X3", w:"Segunda línea, lado del balón", t:"Es la otra mitad de la trampa de media cancha y la primera ayuda si la manejadora parte la primera línea: llega a la trampa con las manos activas y, roto el primer pase, recupera a la receptora de su banda." },
+    { x:"X4", w:"Segunda línea — el centro", t:"Protege la zona más valiosa de la presión: el receptor central. Se coloca repartida entre el centro y la banda del balón, lista para saltar al pase al medio o bajar al aro si la acción se acelera." },
+    { x:"X5", w:"La última — el aro", t:"Contiene cualquier balón que supere las dos líneas y manda en el rebote si la presión termina en tiro rápido rival: su paciencia sostiene a las demás." }
+  ],
+  vuln:[
+    "El centro: el receptor que se ofrece entre las dos líneas y recibe de cara parte la presión en dos y ataca 4 contra 3.",
+    "El reverso rápido de balón: dos pases de lado a lado antes de que la segunda línea se reorganice dejan a una receptora sola en la banda débil.",
+    "La manejadora que ataca el medio entre las dos de arriba: si las primeras se abren, el balón entra al corazón del sistema con ventaja.",
+    "El equipo que no se apura: contra ataques pacientes que usan los 8 segundos sin alterarse, la 2-2-1 gasta las piernas de las defensoras sin robar nada."
+  ],
+  errors:[
+    { e:"Las dos de arriba saltan a robar el primer pase", f:"la manejadora las supera y el sistema queda 3 contra 4. Corrección: la primera línea guía y contiene; el robo de esta presión nace a media cancha, no en el saque." },
+    { e:"La trampa de media cancha se cierra con hueco", f:"el balón sale por el medio y la presión entera queda detrás. Corrección: la trampa se cierra contra la banda y la línea de medio campo a la vez, hombro con hombro." },
+    { e:"Nadie defiende el receptor central", f:"un pase rompe las dos líneas. Corrección: el centro es de X4 por asignación, no «de quien esté cerca»: si X4 duda, el sistema duda." },
+    { e:"La presión sigue tras ser superada", f:"las defensoras persiguen desde atrás y regalan bandejas. Corrección: superada la presión, se corre a la individual o a la zona de media cancha: la 2-2-1 tiene un punto de abandono y se respeta." }
+  ],
+  drills:[
+    { n:"Guiar y atrapar 3 contra 3", d:"La primera línea guía a la manejadora a la banda y la segunda línea cierra la trampa en la marca de media cancha. El ataque gana si sale por el centro; la defensa, si la trampa fuerza pase atrás o a la banda.", lib:["presion","trampa"] },
+    { n:"2-2-1 contra el reloj 5 contra 5", d:"El ataque tiene 8 segundos para cruzar y 24 para tirar: la defensa puntúa por cada posesión que cruza con menos de 14 en el reloj de tiro o termina en pérdida.", lib:["presion","reloj"] }
+  ] },
+{ id:"dl-runjump", grp:"team", iqId:"runjump", name:"Run and Jump",
+  tag:"Presión individual con salto sorpresa: la defensora cercana abandona a su marca y salta sobre el drible en carrera",
+  short:"La manejadora sube contenida hasta que, sin aviso, la defensora más cercana corre y salta sobre su drible: la sorpresa es el sistema.",
+  intro:["El Run and Jump es presión individual con una emboscada: la defensora del balón contiene a la manejadora en su subida y, en el momento elegido — normalmente tras cruzar una línea o tras un cambio de mano —, la defensora más cercana abandona a su jugadora y corre a saltar sobre el drible. La manejadora, sorprendida, levanta el balón o lo pierde; las demás rotan una marca en cadena detrás del salto. No se puede correr en cada subida: su poder es exactamente que el rival no sabe cuándo viene."],
+  resp:[
+    { x:"X1", w:"Sobre el balón — la guía", t:"Contiene a la manejadora forzándola hacia la banda donde espera el salto, sin regalar el centro. Cuando el salto llega, X1 no se queda mirando: rota a la jugadora libre más cercana al balón en la cadena de relevos." },
+    { x:"X2", w:"La que salta (lado del balón)", t:"Lee el momento: cuando la manejadora pone la cabeza abajo en un cambio de mano o cruza la línea acordada, abandona a su marca y corre a plantarse frente al drible con las manos activas. Su salto es total o no es: un salto a medias es una jugadora libre regalada." },
+    { x:"X3", w:"Primera rotación", t:"Al salto de X2, corre a tomar a la jugadora que X2 abandonó si es la más peligrosa, o se reparte entre dos si el balón sale rápido: su decisión en medio segundo sostiene la cadena." },
+    { x:"X4", w:"Segunda rotación / lado débil", t:"Cierra sobre la siguiente receptora del lado débil y protege el pase largo por encima del salto: es quien convierte la sorpresa en posesión si el pase sale apurado." },
+    { x:"X5", w:"La última — el aro", t:"No rota nunca: protege el aro contra el pase largo y la penetración si el salto falla. Su quietud es el seguro que permite a las demás arriesgar." }
+  ],
+  vuln:[
+    "El pase por encima del salto: una manejadora que ve venir el salto y pasa antes deja a la defensa rotando 4 contra 5 con una jugadora libre garantizada.",
+    "La estrella paciente: si la manejadora levanta la cabeza y espera, el salto se anuncia y se castiga con el pase a la jugadora abandonada.",
+    "El salto mal elegido: saltar contra una manejadora zurda hacia su mano fuerte, o lejos de la banda, abre el centro de la cancha.",
+    "El desgaste: cada salto es un sprint de máxima intensidad; abusar del sistema deja a las defensoras sin piernas para el cuarto final."
+  ],
+  errors:[
+    { e:"El salto se anuncia con la mirada o un paso previo", f:"la manejadora lo lee y pasa a la libre. Corrección: la que salta parte desde la cadera de su marca sin mirar el balón dos veces: la señal es la línea o el cambio de mano, no una cuenta regresiva visible." },
+    { e:"Salto a medias, sin llegar al drible", f:"lo peor de los dos mundos: ni trampa ni marca. Corrección: el salto se entrena como decisión binaria — se va con todo o no se va — y quien duda en el partido deja de ser la saltadora designada." },
+    { e:"Las demás no rotan detrás del salto", f:"la jugadora abandonada recibe sola. Corrección: el salto dispara la cadena entera: X1 rota, X3 rota, X4 cierra; si una se queda, el sistema regala el tiro." },
+    { e:"Saltar en cada subida", f:"el rival lo espera, lo pasa y lo castiga con bandejas. Corrección: el Run and Jump es un cambio de ritmo: dos o tres veces por cuarto, en los momentos de máxima distracción rival." }
+  ],
+  drills:[
+    { n:"El salto a la señal 3 contra 3", d:"La manejadora sube por la banda y, a la señal del coach (o al cruzar la línea marcada), la defensora cercana salta sobre el drible mientras la tercera rota. Se varía la señal hasta que el salto salga sin voz.", lib:["presion","rotacion"] },
+    { n:"Run and Jump en vivo 5 contra 5", d:"Posesiones de cancha completa donde la defensa puede saltar máximo dos veces por posesión: el ataque puntúa doble si anota tras castigar un salto con el pase a la libre.", lib:["presion","cancha completa"] }
+  ] },
+{ id:"dl-pressfc", grp:"team", iqId:"pressfc", name:"Presión individual cancha completa",
+  tag:"Cada defensora con su jugadora los 28 metros: negación, contención y ayuda solo en emergencias",
+  short:"Sin zonas ni trampas fijas: presión de jugadora a jugadora desde el saque, con el balón guiado a la banda y las demás negando cada pase.",
+  intro:["La presión individual cancha completa es la forma más honesta y más cara de defender: cada defensora toma a su jugadora desde el saque y no la suelta en 28 metros. La del balón la guía hacia la banda y le niega el centro; las demás niegan los pases jugando entre su jugadora y el balón, listas para el robo del pase apurado. No hay trampa programada: la presión nace de cinco duelos ganados a la vez, y se cae en cuanto una defensora pierde el suyo. Exige piernas, rotación de banquillo y una convicción total: es una identidad, no un recurso."],
+  resp:[
+    { x:"X1", w:"Sobre el balón — los 28 metros", t:"Recibe a la manejadora en el saque y la contiene todo el campo: la guía a la banda, le niega el centro con el pie de arriba y la obliga a gastar cambios de mano y segundos. Nunca salta a robar el drible: su robo es el pase apurado que su presión provoca." },
+    { x:"X2", w:"Negación de la primera receptora", t:"Juega entre su jugadora y el balón con el cuerpo abierto (posición de negación completa) para que el primer pase no sea gratis: si su jugadora corta backdoor, la persigue hasta el aro y confía en la ayuda de emergencia de X5." },
+    { x:"X3", w:"Negación del lado débil", t:"Niega su pase sin perder la visión del balón: es la interceptora natural del pase cruzado apurado, y su disciplina de no hundirse mantiene la presión conectada." },
+    { x:"X4", w:"Sobre la interior rival", t:"Defiende el poste y las pantallas de salida en todo el campo: pelea cada posición porque un pase largo a su jugadora rompe la presión entera por detrás." },
+    { x:"X5", w:"La última y la ayuda de emergencia", t:"Con su jugadora si es exterior; si la presión es superada en un duelo, es la ayuda que contiene en el aro mientras la superada recupera. Su voz organiza los duelos cuando el balón cambia de lado." }
+  ],
+  vuln:[
+    "El 1 contra 1 perdido: sin estructura de zona detrás, una defensora superada en el drible es una bandeja si la ayuda llega tarde.",
+    "El backdoor repetido: la negación total invita al corte por la espalda; un equipo que lo lee anota fácil dos o tres veces seguidas.",
+    "El pase largo por encima: contra equipos con una interior que sella profundo, la presión muere en un pase de 20 metros.",
+    "El costo físico y de faltas: 28 metros de contacto acumulado llenan el bonus rival y vacían las piernas propias en el último cuarto."
+  ],
+  errors:[
+    { e:"Saltar a robar el drible de la manejadora", f:"un amago y la defensora queda detrás jugando 4 contra 5. Corrección: se roba el PASE, no el drible: la presión gana por desgaste y posición, no por lances." },
+    { e:"Negar de espaldas al balón", f:"el backdoor y el pase largo castigan a la defensora que solo mira a su jugadora. Corrección: negación con el cuerpo abierto, viendo balón y jugadora a la vez (visión dividida)." },
+    { e:"Guiar el balón al centro por comodidad", f:"la manejadora en el centro ve toda la cancha y la presión pierde su única ayuda: la banda. Corrección: el pie de arriba cierra el centro siempre; la banda es la sexta defensora." },
+    { e:"Presionar sin rotación de banquillo", f:"el cuarto final se juega con las piernas vacías y la presión se vuelve un trámite. Corrección: esta presión se planifica con rotaciones cortas desde el primer cuarto: es un sistema de diez jugadoras, no de cinco." }
+  ],
+  drills:[
+    { n:"Duelos de cancha completa 1 contra 1", d:"La manejadora debe cruzar media cancha y llegar al aro contrario; su defensora la contiene los 28 metros sin falta. Series de 3 subidas por jugadora con registro de cuántas terminan en tiro forzado.", lib:["presion","defensa"] },
+    { n:"Negación y backdoor 2 contra 2", d:"La receptora trabaja su salida contra la negación total: si la defensora se pasa, corta backdoor y la ayuda debe llegar. La pareja defensiva puntúa por cada primer pase que tarda más de 3 segundos en salir.", lib:["presion","negacion"] }
   ] }
 ];
 var dlOpenId = null, dlQuery = "", dlGroupF = "all";
@@ -13744,6 +14567,228 @@ var OL_SYSTEMS = [
       S({"1":[75,104],"2":[27,66],"3":[128,60],"4":[95,56],"5":[118,25],"X1":[63,80],"X2":[88,80],"X3":[38,42],"X4":[110,44],"X5":[76,31]},"1"),
       S({"1":[70,100],"2":[27,66],"3":[130,40],"4":[93,54],"5":[104,22],"X1":[60,78],"X2":[84,72],"X3":[38,42],"X4":[106,40],"X5":[84,38]},"4",[A("pass",73,101,92,57), A("cut",118,27,106,23), A("cut",128,58,130,42)]),
       S({"1":[70,100],"2":[27,66],"3":[132,24],"4":[90,50],"5":[96,18],"X1":[60,78],"X2":[84,72],"X3":[38,42],"X4":[102,30],"X5":[88,34]},"5",[A("pass",91,52,99,21), A("cut",104,22,97,18)])
+    ] } },
+{ id:"ol-5out", grp:"mov", name:"5-Out — Cinco abiertas",
+  tag:"Las cinco fuera de la pintura: spacing máximo, cortes al aro vacío y el pick and roll con todo el espacio del mundo",
+  short:"Nadie vive en la pintura: las cinco en el perímetro crean el aro más vacío del baloncesto, y cada corte o penetración lo ataca sin ayuda cercana.",
+  intro:["El 5-Out lleva el spacing a su límite: las cinco jugadoras parten fuera de la línea de tres, en las cinco posiciones de referencia (arriba, dos alas, dos esquinas), y la pintura queda vacía por diseño. Desde ahí el sistema vive de tres acciones que se encadenan: pasar y cortar al aro vacío, penetrar carriles que no tienen ayuda cercana y el pick and roll entre dos jugadoras cualesquiera con tres tiradoras estirando la defensa. Su exigencia es total: las cinco deben ser amenaza de tiro o de corte, porque una sola jugadora que la defensa pueda ignorar devuelve la ayuda a la pintura y apaga el sistema."],
+  reads:[
+    { k:"niegan el pase a tu receptora — su defensora se pone de frente en la línea de pase", t:"Lectura inmediata: corte backdoor al aro vacío. Sin nadie en la pintura, el backdoor del 5-Out es la bandeja más limpia del sistema: el pase va picado hacia el lado contrario de la defensora y la cortadora no se detiene a mirar si viene ayuda, porque no hay ayuda cercana." },
+    { k:"la defensora de la esquina sube a ayudar la penetración", t:"Lectura de la penetrante: el pase a la esquina sale antes de llegar a la ayuda, no después. La esquina del 5-Out es el tiro que el sistema fabrica: la penetración existe para crear ese pase, y la tiradora de la esquina no se mueve de su sitio ni un paso." },
+    { k:"cambian (switch) en el pick and roll entre perimetrales", t:"Lectura del manejador: ataca el mismatch con el drible sin dudar — la defensora grande queda en el perímetro, lejos de su aro — y si la ayuda llega de una esquina, el pase castiga. Contra el switch, el 5-Out no busca otra jugada: busca el duelo." }
+  ],
+  secondary:[
+    { n:"El corte que limpia (clear-out cut)", w:"Cuando una jugadora quiere atacar en 1 contra 1 desde el ala", d:"Su vecina de la esquina corta por la línea de fondo hasta la esquina contraria, llevándose a su defensora: el ala queda en un 1 contra 1 con medio campo para atacar y la pintura vacía esperándola." },
+    { n:"P&R entre las dos de arriba con triple amenaza", w:"Cuando el juego de pases no genera ventaja", d:"Las dos jugadoras de arriba corren un pick and roll con las otras tres fijas en alas y esquinas: cualquier ayuda que nazca concede un triple abierto, así que la mayoría de las veces se defiende 2 contra 2 y el roll llega al aro vacío." }
+  ],
+  pros:["La pintura vacía castiga cada error defensivo con una bandeja: no hay ayuda cercana a ningún corte ni penetración.","Estira a las grandes rivales lejos de su aro y de su rebote: defiende incómoda quien vive en la pintura.","Simplifica las lecturas: con todo el espacio visible, cada jugadora decide entre tirar, penetrar o pasar sin tráfico."],
+  vuln:[
+    "El rebote ofensivo: con las cinco fuera, nadie parte cerca del aro y las segundas opciones dependen de cortes de rebote, no de posición.",
+    "La jugadora que no tira: si una defensora puede hundirse ignorando a su marca, la pintura se llena otra vez y el sistema muere en silencio.",
+    "El poste bajo desaparece: contra defensas que presionan el perímetro, no hay válvula de escape interior ni faltas generadas cerca del aro."
+  ],
+  prog:[
+    { n:"El mapa de las cinco posiciones", d:"5 contra 0: ocupar las cinco posiciones de referencia, pasar y cortar manteniendo el mapa tras cada acción. Nadie se queda dos pases en el mismo sitio." },
+    { n:"Cortes contra negación guiada", d:"Defensoras que niegan al 70%: la receptora lee backdoor o recepción abierta; la pasadora premia el corte correcto con el pase picado." },
+    { n:"Penetración y esquina", d:"Se añade la lectura de la ayuda de esquina: penetrar, atraer y sacar, con la tiradora prohibida de moverse de la esquina." },
+    { n:"5 contra 5 con puntuación de sistema", d:"En vivo con puntos extra: bandeja tras corte o triple de esquina valen doble, para que el equipo busque lo que el sistema fabrica." }
+  ],
+  drills:[
+    { n:"5 contra 0 — El mapa y el corte", d:"Las cinco recorren las posiciones pasando y cortando sin defensa, con tiro en cada cuarta acción. El coach congela si dos jugadoras comparten sitio o si alguien se queda quieta tras pasar.", lib:["ofensiva","corte"] },
+    { n:"Penetrar y sacar 4 contra 4", d:"Desde el 5-Out, la penetrante ataca el carril y la esquina lee la ayuda: tiro si ayudan, un bote más si no. Series por ambos lados con registro de buenos tiros creados.", lib:["ofensiva","tiro"] }
+  ],
+  diagram:{ tokens:[T("1","1","off"),T("2","2","off"),T("3","3","off"),T("4","4","off"),T("5","5","off")],
+    steps:[
+      S({"1":[75,106],"2":[24,72],"3":[126,72],"4":[14,26],"5":[136,26]}, "1"),
+      S({"1":[128,28],"2":[24,72],"3":[108,88],"4":[14,26],"5":[126,72]}, "2",
+        [A("pass",73,103,27,74), A("cut",74,102,125,31), A("cut",124,74,110,86), A("cut",134,28,128,70)]),
+      S({"1":[128,28],"2":[40,84],"3":[108,88],"4":[14,26],"5":[126,72]}, "3",
+        [A("pass",26,70,106,86), A("cut",25,74,38,82)])
+    ] } },
+{ id:"ol-4out", grp:"mov", name:"4-Out 1-In",
+  tag:"Cuatro abiertas y una interior: el poste bajo como segunda casa del sistema y el perímetro estirado a su alrededor",
+  short:"La interior vive en el poste y las cuatro de fuera la alimentan y juegan a su alrededor: dentro-fuera, cortes sobre su sello y el P&R como salida.",
+  intro:["El 4-Out 1-In es el equilibrio clásico: una jugadora interior anclada en el poste bajo (y capaz de subir al poste alto) y cuatro perimetrales en las posiciones de referencia. El sistema respira en dos direcciones: hacia dentro, alimentando al poste cuando sella a su defensora, y hacia fuera, castigando cada ayuda sobre el poste con el tiro o el corte de la jugadora cuya defensora ayudó. Es el sistema natural de los equipos con una interior dominante y tiradoras alrededor, y su regla de oro es que el balón toque la pintura — por pase al poste o por penetración — en cada posesión."],
+  reads:[
+    { k:"defienden el poste por detrás, dejando recibir", t:"Lectura de la interior: recibe, siente a su defensora con la espalda y ataca su pie de arriba con el movimiento ensayado (giro de fondo o gancho corto). Si no hay ventaja en dos segundos, el balón sale al lado contrario y se reubica: el poste no es un pozo, es una estación." },
+    { k:"la defensora del ala débil se hunde a doblar el poste", t:"Lectura de la interior y del ala: el pase de salida va a la jugadora que quedó libre por la ayuda, que ataca el cierre (closeout) con tiro o un bote hacia el centro. La interior, tras pasar, se resella en el otro poste: el balón suele volver." },
+    { k:"niegan la entrada al poste con defensa por delante", t:"Lectura del ala: el balón sube al poste alto (la otra interior o la misma que sube) y la interior sellada gana la posición por detrás de su defensora para el pase por encima (lob medido) o el high-low. Negar por delante concede la espalda: es la lectura favorita del sistema." }
+  ],
+  secondary:[
+    { n:"High-low: poste alto a poste bajo", w:"Cuando la entrada directa al poste se niega o se dobla", d:"El balón entra al poste alto y la interior baja ya selló a su defensora tras la ayuda: el pase interior-interior es la canasta más cercana del sistema y castiga tanto la negación como el doble equipo bajo." },
+    { n:"P&R de la interior con la armadora", w:"Cuando el juego dentro-fuera se atasca", d:"La interior sube a pantallar arriba y continúa al aro con las cuatro abiertas: la defensa debe elegir entre el roll con ventaja de cuerpo o el triple de la esquina que ayuda." }
+  ],
+  pros:["El balón toca la pintura en cada posesión: genera faltas, tiros cercanos y tiros abiertos por ayuda, en ese orden.","Le da casa a una interior dominante sin apagar al perímetro: las cuatro de fuera viven de sus ayudas.","El rebote ofensivo tiene dueña: la interior parte del poste en cada tiro, no desde el perímetro."],
+  vuln:[
+    "Si la interior no es amenaza real, la defensa ignora el poste y el sistema se vuelve un 4-Out sin ventaja interior.",
+    "La entrada al poste es previsible: equipos que niegan bien y rotan el lado débil obligan a jugar lejos del plan.",
+    "El atasco: posesiones donde el balón rodea el perímetro sin entrar son el síntoma de que las lecturas no se están haciendo."
+  ],
+  prog:[
+    { n:"Alimentar al poste 3 contra 0", d:"Ala, arriba e interior: entradas al poste desde el ala y desde arriba, con la interior sellando y la pasadora variando el ángulo. Sin defensa, solo el gesto y el pase al bolsillo correcto." },
+    { n:"Dentro-fuera contra la ayuda", d:"Se añade la defensora del ala débil que ayuda a la voz del coach: la interior lee salir o atacar, y el ala lee el closeout." },
+    { n:"El high-low", d:"Poste alto y poste bajo contra dos defensoras: la negación y el doble equipo se castigan con el pase interior-interior." },
+    { n:"5 contra 5 con regla de pintura", d:"En vivo con una regla: la posesión no puede terminar en tiro hasta que el balón toque la pintura (pase al poste o penetración). La regla se retira cuando el hábito queda." }
+  ],
+  drills:[
+    { n:"Entradas al poste 3 contra 3", d:"Ala e interior contra sus defensoras y la ayuda del lado débil: la entrada se intenta desde el ala y desde arriba, y la interior decide atacar o sacar según la ayuda.", lib:["ofensiva","poste"] },
+    { n:"Dentro-fuera — el tiro de la ayuda", d:"El balón entra al poste y sale a la jugadora de la defensora que ayudó: tiro en recepción o ataque del closeout. Series de 8 con registro de buenos tiros.", lib:["ofensiva","tiro"] }
+  ],
+  diagram:{ tokens:[T("1","1","off"),T("2","2","off"),T("3","3","off"),T("4","4","off"),T("5","5","off")],
+    steps:[
+      S({"1":[75,104],"2":[26,70],"3":[124,70],"4":[16,26],"5":[88,30]}, "1"),
+      S({"1":[75,104],"2":[26,70],"3":[124,70],"4":[16,26],"5":[88,30]}, "5",
+        [A("pass",73,101,29,72), A("pass",28,68,85,33)]),
+      S({"1":[92,88],"2":[40,84],"3":[124,70],"4":[16,26],"5":[84,24]}, "1",
+        [A("pass",87,28,90,85), A("cut",27,68,38,82), A("cut",74,101,90,90), A("shot",92,88,75,16)])
+    ] } },
+{ id:"ol-ddm", grp:"mov", name:"Dribble Drive",
+  tag:"Penetrar para crear: el balón ataca la rendija, la esquina espera su tiro y cada pase nace de una ayuda rival",
+  short:"Una penetración, una ayuda, un pase: el sistema entero es esa cadena, repetida hasta que la defensa deja de ayudar o concede el triple.",
+  intro:["El Dribble Drive Motion convierte la penetración en el motor de todo: la manejadora ataca la rendija entre dos defensoras buscando llegar al aro, y las demás se colocan para castigar la ayuda — la esquina de su lado para el pase corto, el ala contraria para el pase cruzado y el tráiler para el pase atrás. Si la ayuda no viene, la penetración termina en bandeja; si viene, el tiro abierto aparece solo. Su disciplina es de espacios: nadie ocupa el carril de penetración, la esquina no se abandona nunca y cada recepción ataca otra vez el cierre en vez de contemplar el balón."],
+  reads:[
+    { k:"la defensora de la esquina ayuda sobre tu penetración", t:"Lectura de la penetrante: el pase a la esquina sale con un bote de anticipación, antes de que la ayuda llegue del todo. La tiradora de la esquina recibe y decide en el aire: tiro si el cierre llega tarde, o penetración por la línea de fondo si llega lanzada — la segunda penetración es mejor que la primera." },
+    { k:"nadie ayuda y tu defensora te contiene hasta el aro", t:"Lectura de terminar: el Dribble Drive no reparte el balón por cortesía. Si el carril llega al aro, la posesión termina en bandeja o en falta recibida; pasar un tiro al aro por un pase al perímetro es el error que el sistema más castiga en el film room." },
+    { k:"la ayuda viene del ala contraria (el pase cruzado)", t:"Lectura del pase largo: solo se lanza si la penetrante ya fijó a dos defensoras y el ala contraria está realmente sola; el pase cruzado flojo es la pérdida favorita contra este sistema, así que la alternativa entrenada es el pase atrás al tráiler, que ataca el nuevo cierre." }
+  ],
+  secondary:[
+    { n:"La esquina ataca la línea de fondo", w:"Cuando el cierre sobre la esquina llega lanzado", d:"La receptora ataca un bote por la línea de fondo hacia el aro: la ayuda que cerró tarde queda detrás, y la esquina contraria se convierte en la nueva receptora del pase bajo el aro o del pase de salida." },
+    { n:"El tráiler como segunda penetración", w:"Cuando la primera penetración se frena sin ventaja", d:"El pase atrás al tráiler que llega de frente: ataca el cierre de una defensa que ya rotó una vez y está descolocada. El Dribble Drive gana muchos partidos en la segunda penetración, no en la primera." }
+  ],
+  pros:["Fabrica los dos mejores tiros del juego moderno: la bandeja y el triple de esquina, con la misma acción.","Ataca con el drible, que no se puede negar como un pase: siempre hay una rendija que intentar.","Genera faltas: las penetraciones repetidas ponen a la defensa en bonus y a las interiores rivales en problemas."],
+  vuln:[
+    "Exige manejadoras que penetren y decidan a la vez: si la primera lectura falla, la cadena entera produce pérdidas en el tráfico.",
+    "Contra defensas que no ayudan (cambios en todo, contención pura), la penetración choca con su defensora y el sistema se queda sin pases que dar.",
+    "El rebote ofensivo sufre: la penetrante termina bajo el aro y las demás están en el perímetro; las segundas opciones hay que asignarlas a propósito."
+  ],
+  prog:[
+    { n:"El mapa de la penetración 5 contra 0", d:"Penetración desde el ala con las posiciones de castigo fijas: esquina del lado, ala contraria y tráiler. Se camina cada ayuda imaginaria y su pase." },
+    { n:"Penetrar y sacar 3 contra 3", d:"Penetrante, esquina y tráiler contra tres: la ayuda de la esquina decide si hay pase o terminación. Series cortas y con registro de decisiones correctas." },
+    { n:"La segunda penetración", d:"La esquina recibe y ataca la línea de fondo contra el cierre: se entrena la cadena completa de dos penetraciones por posesión." },
+    { n:"5 contra 5 con puntos de sistema", d:"En vivo: bandeja y triple de esquina valen doble; pérdida en el pase cruzado resta. El marcador enseña las lecturas mejor que el discurso." }
+  ],
+  drills:[
+    { n:"Penetrar y sacar — esquina", d:"Penetración desde el ala contra la ayuda de la esquina: la penetrante decide pase o terminación según cuándo llega la ayuda. Series de 8 por lado.", lib:["ofensiva","penetracion"] },
+    { n:"Ataque del closeout en cadena", d:"Recepción en el ala y ataque inmediato del cierre con un bote: si la ayuda rota, pase extra a la esquina. El ejercicio encadena la primera y la segunda lectura del sistema.", lib:["ofensiva","cierre"] }
+  ],
+  diagram:{ tokens:[T("1","1","off"),T("2","2","off"),T("3","3","off"),T("4","4","off"),T("5","5","off")],
+    steps:[
+      S({"1":[30,78],"2":[14,26],"3":[126,72],"4":[136,26],"5":[75,108]}, "1"),
+      S({"1":[52,46],"2":[14,26],"3":[126,72],"4":[136,26],"5":[75,96]}, "1",
+        [A("dribble",31,75,50,49), A("cut",75,105,75,99)]),
+      S({"1":[52,46],"2":[14,26],"3":[126,72],"4":[136,26],"5":[75,96]}, "2",
+        [A("pass",51,44,17,28), A("shot",14,26,75,16)])
+    ] } },
+{ id:"ol-flex", grp:"sets", name:"Flex",
+  tag:"La pantalla de fondo que nunca para: cortes por la línea de fondo sobre la pantalla flex y el down screen que la sigue",
+  short:"Corte flex tras corte flex: la jugadora que pantalló recibe la pantalla siguiente, y la defensa persigue acciones en cadena hasta que una llega tarde.",
+  intro:["El Flex es el sistema de la paciencia mecánica: una jugadora corta por la línea de fondo usando la pantalla de su compañera del poste contrario (la pantalla flex), y la que pantalló sube inmediatamente a recibir una pantalla hacia abajo (down screen) para salir arriba. Las dos acciones se encadenan y se repiten de lado a lado, posesión tras posesión, hasta que una defensora llega tarde a una pantalla y nace la bandeja o el tiro de media distancia. No busca la ventaja en la primera acción: la fabrica por acumulación, y por eso castiga sobre todo a las defensas que cambian mal o persiguen sin hablar."],
+  reads:[
+    { k:"persiguen a la cortadora flex por detrás, sin cambiar", t:"Lectura de la cortadora: sigue su corte hasta debajo del aro y recibe el pase por la línea de fondo para la bandeja. La pasadora — la del ala contraria — lanza el pase cuando la cortadora cruza la pintura, no cuando llega: el timing es la jugada." },
+    { k:"cambian (switch) en la pantalla flex", t:"Lectura doble: la pantalladora sella a la defensora pequeña que heredó y se convierte en la opción interior inmediata; si la ayuda cubre el sello, la cortadora sigue hasta la esquina y el balón le llega para el tiro o el ataque del cierre." },
+    { k:"pasan por debajo del down screen de la pantalladora", t:"Lectura de la que sale arriba: se abre alejándose de la pantalla (flare corto) y recibe con los pies listos para el tiro de media distancia. Por debajo en el Flex es tiro: la regla se instala desde el primer día." }
+  ],
+  secondary:[
+    { n:"La cortadora se queda: poste tras el cambio", w:"Cuando la defensa cambia la pantalla flex y la cortadora llega sin pase", d:"La cortadora no sale del todo: se planta en el poste bajo contrario con la defensora pequeña sellada en su espalda y pide el balón. El Flex castiga el switch dos veces: en el corte y en el sello." },
+    { n:"Reverso y flex del otro lado", w:"Cuando dos acciones seguidas no generan ventaja", d:"El balón se revierte arriba y la cadena flex arranca en espejo por el otro lado. El sistema no tiene prisa: cada reverso obliga a la defensa a correr las pantallas otra vez, y la cuarta acción suele ser la buena." }
+  ],
+  pros:["Genera bandejas sin necesidad de grandes manejadoras: la ventaja nace de las pantallas, no del 1 contra 1.","Es incansable: la misma cadena se repite todo el partido y la defensa no puede descansar en ninguna posesión.","Enseña a pantallar y a usar pantallas a todo el equipo: las cinco participan de cada acción."],
+  vuln:[
+    "Contra cambios bien hablados (switch organizado), cada acción nace igualada y el sistema depende de ganar los sellos interiores.",
+    "Es lento por diseño: posesiones largas que no sirven cuando el marcador aprieta y hay que anotar rápido.",
+    "Si las pantallas se plantan mal (en movimiento, lejos del corte), la cadena pierde su filo y solo quedan pases alrededor del perímetro."
+  ],
+  prog:[
+    { n:"La cadena caminada 5 contra 0", d:"Corte flex y down screen encadenados de lado a lado, caminando: cada jugadora aprende los dos trabajos (cortar y pantallar) antes de correrlos." },
+    { n:"El timing del pase a la cortadora", d:"Se añade la pasadora del ala y se repite solo la primera acción: el pase llega cuando la cortadora cruza la pintura. Series por ambos lados." },
+    { n:"Contra persecución y contra cambio", d:"Defensa guiada que alterna perseguir y cambiar a la voz del coach: las lectoras nombran la cobertura y ejecutan su lectura." },
+    { n:"Flex en vivo con reversos", d:"5 contra 5: la cadena corre hasta anotar o perder, con punto extra si la canasta nace de la tercera acción o posterior." }
+  ],
+  drills:[
+    { n:"Corte flex y bandeja 3 contra 0", d:"Ala pasadora, pantalladora en el poste y cortadora en la esquina: el corte por la línea de fondo y el pase en el momento exacto. Series alternando el lado.", lib:["ofensiva","pantalla"] },
+    { n:"La cadena flex 5 contra 5 guiada", d:"La defensa persigue sin cambiar en la primera vuelta y cambia en la segunda: el ataque nombra la cobertura en voz alta y ejecuta la lectura correspondiente.", lib:["ofensiva","corte"] }
+  ],
+  diagram:{ tokens:[T("1","1","off"),T("2","2","off"),T("3","3","off"),T("4","4","off"),T("5","5","off")],
+    steps:[
+      S({"1":[75,102],"2":[24,68],"3":[126,68],"4":[18,24],"5":[64,30]}, "1"),
+      S({"1":[75,102],"2":[24,68],"3":[126,68],"4":[86,22],"5":[64,30]}, "1",
+        [A("screen",68,32,70,30), A("cut",19,25,83,23)]),
+      S({"1":[75,102],"2":[44,84],"3":[126,68],"4":[86,22],"5":[70,52]}, "4",
+        [A("pass",73,100,87,25), A("shot",86,22,75,16), A("screen",66,44,68,48), A("cut",63,32,69,50), A("cut",25,66,42,82)])
+    ] } },
+{ id:"ol-ucla", grp:"sets", name:"UCLA Cut",
+  tag:"El corte que nace del pase al ala: la armadora corta sobre la pantalla del poste alto y el sistema entero florece desde ahí",
+  short:"Pase al ala, corte UCLA al aro y el poste alto que se abre: tres opciones en dos segundos, y detrás de ellas, todo el sistema.",
+  intro:["El UCLA Cut es la acción fundacional de medio siglo de baloncesto: la armadora pasa al ala y corta hacia el aro usando la pantalla de la jugadora del poste alto, que tras el corte se abre (pop) para recibir y convertirse en el nuevo centro del ataque. De esa semilla nacen las ramas: si el corte recibe, bandeja; si el poste alto recibe, desde ahí se juega el high-low, el tiro o el pase al lado contrario donde espera la segunda acción. Es la entrada perfecta para equipos que quieren orden sin rigidez: una primera foto clara y libertad con lecturas detrás."],
+  reads:[
+    { k:"la defensora de la armadora persigue el corte por detrás", t:"Lectura del ala pasadora: el pase al corte va picado y adelantado, hacia la esquina del aro, en el momento en que la cortadora cruza la línea de tiros libres. Si la defensora persigue, el corte es la primera opción y no se duda: bandeja o falta." },
+    { k:"la defensora pasa por debajo de la pantalla del poste alto", t:"Lectura de la cortadora: no fuerza el corte al aro; se abre de vuelta hacia el ala (o sigue a la esquina) y el poste alto, libre porque su defensora ayudó un paso, recibe el pase de vuelta para el tiro de media distancia o el ataque del cierre." },
+    { k:"cambian (switch) entre la defensora de la armadora y la del poste", t:"Lectura del poste alto: sella a la defensora pequeña heredada en el cambio y pide el balón en el poste medio, de espaldas y con el cuerpo ya ganado. El switch en el UCLA se castiga dentro, no fuera." }
+  ],
+  secondary:[
+    { n:"High-low desde el poste alto", w:"Cuando el poste alto recibe tras el corte", d:"La cortadora, si no recibió, se planta en el poste bajo contrario sellando a su defensora por detrás del corte: el pase del poste alto al poste bajo (high-low) es la segunda canasta del sistema y la más cercana al aro." },
+    { n:"El lado contrario: pin down esperando", w:"Cuando ni el corte ni el poste alto generan ventaja", d:"El balón llega al poste alto y se revierte al ala contraria, donde la tiradora sale de una pantalla hacia abajo (pin down) que ya estaba colocada. El UCLA ordena el primer lado para liberar el segundo." }
+  ],
+  pros:["Una entrada, tres opciones reales en dos segundos: el equipo siempre sabe cómo empieza la posesión.","El poste alto se convierte en pasadora: desde ahí nacen el high-low, el tiro y el reverso, todo con la defensa ya movida.","Funciona contra todo tipo de defensa individual porque sus lecturas cubren persecución, paso por debajo y cambio."],
+  vuln:[
+    "Si la defensora de la armadora niega el pase inicial al ala, la entrada se retrasa y hay que tener preparada la variante de entrada por el otro lado.",
+    "El corte mal usado (sin rozar la pantalla) no genera nada: es la acción más técnica del sistema y la que más repeticiones pide.",
+    "Contra zonas no aplica tal cual: el UCLA es una entrada contra individual y necesita su versión zonal aparte."
+  ],
+  prog:[
+    { n:"El corte caminando 3 contra 0", d:"Arriba, ala y poste alto: pase, corte rozando la pantalla y pase picado al aro. Se camina hasta que el timing salga sin hablar." },
+    { n:"Las tres lecturas del corte", d:"Defensora que persigue, pasa por debajo o cambia, a la voz del coach: la cortadora y el poste ejecutan la lectura nombrándola en voz alta." },
+    { n:"El poste alto decide", d:"Se añade el high-low y el reverso al pin down: el poste alto recibe y elige entre las tres ramas según la defensa guiada." },
+    { n:"UCLA como entrada de partido", d:"5 contra 5: cada posesión empieza con el UCLA y el equipo juega libre tras la primera lectura. Punto extra si anota alguna de las tres opciones originales." }
+  ],
+  drills:[
+    { n:"Corte UCLA 3 contra 3", d:"Arriba, ala y poste alto contra sus tres defensoras, que alternan persecución, paso por debajo y cambio: la acción se puntúa por lecturas correctas, no solo por canastas.", lib:["ofensiva","corte"] },
+    { n:"Poste alto — high-low 4 contra 4", d:"Tras el corte UCLA, el poste alto recibe y busca el high-low o el reverso al pin down. La defensa elige qué negar y el ataque castiga la otra rama.", lib:["ofensiva","poste"] }
+  ],
+  diagram:{ tokens:[T("1","1","off"),T("2","2","off"),T("3","3","off"),T("4","4","off"),T("5","5","off")],
+    steps:[
+      S({"1":[75,104],"3":[124,70],"5":[93,58],"2":[26,70],"4":[16,28]}, "1"),
+      S({"1":[84,28],"3":[124,70],"5":[97,68],"2":[26,70],"4":[16,28]}, "3",
+        [A("pass",73,101,121,72), A("screen",90,62,92,60), A("cut",74,100,83,31), A("cut",93,55,96,65)]),
+      S({"1":[84,28],"3":[110,80],"5":[97,68],"2":[26,70],"4":[16,28]}, "1",
+        [A("pass",121,72,86,30), A("shot",84,28,75,16), A("cut",122,72,112,79)])
+    ] } },
+{ id:"ol-shuffle", grp:"sets", name:"Shuffle Cut",
+  tag:"El corte por detrás del poste: la exterior corta sobre la pantalla del poste alto y recibe en el poste bajo, de espaldas al aro",
+  short:"La jugadora del ala corta por la espalda del poste alto y llega al poste bajo con ventaja de cuerpo: recibe, sella y juega de espaldas o devuelve el balón con ventaja.",
+  intro:["El Shuffle Cut es el corte hermano del UCLA pero con destino interior: la jugadora del ala (o de arriba) corta usando la pantalla del poste alto y, en vez de seguir al aro abierto, se planta en el poste bajo contrario con su defensora sellada en la espalda tras el corte. Desde ahí el sistema juega de dentro hacia fuera: la receptora ataca de espaldas si tiene ventaja de cuerpo, o devuelve el balón al perímetro — donde la pantalla del poste alto se convierte en la siguiente acción — con la defensa ya girada hacia la pintura. Es la entrada ideal para equipos con exteriores grandes que pueden castigar dentro."],
+  reads:[
+    { k:"la defensora persigue el corte por detrás del poste", t:"Lectura de la cortadora: llega al poste bajo y sella con la espalda ancha y la mano diana alta; el pase entra picado al lado contrario de la defensora. Con el sello ganado, el primer movimiento es hacia el centro (gancho o giro interior) antes de que llegue la ayuda." },
+    { k:"la defensora pasa por debajo de la pantalla del poste", t:"Lectura de la cortadora: si su defensora se hunde para atajar, la cortadora se abre de nuevo hacia el ala (fade) y recibe para el tiro de media distancia o el ataque del cierre. El Shuffle también tiene tiro: castigar el «por debajo» es lo que obliga a perseguir la próxima vez." },
+    { k:"la ayuda del lado débil baja sobre la receptora del poste", t:"Lectura de devolver con ventaja: el pase de salida va a la jugadora cuya defensora ayudó, que ataca el closeout hacia el centro — y la cortadora, tras pasar, se resella en el poste contrario porque el balón suele volver tras el reverso." }
+  ],
+  secondary:[
+    { n:"El poste alto se abre tras la pantalla", w:"Cuando la defensa carga sobre el corte (dos defensoras pendientes de la cortadora)", d:"La pantalladora del poste alto se abre hacia el tiro libre extendido y recibe el pase de vuelta: tiro de media distancia o ataque del cierre con la pintura ya vaciada por el corte." },
+    { n:"Reverso y segundo Shuffle en espejo", w:"Cuando la primera acción no genera ventaja", d:"El balón se revierte arriba y el corte Shuffle se corre en espejo por el otro lado, con la primera cortadora ahora de pantalladora potencial en su camino. El sistema se repite en los dos lados sin volver a montar nada." }
+  ],
+  pros:["Crea ventajas interiores sin una interior dominante: la exterior grande recibe en el poste con el cuerpo ya ganado por el corte.","El corte obliga a la defensa a girar entera hacia la pintura, y todas las opciones secundarias nacen de esa rotación.","Combina con todo: es una entrada, no un sistema cerrado — detrás del corte se puede jugar Motion, P&R o lo que el equipo ya corre."],
+  vuln:[
+    "Si la cortadora no sella con el cuerpo (corta «de paseo»), el pase al poste es un regalo para la defensora atenta.",
+    "Contra cambios (switch) en la pantalla del poste, la ventaja del corte se reduce al mismatch interior: hay que saber explotarlo o el sistema se frena.",
+    "El pase al poste bajo es el más interceptable del sistema si la pasadora telegrafía: mirar el corte desde que nace es invitar al robo."
+  ],
+  prog:[
+    { n:"El corte y el sello 3 contra 0", d:"Ala pasadora, poste alto y cortadora: corte sobre la pantalla, llegada al poste bajo y sello con la mano diana. Sin defensa, solo el recorrido y el pase picado." },
+    { n:"Persigue o por debajo", d:"Defensora guiada que alterna las dos coberturas a la voz del coach: la cortadora ejecuta sello o fade nombrando la lectura." },
+    { n:"Devolver con ventaja", d:"Se añade la ayuda del lado débil: la receptora del poste lee atacar o devolver al perímetro contra el closeout." },
+    { n:"Shuffle como entrada en vivo", d:"5 contra 5: cada posesión abre con el Shuffle y se juega libre tras la primera lectura; punto extra si la canasta nace del poste o del fade." }
+  ],
+  drills:[
+    { n:"Shuffle y sello 3 contra 3", d:"La cortadora trabaja el corte y el sello contra una defensora que alterna perseguir y pasar por debajo; la pasadora premia la lectura correcta con el pase o el fade.", lib:["ofensiva","corte"] },
+    { n:"Poste tras corte — dentro-fuera", d:"La receptora del poste bajo decide entre atacar de espaldas y devolver al perímetro contra la ayuda: series de 8 con la ayuda variando su momento de llegada.", lib:["ofensiva","poste"] }
+  ],
+  diagram:{ tokens:[T("1","1","off"),T("2","2","off"),T("3","3","off"),T("4","4","off"),T("5","5","off")],
+    steps:[
+      S({"1":[30,84],"5":[72,56],"2":[118,82],"3":[75,106],"4":[132,28]}, "1"),
+      S({"1":[30,84],"5":[74,66],"2":[64,28],"3":[75,106],"4":[132,28]}, "1",
+        [A("screen",70,60,72,58), A("cut",116,80,66,30), A("cut",72,54,73,63)]),
+      S({"1":[44,72],"5":[74,66],"2":[64,28],"3":[88,92],"4":[132,28]}, "2",
+        [A("pass",32,82,62,30), A("shot",64,28,75,16), A("cut",31,83,42,74), A("cut",75,103,86,94)])
     ] } }
 ];
 
@@ -15402,6 +16447,7 @@ function aiPool(){
   var pool = [], seen = {};
   (state.myBlocks || []).forEach(function(x){ pool.push({ x:x, src:"Tu biblioteca" }); seen[iqNorm(x.name)] = true; });
   DEFAULT_BLOCKS.forEach(function(x){ if(!seen[iqNorm(x.name)]) pool.push({ x:x, src:"Catálogo base" }); });
+  EXTRA_BLOCKS.forEach(function(x){ if(!seen[iqNorm(x.name)]){ pool.push({ x:x, src:"Catálogo base" }); seen[iqNorm(x.name)] = true; } });
   (state.templates || []).forEach(function(t){
     (t.blocks || []).forEach(function(x){ if(!seen[iqNorm(x.name)]){ pool.push({ x:x, src:"Tus plantillas" }); seen[iqNorm(x.name)] = true; } });
   });
@@ -15648,14 +16694,29 @@ function aiGeneratePlan(total, focus, lvl, extra){
     pool = fit.concat(rest);
   }
   var used = {};
+  /* Variedad real entre prácticas: la bolsa de cada fase se baraja al azar
+     en cada generación (ya no se toman siempre los primeros de la lista)
+     y los ejercicios que salieron en la práctica generada ANTERIOR pasan
+     al final de la bolsa — si la categoría tiene alternativas, la nueva
+     práctica no repite los ejercicios de la anterior. Dentro de una misma
+     práctica ningún ejercicio se repite (el control «used» de siempre). */
+  var prevUsed = {};
+  if(aiGenPlan && aiGenPlan.blocks) aiGenPlan.blocks.forEach(function(w){ prevUsed[iqNorm(w.data.name)] = true; });
+  function shuffled(list){
+    var a = list.slice();
+    for(var i = a.length - 1; i > 0; i--){
+      var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    a.sort(function(p, q){ return (prevUsed[iqNorm(p.x.name)] ? 1 : 0) - (prevUsed[iqNorm(q.x.name)] ? 1 : 0); });
+    return a;
+  }
   function phaseBlocks(cats, target){
     var out = [], sum = 0;
     function attempt(filterFn){
-      var list = pool.filter(filterFn);
+      var list = shuffled(pool.filter(filterFn));
       if(!list.length) return;
-      var start = (aiPlanSeed * 7 + out.length * 3) % list.length;
       for(var k = 0; k < list.length && sum < target; k++){
-        var p = list[(start + k) % list.length];
+        var p = list[k];
         if(out.indexOf(p) >= 0) continue;
         var remain = target - sum;
         var mins = Math.max(3, Math.min(+p.x.min || 10, remain));
@@ -19433,7 +20494,7 @@ function buildCatalog(){
   if(CAT_EX) return;
   CAT_EX = []; CAT_PLAYS = [];
   var seenEx = {}, seenPl = {};
-  DEFAULT_BLOCKS.forEach(function(b){ seenEx[iqNorm(b.name)] = true; });
+  ALL_BASE_BLOCKS.forEach(function(b){ seenEx[iqNorm(b.name)] = true; });
   (state.myBlocks || []).forEach(function(b){ seenEx[iqNorm(b.name)] = true; });
   function addEx(name, desc, cat, lvl, srcType, srcId, srcName){
     var k = iqNorm(name || "");
@@ -19566,11 +20627,17 @@ function renderBibCatPlays(){
   var grid = document.getElementById("bibCatPlays"); if(!grid) return;
   var list = CAT_PLAYS.filter(function(e){ return !catPlayExisting(e); });
   grid.innerHTML = list.map(function(e){
+    var mins = pickMins["cp-" + e.cid] || 10;
     return '<article class="bibcard"><div class="bc-name">' + esc(e.name) + '</div>'
       + '<div class="libmeta">' + catChip(e.cat) + '<span class="chip lvl">' + esc(e.lvl) + '</span></div>'
       + (e.desc ? '<p class="bc-desc">' + esc(e.desc) + '</p>' : '')
       + '<div class="bc-src">' + esc(e.srcName) + ' · con diagrama animado</div>'
-      + '<div class="bc-foot"><button class="btn sm" type="button" data-catplay-how="' + e.cid + '">Ver ficha</button><span class="sp"></span>'
+      + '<div class="bc-foot">'
+      + '<div class="stepper"><button class="ibtn" type="button" data-catdec="' + e.cid + '" aria-label="Quitar 5 minutos a ' + esc(e.name) + '">' + IC.minus + '</button>'
+      + '<span class="mins">' + mins + '<small>min</small></span>'
+      + '<button class="ibtn" type="button" data-catinc="' + e.cid + '" aria-label="Añadir 5 minutos a ' + esc(e.name) + '">' + IC.plus + '</button></div>'
+      + '<span class="sp"></span>'
+      + '<button class="btn sm" type="button" data-catplay-how="' + e.cid + '">Ver ficha</button>'
       + '<button class="btn sm acc" type="button" data-catplay-add="' + e.cid + '">' + IC.plus + ' A la práctica</button></div></article>';
   }).join("");
   document.getElementById("bibCatPlaysEmpty").hidden = list.length > 0;
@@ -19624,6 +20691,15 @@ document.getElementById("bibTplList").addEventListener("click", function(e){
   }
 });
 document.getElementById("biblioPlays").addEventListener("click", function(e){
+  var st = e.target.closest("[data-catinc],[data-catdec]");
+  if(st){
+    buildCatalog();
+    var cid0 = st.getAttribute("data-catinc") || st.getAttribute("data-catdec");
+    var cur0 = pickMins["cp-" + cid0] || 10;
+    pickMins["cp-" + cid0] = Math.max(5, Math.min(60, cur0 + (st.hasAttribute("data-catinc") ? 5 : -5)));
+    renderBibCatPlays();
+    return;
+  }
   var b = e.target.closest("[data-catplay-add],[data-catplay-how]"); if(!b) return;
   buildCatalog();
   if(b.hasAttribute("data-catplay-how")){
@@ -19636,7 +20712,7 @@ document.getElementById("biblioPlays").addEventListener("click", function(e){
   var pl = catPlayEnsure(e2);
   if(!pl){ toast("Esa jugada no tiene diagrama disponible"); return; }
   save(); refreshPlaySelects();
-  addBlockToPractice({ id:uid("b"), name:pl.name, cat:pl.cat, lvl:pl.lvl, min:10, desc:pl.desc || "",
+  addBlockToPractice({ id:uid("b"), name:pl.name, cat:pl.cat, lvl:pl.lvl, min:pickMins["cp-" + e2.cid] || 10, desc:pl.desc || "",
     objetivo:"", materiales:"", playId:pl.id, video:"", jugMin:"", jugMax:"", progresiones:"", puntos:"", intensidad:"", variaciones:"" });
   renderBiblio();
 });
