@@ -182,13 +182,22 @@
       /* La cancha escala al espacio disponible y la barra de pasos queda
          siempre visible y tocable (fija al fondo de la pantalla mientras
          la tarjeta de la pizarra está en pantalla), en retrato y paisaje. */
-      .bigboard-card{ --bmh:max(250px, calc(100dvh - 330px)); }
+      .bigboard-card{ --bmh:max(235px, calc(100dvh - 395px)); }
       .bigboard-card .boardwrap{ display:flex; justify-content:center; }
-      #bigSvg{ width:min(100%, calc(var(--bmh) * 1.0715)); height:auto; }
-      #bigSvg.fullcourt{ width:min(430px, 100%, calc(var(--bmh) * .5358)); }
+      #bigSvg{ width:min(100%, calc(var(--bmh) * 1.0617)); height:auto; }
+      #bigSvg.fullcourt{ width:min(430px, 100%, calc(var(--bmh) * .5695)); }
       @media (orientation:landscape) and (max-height:900px){
-        .bigboard-card{ --bmh:max(220px, calc(100dvh - 245px)); }
+        .bigboard-card{ --bmh:max(205px, calc(100dvh - 315px)); }
       }
+      /* Leyenda de símbolos: cada trazo y ficha tal como se dibuja en la cancha,
+         con su nombre y su significado, siempre visible junto a la pizarra. */
+      .boardlegend{ display:flex; flex-wrap:wrap; gap:.55rem 1rem; margin-top:.7rem; padding:.65rem .75rem; background:var(--panel2); border:1px solid var(--line); border-radius:var(--r-md); }
+      .boardlegend .lg-title{ width:100%; font-size:.8rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--faint); }
+      .boardlegend .lg-item{ display:flex; align-items:center; gap:.45rem; }
+      .boardlegend .lg-item svg{ flex:none; display:block; }
+      .boardlegend .lg-tx{ line-height:1.18; }
+      .boardlegend .lg-tx b{ display:block; font-size:.84rem; font-weight:700; }
+      .boardlegend .lg-tx span{ font-size:.75rem; color:var(--muted); }
       .steps-sticky{ position:sticky; bottom:calc(max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + 8px); z-index:25; background:var(--panel); border:1px solid var(--line2); border-radius:var(--r-md); padding:.55rem .6rem; margin-top:.8rem; box-shadow:0 -6px 22px rgba(0,0,0,.38); }
       .steps-sticky .stepsbar{ margin-top:0; }
       .steps-sticky .bigplay{ margin-top:.55rem; }
@@ -1847,8 +1856,9 @@
         </div>
         <div class="card bigboard-card">
           <div class="boardwrap">
-            <svg id="bigSvg" viewBox="0 0 150 140" preserveAspectRatio="xMidYMid meet" role="application" aria-label="Pizarra de media cancha"></svg>
+            <svg id="bigSvg" viewBox="-11 -11 172 162" preserveAspectRatio="xMidYMid meet" role="application" aria-label="Pizarra de media cancha"></svg>
           </div>
+          <div class="boardlegend" id="boardLegend" aria-label="Leyenda de los símbolos de la pizarra"></div>
           <div class="steps-sticky">
             <div class="stepsbar" id="stepsBar"></div>
             <button class="bigplay" id="bigPlayBtn"></button>
@@ -4249,8 +4259,7 @@ var staticSeq = 0;
 function mountStaticBoard(svg, play, stepIdx){
   if(!svg || !play) return;
   var si = Math.min(stepIdx || 0, play.steps.length - 1);
-  var dims = courtDims(play.court);
-  svg.setAttribute("viewBox", "0 0 " + dims.w + " " + dims.h);
+  svg.setAttribute("viewBox", boardViewBox(play.court));
   var uidp = "st" + (++staticSeq);
   svg.innerHTML = courtMarkup(uidp, play.court);
   var al = el("g", {}, svg);
@@ -4310,6 +4319,15 @@ function el(tag, attrs, parent){
   return n;
 }
 function courtDims(mode){ return mode === "full" ? { w:150, h:280 } : { w:150, h:140 }; }
+/* Zoom out de todas las pizarras: el viewBox lleva un margen (el «apron» que
+   rodea la cancha) para que la jugada se vea completa y un poco más lejos:
+   ninguna ficha, flecha ni arco de tiro pegado a la banda o a la línea de
+   fondo queda recortado, y la cancha respira dentro de su marco. */
+var BOARD_PAD = 11;
+function boardViewBox(mode){
+  var d = courtDims(mode);
+  return (-BOARD_PAD) + " " + (-BOARD_PAD) + " " + (d.w + BOARD_PAD*2) + " " + (d.h + BOARD_PAD*2);
+}
 function courtEndMarkup(){
   return ''
   + '<rect x="50.5" y="0" width="49" height="58" fill="rgba(0,178,188,.15)" stroke="#ece5d8" stroke-width="1.2"/>'
@@ -4321,9 +4339,10 @@ function courtEndMarkup(){
 }
 function courtMarkup(uidp, mode){
   var fill = (state.boardPrefs && state.boardPrefs.court) || "#2b3f47";
-  var marker = '<defs><marker id="ah-'+uidp+'" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.2" markerHeight="5.2" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#d8e2da"/></marker></defs>';
+  var marker = '<defs><marker id="ah-'+uidp+'" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.6" markerHeight="6.6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#d8e2da"/></marker></defs>';
   if(mode === "full"){
     return ''
+    + '<rect x="-11" y="-11" width="172" height="302" fill="#101a1f"/>'
     + '<rect x="0" y="0" width="150" height="280" fill="'+fill+'"/>'
     + '<rect x="0" y="0" width="150" height="280" fill="none" stroke="#ece5d8" stroke-width="1.4"/>'
     + '<g>' + courtEndMarkup() + '</g>'
@@ -4333,6 +4352,7 @@ function courtMarkup(uidp, mode){
     + marker;
   }
   return ''
+  + '<rect x="-11" y="-11" width="172" height="162" fill="#101a1f"/>'
   + '<rect x="0" y="0" width="150" height="140" fill="'+fill+'"/>'
   + '<rect x="0" y="0" width="150" height="140" fill="none" stroke="#ece5d8" stroke-width="1.4"/>'
   + courtEndMarkup()
@@ -4363,16 +4383,60 @@ function drawArrow(g, a, uidp){
   var grp = el("g", { "class":"arrow" }, g);
   var col = a.type==="pass" ? "#8fd0d4" : (a.type==="shot" ? "#ffc53d" : "#ece5d8");
   if(a.type === "screen"){
-    el("line", { x1:a.x1, y1:a.y1, x2:a.x2, y2:a.y2, stroke:col, "stroke-width":1.7, "stroke-linecap":"round" }, grp);
+    el("line", { x1:a.x1, y1:a.y1, x2:a.x2, y2:a.y2, stroke:col, "stroke-width":2.3, "stroke-linecap":"round" }, grp);
     var dx=a.x2-a.x1, dy=a.y2-a.y1, len=Math.hypot(dx,dy)||1, px=-dy/len, py=dx/len;
-    el("line", { x1:a.x2-px*4.4, y1:a.y2-py*4.4, x2:a.x2+px*4.4, y2:a.y2+py*4.4, stroke:col, "stroke-width":2.1, "stroke-linecap":"round" }, grp);
+    el("line", { x1:a.x2-px*4.4, y1:a.y2-py*4.4, x2:a.x2+px*4.4, y2:a.y2+py*4.4, stroke:col, "stroke-width":2.9, "stroke-linecap":"round" }, grp);
   } else {
-    var p = el("path", { d:arrowPath(a), fill:"none", stroke:col, "stroke-width":1.7, "stroke-linecap":"round",
+    var p = el("path", { d:arrowPath(a), fill:"none", stroke:col, "stroke-width":2.3, "stroke-linecap":"round",
       "marker-end":"url(#ah-"+uidp+")" }, grp);
     if(a.type==="pass") p.setAttribute("stroke-dasharray","4 3");
-    if(a.type==="shot") p.setAttribute("stroke-width","2.1");
+    if(a.type==="shot") p.setAttribute("stroke-width","2.9");
   }
   return grp;
+}
+/* Leyenda de la simbología: cada muestra se genera con las mismas rutas y
+   colores que drawArrow y buildTokens usan en la cancha, para que lo que el
+   coach ve en la leyenda sea exactamente lo que ve en el diagrama. */
+function legendArrowSVG(type, uidp){
+  var a = { type:type, x1:5, y1:21, x2:40, y2:9 };
+  var col = type==="pass" ? "#8fd0d4" : (type==="shot" ? "#ffc53d" : "#ece5d8");
+  var s = '<svg viewBox="0 0 48 30" width="48" height="30" aria-hidden="true">'
+    + '<defs><marker id="ah-'+uidp+'" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.6" markerHeight="6.6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#d8e2da"/></marker></defs>';
+  if(type === "screen"){
+    var dx=a.x2-a.x1, dy=a.y2-a.y1, len=Math.hypot(dx,dy)||1, px=-dy/len, py=dx/len;
+    s += '<line x1="'+a.x1+'" y1="'+a.y1+'" x2="'+a.x2+'" y2="'+a.y2+'" stroke="'+col+'" stroke-width="2.3" stroke-linecap="round"/>'
+      + '<line x1="'+(a.x2-px*4.4)+'" y1="'+(a.y2-py*4.4)+'" x2="'+(a.x2+px*4.4)+'" y2="'+(a.y2+py*4.4)+'" stroke="'+col+'" stroke-width="2.9" stroke-linecap="round"/>';
+  } else {
+    s += '<path d="'+arrowPath(a)+'" fill="none" stroke="'+col+'" stroke-width="'+(type==="shot" ? 2.9 : 2.3)+'" stroke-linecap="round" marker-end="url(#ah-'+uidp+')"'+(type==="pass" ? ' stroke-dasharray="4 3"' : '')+'/>';
+  }
+  return s + '</svg>';
+}
+function legendTokenSVG(kind){
+  if(kind === "cone"){
+    return '<svg viewBox="0 0 30 30" width="30" height="30" aria-hidden="true"><path d="M15 3.5 L24.7 23.3 L5.3 23.3 Z" fill="#f97316" stroke="#fff7ed" stroke-width="1.1" stroke-linejoin="round"/><line x1="10" y1="17.1" x2="20" y2="17.1" stroke="#fff7ed" stroke-width="1.5"/><line x1="3.6" y1="25.6" x2="26.4" y2="25.6" stroke="#f97316" stroke-width="1.8" stroke-linecap="round"/></svg>';
+  }
+  if(kind === "ball"){
+    return '<svg viewBox="0 0 30 30" width="30" height="30" aria-hidden="true"><circle cx="14" cy="16" r="10" fill="#ef4444" stroke="rgba(6,10,12,.55)" stroke-width="1.5"/><text x="14" y="16" text-anchor="middle" dominant-baseline="central" font-size="9.2" font-weight="700" fill="#ffffff" font-family="Barlow, sans-serif">1</text><circle cx="21.8" cy="8.2" r="4.2" fill="#d97e45" stroke="#7c3f16" stroke-width="1.1"/></svg>';
+  }
+  if(kind === "def"){
+    return '<svg viewBox="0 0 30 30" width="30" height="30" aria-hidden="true"><circle cx="15" cy="15" r="10" fill="#1d4ed8" stroke="rgba(6,10,12,.55)" stroke-width="1.5"/><text x="15" y="15" text-anchor="middle" dominant-baseline="central" font-size="8" font-weight="700" fill="#ffffff" font-family="Barlow, sans-serif">X1</text></svg>';
+  }
+  return '<svg viewBox="0 0 30 30" width="30" height="30" aria-hidden="true"><circle cx="15" cy="15" r="10" fill="#ef4444" stroke="rgba(6,10,12,.55)" stroke-width="1.5"/><text x="15" y="15" text-anchor="middle" dominant-baseline="central" font-size="9.2" font-weight="700" fill="#ffffff" font-family="Barlow, sans-serif">1</text></svg>';
+}
+function symbolLegendHTML(uidp){
+  function item(svg, name, desc){
+    return '<div class="lg-item">' + svg + '<div class="lg-tx"><b>' + name + '</b><span>' + desc + '</span></div></div>';
+  }
+  return '<span class="lg-title">Cómo leer la pizarra</span>'
+    + item(legendTokenSVG("off"), "Jugadora", "Círculo con su número; cada una con su color")
+    + item(legendTokenSVG("def"), "Defensora", "Círculo oscuro marcado con X y su número")
+    + item(legendTokenSVG("ball"), "Balón", "El punto naranja señala quién lo tiene")
+    + item(legendArrowSVG("cut", uidp+"c"), "Corte", "Línea continua: se mueve sin balón")
+    + item(legendArrowSVG("pass", uidp+"p"), "Pase", "Línea punteada: el balón va a otra jugadora")
+    + item(legendArrowSVG("dribble", uidp+"d"), "Drible", "Línea ondulada: avanza botando el balón")
+    + item(legendArrowSVG("screen", uidp+"s"), "Pantalla", "Línea con barra al final: bloquea a la defensora")
+    + item(legendArrowSVG("shot", uidp+"t"), "Tiro", "Arco dorado: el lanzamiento al canasto")
+    + item(legendTokenSVG("cone"), "Cono", "Marca una estación o un recorrido del drill");
 }
 var KIND_STYLE = {
   off:{ fill:"#f2e8d5", stroke:"#00b2bc", txt:"#26343b" },
@@ -4439,8 +4503,7 @@ var animSeq = 0;
 function PlayAnimator(svg, play, ui){
   this.svg = svg; this.data = play; this.ui = ui;
   this.uidp = "m" + (++animSeq);
-  var dims = courtDims(play.court);
-  svg.setAttribute("viewBox", "0 0 " + dims.w + " " + dims.h);
+  svg.setAttribute("viewBox", boardViewBox(play.court));
   svg.innerHTML = courtMarkup(this.uidp, play.court);
   this.arrowLayer = el("g", {}, svg);
   this.built = buildTokens(svg, play.tokens, 6.4);
@@ -5454,14 +5517,15 @@ function setDefenders(show){
 function renderBoard(){
   stopBigPlay();
   var svg = document.getElementById("bigSvg");
-  var dims = courtDims(board.court);
-  svg.setAttribute("viewBox", "0 0 " + dims.w + " " + dims.h);
+  svg.setAttribute("viewBox", boardViewBox(board.court));
   svg.classList.toggle("fullcourt", board.court === "full");
   svg.setAttribute("aria-label", board.court === "full" ? "Pizarra de cancha completa" : "Pizarra de media cancha");
   svg.innerHTML = courtMarkup("big", board.court);
   boardEls.arrows = el("g", {}, svg);
   boardBuilt = buildTokens(svg, board.tokens, 6.4);
   boardEls.preview = el("g", {}, svg);
+  var lg = document.getElementById("boardLegend");
+  if(lg && !lg.innerHTML) lg.innerHTML = symbolLegendHTML("bd");
   renderBoardArrows();
   renderBoardTokens();
   renderStepsBar();
@@ -5597,12 +5661,12 @@ document.getElementById("exportPngBtn").addEventListener("click", function(){
   var clone = svg.cloneNode(true);
   clone.setAttribute("xmlns", "http://www.w3.org/2000/svg");
   clone.removeAttribute("class");
-  clone.setAttribute("width", dims.w * 6); clone.setAttribute("height", dims.h * 6);
+  clone.setAttribute("width", (dims.w + BOARD_PAD*2) * 6); clone.setAttribute("height", (dims.h + BOARD_PAD*2) * 6);
   var str = new XMLSerializer().serializeToString(clone);
   var url = URL.createObjectURL(new Blob([str], { type:"image/svg+xml;charset=utf-8" }));
   var img = new Image();
   img.onload = function(){
-    var c = document.createElement("canvas"); c.width = dims.w * 6; c.height = dims.h * 6;
+    var c = document.createElement("canvas"); c.width = (dims.w + BOARD_PAD*2) * 6; c.height = (dims.h + BOARD_PAD*2) * 6;
     c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
     URL.revokeObjectURL(url);
     if(c.toBlob) c.toBlob(function(b){
@@ -5964,7 +6028,10 @@ document.getElementById("promptPlanBtn").addEventListener("click", function(){
 function svgPoint(svg, ev){
   var r = svg.getBoundingClientRect();
   var dims = courtDims(board.court);
-  return { x:(ev.clientX - r.left) / r.width * dims.w, y:(ev.clientY - r.top) / r.height * dims.h };
+  /* El viewBox incluye el margen BOARD_PAD: se descuenta al convertir el toque
+     a coordenadas de cancha, para que arrastrar y dibujar sigan exactos. */
+  return { x:(ev.clientX - r.left) / r.width * (dims.w + BOARD_PAD*2) - BOARD_PAD,
+           y:(ev.clientY - r.top) / r.height * (dims.h + BOARD_PAD*2) - BOARD_PAD };
 }
 function clampPt(p){ var dims = courtDims(board.court); return { x:Math.max(4, Math.min(dims.w - 4, p.x)), y:Math.max(4, Math.min(dims.h - 4, p.y)) }; }
 var bigSvg = document.getElementById("bigSvg");
@@ -7369,7 +7436,8 @@ function openHowTo(block){
           + '<span class="stepind" id="howStepLbl"></span><span class="stepdots" id="howDots"></span><span class="sp"></span>'
           + '<button class="ibtn" type="button" id="howReplayBtn" aria-label="Repetir">' + IC.replay + '</button></div>'
         : '<div class="pctrl"><span class="stepind">Formación inicial del ejercicio</span></div>')
-      + '</div><p class="how-vizcap">' + esc(vizCaption(viz)) + '</p>';
+      + '</div><p class="how-vizcap">' + esc(vizCaption(viz)) + '</p>'
+      + '<div class="boardlegend">' + symbolLegendHTML("hm") + '</div>';
   } else {
     h += '<div class="how-note">Este ejercicio no tiene una jugada enlazada en la pizarra, así que su explicación va en texto. Para verlo en la cancha, enlaza una jugada desde «Editar datos del ejercicio».</div>';
   }
