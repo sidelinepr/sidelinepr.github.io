@@ -205,6 +205,7 @@
       .backbtn{ margin:0 0 .8rem; }
       .backbtn[hidden]{ display:none; }
       #bigSvg .token{ cursor:grab; }
+      #bigSvg .balldot{ cursor:grab; }
       #bigSvg.drawing .token{ cursor:crosshair; }
       .stepsbar{ display:flex; gap:.45rem; flex-wrap:wrap; align-items:center; margin-top:.8rem; }
       .stepchip{ border:1px solid var(--line2); background:var(--panel2); color:var(--muted); border-radius:99px; padding:.45rem .85rem; font-weight:700; font-size:.88rem; min-height:2.6rem; }
@@ -1869,7 +1870,7 @@
             <button class="btn" id="clearArrowsBtn" type="button">Borrar símbolos del paso</button>
             <button class="btn danger" id="clearAllBtn" type="button">Reiniciar pizarra</button>
           </div>
-          <p class="hint">Con la herramienta Balón, toca una ficha para darle el balón en el paso actual. Cada paso guarda posiciones, balón y símbolos por separado. Desde «Herramientas avanzadas» añades jugadoras y defensoras extra (hasta 10 por lado, ideal para drills) y conos para marcar estaciones o recorridos; el símbolo «Tiro» dibuja el lanzamiento hacia el canasto.</p>
+          <p class="hint">Los símbolos mueven la jugada: al dibujar Corte, Drible o Pantalla desde una jugadora, ella queda al final de la flecha en el paso siguiente; con Pase, el balón pasa en el paso siguiente a la jugadora donde termina la flecha — y si aún no hay paso siguiente, se crea solo. También puedes arrastrar el balón directamente de una jugadora a otra con la herramienta Mover, o tocar una ficha con la herramienta Balón. Cada paso guarda posiciones, balón y símbolos por separado. Desde «Herramientas avanzadas» añades jugadoras y defensoras extra (hasta 10 por lado, ideal para drills) y conos para marcar estaciones o recorridos; el símbolo «Tiro» dibuja el lanzamiento hacia el canasto.</p>
         </div>
         <form class="card saveform" id="savePlayForm">
           <div>
@@ -4485,16 +4486,22 @@ function buildTokens(svg, tokens, radius){
     tx.textContent = tk.label;
     map[tk.id] = g;
   });
-  var ball = el("circle", { r:radius*0.42, fill:"#d97e45", stroke:"#7c3f16", "stroke-width":1.1, "class":"balldot" }, layer);
-  return { layer:layer, map:map, ball:ball };
+  /* El balón es un grupo propio con un área tocable amplia (la .balldot
+     invisible): en la pizarra grande se puede agarrar y arrastrar de una
+     jugadora a otra, no solo reasignar tocando fichas. */
+  var ballG = el("g", { "class":"ballgrp" }, layer);
+  el("circle", { r:radius*0.7, fill:"rgba(0,0,0,0)", "class":"balldot", style:"pointer-events:all" }, ballG);
+  el("circle", { r:radius*0.42, fill:"#d97e45", stroke:"#7c3f16", "stroke-width":1.1, "pointer-events":"none" }, ballG);
+  return { layer:layer, map:map, ball:ballG };
 }
-function placeTokens(built, pos, ballId, radius){
+function placeTokens(built, pos, ballId, radius, ballPt){
   for(var id in built.map){
     var p = pos[id]; if(!p) continue;
     built.map[id].setAttribute("transform", "translate("+p[0]+" "+p[1]+")");
   }
+  if(ballPt){ built.ball.setAttribute("transform", "translate("+ballPt[0]+" "+ballPt[1]+")"); built.ball.style.display=""; return; }
   var bp = ballId ? pos[ballId] : null;
-  if(bp){ built.ball.setAttribute("cx", bp[0]+radius*0.78); built.ball.setAttribute("cy", bp[1]-radius*0.78); built.ball.style.display=""; }
+  if(bp){ built.ball.setAttribute("transform", "translate("+(bp[0]+radius*0.78)+" "+(bp[1]-radius*0.78)+")"); built.ball.style.display=""; }
   else built.ball.style.display="none";
 }
 
@@ -4535,6 +4542,11 @@ PlayAnimator.prototype.syncUI = function(){
 PlayAnimator.prototype.tweenTo = function(targetPos, targetBall, dur, done){
   var from = {}, self = this;
   for(var id in this.cur) from[id] = [this.cur[id][0], this.cur[id][1]];
+  var fromBall = this.ballId;
+  /* Si el balón cambia de manos en este paso, viaja por el aire de la
+     pasadora a la receptora con la misma curva de la animación, en vez de
+     aparecer de golpe junto a la nueva dueña. */
+  var ballFlies = !!(fromBall && targetBall && fromBall !== targetBall && from[fromBall] && targetPos[targetBall]);
   var start = null;
   if(this.raf) cancelAnimationFrame(this.raf);
   function frame(ts){
@@ -4545,7 +4557,12 @@ PlayAnimator.prototype.tweenTo = function(targetPos, targetBall, dur, done){
       var f = from[id] || targetPos[id];
       self.cur[id] = [ f[0]+(targetPos[id][0]-f[0])*e, f[1]+(targetPos[id][1]-f[1])*e ];
     }
-    placeTokens(self.built, self.cur, targetBall, 6.4);
+    var ballPt = null;
+    if(ballFlies){
+      var fb = from[fromBall], tb = targetPos[targetBall], off = 6.4*0.78;
+      ballPt = [ fb[0]+(tb[0]-fb[0])*e + off, fb[1]+(tb[1]-fb[1])*e - off ];
+    }
+    placeTokens(self.built, self.cur, targetBall, 6.4, ballPt);
     if(t<1){ self.raf = requestAnimationFrame(frame); }
     else { self.raf = null; if(done) done(); }
   }
@@ -5593,10 +5610,13 @@ function stopBigPlay(){
   bigAnim.raf = null;
   syncBigPlayBtn();
 }
-function bigTween(targetPos, targetBall, dur, done){
+function bigTween(targetPos, targetBall, fromBall, dur, done){
   var from = {}, cur = {};
   var src = boardDisplay || curStep().pos;
   for(var id in src) { from[id] = [src[id][0], src[id][1]]; cur[id] = [src[id][0], src[id][1]]; }
+  /* Igual que en las mini-pizarras: si el balón cambia de manos, viaja de
+     la pasadora a la receptora durante la animación. */
+  var ballFlies = !!(fromBall && targetBall && fromBall !== targetBall && from[fromBall] && targetPos[targetBall]);
   var start = null;
   function frame(ts){
     if(!bigAnim.playing) { bigAnim.raf = null; return; }
@@ -5607,7 +5627,12 @@ function bigTween(targetPos, targetBall, dur, done){
       cur[id] = [ f[0]+(targetPos[id][0]-f[0])*e, f[1]+(targetPos[id][1]-f[1])*e ];
     }
     boardDisplay = cur;
-    placeTokens(boardBuilt, cur, targetBall, 6.4);
+    var ballPt = null;
+    if(ballFlies){
+      var fb = from[fromBall], tb = targetPos[targetBall], off = 6.4*0.78;
+      ballPt = [ fb[0]+(tb[0]-fb[0])*e + off, fb[1]+(tb[1]-fb[1])*e - off ];
+    }
+    placeTokens(boardBuilt, cur, targetBall, 6.4, ballPt);
     if(t<1) bigAnim.raf = requestAnimationFrame(frame);
     else { bigAnim.raf = null; if(done) done(); }
   }
@@ -5616,11 +5641,12 @@ function bigTween(targetPos, targetBall, dur, done){
 function bigAdvance(){
   if(!bigAnim.playing) return;
   if(board.cur >= board.steps.length-1){ stopBigPlay(); renderBoardTokens(); return; }
+  var prevBall = board.steps[board.cur].ball;
   var next = board.cur + 1;
   board.cur = next;
   renderBoardArrows(); renderStepsBar();
   var spd = animSpeed();
-  bigTween(board.steps[next].pos, board.steps[next].ball, spd.tween, function(){
+  bigTween(board.steps[next].pos, board.steps[next].ball, prevBall, spd.tween, function(){
     if(!bigAnim.playing) return;
     renderBoardTokens();
     if(board.cur >= board.steps.length-1){ stopBigPlay(); return; }
@@ -6034,6 +6060,55 @@ function svgPoint(svg, ev){
            y:(ev.clientY - r.top) / r.height * (dims.h + BOARD_PAD*2) - BOARD_PAD };
 }
 function clampPt(p){ var dims = courtDims(board.court); return { x:Math.max(4, Math.min(dims.w - 4, p.x)), y:Math.max(4, Math.min(dims.h - 4, p.y)) }; }
+/* Los símbolos mueven la jugada, no solo la decoran: al dibujar Corte,
+   Drible o Pantalla, la ficha donde empieza la flecha queda colocada al
+   final de la flecha en el paso siguiente; al dibujar Pase, el balón pasa
+   en el paso siguiente a la jugadora donde termina la flecha. Si todavía
+   no hay paso siguiente, se crea solo, copiando el actual. Así, al darle
+   «Reproducir», cada jugadora y el balón hacen exactamente lo que el
+   símbolo indica, sin tener que arrastrar ficha por ficha en cada paso. */
+function nearestBoardToken(x, y, maxDist, kinds){
+  var pos = curStep().pos, best = null, bd = maxDist;
+  board.tokens.forEach(function(t){
+    if(kinds && kinds.indexOf(t.kind) < 0) return;
+    var p = pos[t.id]; if(!p) return;
+    var d = Math.hypot(p[0]-x, p[1]-y);
+    if(d <= bd){ bd = d; best = t; }
+  });
+  return best;
+}
+function ensureNextStep(){
+  if(board.cur < board.steps.length - 1) return board.steps[board.cur + 1];
+  var prev = curStep(), pos = {};
+  for(var id in prev.pos) pos[id] = [prev.pos[id][0], prev.pos[id][1]];
+  var ns = { pos:pos, ball:prev.ball, arrows:[] };
+  board.steps.splice(board.cur + 1, 0, ns);
+  return ns;
+}
+function whoLabel(t){ return (t.kind === "def" ? "La defensora " : "La jugadora ") + t.label; }
+function applySymbolMovement(a){
+  if(a.type === "pass"){
+    var recv = nearestBoardToken(a.x2, a.y2, 17, ["off"]);
+    if(recv){
+      if(recv.id !== curStep().ball){
+        ensureNextStep().ball = recv.id;
+        toast("Pase: en el paso " + (board.cur+2) + " el balón lo recibe " + whoLabel(recv).toLowerCase());
+      }
+    } else {
+      toast("Pase dibujado — termina la flecha sobre la jugadora que recibe y el balón pasará a ella en el paso siguiente");
+    }
+    return;
+  }
+  if(a.type === "cut" || a.type === "dribble" || a.type === "screen"){
+    var actor = nearestBoardToken(a.x1, a.y1, 12, ["off", "def"]);
+    if(actor){
+      var end = clampPt({ x:a.x2, y:a.y2 });
+      ensureNextStep().pos[actor.id] = [Math.round(end.x*10)/10, Math.round(end.y*10)/10];
+      toast(whoLabel(actor) + " se mueve al final de la flecha en el paso " + (board.cur+2));
+    }
+  }
+  /* Tiro: el símbolo es el lanzamiento mismo; no mueve fichas ni balón. */
+}
 var bigSvg = document.getElementById("bigSvg");
 bigSvg.addEventListener("pointerdown", function(ev){
   if(bigAnim.playing) return;
@@ -6049,6 +6124,15 @@ bigSvg.addEventListener("pointerdown", function(ev){
   }
   if(tool === "erase") return;
   if(tool === "move"){
+    /* El balón se agarra directamente: si el toque cae sobre el punto del
+       balón (o muy cerca de él), el arrastre es del balón, no de la ficha. */
+    var bst = curStep(), bpos = bst.ball ? bst.pos[bst.ball] : null;
+    var onBall = ev.target.classList && ev.target.classList.contains("balldot");
+    if(bpos && (onBall || Math.hypot(pt.x-(bpos[0]+6.4*0.78), pt.y-(bpos[1]-6.4*0.78)) <= 4.8)){
+      drag = { type:"ball" };
+      bigSvg.setPointerCapture(ev.pointerId);
+      return;
+    }
     if(tokenEl){
       drag = { type:"token", id:tokenEl.getAttribute("data-id") };
       bigSvg.setPointerCapture(ev.pointerId);
@@ -6064,6 +6148,8 @@ bigSvg.addEventListener("pointermove", function(ev){
   if(drag.type === "token"){
     curStep().pos[drag.id] = [Math.round(pt.x*10)/10, Math.round(pt.y*10)/10];
     renderBoardTokens();
+  } else if(drag.type === "ball"){
+    if(boardBuilt && boardBuilt.ball) boardBuilt.ball.setAttribute("transform", "translate("+pt.x+" "+pt.y+")");
   } else if(drag.type === "draw"){
     drag.x2 = pt.x; drag.y2 = pt.y;
     boardEls.preview.innerHTML = "";
@@ -6073,17 +6159,33 @@ bigSvg.addEventListener("pointermove", function(ev){
 bigSvg.addEventListener("pointerup", function(ev){
   if(!drag) return;
   if(drag.type === "token"){ save(); }
+  else if(drag.type === "ball"){
+    /* Soltar el balón sobre una ficha se lo entrega en el paso actual;
+       soltarlo en el vacío lo devuelve a quien lo tenía. */
+    var bpt = clampPt(svgPoint(bigSvg, ev));
+    var recv = nearestBoardToken(bpt.x, bpt.y, 15, ["off", "def"]);
+    if(recv && recv.id !== curStep().ball){
+      curStep().ball = recv.id;
+      save(); renderBoardTokens();
+      toast("Balón ahora en " + whoLabel(recv).toLowerCase());
+    } else {
+      renderBoardTokens();
+      if(!recv) toast("Suelta el balón sobre una jugadora para entregárselo");
+    }
+  }
   else if(drag.type === "draw"){
     boardEls.preview.innerHTML = "";
     var len = Math.hypot(drag.x2-drag.x1, drag.y2-drag.y1);
     if(len > 3){
-      curStep().arrows.push({ type:tool, x1:Math.round(drag.x1*10)/10, y1:Math.round(drag.y1*10)/10, x2:Math.round(drag.x2*10)/10, y2:Math.round(drag.y2*10)/10 });
-      save(); renderBoardArrows();
+      var arrow = { type:tool, x1:Math.round(drag.x1*10)/10, y1:Math.round(drag.y1*10)/10, x2:Math.round(drag.x2*10)/10, y2:Math.round(drag.y2*10)/10 };
+      curStep().arrows.push(arrow);
+      applySymbolMovement(arrow);
+      save(); renderBoardArrows(); renderStepsBar();
     }
   }
   drag = null;
 });
-bigSvg.addEventListener("pointercancel", function(){ drag = null; if(boardEls.preview) boardEls.preview.innerHTML = ""; });
+bigSvg.addEventListener("pointercancel", function(){ if(drag && drag.type === "ball") renderBoardTokens(); drag = null; if(boardEls.preview) boardEls.preview.innerHTML = ""; });
 
 /* ================= Calendario ================= */
 var MONTHS = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
