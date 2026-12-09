@@ -216,6 +216,7 @@
       .boardactions{ display:flex; gap:.5rem; flex-wrap:wrap; margin-top:.8rem; }
       .saveform{ display:grid; gap:.7rem; margin-top:1rem; }
       @media (min-width:760px){ .saveform{ grid-template-columns:2fr 1.2fr 1.2fr auto; align-items:end; } }
+      .saveform .savebtns{ display:flex; gap:.5rem; flex-wrap:wrap; }
       .hint{ color:var(--faint); font-size:.88rem; margin-top:.7rem; }
       /* ---------- Pizarra: opciones (cancha, defensores, colores, velocidad) ---------- */
       .boardopts-bar{ display:flex; align-items:center; gap:.6rem; margin-bottom:.8rem; flex-wrap:wrap; }
@@ -925,6 +926,8 @@
       .run-top{ display:flex; align-items:center; gap:.7rem; flex-wrap:wrap; }
       .run-top .rpos{ font-weight:700; color:var(--muted); letter-spacing:.04em; }
       .run-top .sp{ flex:1; }
+      .run-exit{ border:1px solid var(--line2); border-radius:var(--r-md); background:var(--panel); padding:.9rem; display:flex; flex-direction:column; gap:.7rem; }
+      .run-exit p{ margin:0; color:var(--muted); }
       .run-cat{ align-self:flex-start; }
       .run-name{ font-family:"Barlow Condensed",sans-serif; font-size:clamp(2.4rem,7vw,4.2rem); font-weight:700; line-height:1; text-transform:uppercase; letter-spacing:.02em; }
       .run-desc{ color:var(--muted); font-size:1.1rem; margin:0; }
@@ -1885,7 +1888,10 @@
             <label for="spLvl">Nivel</label>
             <select id="spLvl"></select>
           </div>
-          <button class="btn acc" type="submit">Guardar jugada</button>
+          <div class="savebtns">
+            <button class="btn acc" type="submit">Guardar jugada</button>
+            <button class="btn" type="button" id="savePlayAddBtn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg> Guardar y añadir a la práctica</button>
+          </div>
         </form>
       </section>
 
@@ -2290,6 +2296,7 @@
     <div class="runov" id="runOverlay" hidden>
       <div class="run-in" id="runMain">
         <div class="run-top">
+          <button class="btn" type="button" id="runBack"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg> <span id="runBackLbl">Regresar</span></button>
           <span class="rpos" id="runPos"></span>
           <span class="sp"></span>
           <span class="chip" id="runState">En curso</span>
@@ -2323,6 +2330,13 @@
           <button class="btn" type="button" id="runMinus">−1 min</button>
           <button class="btn" type="button" id="runPlus">+1 min</button>
           <button class="btn danger" type="button" id="runEnd">Terminar práctica</button>
+        </div>
+        <div class="run-exit" id="runExit" hidden>
+          <p>¿Salir sin terminar la práctica? El avance de esta ejecución no se guardará en el historial; tu plan de práctica queda intacto.</p>
+          <div class="run-ctrls">
+            <button class="btn" type="button" id="runExitStay">Seguir en la práctica</button>
+            <button class="btn danger" type="button" id="runExitGo">Salir sin guardar</button>
+          </div>
         </div>
       </div>
       <div class="run-in run-sum" id="runSummary" hidden>
@@ -5749,6 +5763,8 @@ document.getElementById("clearArrowsBtn").addEventListener("click", function(){
 });
 document.getElementById("clearAllBtn").addEventListener("click", function(){
   stopBigPlay();
+  boardPlayId = "";
+  document.getElementById("spName").value = "";
   var cm = board.court;
   state.board = defaultBoard(); state.board.court = cm; board = state.board;
   save(); renderBoard();
@@ -5825,9 +5841,15 @@ document.getElementById("printPlayBtn").addEventListener("click", function(){
    (playId), y la app regresa sola al ejercicio. Sin estado persistente
    nuevo: el contexto vive solo en memoria durante la visita a la pizarra. */
 var boardLinkCtx = null;
+/* Jugada abierta en la pizarra para editarla (desde el Playbook o la
+   Biblioteca): al guardar, si es del coach se actualiza en sitio en vez de
+   duplicarse, y «Guardar y añadir a la práctica» la añade tal cual. */
+var boardPlayId = "";
 function syncBoardLinkBar(){
   var bar = document.getElementById("boardLinkBar");
   if(!bar) return;
+  var apb = document.getElementById("savePlayAddBtn");
+  if(apb) apb.hidden = !!boardLinkCtx;
   if(!boardLinkCtx){ bar.hidden = true; return; }
   bar.hidden = false;
   document.getElementById("boardLinkTitle").textContent = "Diagrama del ejercicio «" + boardLinkCtx.name + "»";
@@ -5840,6 +5862,7 @@ function syncBoardLinkBar(){
 function boardLinkFinish(play){
   var ctx = boardLinkCtx;
   boardLinkCtx = null;
+  boardPlayId = "";
   syncBoardLinkBar();
   if(!ctx) return;
   /* Volver desde la pizarra enlazada ES un regreso: no se apila la pizarra
@@ -5863,6 +5886,7 @@ function openBoardForDrill(opts){
   boardLinkCtx = { name:opts.name || "Ejercicio", cat:opts.cat || "ofensiva", lvl:opts.lvl || "Intermedio",
     playId:opts.playId || "", backLabel:opts.backLabel || "", onLinked:opts.onLinked || null,
     onCancel:opts.onCancel || null, backView:(backView && backView !== "pizarra") ? backView : "" };
+  boardPlayId = opts.playId || "";
   var play = opts.playId ? findPlay(opts.playId) : null;
   if(play){
     openInBoard(play.id);
@@ -5879,12 +5903,39 @@ function openBoardForDrill(opts){
   window.scrollTo({ top:0 });
 }
 document.getElementById("boardLinkBack").addEventListener("click", function(){ boardLinkFinish(null); });
+/* Guarda el contenido actual de la pizarra como jugada del Playbook.
+   Si el coach abrió una jugada suya en la pizarra, la actualiza en sitio;
+   si es una jugada de ejemplo o un dibujo nuevo, crea una jugada nueva
+   en Mi biblioteca. Devuelve { play, created }. */
+function persistBoardPlay(name){
+  var opened = boardPlayId ? findPlay(boardPlayId) : null;
+  if(opened && isMinePlay(opened)){
+    opened.name = name;
+    opened.cat = document.getElementById("spCat").value;
+    opened.lvl = document.getElementById("spLvl").value;
+    opened.court = board.court;
+    opened.tokens = JSON.parse(JSON.stringify(board.tokens));
+    opened.steps = JSON.parse(JSON.stringify(board.steps));
+    save();
+    refreshPlaySelects();
+    return { play:opened, created:false };
+  }
+  var play = { id:uid("p"), name:name, cat:document.getElementById("spCat").value,
+    lvl:document.getElementById("spLvl").value, desc:"Jugada creada en la pizarra.", court:board.court,
+    tokens:JSON.parse(JSON.stringify(board.tokens)), steps:JSON.parse(JSON.stringify(board.steps)) };
+  normPlay(play);
+  state.plays.push(play);
+  save();
+  refreshPlaySelects();
+  return { play:play, created:true };
+}
 document.getElementById("savePlayForm").addEventListener("submit", function(e){
   e.preventDefault();
   var name = document.getElementById("spName").value.trim();
   var ctx = boardLinkCtx;
   var existing = ctx && ctx.playId ? findPlay(ctx.playId) : null;
   if(!name && existing) name = existing.name;
+  if(!name && !ctx && boardPlayId){ var op0 = findPlay(boardPlayId); if(op0 && isMinePlay(op0)) name = op0.name; }
   if(!name){ toast("Escribe un nombre para la jugada"); return; }
   if(existing){
     /* El ejercicio ya tenía diagrama: se actualiza la misma jugada enlazada */
@@ -5900,25 +5951,40 @@ document.getElementById("savePlayForm").addEventListener("submit", function(e){
     boardLinkFinish(existing);
     return;
   }
-  var play = { id:uid("p"), name:name, cat:document.getElementById("spCat").value,
-    lvl:document.getElementById("spLvl").value, desc:"Jugada creada en la pizarra.", court:board.court,
-    tokens:JSON.parse(JSON.stringify(board.tokens)), steps:JSON.parse(JSON.stringify(board.steps)) };
-  normPlay(play);
-  state.plays.push(play);
-  if(state.plan.plays.indexOf(play.id) < 0){ /* no se añade sola al plan */ }
-  save();
-  refreshPlaySelects();
+  var res = persistBoardPlay(name);
   document.getElementById("spName").value = "";
-  if(ctx){ boardLinkFinish(play); return; }
-  toast("«" + name + "» guardada en Mi biblioteca");
+  boardPlayId = "";
+  if(ctx){ boardLinkFinish(res.play); return; }
+  toast("«" + name + "» " + (res.created ? "guardada" : "actualizada") + " en Mi biblioteca");
+});
+/* «Guardar y añadir a la práctica»: la jugada dibujada en la pizarra se
+   guarda en el Playbook Y entra como bloque de la práctica actual,
+   enlazada a su diagrama (playId), con sus minutos ajustables en el
+   Planificador — al que la app lleva al coach para que la vea puesta. */
+document.getElementById("savePlayAddBtn").addEventListener("click", function(){
+  if(boardLinkCtx){ toast("Este diagrama pertenece a un ejercicio: guárdalo con «Guardar jugada»"); return; }
+  var name = document.getElementById("spName").value.trim();
+  if(!name && boardPlayId){ var op = findPlay(boardPlayId); if(op && isMinePlay(op)) name = op.name; }
+  if(!name){ toast("Escribe un nombre para la jugada"); document.getElementById("spName").focus(); return; }
+  var res = persistBoardPlay(name);
+  document.getElementById("spName").value = "";
+  boardPlayId = "";
+  addBlockToPractice({ id:uid("b"), name:res.play.name, cat:res.play.cat, lvl:res.play.lvl, min:+res.play.min || 10, desc:res.play.desc || "",
+    objetivo:"", materiales:"", playId:res.play.id, video:"", jugMin:"", jugMax:"", progresiones:"", puntos:"", intensidad:"", variaciones:"" });
+  showView("plan");
+  window.scrollTo({ top:0 });
 });
 function openInBoard(playId){
   var play = state.plays.find(function(p){ return p.id===playId; });
   if(!play) return;
   stopBigPlay();
+  boardPlayId = playId;
   state.board = { tokens:JSON.parse(JSON.stringify(play.tokens)), steps:JSON.parse(JSON.stringify(play.steps)), cur:0, court:play.court || "half" };
   board = state.board;
   save();
+  document.getElementById("spName").value = play.name;
+  document.getElementById("spCat").value = play.cat;
+  document.getElementById("spLvl").value = play.lvl;
   showView("pizarra");
   toast("«" + play.name + "» abierta en la pizarra");
 }
@@ -6070,6 +6136,7 @@ function buildPlayDraft(p){
   if(mainActs.length || hasShot) steps.push(S(all2, ball2, arrows));
   state.board = { tokens:tokens, steps:steps, cur:steps.length - 1, court:keepCourt };
   board = state.board;
+  boardPlayId = "";
   save(); renderBoard();
   var nm = document.getElementById("spName");
   if(nm && !nm.value.trim()){
@@ -8302,6 +8369,7 @@ function runFinish(){
   run.finished = true;
   if(run.timer){ clearInterval(run.timer); run.timer = null; }
   releaseWake();
+  document.getElementById("runExit").hidden = true;
   document.getElementById("runMain").hidden = true;
   var sum = document.getElementById("runSummary");
   sum.hidden = false;
@@ -8362,9 +8430,12 @@ function startRun(){
   runBeepPrep();
   var totalPlanned = state.blocks.reduce(function(s,b){ return s + Math.max(1, (+b.min||10)) * 60; }, 0);
   run = { idx:0, remain:0, blockTotal:0, elapsed:0, completed:0, paused:false, finished:false,
-          totalPlanned:totalPlanned, last:Date.now(), timer:null,
+          totalPlanned:totalPlanned, last:Date.now(), timer:null, fromView:currentViewName || "plan",
           planSecs:state.blocks.map(function(b){ return Math.max(1, (+b.min || 10)) * 60; }),
           blockSecs:state.blocks.map(function(){ return 0; }), recorded:false };
+  var rbLbl = document.getElementById("runBackLbl");
+  if(rbLbl) rbLbl.textContent = "Regresar" + (NAV_LABELS[run.fromView] ? " " + NAV_LABELS[run.fromView] : "");
+  document.getElementById("runExit").hidden = true;
   document.getElementById("runSummary").hidden = true;
   document.getElementById("runMain").hidden = false;
   document.getElementById("runOverlay").hidden = false;
@@ -8440,6 +8511,43 @@ document.getElementById("runClose").addEventListener("click", function(){
   run = null;
   renderRunHistory();
 });
+/* «Regresar» del modo en vivo: vuelve a la pantalla anterior SIN terminar
+   la práctica — el plan no se toca y esta ejecución no entra al historial
+   (para registrarla está «Terminar práctica»). Si la práctica ya avanzó,
+   la salida se confirma dentro de la misma pantalla, con el reloj en
+   pausa mientras el coach decide. */
+function exitRun(){
+  if(!run) return;
+  if(run.timer){ clearInterval(run.timer); run.timer = null; }
+  releaseWake();
+  var dest = run.fromView || "plan";
+  run = null;
+  document.getElementById("runExit").hidden = true;
+  document.getElementById("runSummary").hidden = true;
+  document.getElementById("runMain").hidden = false;
+  document.getElementById("runOverlay").hidden = true;
+  if(dest !== currentViewName) showView(dest);
+  window.scrollTo({ top:0 });
+}
+document.getElementById("runBack").addEventListener("click", function(){
+  if(!run) return;
+  if(run.finished){ exitRun(); return; }
+  if(run.idx === 0 && run.elapsed < 5){ exitRun(); return; }
+  run._wasPaused = run.paused;
+  run.paused = true;
+  run.last = Date.now();
+  runRender();
+  document.getElementById("runExit").hidden = false;
+});
+document.getElementById("runExitStay").addEventListener("click", function(){
+  document.getElementById("runExit").hidden = true;
+  if(!run || run.finished) return;
+  run.paused = !!run._wasPaused;
+  run.last = Date.now();
+  if(!run.paused) requestWake();
+  runRender();
+});
+document.getElementById("runExitGo").addEventListener("click", function(){ exitRun(); });
 
 /* ================= Team Manager ================= */
 var POSITIONS = ["PG","SG","SF","PF","C"];
